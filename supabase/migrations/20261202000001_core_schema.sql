@@ -188,8 +188,9 @@ create table public.employees (
   supervisor_id    uuid references public.employees(id) on delete set null,
   status           app.employee_status not null default 'active',
   termination_date date,
-  -- Acceso alternativo sin correo: código de acceso (hash bcrypt), nunca en claro.
-  access_code_hash text,
+  -- Funcionarios sin correo corporativo: acceden con documento + código de acceso.
+  -- El código se guarda solo como contraseña en Supabase Auth (hash), nunca aquí.
+  login_without_email boolean not null default false,
   created_at       timestamptz not null default now(),
   updated_at       timestamptz not null default now(),
   unique (tenant_id, internal_code),
@@ -246,7 +247,7 @@ begin
     from jsonb_each(to_jsonb(new)) n
     join jsonb_each(to_jsonb(old)) o using (key)
    where n.value is distinct from o.value
-     and n.key not in ('updated_at', 'access_code_hash');
+     and n.key not in ('updated_at');
   if diff is not null then
     insert into public.employee_history(tenant_id, employee_id, changed_by, changes)
     values (new.tenant_id, new.id, auth.uid(), diff);
