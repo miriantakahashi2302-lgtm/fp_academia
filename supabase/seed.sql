@@ -400,6 +400,269 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('21840fa2-7f54-4883-a147-83e92c3127f6', '0393d54d-1539-4036-af23-93d5f7d64aed', 15, '¿Cuál de estas afirmaciones sobre las 5S en oficinas es correcta?', '["Solo aplican al depósito de la oficina","Solo las aplica el personal de limpieza","Aplican a documentos físicos y digitales, escritorios y archivos","No aplican en oficinas"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('21840fa2-7f54-4883-a147-83e92c3127f6', 2, 'Las 5S se adaptan a cualquier entorno, incluidos los administrativos y digitales.');
 
+-- CA-002 · Mejora continua y metodología Kaizen (v1.0.0)
+delete from public.courses where id = 'e420730f-38b1-493e-ac24-d40b4cf1e38f';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('e420730f-38b1-493e-ac24-d40b4cf1e38f', null, 'CA-002', 'Mejora continua y metodología Kaizen', (select id from public.course_categories where code = 'CA'), 'Curso práctico sobre la filosofía Kaizen: mejorar todos los días, un poco, con la participación de todos. Enseña a identificar oportunidades en el lugar de trabajo, organizar la participación de los funcionarios, implementar mejoras incrementales y dar seguimiento a sus resultados.', 'Funcionarios de todas las áreas, supervisores, líderes de equipo y responsables de procesos administrativos, industriales y de servicios.', 'basico', 180, array['Explicar los principios de la filosofía Kaizen y su diferencia con la innovación por grandes saltos.','Identificar oportunidades de mejora observando el lugar de trabajo (gemba) y los desperdicios.','Organizar la participación de los funcionarios mediante sistemas de sugerencias y equipos de mejora.','Ejecutar mejoras incrementales con un método estructurado y la hoja de mejora A3 simplificada.','Medir, estandarizar y reconocer las mejoras para sostenerlas en el tiempo.']::text[], array['Recomendado: CA-001 Metodología 5S.']::text[], array['Mejora continua','Trabajo en equipo','Resolución de problemas','Orientación a resultados']::text[], 70, null, false, null, '{"references":[{"title":"Kaizen: The Key to Japan''s Competitive Success","publisher":"Masaaki Imai. McGraw-Hill","year":1986},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997},{"title":"Toyota Production System: Beyond Large-Scale Production","publisher":"Taiichi Ohno. Productivity Press","year":1988},{"title":"Managing to Learn: Using the A3 Management Process","publisher":"John Shook. Lean Enterprise Institute","year":2008}],"resources":[{"title":"Formulario de sugerencias de una página","description":"Problema, idea, beneficio esperado y responsable de respuesta."},{"title":"Plantilla de hoja A3 simplificada","description":"Formato editable para documentar mejoras."},{"title":"Lista de observación de desperdicios","description":"Guía para recorrer el gemba con los ocho tipos de desperdicio."},{"title":"Modelo de tablero de mejora continua","description":"Indicadores, ideas por estado y reconocimientos."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('977cff3b-087c-4f73-a243-08b27765239d', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 1, 'Filosofía Kaizen', 'Kaizen significa mejora continua: cambios pequeños, frecuentes y de bajo costo realizados por todas las personas de la organización. Se apoya en ir al lugar donde ocurre el trabajo, en datos, en estándares y en el respeto por las personas que hacen el trabajo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('efa12545-243a-43a7-abcf-98c5ebd134ed', '977cff3b-087c-4f73-a243-08b27765239d', 1, 'Mejorar un poco, todos los días', '## Significado
+
+**Kaizen** es una palabra japonesa que puede traducirse como "cambio para mejor". En gestión se usa para describir la **mejora continua, gradual y con participación de todos**: directivos, mandos medios y personal operativo. La difundió internacionalmente Masaaki Imai a partir de la década de 1980.
+
+## Kaizen e innovación
+
+| Kaizen | Innovación |
+|---|---|
+| Pasos pequeños y frecuentes | Saltos grandes y ocasionales |
+| Bajo costo, mucho esfuerzo de las personas | Alta inversión en tecnología o equipos |
+| Participan todos | Participan especialistas |
+| Mejora el proceso existente | Lo reemplaza |
+| Resultados acumulativos | Resultados inmediatos pero puntuales |
+
+Ambos son necesarios. Sin Kaizen, los beneficios de una innovación **se deterioran** con el tiempo; con Kaizen, se mantienen y amplían.
+
+## Principios
+
+1. **El proceso es mejorable siempre**: no hay "estado final".
+2. **Ir al gemba**: el lugar real donde se crea valor (la línea, el mostrador, la ruta de reparto, la oficina). Observar los hechos reales, no suponer desde el escritorio.
+3. **Datos antes que opiniones.**
+4. **Estandarizar** lo que funciona: no hay mejora sin estándar que mejorar.
+5. **Atacar las causas**, no culpar a las personas.
+6. **Calidad primero**: no se sacrifica la calidad por velocidad.
+7. **Respeto por las personas**: quien hace el trabajo es quien mejor lo conoce.
+
+## Mantener y mejorar
+
+La gestión diaria tiene dos funciones:
+- **Mantener**: cumplir los estándares actuales.
+- **Mejorar**: elevar los estándares.
+
+Cuanto más alto el nivel jerárquico, más tiempo dedicado a mejorar; pero **todos** dedican parte de su tiempo a ambas.', 'En una distribuidora de bebidas, cada equipo de reparto propone una mejora por mes. En un año acumularon 140 cambios pequeños: rutas reordenadas, carga del camión según el orden de entrega, una lista de verificación de salida. Ninguno fue costoso, pero juntos redujeron el tiempo promedio por ruta.', null, 'Durante una semana, anote cada vez que algo en su trabajo le genera una pequeña molestia, demora o error. Al final, elija la que más se repite como primera oportunidad de mejora.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('dfd4483c-c581-4900-ac6d-71a3f431e82c', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', '977cff3b-087c-4f73-a243-08b27765239d', 'module', 'Evaluación: Filosofía Kaizen');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8b74a92d-b228-4a28-ae8f-63a51ddc9f7e', 'dfd4483c-c581-4900-ac6d-71a3f431e82c', 1, '¿Qué caracteriza a Kaizen frente a la innovación?', '["Grandes inversiones tecnológicas","Cambios solo de la gerencia","Cambios pequeños, frecuentes y con participación de todos","Reemplazar todos los procesos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8b74a92d-b228-4a28-ae8f-63a51ddc9f7e', 2, 'Kaizen se basa en mejoras incrementales y participativas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2938df9-983e-4155-ad63-a1f1be324d03', 'dfd4483c-c581-4900-ac6d-71a3f431e82c', 2, '¿Qué significa ir al gemba?', '["Ir a una reunión","Revisar informes en la oficina","Ir al lugar real donde se realiza el trabajo","Contratar un consultor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2938df9-983e-4155-ad63-a1f1be324d03', 2, 'Permite observar hechos reales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b1319b7f-bff5-4de5-ac44-7ba8095f7c58', 'dfd4483c-c581-4900-ac6d-71a3f431e82c', 3, '¿Por qué es necesario estandarizar en Kaizen?', '["Porque sin estándar no hay base para mejorar ni para sostener la mejora","No es necesario","Por exigencia legal","Para impedir cambios"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b1319b7f-bff5-4de5-ac44-7ba8095f7c58', 0, 'El estándar fija el nivel actual y permite mejorarlo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2b2010a4-f7b7-40ed-ad45-71e99eb37f05', 'dfd4483c-c581-4900-ac6d-71a3f431e82c', 4, 'Ante un error, el enfoque Kaizen busca:', '["Sancionar al equipo","La causa en el proceso","Ignorarlo","Al culpable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2b2010a4-f7b7-40ed-ad45-71e99eb37f05', 1, 'Se ataca la causa, no a las personas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('1fe9ad69-71d5-45bd-a56b-0b5766c5adf2', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 2, 'Identificación de oportunidades', 'Las oportunidades de mejora se encuentran observando el trabajo real, buscando desperdicios, escuchando a clientes y funcionarios y revisando datos de errores, demoras y reclamos. Cada oportunidad se describe como un problema concreto y medible antes de pensar en soluciones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('72d90d0b-9b36-4725-aac5-2ad9a3dc1870', '1fe9ad69-71d5-45bd-a56b-0b5766c5adf2', 1, 'Ver los desperdicios y los problemas', '## Fuentes de oportunidades
+
+- **Observación directa** en el gemba.
+- **Datos**: errores, retrabajos, demoras, reclamos, accidentes, horas extra.
+- **Voz del cliente** (externo o interno).
+- **Voz de los funcionarios**: quienes hacen el trabajo detectan lo que no funciona.
+- **Comparación** con otras áreas o sucursales que lo hacen mejor.
+
+## Los desperdicios (muda)
+
+En la tradición Lean se identifican tipos de desperdicio, es decir, actividades que consumen recursos sin agregar valor para el cliente:
+
+| Desperdicio | Ejemplo administrativo | Ejemplo operativo |
+|---|---|---|
+| Esperas | Aprobaciones que demoran días | Máquina parada esperando material |
+| Transporte | Documentos que pasan por muchas manos | Traslados innecesarios de materiales |
+| Movimientos | Buscar archivos, ir a la impresora lejana | Agacharse a buscar herramientas |
+| Sobreprocesamiento | Informes que nadie lee, firmas duplicadas | Pasos de control repetidos |
+| Inventario | Bandejas llenas de pendientes | Stock excesivo |
+| Sobreproducción | Copias impresas "por las dudas" | Producir antes de lo necesario |
+| Defectos | Datos mal cargados que hay que corregir | Productos no conformes |
+| Talento no aprovechado | Ideas del personal que nadie escucha | Operarios sin participación en mejoras |
+
+## Las 3M
+
+Además de **muda** (desperdicio), se mencionan **mura** (irregularidad: picos y valles de trabajo) y **muri** (sobrecarga de personas o equipos). Las tres se relacionan: la irregularidad provoca sobrecargas, y estas generan errores y desperdicios.
+
+## Describir el problema antes que la solución
+
+Una oportunidad bien planteada responde:
+- **¿Qué** ocurre? (hecho observable)
+- **¿Dónde y cuándo?**
+- **¿Cuánto?** (magnitud medida)
+- **¿Qué impacto** tiene en el cliente, la seguridad, la calidad o el costo?
+
+- ❌ "Hay que comprar un sistema nuevo." (es una solución)
+- ✅ "El 18% de los pedidos de la sucursal Centro se despacha con al menos un error de cantidad; cada error genera en promedio 2 horas de retrabajo." (es un problema medible)', 'Una supervisora de administración observó durante dos días el circuito de facturas de proveedores. Descubrió que cada factura recorría cinco escritorios y esperaba en total 6 días, aunque el trabajo real sumaba menos de 30 minutos. La espera, no el trabajo, era el problema.', 'En un centro de atención telefónica, los agentes se quejan de que "el sistema es lento". El jefe propone cambiar de proveedor de software. Antes de decidir, ¿qué observaciones y datos recogería en el gemba? Redacte el problema en forma concreta y medible con datos supuestos razonables.', 'Recorra su área durante 20 minutos con la tabla de desperdicios e identifique al menos uno de cada tipo. Elija uno y descríbalo respondiendo qué, dónde, cuánto e impacto.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('590ad715-9b2e-444c-a23d-390e9c53f67c', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', '1fe9ad69-71d5-45bd-a56b-0b5766c5adf2', 'module', 'Evaluación: Identificación de oportunidades');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1e4f6f86-8dfb-40da-a8b9-f2af269333c4', '590ad715-9b2e-444c-a23d-390e9c53f67c', 1, 'Una aprobación que demora tres días es un desperdicio de tipo:', '["Transporte","Espera","Defectos","Inventario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1e4f6f86-8dfb-40da-a8b9-f2af269333c4', 1, 'El trabajo queda detenido esperando.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('39f64ceb-dc6b-4f29-a048-1f11c0ba4b00', '590ad715-9b2e-444c-a23d-390e9c53f67c', 2, '¿Qué es muri?', '["Sobrecarga de personas o equipos","Un tipo de estándar","Desperdicio","Irregularidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('39f64ceb-dc6b-4f29-a048-1f11c0ba4b00', 0, 'Muri es la sobrecarga.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('66f41967-b130-4bb6-a39a-8d2e4f880886', '590ad715-9b2e-444c-a23d-390e9c53f67c', 3, '¿Cuál es un problema bien planteado?', '["\"Comprar un software\"","\"El 12% de las órdenes llega incompleto y genera 3 horas diarias de retrabajo\"","\"Todo funciona mal\"","\"Necesitamos más personal\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('66f41967-b130-4bb6-a39a-8d2e4f880886', 1, 'Es concreto y medible, sin proponer aún una solución.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b29409b8-71b5-46d1-afc2-998aac4e6444', '590ad715-9b2e-444c-a23d-390e9c53f67c', 4, 'Las ideas del personal que nadie escucha corresponden al desperdicio de:', '["Transporte","Talento no aprovechado","Sobreproducción","Inventario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b29409b8-71b5-46d1-afc2-998aac4e6444', 1, 'No aprovechar el conocimiento de las personas es una pérdida.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('115cb828-8bc2-4f39-a023-366eb1f06c66', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 3, 'Participación de los funcionarios', 'Kaizen funciona cuando todos participan. Los sistemas de sugerencias con respuesta rápida, los equipos de mejora, los eventos Kaizen y las reuniones diarias breves canalizan las ideas. El papel del líder es facilitar, remover obstáculos y reconocer, no imponer soluciones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('634ab782-7bce-4b0c-af79-404e160da1f6', '115cb828-8bc2-4f39-a023-366eb1f06c66', 1, 'Mecanismos de participación', '## Sistema de sugerencias
+
+Un buen sistema:
+- Es **simple**: un formulario breve (problema, idea, beneficio esperado) en papel o digital.
+- Da **respuesta rápida**: idealmente en días, no meses.
+- **Prioriza la implementación** por el propio proponente o su equipo, con apoyo.
+- **Reconoce** la participación, no solo las grandes ideas.
+- Publica las mejoras implementadas.
+
+> Un sistema de sugerencias sin respuesta es peor que no tenerlo: enseña que opinar no sirve.
+
+## Equipos de mejora
+
+Grupos pequeños (4 a 8 personas) del mismo proceso que se reúnen periódicamente para resolver problemas de su área con un método estructurado. Tradicionalmente se los llamó **círculos de calidad**.
+
+## Evento Kaizen (Kaizen blitz)
+
+Un equipo multidisciplinario se dedica intensivamente, durante **2 a 5 días**, a mejorar un proceso acotado: observa, mide, rediseña, prueba y estandariza. Útil para problemas con mucho impacto que requieren foco. Requiere preparación previa y seguimiento posterior.
+
+## Reuniones diarias breves
+
+Reuniones de **10 a 15 minutos**, de pie, frente a un tablero visual del área:
+- Resultados de ayer (seguridad, calidad, entregas).
+- Problemas detectados y responsables.
+- Ideas de mejora en curso.
+
+## El rol del líder
+
+- **Preguntar** antes que responder: "¿Qué observaste? ¿Qué propondrías?"
+- **Remover obstáculos**: recursos, autorizaciones, tiempo.
+- **Dar el ejemplo** participando.
+- **Reconocer** públicamente.
+- **No castigar** los errores de quien intenta mejorar.
+
+## Reconocimiento
+
+Más valioso que los premios económicos suele ser el **reconocimiento visible**: tablero de mejoras, mención en reuniones, presentación de la mejora a la dirección.', 'Una planta de alimentos implementó un tablero de ideas en cada sector. Cada idea recibe respuesta en 72 horas: se aprueba, se pide más información o se explica por qué no. En el primer semestre, el 70% de las ideas aprobadas fueron implementadas por los mismos proponentes.', 'Una empresa tiene un buzón de sugerencias desde hace tres años. Recibe pocas ideas y la mayoría nunca obtuvo respuesta. El gerente concluye que "al personal no le interesa mejorar". ¿Está de acuerdo con su conclusión? Rediseñe el sistema de sugerencias aplicando lo visto.', 'Diseñe un formulario de sugerencias de una página para su área y defina quién responde, en qué plazo y cómo se reconoce la participación.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('21c52e5b-9579-4b2a-a40f-0ccac4bcafa9', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', '115cb828-8bc2-4f39-a023-366eb1f06c66', 'module', 'Evaluación: Participación de los funcionarios');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d7a8737a-474c-4d6d-ac24-847e4d0b02e2', '21c52e5b-9579-4b2a-a40f-0ccac4bcafa9', 1, '¿Qué hace fracasar un sistema de sugerencias?', '["No dar respuesta a las ideas","Responder rápido","Un formulario simple","Reconocer la participación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d7a8737a-474c-4d6d-ac24-847e4d0b02e2', 0, 'Sin respuesta, las personas dejan de participar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('807442fe-1eb9-430d-a942-0e8a6c208207', '21c52e5b-9579-4b2a-a40f-0ccac4bcafa9', 2, '¿Qué es un evento Kaizen?', '["Una auditoría externa","Trabajo intensivo de 2 a 5 días de un equipo para mejorar un proceso acotado","Una fiesta de fin de año","Una capacitación teórica"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('807442fe-1eb9-430d-a942-0e8a6c208207', 1, 'Concentra esfuerzo en un problema de alto impacto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4d73aa61-4f4f-47d6-ae58-57aff9a5b3a8', '21c52e5b-9579-4b2a-a40f-0ccac4bcafa9', 3, '¿Cuál es el rol del líder en Kaizen?', '["Evitar participar","Imponer soluciones","Facilitar, remover obstáculos y reconocer","Castigar los errores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4d73aa61-4f4f-47d6-ae58-57aff9a5b3a8', 2, 'El líder habilita la participación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fe453426-83bb-4f9f-a323-88b82bb58f83', '21c52e5b-9579-4b2a-a40f-0ccac4bcafa9', 4, '¿Cuánto debería durar una reunión diaria de equipo?', '["10 a 15 minutos","Todo el turno","2 horas","1 minuto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fe453426-83bb-4f9f-a323-88b82bb58f83', 0, 'Son breves y enfocadas en resultados y problemas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4a5aaa90-98cf-4ce4-a06c-0b2419f9c55b', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 4, 'Mejoras incrementales', 'Una mejora incremental sigue un método: entender la situación actual, analizar causas, proponer contramedidas simples, probarlas a pequeña escala, verificar resultados y estandarizar. La hoja A3 resume este recorrido en una sola página.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1eb56ad2-ee2d-43f1-aad3-811b784f06f7', '4a5aaa90-98cf-4ce4-a06c-0b2419f9c55b', 1, 'Método paso a paso y hoja A3', '## Método de mejora en siete pasos
+
+1. **Definir el problema** (qué, dónde, cuánto, impacto) y la meta.
+2. **Comprender la situación actual**: observar, mapear el proceso, medir la línea base.
+3. **Analizar causas**: cinco porqués, diagrama de Ishikawa, datos (ver CA-005).
+4. **Proponer contramedidas** simples, de bajo costo y rápidas de probar.
+5. **Probar** a pequeña escala (un turno, una sucursal, un tipo de pedido).
+6. **Verificar** resultados contra la línea base.
+7. **Estandarizar y difundir** si funcionó; si no, volver al paso 3.
+
+Este método aplica el ciclo **PDCA** (Planificar, Hacer, Verificar, Actuar), desarrollado en el curso CA-003.
+
+## Ideas de mejora de bajo costo
+
+- Eliminar pasos o firmas innecesarias.
+- Combinar tareas o cambiar su orden.
+- Simplificar formularios.
+- Acercar materiales al punto de uso.
+- Agregar ayudas visuales y listas de verificación.
+- **Poka-yoke** (a prueba de errores): dispositivos o diseños que impiden el error o lo hacen evidente. Por ejemplo, conectores que solo encajan en una posición, campos obligatorios en un formulario, plantillas con la forma de la pieza.
+
+## La hoja A3
+
+Resume la mejora en una página (originalmente del tamaño de papel A3):
+
+| Lado izquierdo | Lado derecho |
+|---|---|
+| Título y responsable | Contramedidas propuestas |
+| Antecedentes (por qué importa) | Plan de implementación (qué, quién, cuándo) |
+| Situación actual (datos, gráfico) | Resultados (antes y después) |
+| Meta | Seguimiento y estandarización |
+| Análisis de causas | Lecciones aprendidas |
+
+Ventajas: obliga a pensar con orden, facilita la conversación con el líder y deja registro del aprendizaje.', 'En la recepción de un hospital privado, los pacientes esperaban en promedio 22 minutos para la admisión. El equipo observó que el 40% del tiempo se perdía buscando órdenes médicas incompletas. Probaron durante una semana una llamada de confirmación el día anterior con la lista de documentos a traer. La espera bajó a 11 minutos y se estandarizó en todas las sedes.', 'Un depósito tiene un 6% de errores de despacho por confusión entre productos de envase similar. Desarrolle una hoja A3 simplificada: problema, situación actual, causas probables, dos contramedidas de bajo costo (al menos una poka-yoke), plan de prueba y cómo mediría el resultado.', 'Complete una hoja A3 sobre la oportunidad que identificó en el módulo 2. Si es posible, revísela con su supervisor.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('dd93066c-d375-402a-a946-2020641e1694', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', '4a5aaa90-98cf-4ce4-a06c-0b2419f9c55b', 'module', 'Evaluación: Mejoras incrementales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3dd66fc7-27e0-4ec9-ae3b-901ec00fc934', 'dd93066c-d375-402a-a946-2020641e1694', 1, '¿Qué paso va después de proponer contramedidas?', '["Probar a pequeña escala","Celebrar","Estandarizar en toda la empresa","Definir el problema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3dd66fc7-27e0-4ec9-ae3b-901ec00fc934', 0, 'La prueba piloto reduce riesgos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4e6f96b3-f643-4b8e-a430-cdd0305d3968', 'dd93066c-d375-402a-a946-2020641e1694', 2, '¿Qué es un poka-yoke?', '["Un premio","Un tipo de reunión","Un diseño o dispositivo que impide o evidencia el error","Un indicador financiero"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4e6f96b3-f643-4b8e-a430-cdd0305d3968', 2, 'Previene errores en la fuente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ee5120f6-82e0-49d2-a0fc-b91bb8b4b01a', 'dd93066c-d375-402a-a946-2020641e1694', 3, '¿Qué ventaja tiene la hoja A3?', '["Obliga a pensar con orden y resume la mejora en una página","Evita hablar con el líder","Reemplaza los datos","Ocupa muchas páginas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ee5120f6-82e0-49d2-a0fc-b91bb8b4b01a', 0, 'Es una herramienta de pensamiento y comunicación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c14ea840-5e91-44a4-a608-006be015db87', 'dd93066c-d375-402a-a946-2020641e1694', 4, 'Si la prueba no da resultado, ¿qué hace?', '["Abandona la mejora continua","Estandariza igual","Vuelve a analizar causas y prueba otra contramedida","Culpa al equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c14ea840-5e91-44a4-a608-006be015db87', 2, 'El ciclo continúa hasta lograr la mejora.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('34a3b05b-10de-47d2-a596-e08beab17eaf', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 5, 'Seguimiento de resultados', 'Una mejora existe cuando sus resultados se miden, se sostienen y se convierten en el nuevo estándar. El seguimiento incluye indicadores antes y después, verificaciones periódicas, tableros visuales, difusión a otras áreas y reconocimiento al equipo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('cd4e6a50-7b9e-484d-a6c0-ceb9a278b57c', '34a3b05b-10de-47d2-a596-e08beab17eaf', 1, 'Medir, sostener y difundir', '## Medir antes y después
+
+Para cada mejora defina:
+- **Indicador** (por ejemplo, tiempo de ciclo, % de errores, reclamos por mes).
+- **Línea base** (valor antes).
+- **Meta**.
+- **Frecuencia** de medición y responsable.
+
+Muestre la evolución en un **gráfico de tendencia**: un dato aislado puede ser casualidad; varias mediciones consecutivas muestran si la mejora se sostiene.
+
+## Sostener la mejora
+
+- **Actualizar el estándar**: procedimiento, instructivo visual, lista de verificación.
+- **Capacitar** a todos los que realizan el proceso, incluidos turnos y reemplazos.
+- **Verificar** periódicamente que el estándar se cumple (por ejemplo, en recorridos del líder).
+- **Revisar** si el indicador vuelve a empeorar y reaccionar rápido.
+
+## Tablero de mejora continua
+
+Un tablero visual del área puede incluir:
+- Indicadores clave con su tendencia.
+- Ideas recibidas, en análisis, en prueba e implementadas.
+- Hojas A3 en curso.
+- Reconocimientos.
+
+## Indicadores del programa Kaizen
+
+| Indicador | Qué muestra |
+|---|---|
+| Ideas por persona por año | Nivel de participación |
+| % de ideas respondidas en plazo | Salud del sistema de sugerencias |
+| % de ideas implementadas | Capacidad de ejecución |
+| Resultados acumulados (tiempo, costo, errores) | Impacto en el negocio |
+
+## Difundir (yokoten)
+
+Una mejora probada en un área puede **replicarse** en otras con procesos similares. Compartir las hojas A3 y presentar las mejoras multiplica su valor.
+
+## Reconocer
+
+Celebre los logros del equipo y comunique los resultados. El reconocimiento refuerza la cultura de mejora continua.', 'Una cadena de farmacias redujo los errores de reposición en una sucursal con etiquetas de color por laboratorio y una lista de verificación. Tras tres meses de resultados estables, el gerente regional pidió presentar la mejora en la reunión mensual y la replicaron en 14 sucursales.', 'Un equipo de producción logró bajar el tiempo de cambio de formato de 50 a 25 minutos en una prueba. Seis meses después, el tiempo promedio volvió a 45 minutos. Identifique qué falló en el seguimiento y proponga un plan para sostener la mejora.', 'Defina indicador, línea base, meta, frecuencia y responsable para la mejora de su hoja A3, y diseñe cómo la mostraría en un tablero visual.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('efe8ee41-7d54-467f-a983-7bc8fe2f0400', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', '34a3b05b-10de-47d2-a596-e08beab17eaf', 'module', 'Evaluación: Seguimiento de resultados');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('99183a5c-6d05-4a50-adbd-aaca6e318650', 'efe8ee41-7d54-467f-a983-7bc8fe2f0400', 1, '¿Por qué usar un gráfico de tendencia?', '["Para ocultar datos","No es útil","Porque varias mediciones muestran si la mejora se sostiene","Por estética"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('99183a5c-6d05-4a50-adbd-aaca6e318650', 2, 'Un dato aislado puede ser casualidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b1dbc30e-bb13-4719-a4a4-e0fed1ed3a8c', 'efe8ee41-7d54-467f-a983-7bc8fe2f0400', 2, '¿Qué significa yokoten?', '["Sancionar","Reducir el personal","Difundir y replicar una mejora probada en otras áreas","Un tipo de desperdicio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b1dbc30e-bb13-4719-a4a4-e0fed1ed3a8c', 2, 'Multiplica el valor de cada mejora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d067e5ad-9695-448d-a55c-954327bed9aa', 'efe8ee41-7d54-467f-a983-7bc8fe2f0400', 3, '¿Qué indicador muestra la salud del sistema de sugerencias?', '["Temperatura","Ventas","Ausentismo","% de ideas respondidas en plazo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d067e5ad-9695-448d-a55c-954327bed9aa', 3, 'Refleja si las ideas son atendidas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b93f4c95-8d33-471e-a8a6-764be34a2ec2', 'efe8ee41-7d54-467f-a983-7bc8fe2f0400', 4, 'Una mejora se deteriora con el tiempo. ¿Qué faltó probablemente?', '["Actualizar el estándar, capacitar y verificar su cumplimiento","Cambiar de equipo","Más presupuesto","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b93f4c95-8d33-471e-a8a6-764be34a2ec2', 0, 'Sin estandarización y verificación, las mejoras se pierden.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('ab7fd269-9704-445f-ac76-58cc0de04882', 'e420730f-38b1-493e-ac24-d40b4cf1e38f', 'final', 'Evaluación final: Mejora continua y metodología Kaizen', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8ac515ee-681f-4da2-a624-8aa79b36c01f', 'ab7fd269-9704-445f-ac76-58cc0de04882', 1, 'Kaizen significa:', '["Cambio para mejor, mejora continua","Control estadístico","Innovación radical","Reducción de personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8ac515ee-681f-4da2-a624-8aa79b36c01f', 0, 'Mejora continua con participación de todos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bc7030ec-cb91-4966-a377-6c6b8deceada', 'ab7fd269-9704-445f-ac76-58cc0de04882', 2, '¿Quiénes participan en Kaizen?', '["Solo los ingenieros","Solo la gerencia","Todas las personas de la organización","Solo consultores externos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bc7030ec-cb91-4966-a377-6c6b8deceada', 2, 'Es una mejora participativa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dc86f440-ed19-4077-a2fa-f2071842dfc3', 'ab7fd269-9704-445f-ac76-58cc0de04882', 3, '¿Qué es el gemba?', '["El lugar real donde se crea valor","Un indicador","Una reunión mensual","Un software"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dc86f440-ed19-4077-a2fa-f2071842dfc3', 0, 'Allí se observan los hechos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ba0f1fd4-eb24-4642-ad0c-6f6a5ee0f45a', 'ab7fd269-9704-445f-ac76-58cc0de04882', 4, 'Documentos que pasan innecesariamente por muchas manos son un desperdicio de:', '["Transporte","Sobreproducción","Inventario","Defectos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ba0f1fd4-eb24-4642-ad0c-6f6a5ee0f45a', 0, 'Movimiento innecesario de información o materiales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f0d7c5f6-fa0c-4899-ae62-68f9248274bd', 'ab7fd269-9704-445f-ac76-58cc0de04882', 5, 'Antes de proponer soluciones, conviene:', '["Culpar a alguien","Esperar","Describir el problema de forma concreta y medible","Comprar equipos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f0d7c5f6-fa0c-4899-ae62-68f9248274bd', 2, 'Un buen planteo orienta el análisis.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5d0105b5-117b-436e-a3df-b39824ac3898', 'ab7fd269-9704-445f-ac76-58cc0de04882', 6, '¿Qué hace exitoso a un sistema de sugerencias?', '["Formularios largos","Premios solo a ideas grandes","Buzón cerrado","Respuesta rápida, implementación y reconocimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5d0105b5-117b-436e-a3df-b39824ac3898', 3, 'Motiva la participación continua.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bf9e63b5-3842-4924-a119-35525a0d00b2', 'ab7fd269-9704-445f-ac76-58cc0de04882', 7, '¿Cuál es una contramedida de bajo costo?', '["Una lista de verificación o una ayuda visual","Construir una planta nueva","Contratar 10 personas","Cambiar todo el sistema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bf9e63b5-3842-4924-a119-35525a0d00b2', 0, 'Kaizen privilegia mejoras simples.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4de18cc5-85ec-4754-a165-7cb8b13ea366', 'ab7fd269-9704-445f-ac76-58cc0de04882', 8, 'Un campo obligatorio que impide enviar un formulario incompleto es un ejemplo de:', '["Poka-yoke","Yokoten","Mura","Muda"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4de18cc5-85ec-4754-a165-7cb8b13ea366', 0, 'Previene el error en la fuente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7343249e-6084-4bee-a0d7-7da35c80d639', 'ab7fd269-9704-445f-ac76-58cc0de04882', 9, '¿Qué contiene una hoja A3?', '["Solo firmas","Problema, situación actual, meta, causas, contramedidas, plan y resultados","Solo la solución","Solo gráficos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7343249e-6084-4bee-a0d7-7da35c80d639', 1, 'Resume todo el recorrido de la mejora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('58296985-29d1-4835-a58f-82d308f106b8', 'ab7fd269-9704-445f-ac76-58cc0de04882', 10, '¿Por qué probar a pequeña escala?', '["Para reducir riesgos y aprender antes de extender","No conviene","Para demorar","Por obligación legal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('58296985-29d1-4835-a58f-82d308f106b8', 0, 'Permite ajustar sin grandes costos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8fe5c498-c08c-45c6-aa78-8bb4de236891', 'ab7fd269-9704-445f-ac76-58cc0de04882', 11, '¿Qué asegura que una mejora se sostenga?', '["Olvidarla","Un correo de felicitación","Estándar actualizado, capacitación y verificación periódica","Cambiar el indicador"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8fe5c498-c08c-45c6-aa78-8bb4de236891', 2, 'Son los mecanismos de sostenimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('803f76ad-bb16-4cc3-a7dc-385958849ab8', 'ab7fd269-9704-445f-ac76-58cc0de04882', 12, 'El porcentaje de ideas implementadas mide:', '["Las ventas","La capacidad de ejecución del programa","El clima","La participación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('803f76ad-bb16-4cc3-a7dc-385958849ab8', 1, 'Indica si las ideas se convierten en cambios reales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4c955a8a-6d7e-403f-ad40-be3c8f336704', 'ab7fd269-9704-445f-ac76-58cc0de04882', 13, '¿Qué relación tiene Kaizen con la innovación?', '["Son complementarias: Kaizen sostiene y amplía los beneficios de la innovación","No tienen relación","Kaizen reemplaza la innovación","Son incompatibles"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4c955a8a-6d7e-403f-ad40-be3c8f336704', 0, 'Ambas son necesarias.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

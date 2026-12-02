@@ -1,0 +1,195 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA-002 · Mejora continua y metodología Kaizen</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+pre{background:#94a3b826;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}pre code{background:none}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Calidad y Mejora Continua · CA-002 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Mejora continua y metodología Kaizen</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico sobre la filosofía Kaizen: mejorar todos los días, un poco, con la participación de todos. Enseña a identificar oportunidades en el lugar de trabajo, organizar la participación de los funcionarios, implementar mejoras incrementales y dar seguimiento a sus resultados.</p>
+<p class="meta"><b>Público:</b> Funcionarios de todas las áreas, supervisores, líderes de equipo y responsables de procesos administrativos, industriales y de servicios.<br><b>Nivel:</b> basico · <b>Duración:</b> 3 h · <b>Aprobación:</b> 70/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar los principios de la filosofía Kaizen y su diferencia con la innovación por grandes saltos.</li><li>Identificar oportunidades de mejora observando el lugar de trabajo (gemba) y los desperdicios.</li><li>Organizar la participación de los funcionarios mediante sistemas de sugerencias y equipos de mejora.</li><li>Ejecutar mejoras incrementales con un método estructurado y la hoja de mejora A3 simplificada.</li><li>Medir, estandarizar y reconocer las mejoras para sostenerlas en el tiempo.</li></ul>
+<p><b>Requisitos previos:</b> Recomendado: CA-001 Metodología 5S.</p>
+<p><b>Competencias:</b> Mejora continua · Trabajo en equipo · Resolución de problemas · Orientación a resultados</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Filosofía Kaizen</a></li><li><a href="#m2">Identificación de oportunidades</a></li><li><a href="#m3">Participación de los funcionarios</a></li><li><a href="#m4">Mejoras incrementales</a></li><li><a href="#m5">Seguimiento de resultados</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Filosofía Kaizen</h2>
+<h3>1.1 Mejorar un poco, todos los días <span class="meta">(25 min)</span></h3>
+<h3>Significado</h3>
+<p><strong>Kaizen</strong> es una palabra japonesa que puede traducirse como &quot;cambio para mejor&quot;. En gestión se usa para describir la <strong>mejora continua, gradual y con participación de todos</strong>: directivos, mandos medios y personal operativo. La difundió internacionalmente Masaaki Imai a partir de la década de 1980.</p>
+<h3>Kaizen e innovación</h3>
+<table><thead><tr><th>Kaizen</th><th>Innovación</th></tr></thead><tbody><tr><td>Pasos pequeños y frecuentes</td><td>Saltos grandes y ocasionales</td></tr><tr><td>Bajo costo, mucho esfuerzo de las personas</td><td>Alta inversión en tecnología o equipos</td></tr><tr><td>Participan todos</td><td>Participan especialistas</td></tr><tr><td>Mejora el proceso existente</td><td>Lo reemplaza</td></tr><tr><td>Resultados acumulativos</td><td>Resultados inmediatos pero puntuales</td></tr></tbody></table>
+<p>Ambos son necesarios. Sin Kaizen, los beneficios de una innovación <strong>se deterioran</strong> con el tiempo; con Kaizen, se mantienen y amplían.</p>
+<h3>Principios</h3>
+<ol>
+<li><strong>El proceso es mejorable siempre</strong>: no hay &quot;estado final&quot;.</li>
+<li><strong>Ir al gemba</strong>: el lugar real donde se crea valor (la línea, el mostrador, la ruta de reparto, la oficina). Observar los hechos reales, no suponer desde el escritorio.</li>
+<li><strong>Datos antes que opiniones.</strong></li>
+<li><strong>Estandarizar</strong> lo que funciona: no hay mejora sin estándar que mejorar.</li>
+<li><strong>Atacar las causas</strong>, no culpar a las personas.</li>
+<li><strong>Calidad primero</strong>: no se sacrifica la calidad por velocidad.</li>
+<li><strong>Respeto por las personas</strong>: quien hace el trabajo es quien mejor lo conoce.</li>
+</ol>
+<h3>Mantener y mejorar</h3>
+<p>La gestión diaria tiene dos funciones:</p>
+<ul>
+<li><strong>Mantener</strong>: cumplir los estándares actuales.</li>
+<li><strong>Mejorar</strong>: elevar los estándares.</li>
+</ul>
+<p>Cuanto más alto el nivel jerárquico, más tiempo dedicado a mejorar; pero <strong>todos</strong> dedican parte de su tiempo a ambas.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una distribuidora de bebidas, cada equipo de reparto propone una mejora por mes. En un año acumularon 140 cambios pequeños: rutas reordenadas, carga del camión según el orden de entrega, una lista de verificación de salida. Ninguno fue costoso, pero juntos redujeron el tiempo promedio por ruta.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Durante una semana, anote cada vez que algo en su trabajo le genera una pequeña molestia, demora o error. Al final, elija la que más se repite como primera oportunidad de mejora.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Kaizen significa mejora continua: cambios pequeños, frecuentes y de bajo costo realizados por todas las personas de la organización. Se apoya en ir al lugar donde ocurre el trabajo, en datos, en estándares y en el respeto por las personas que hacen el trabajo.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué caracteriza a Kaizen frente a la innovación?</b></p><ul><li class="">A) Grandes inversiones tecnológicas</li><li class="">B) Cambios solo de la gerencia</li><li class="ok">C) Cambios pequeños, frecuentes y con participación de todos ✔</li><li class="">D) Reemplazar todos los procesos</li></ul><p class="exp">Kaizen se basa en mejoras incrementales y participativas.</p></li><li><p><b>¿Qué significa ir al gemba?</b></p><ul><li class="">A) Ir a una reunión</li><li class="">B) Revisar informes en la oficina</li><li class="ok">C) Ir al lugar real donde se realiza el trabajo ✔</li><li class="">D) Contratar un consultor</li></ul><p class="exp">Permite observar hechos reales.</p></li><li><p><b>¿Por qué es necesario estandarizar en Kaizen?</b></p><ul><li class="ok">A) Porque sin estándar no hay base para mejorar ni para sostener la mejora ✔</li><li class="">B) No es necesario</li><li class="">C) Por exigencia legal</li><li class="">D) Para impedir cambios</li></ul><p class="exp">El estándar fija el nivel actual y permite mejorarlo.</p></li><li><p><b>Ante un error, el enfoque Kaizen busca:</b></p><ul><li class="">A) Sancionar al equipo</li><li class="ok">B) La causa en el proceso ✔</li><li class="">C) Ignorarlo</li><li class="">D) Al culpable</li></ul><p class="exp">Se ataca la causa, no a las personas.</p></li></ol>
+<h2 id="m2">Módulo 2. Identificación de oportunidades</h2>
+<h3>2.1 Ver los desperdicios y los problemas <span class="meta">(25 min)</span></h3>
+<h3>Fuentes de oportunidades</h3>
+<ul>
+<li><strong>Observación directa</strong> en el gemba.</li>
+<li><strong>Datos</strong>: errores, retrabajos, demoras, reclamos, accidentes, horas extra.</li>
+<li><strong>Voz del cliente</strong> (externo o interno).</li>
+<li><strong>Voz de los funcionarios</strong>: quienes hacen el trabajo detectan lo que no funciona.</li>
+<li><strong>Comparación</strong> con otras áreas o sucursales que lo hacen mejor.</li>
+</ul>
+<h3>Los desperdicios (muda)</h3>
+<p>En la tradición Lean se identifican tipos de desperdicio, es decir, actividades que consumen recursos sin agregar valor para el cliente:</p>
+<table><thead><tr><th>Desperdicio</th><th>Ejemplo administrativo</th><th>Ejemplo operativo</th></tr></thead><tbody><tr><td>Esperas</td><td>Aprobaciones que demoran días</td><td>Máquina parada esperando material</td></tr><tr><td>Transporte</td><td>Documentos que pasan por muchas manos</td><td>Traslados innecesarios de materiales</td></tr><tr><td>Movimientos</td><td>Buscar archivos, ir a la impresora lejana</td><td>Agacharse a buscar herramientas</td></tr><tr><td>Sobreprocesamiento</td><td>Informes que nadie lee, firmas duplicadas</td><td>Pasos de control repetidos</td></tr><tr><td>Inventario</td><td>Bandejas llenas de pendientes</td><td>Stock excesivo</td></tr><tr><td>Sobreproducción</td><td>Copias impresas &quot;por las dudas&quot;</td><td>Producir antes de lo necesario</td></tr><tr><td>Defectos</td><td>Datos mal cargados que hay que corregir</td><td>Productos no conformes</td></tr><tr><td>Talento no aprovechado</td><td>Ideas del personal que nadie escucha</td><td>Operarios sin participación en mejoras</td></tr></tbody></table>
+<h3>Las 3M</h3>
+<p>Además de <strong>muda</strong> (desperdicio), se mencionan <strong>mura</strong> (irregularidad: picos y valles de trabajo) y <strong>muri</strong> (sobrecarga de personas o equipos). Las tres se relacionan: la irregularidad provoca sobrecargas, y estas generan errores y desperdicios.</p>
+<h3>Describir el problema antes que la solución</h3>
+<p>Una oportunidad bien planteada responde:</p>
+<ul>
+<li><strong>¿Qué</strong> ocurre? (hecho observable)</li>
+<li><strong>¿Dónde y cuándo?</strong></li>
+<li><strong>¿Cuánto?</strong> (magnitud medida)</li>
+<li><strong>¿Qué impacto</strong> tiene en el cliente, la seguridad, la calidad o el costo?</li>
+</ul>
+<ul>
+<li>❌ &quot;Hay que comprar un sistema nuevo.&quot; (es una solución)</li>
+<li>✅ &quot;El 18% de los pedidos de la sucursal Centro se despacha con al menos un error de cantidad; cada error genera en promedio 2 horas de retrabajo.&quot; (es un problema medible)</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una supervisora de administración observó durante dos días el circuito de facturas de proveedores. Descubrió que cada factura recorría cinco escritorios y esperaba en total 6 días, aunque el trabajo real sumaba menos de 30 minutos. La espera, no el trabajo, era el problema.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>En un centro de atención telefónica, los agentes se quejan de que &#34;el sistema es lento&#34;. El jefe propone cambiar de proveedor de software. Antes de decidir, ¿qué observaciones y datos recogería en el gemba? Redacte el problema en forma concreta y medible con datos supuestos razonables.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Recorra su área durante 20 minutos con la tabla de desperdicios e identifique al menos uno de cada tipo. Elija uno y descríbalo respondiendo qué, dónde, cuánto e impacto.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las oportunidades de mejora se encuentran observando el trabajo real, buscando desperdicios, escuchando a clientes y funcionarios y revisando datos de errores, demoras y reclamos. Cada oportunidad se describe como un problema concreto y medible antes de pensar en soluciones.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>Una aprobación que demora tres días es un desperdicio de tipo:</b></p><ul><li class="">A) Transporte</li><li class="ok">B) Espera ✔</li><li class="">C) Defectos</li><li class="">D) Inventario</li></ul><p class="exp">El trabajo queda detenido esperando.</p></li><li><p><b>¿Qué es muri?</b></p><ul><li class="ok">A) Sobrecarga de personas o equipos ✔</li><li class="">B) Un tipo de estándar</li><li class="">C) Desperdicio</li><li class="">D) Irregularidad</li></ul><p class="exp">Muri es la sobrecarga.</p></li><li><p><b>¿Cuál es un problema bien planteado?</b></p><ul><li class="">A) &#34;Comprar un software&#34;</li><li class="ok">B) &#34;El 12% de las órdenes llega incompleto y genera 3 horas diarias de retrabajo&#34; ✔</li><li class="">C) &#34;Todo funciona mal&#34;</li><li class="">D) &#34;Necesitamos más personal&#34;</li></ul><p class="exp">Es concreto y medible, sin proponer aún una solución.</p></li><li><p><b>Las ideas del personal que nadie escucha corresponden al desperdicio de:</b></p><ul><li class="">A) Transporte</li><li class="ok">B) Talento no aprovechado ✔</li><li class="">C) Sobreproducción</li><li class="">D) Inventario</li></ul><p class="exp">No aprovechar el conocimiento de las personas es una pérdida.</p></li></ol>
+<h2 id="m3">Módulo 3. Participación de los funcionarios</h2>
+<h3>3.1 Mecanismos de participación <span class="meta">(25 min)</span></h3>
+<h3>Sistema de sugerencias</h3>
+<p>Un buen sistema:</p>
+<ul>
+<li>Es <strong>simple</strong>: un formulario breve (problema, idea, beneficio esperado) en papel o digital.</li>
+<li>Da <strong>respuesta rápida</strong>: idealmente en días, no meses.</li>
+<li><strong>Prioriza la implementación</strong> por el propio proponente o su equipo, con apoyo.</li>
+<li><strong>Reconoce</strong> la participación, no solo las grandes ideas.</li>
+<li>Publica las mejoras implementadas.</li>
+</ul>
+<blockquote>Un sistema de sugerencias sin respuesta es peor que no tenerlo: enseña que opinar no sirve.</blockquote>
+<h3>Equipos de mejora</h3>
+<p>Grupos pequeños (4 a 8 personas) del mismo proceso que se reúnen periódicamente para resolver problemas de su área con un método estructurado. Tradicionalmente se los llamó <strong>círculos de calidad</strong>.</p>
+<h3>Evento Kaizen (Kaizen blitz)</h3>
+<p>Un equipo multidisciplinario se dedica intensivamente, durante <strong>2 a 5 días</strong>, a mejorar un proceso acotado: observa, mide, rediseña, prueba y estandariza. Útil para problemas con mucho impacto que requieren foco. Requiere preparación previa y seguimiento posterior.</p>
+<h3>Reuniones diarias breves</h3>
+<p>Reuniones de <strong>10 a 15 minutos</strong>, de pie, frente a un tablero visual del área:</p>
+<ul>
+<li>Resultados de ayer (seguridad, calidad, entregas).</li>
+<li>Problemas detectados y responsables.</li>
+<li>Ideas de mejora en curso.</li>
+</ul>
+<h3>El rol del líder</h3>
+<ul>
+<li><strong>Preguntar</strong> antes que responder: &quot;¿Qué observaste? ¿Qué propondrías?&quot;</li>
+<li><strong>Remover obstáculos</strong>: recursos, autorizaciones, tiempo.</li>
+<li><strong>Dar el ejemplo</strong> participando.</li>
+<li><strong>Reconocer</strong> públicamente.</li>
+<li><strong>No castigar</strong> los errores de quien intenta mejorar.</li>
+</ul>
+<h3>Reconocimiento</h3>
+<p>Más valioso que los premios económicos suele ser el <strong>reconocimiento visible</strong>: tablero de mejoras, mención en reuniones, presentación de la mejora a la dirección.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una planta de alimentos implementó un tablero de ideas en cada sector. Cada idea recibe respuesta en 72 horas: se aprueba, se pide más información o se explica por qué no. En el primer semestre, el 70% de las ideas aprobadas fueron implementadas por los mismos proponentes.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Una empresa tiene un buzón de sugerencias desde hace tres años. Recibe pocas ideas y la mayoría nunca obtuvo respuesta. El gerente concluye que &#34;al personal no le interesa mejorar&#34;. ¿Está de acuerdo con su conclusión? Rediseñe el sistema de sugerencias aplicando lo visto.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Diseñe un formulario de sugerencias de una página para su área y defina quién responde, en qué plazo y cómo se reconoce la participación.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Kaizen funciona cuando todos participan. Los sistemas de sugerencias con respuesta rápida, los equipos de mejora, los eventos Kaizen y las reuniones diarias breves canalizan las ideas. El papel del líder es facilitar, remover obstáculos y reconocer, no imponer soluciones.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué hace fracasar un sistema de sugerencias?</b></p><ul><li class="ok">A) No dar respuesta a las ideas ✔</li><li class="">B) Responder rápido</li><li class="">C) Un formulario simple</li><li class="">D) Reconocer la participación</li></ul><p class="exp">Sin respuesta, las personas dejan de participar.</p></li><li><p><b>¿Qué es un evento Kaizen?</b></p><ul><li class="">A) Una auditoría externa</li><li class="ok">B) Trabajo intensivo de 2 a 5 días de un equipo para mejorar un proceso acotado ✔</li><li class="">C) Una fiesta de fin de año</li><li class="">D) Una capacitación teórica</li></ul><p class="exp">Concentra esfuerzo en un problema de alto impacto.</p></li><li><p><b>¿Cuál es el rol del líder en Kaizen?</b></p><ul><li class="">A) Evitar participar</li><li class="">B) Imponer soluciones</li><li class="ok">C) Facilitar, remover obstáculos y reconocer ✔</li><li class="">D) Castigar los errores</li></ul><p class="exp">El líder habilita la participación.</p></li><li><p><b>¿Cuánto debería durar una reunión diaria de equipo?</b></p><ul><li class="ok">A) 10 a 15 minutos ✔</li><li class="">B) Todo el turno</li><li class="">C) 2 horas</li><li class="">D) 1 minuto</li></ul><p class="exp">Son breves y enfocadas en resultados y problemas.</p></li></ol>
+<h2 id="m4">Módulo 4. Mejoras incrementales</h2>
+<h3>4.1 Método paso a paso y hoja A3 <span class="meta">(30 min)</span></h3>
+<h3>Método de mejora en siete pasos</h3>
+<ol>
+<li><strong>Definir el problema</strong> (qué, dónde, cuánto, impacto) y la meta.</li>
+<li><strong>Comprender la situación actual</strong>: observar, mapear el proceso, medir la línea base.</li>
+<li><strong>Analizar causas</strong>: cinco porqués, diagrama de Ishikawa, datos (ver CA-005).</li>
+<li><strong>Proponer contramedidas</strong> simples, de bajo costo y rápidas de probar.</li>
+<li><strong>Probar</strong> a pequeña escala (un turno, una sucursal, un tipo de pedido).</li>
+<li><strong>Verificar</strong> resultados contra la línea base.</li>
+<li><strong>Estandarizar y difundir</strong> si funcionó; si no, volver al paso 3.</li>
+</ol>
+<p>Este método aplica el ciclo <strong>PDCA</strong> (Planificar, Hacer, Verificar, Actuar), desarrollado en el curso CA-003.</p>
+<h3>Ideas de mejora de bajo costo</h3>
+<ul>
+<li>Eliminar pasos o firmas innecesarias.</li>
+<li>Combinar tareas o cambiar su orden.</li>
+<li>Simplificar formularios.</li>
+<li>Acercar materiales al punto de uso.</li>
+<li>Agregar ayudas visuales y listas de verificación.</li>
+<li><strong>Poka-yoke</strong> (a prueba de errores): dispositivos o diseños que impiden el error o lo hacen evidente. Por ejemplo, conectores que solo encajan en una posición, campos obligatorios en un formulario, plantillas con la forma de la pieza.</li>
+</ul>
+<h3>La hoja A3</h3>
+<p>Resume la mejora en una página (originalmente del tamaño de papel A3):</p>
+<table><thead><tr><th>Lado izquierdo</th><th>Lado derecho</th></tr></thead><tbody><tr><td>Título y responsable</td><td>Contramedidas propuestas</td></tr><tr><td>Antecedentes (por qué importa)</td><td>Plan de implementación (qué, quién, cuándo)</td></tr><tr><td>Situación actual (datos, gráfico)</td><td>Resultados (antes y después)</td></tr><tr><td>Meta</td><td>Seguimiento y estandarización</td></tr><tr><td>Análisis de causas</td><td>Lecciones aprendidas</td></tr></tbody></table>
+<p>Ventajas: obliga a pensar con orden, facilita la conversación con el líder y deja registro del aprendizaje.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En la recepción de un hospital privado, los pacientes esperaban en promedio 22 minutos para la admisión. El equipo observó que el 40% del tiempo se perdía buscando órdenes médicas incompletas. Probaron durante una semana una llamada de confirmación el día anterior con la lista de documentos a traer. La espera bajó a 11 minutos y se estandarizó en todas las sedes.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un depósito tiene un 6% de errores de despacho por confusión entre productos de envase similar. Desarrolle una hoja A3 simplificada: problema, situación actual, causas probables, dos contramedidas de bajo costo (al menos una poka-yoke), plan de prueba y cómo mediría el resultado.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Complete una hoja A3 sobre la oportunidad que identificó en el módulo 2. Si es posible, revísela con su supervisor.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Una mejora incremental sigue un método: entender la situación actual, analizar causas, proponer contramedidas simples, probarlas a pequeña escala, verificar resultados y estandarizar. La hoja A3 resume este recorrido en una sola página.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué paso va después de proponer contramedidas?</b></p><ul><li class="ok">A) Probar a pequeña escala ✔</li><li class="">B) Celebrar</li><li class="">C) Estandarizar en toda la empresa</li><li class="">D) Definir el problema</li></ul><p class="exp">La prueba piloto reduce riesgos.</p></li><li><p><b>¿Qué es un poka-yoke?</b></p><ul><li class="">A) Un premio</li><li class="">B) Un tipo de reunión</li><li class="ok">C) Un diseño o dispositivo que impide o evidencia el error ✔</li><li class="">D) Un indicador financiero</li></ul><p class="exp">Previene errores en la fuente.</p></li><li><p><b>¿Qué ventaja tiene la hoja A3?</b></p><ul><li class="ok">A) Obliga a pensar con orden y resume la mejora en una página ✔</li><li class="">B) Evita hablar con el líder</li><li class="">C) Reemplaza los datos</li><li class="">D) Ocupa muchas páginas</li></ul><p class="exp">Es una herramienta de pensamiento y comunicación.</p></li><li><p><b>Si la prueba no da resultado, ¿qué hace?</b></p><ul><li class="">A) Abandona la mejora continua</li><li class="">B) Estandariza igual</li><li class="ok">C) Vuelve a analizar causas y prueba otra contramedida ✔</li><li class="">D) Culpa al equipo</li></ul><p class="exp">El ciclo continúa hasta lograr la mejora.</p></li></ol>
+<h2 id="m5">Módulo 5. Seguimiento de resultados</h2>
+<h3>5.1 Medir, sostener y difundir <span class="meta">(25 min)</span></h3>
+<h3>Medir antes y después</h3>
+<p>Para cada mejora defina:</p>
+<ul>
+<li><strong>Indicador</strong> (por ejemplo, tiempo de ciclo, % de errores, reclamos por mes).</li>
+<li><strong>Línea base</strong> (valor antes).</li>
+<li><strong>Meta</strong>.</li>
+<li><strong>Frecuencia</strong> de medición y responsable.</li>
+</ul>
+<p>Muestre la evolución en un <strong>gráfico de tendencia</strong>: un dato aislado puede ser casualidad; varias mediciones consecutivas muestran si la mejora se sostiene.</p>
+<h3>Sostener la mejora</h3>
+<ul>
+<li><strong>Actualizar el estándar</strong>: procedimiento, instructivo visual, lista de verificación.</li>
+<li><strong>Capacitar</strong> a todos los que realizan el proceso, incluidos turnos y reemplazos.</li>
+<li><strong>Verificar</strong> periódicamente que el estándar se cumple (por ejemplo, en recorridos del líder).</li>
+<li><strong>Revisar</strong> si el indicador vuelve a empeorar y reaccionar rápido.</li>
+</ul>
+<h3>Tablero de mejora continua</h3>
+<p>Un tablero visual del área puede incluir:</p>
+<ul>
+<li>Indicadores clave con su tendencia.</li>
+<li>Ideas recibidas, en análisis, en prueba e implementadas.</li>
+<li>Hojas A3 en curso.</li>
+<li>Reconocimientos.</li>
+</ul>
+<h3>Indicadores del programa Kaizen</h3>
+<table><thead><tr><th>Indicador</th><th>Qué muestra</th></tr></thead><tbody><tr><td>Ideas por persona por año</td><td>Nivel de participación</td></tr><tr><td>% de ideas respondidas en plazo</td><td>Salud del sistema de sugerencias</td></tr><tr><td>% de ideas implementadas</td><td>Capacidad de ejecución</td></tr><tr><td>Resultados acumulados (tiempo, costo, errores)</td><td>Impacto en el negocio</td></tr></tbody></table>
+<h3>Difundir (yokoten)</h3>
+<p>Una mejora probada en un área puede <strong>replicarse</strong> en otras con procesos similares. Compartir las hojas A3 y presentar las mejoras multiplica su valor.</p>
+<h3>Reconocer</h3>
+<p>Celebre los logros del equipo y comunique los resultados. El reconocimiento refuerza la cultura de mejora continua.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una cadena de farmacias redujo los errores de reposición en una sucursal con etiquetas de color por laboratorio y una lista de verificación. Tras tres meses de resultados estables, el gerente regional pidió presentar la mejora en la reunión mensual y la replicaron en 14 sucursales.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un equipo de producción logró bajar el tiempo de cambio de formato de 50 a 25 minutos en una prueba. Seis meses después, el tiempo promedio volvió a 45 minutos. Identifique qué falló en el seguimiento y proponga un plan para sostener la mejora.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Defina indicador, línea base, meta, frecuencia y responsable para la mejora de su hoja A3, y diseñe cómo la mostraría en un tablero visual.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Una mejora existe cuando sus resultados se miden, se sostienen y se convierten en el nuevo estándar. El seguimiento incluye indicadores antes y después, verificaciones periódicas, tableros visuales, difusión a otras áreas y reconocimiento al equipo.</p></div>
+<h3>Evaluación del módulo 5</h3><ol class="quiz"><li><p><b>¿Por qué usar un gráfico de tendencia?</b></p><ul><li class="">A) Para ocultar datos</li><li class="">B) No es útil</li><li class="ok">C) Porque varias mediciones muestran si la mejora se sostiene ✔</li><li class="">D) Por estética</li></ul><p class="exp">Un dato aislado puede ser casualidad.</p></li><li><p><b>¿Qué significa yokoten?</b></p><ul><li class="">A) Sancionar</li><li class="">B) Reducir el personal</li><li class="ok">C) Difundir y replicar una mejora probada en otras áreas ✔</li><li class="">D) Un tipo de desperdicio</li></ul><p class="exp">Multiplica el valor de cada mejora.</p></li><li><p><b>¿Qué indicador muestra la salud del sistema de sugerencias?</b></p><ul><li class="">A) Temperatura</li><li class="">B) Ventas</li><li class="">C) Ausentismo</li><li class="ok">D) % de ideas respondidas en plazo ✔</li></ul><p class="exp">Refleja si las ideas son atendidas.</p></li><li><p><b>Una mejora se deteriora con el tiempo. ¿Qué faltó probablemente?</b></p><ul><li class="ok">A) Actualizar el estándar, capacitar y verificar su cumplimiento ✔</li><li class="">B) Cambiar de equipo</li><li class="">C) Más presupuesto</li><li class="">D) Nada</li></ul><p class="exp">Sin estandarización y verificación, las mejoras se pierden.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 13 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>Kaizen significa:</b></p><ul><li class="ok">A) Cambio para mejor, mejora continua ✔</li><li class="">B) Control estadístico</li><li class="">C) Innovación radical</li><li class="">D) Reducción de personal</li></ul><p class="exp">Mejora continua con participación de todos.</p></li><li><p><b>¿Quiénes participan en Kaizen?</b></p><ul><li class="">A) Solo los ingenieros</li><li class="">B) Solo la gerencia</li><li class="ok">C) Todas las personas de la organización ✔</li><li class="">D) Solo consultores externos</li></ul><p class="exp">Es una mejora participativa.</p></li><li><p><b>¿Qué es el gemba?</b></p><ul><li class="ok">A) El lugar real donde se crea valor ✔</li><li class="">B) Un indicador</li><li class="">C) Una reunión mensual</li><li class="">D) Un software</li></ul><p class="exp">Allí se observan los hechos.</p></li><li><p><b>Documentos que pasan innecesariamente por muchas manos son un desperdicio de:</b></p><ul><li class="ok">A) Transporte ✔</li><li class="">B) Sobreproducción</li><li class="">C) Inventario</li><li class="">D) Defectos</li></ul><p class="exp">Movimiento innecesario de información o materiales.</p></li><li><p><b>Antes de proponer soluciones, conviene:</b></p><ul><li class="">A) Culpar a alguien</li><li class="">B) Esperar</li><li class="ok">C) Describir el problema de forma concreta y medible ✔</li><li class="">D) Comprar equipos</li></ul><p class="exp">Un buen planteo orienta el análisis.</p></li><li><p><b>¿Qué hace exitoso a un sistema de sugerencias?</b></p><ul><li class="">A) Formularios largos</li><li class="">B) Premios solo a ideas grandes</li><li class="">C) Buzón cerrado</li><li class="ok">D) Respuesta rápida, implementación y reconocimiento ✔</li></ul><p class="exp">Motiva la participación continua.</p></li><li><p><b>¿Cuál es una contramedida de bajo costo?</b></p><ul><li class="ok">A) Una lista de verificación o una ayuda visual ✔</li><li class="">B) Construir una planta nueva</li><li class="">C) Contratar 10 personas</li><li class="">D) Cambiar todo el sistema</li></ul><p class="exp">Kaizen privilegia mejoras simples.</p></li><li><p><b>Un campo obligatorio que impide enviar un formulario incompleto es un ejemplo de:</b></p><ul><li class="ok">A) Poka-yoke ✔</li><li class="">B) Yokoten</li><li class="">C) Mura</li><li class="">D) Muda</li></ul><p class="exp">Previene el error en la fuente.</p></li><li><p><b>¿Qué contiene una hoja A3?</b></p><ul><li class="">A) Solo firmas</li><li class="ok">B) Problema, situación actual, meta, causas, contramedidas, plan y resultados ✔</li><li class="">C) Solo la solución</li><li class="">D) Solo gráficos</li></ul><p class="exp">Resume todo el recorrido de la mejora.</p></li><li><p><b>¿Por qué probar a pequeña escala?</b></p><ul><li class="ok">A) Para reducir riesgos y aprender antes de extender ✔</li><li class="">B) No conviene</li><li class="">C) Para demorar</li><li class="">D) Por obligación legal</li></ul><p class="exp">Permite ajustar sin grandes costos.</p></li><li><p><b>¿Qué asegura que una mejora se sostenga?</b></p><ul><li class="">A) Olvidarla</li><li class="">B) Un correo de felicitación</li><li class="ok">C) Estándar actualizado, capacitación y verificación periódica ✔</li><li class="">D) Cambiar el indicador</li></ul><p class="exp">Son los mecanismos de sostenimiento.</p></li><li><p><b>El porcentaje de ideas implementadas mide:</b></p><ul><li class="">A) Las ventas</li><li class="ok">B) La capacidad de ejecución del programa ✔</li><li class="">C) El clima</li><li class="">D) La participación</li></ul><p class="exp">Indica si las ideas se convierten en cambios reales.</p></li><li><p><b>¿Qué relación tiene Kaizen con la innovación?</b></p><ul><li class="ok">A) Son complementarias: Kaizen sostiene y amplía los beneficios de la innovación ✔</li><li class="">B) No tienen relación</li><li class="">C) Kaizen reemplaza la innovación</li><li class="">D) Son incompatibles</li></ul><p class="exp">Ambas son necesarias.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Formulario de sugerencias de una página:</b> Problema, idea, beneficio esperado y responsable de respuesta.</li><li><b>Plantilla de hoja A3 simplificada:</b> Formato editable para documentar mejoras.</li><li><b>Lista de observación de desperdicios:</b> Guía para recorrer el gemba con los ocho tipos de desperdicio.</li><li><b>Modelo de tablero de mejora continua:</b> Indicadores, ideas por estado y reconocimientos.</li></ul>
+<h2>Referencias</h2><ul><li>Kaizen: The Key to Japan&#39;s Competitive Success. Masaaki Imai. McGraw-Hill, 1986</li><li>Gemba Kaizen: A Commonsense, Low-Cost Approach to Management. Masaaki Imai. McGraw-Hill, 1997</li><li>Toyota Production System: Beyond Large-Scale Production. Taiichi Ohno. Productivity Press, 1988</li><li>Managing to Learn: Using the A3 Management Process. John Shook. Lean Enterprise Institute, 2008</li></ul></main></body></html>
