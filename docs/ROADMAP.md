@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Estado actual (v0.1.0)
-Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **12 cursos completos** — Academia 1 (CS-001 a CS-006), Academia 2 (IA-001 a IA-005) y CA-001 — (pendientes de revisión editorial y técnica). Vista de lectura en `docs/cursos/` (`npm run content:export`).
+Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **26 cursos completos** — Ciberseguridad, IA y Habilidades completas; Calidad 7 de 8 — (pendientes de revisión editorial y técnica). Vista de lectura en `docs/cursos/` (`npm run content:export`).
 
 ## Biblioteca — plan editorial
 Cada curso: 4–8 módulos, lecciones desarrolladas, ejemplos, casos, actividades, evaluación por módulo, final ≥ 10 preguntas, referencias verificables. Validación automática en `content/validate.ts`.

@@ -1,0 +1,172 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA-008 · Lean Management y eliminación de desperdicios</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+pre{background:#94a3b826;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}pre code{background:none}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Calidad y Mejora Continua · CA-008 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Lean Management y eliminación de desperdicios</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico sobre la gestión Lean: entregar más valor al cliente con menos recursos. Explica los cinco principios Lean, cómo mapear el flujo de valor, identificar y eliminar los desperdicios —sobreproducción, esperas, movimientos innecesarios, retrabajos y otros— y aplicar herramientas en planta, depósito y oficina.</p>
+<p class="meta"><b>Público:</b> Funcionarios de operaciones, logística, administración y servicios, supervisores, líderes de mejora y responsables de procesos.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 3.3 h · <b>Aprobación:</b> 75/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar los cinco principios del pensamiento Lean y el concepto de valor para el cliente.</li><li>Distinguir actividades que agregan valor, necesarias sin valor y desperdicio.</li><li>Identificar los ocho desperdicios en procesos industriales, logísticos y administrativos.</li><li>Elaborar un mapa simple del flujo de valor y calcular el tiempo de ciclo y la proporción de valor agregado.</li><li>Aplicar herramientas Lean básicas: flujo continuo, sistema pull, trabajo estandarizado, reducción de tiempos de cambio y gestión visual.</li><li>Planificar una mejora Lean y medir su resultado.</li></ul>
+<p><b>Requisitos previos:</b> Recomendado: CA-001 Metodología 5S y CA-002 Mejora continua y metodología Kaizen.</p>
+<p><b>Competencias:</b> Pensamiento Lean · Mejora de procesos · Eliminación de desperdicios · Orientación al cliente</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Valor y principios Lean</a></li><li><a href="#m2">Flujo de valor</a></li><li><a href="#m3">Los ocho desperdicios</a></li><li><a href="#m4">Herramientas Lean</a></li><li><a href="#m5">Implementación Lean y medición</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Valor y principios Lean</h2>
+<h3>1.1 Qué es Lean <span class="meta">(30 min)</span></h3>
+<h3>Origen</h3>
+<p>Lean se inspira en el <strong>Sistema de Producción Toyota</strong>, desarrollado en Japón durante la segunda mitad del siglo XX bajo la conducción de Taiichi Ohno, entre otros. El término <em>lean</em> (&quot;esbelto&quot;) se difundió a partir del estudio sobre la industria automotriz <em>The Machine That Changed the World</em> (1990) y del libro <em>Lean Thinking</em> de James Womack y Daniel Jones (1996).</p>
+<p>Hoy se aplica en fábricas, hospitales, bancos, oficinas públicas, comercio y logística.</p>
+<h3>Valor</h3>
+<p><strong>Valor</strong> es lo que el cliente está dispuesto a pagar porque satisface su necesidad. Se define <strong>desde el punto de vista del cliente</strong>, no del proceso interno.</p>
+<h3>Tipos de actividades</h3>
+<table><thead><tr><th>Tipo</th><th>Definición</th><th>Ejemplo</th></tr></thead><tbody><tr><td><strong>Agrega valor</strong></td><td>Transforma el producto o servicio de una forma que el cliente valora</td><td>Ensamblar, cocinar, reparar, entregar</td></tr><tr><td><strong>Necesaria sin valor</strong></td><td>No agrega valor para el cliente, pero hoy es necesaria (por ley, seguridad o limitaciones actuales)</td><td>Registros obligatorios, ciertas inspecciones</td></tr><tr><td><strong>Desperdicio</strong></td><td>Consume recursos sin agregar valor</td><td>Esperar, buscar, corregir, trasladar de más</td></tr></tbody></table>
+<p>En muchos procesos, las actividades que agregan valor son una <strong>pequeña fracción</strong> del tiempo total.</p>
+<h3>Los cinco principios Lean</h3>
+<ol>
+<li><strong>Valor:</strong> definirlo desde el cliente.</li>
+<li><strong>Flujo de valor:</strong> identificar todos los pasos, desde el pedido hasta la entrega.</li>
+<li><strong>Flujo:</strong> hacer que el trabajo avance sin interrupciones ni esperas.</li>
+<li><strong>Pull (tirar):</strong> producir o hacer solo lo que el cliente o el proceso siguiente necesita, cuando lo necesita.</li>
+<li><strong>Perfección:</strong> mejorar continuamente (ver CA-002 Kaizen).</li>
+</ol>
+<h3>Respeto por las personas</h3>
+<p>Lean no es &quot;trabajar más rápido&quot; ni &quot;reducir personal&quot;: es <strong>eliminar lo que dificulta el trabajo</strong> y aprovechar el conocimiento de quienes lo hacen.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un hospital analizó el recorrido de un paciente para hacerse una radiografía: de 2 horas en total, solo 10 minutos correspondían a la atención y el estudio. El resto eran esperas y traslados. Reorganizando turnos y circuitos, el tiempo total bajó a 45 minutos sin agregar personal.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Elija un proceso de su área y liste sus pasos. Clasifique cada uno como agrega valor, necesario sin valor o desperdicio.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Lean es una forma de gestionar que busca entregar al cliente exactamente el valor que necesita, en el momento oportuno y con el mínimo de recursos. Se basa en cinco principios: definir el valor, identificar el flujo de valor, hacer que fluya, producir según la demanda y buscar la perfección.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>En Lean, el valor se define desde el punto de vista de:</b></p><ul><li class="">A) El auditor</li><li class="">B) El proveedor</li><li class="ok">C) El cliente ✔</li><li class="">D) El gerente</li></ul><p class="exp">Es lo que el cliente está dispuesto a pagar.</p></li><li><p><b>¿Qué principio implica producir solo lo que el proceso siguiente necesita?</b></p><ul><li class="ok">A) Pull ✔</li><li class="">B) Valor</li><li class="">C) Perfección</li><li class="">D) Flujo de valor</li></ul><p class="exp">El sistema pull evita la sobreproducción.</p></li><li><p><b>Un registro exigido por la ley que el cliente no valora es una actividad:</b></p><ul><li class="">A) Que agrega valor</li><li class="ok">B) Necesaria sin valor ✔</li><li class="">C) Opcional</li><li class="">D) De desperdicio puro que debe eliminarse ya</li></ul><p class="exp">Se mantiene, pero se busca simplificarla.</p></li><li><p><b>Lean se inspira principalmente en:</b></p><ul><li class="">A) La publicidad</li><li class="">B) La banca</li><li class="">C) La contabilidad de costos</li><li class="ok">D) El Sistema de Producción Toyota ✔</li></ul><p class="exp">Desarrollado en Japón en la segunda mitad del siglo XX.</p></li></ol>
+<h2 id="m2">Módulo 2. Flujo de valor</h2>
+<h3>2.1 Mapear para ver <span class="meta">(35 min)</span></h3>
+<h3>Mapa del flujo de valor</h3>
+<p>Herramienta difundida por Mike Rother y John Shook en <em>Learning to See</em> (1999). Representa en una hoja:</p>
+<ul>
+<li>Los <strong>procesos</strong> desde el pedido del cliente hasta la entrega.</li>
+<li>Los <strong>inventarios</strong> o colas entre procesos.</li>
+<li>El <strong>flujo de información</strong> (pedidos, programas).</li>
+<li>Una <strong>línea de tiempos</strong>: tiempo de proceso y tiempo de espera.</li>
+</ul>
+<h3>Pasos para un mapa simple</h3>
+<ol>
+<li>Elegir un <strong>producto o servicio</strong> y su cliente.</li>
+<li><strong>Caminar el proceso</strong> en el lugar real (gemba), de la entrega hacia atrás.</li>
+<li>Para cada paso, registrar: <strong>tiempo de proceso</strong>, <strong>tiempo de espera</strong> antes del paso, cantidad en espera, personas, porcentaje de errores.</li>
+<li>Dibujar la secuencia y la línea de tiempos.</li>
+<li>Calcular indicadores.</li>
+</ol>
+<h3>Indicadores clave</h3>
+<ul>
+<li><strong>Tiempo total de entrega (lead time):</strong> desde el pedido hasta la entrega.</li>
+<li><strong>Tiempo de valor agregado:</strong> suma de los tiempos de los pasos que agregan valor.</li>
+<li><strong>Proporción de valor agregado</strong> = tiempo de valor agregado ÷ tiempo total × 100.</li>
+</ul>
+<p><strong>Ejemplo (aprobación de un crédito):</strong></p>
+<table><thead><tr><th>Paso</th><th>Tiempo de proceso</th><th>Espera previa</th></tr></thead><tbody><tr><td>Recepción de solicitud</td><td>10 min</td><td>—</td></tr><tr><td>Verificación de documentos</td><td>20 min</td><td>1 día</td></tr><tr><td>Análisis de riesgo</td><td>30 min</td><td>2 días</td></tr><tr><td>Aprobación</td><td>10 min</td><td>1 día</td></tr><tr><td>Notificación al cliente</td><td>5 min</td><td>0,5 día</td></tr></tbody></table>
+<p>Tiempo de proceso: 75 minutos. Tiempo total: 4,5 días (aproximadamente 36 horas laborales de 8 h) + 75 min. <strong>Proporción de valor agregado ≈ 75 ÷ (36 × 60 + 75) ≈ 3,4%.</strong> Casi todo el tiempo es espera.</p>
+<h3>Estado futuro</h3>
+<p>Con el mapa actual, el equipo diseña un <strong>estado futuro</strong>: menos esperas, menos traspasos, pasos combinados, controles en la fuente. Luego define un plan para llegar a él.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa de seguros mapeó la emisión de pólizas: 9 traspasos entre áreas y 6 días de espera para 40 minutos de trabajo. El estado futuro unificó la verificación y la emisión en un mismo equipo y eliminó dos aprobaciones redundantes. El tiempo total bajó a 1 día.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un taller de reparación de equipos registra estos datos: recepción 15 min (espera 0), diagnóstico 40 min (espera 1 día), aprobación del presupuesto por el cliente (espera 2 días), reparación 90 min (espera 1 día por repuestos), prueba 20 min (espera 0,5 día), entrega 10 min. Calcule el tiempo de proceso, el tiempo total aproximado en horas laborales (8 h por día) y la proporción de valor agregado. Proponga dos cambios para el estado futuro.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Haga un mapa simple de un proceso de su área con los tiempos de proceso y de espera de cada paso, y calcule la proporción de valor agregado.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>El mapa del flujo de valor representa todos los pasos, esperas e información necesarios para entregar un producto o servicio. Permite ver dónde se acumula el tiempo, calcular la proporción de valor agregado y diseñar un estado futuro con mejor flujo.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Qué muestra el mapa del flujo de valor?</b></p><ul><li class="">A) Solo el organigrama</li><li class="">B) Las ventas por vendedor</li><li class="">C) Los sueldos</li><li class="ok">D) Los pasos, esperas e información desde el pedido hasta la entrega ✔</li></ul><p class="exp">Permite ver dónde se pierde el tiempo.</p></li><li><p><b>La proporción de valor agregado se calcula como:</b></p><ul><li class="">A) Cantidad de pasos × 100</li><li class="">B) Personas ÷ pasos</li><li class="">C) Tiempo de espera ÷ tiempo total</li><li class="ok">D) Tiempo de valor agregado ÷ tiempo total × 100 ✔</li></ul><p class="exp">Suele ser un porcentaje bajo.</p></li><li><p><b>Al mapear, conviene:</b></p><ul><li class="">A) Copiar el procedimiento escrito</li><li class="">B) Preguntar solo al gerente</li><li class="ok">C) Caminar el proceso en el lugar real ✔</li><li class="">D) Hacerlo desde la oficina con suposiciones</li></ul><p class="exp">El proceso real suele diferir del escrito.</p></li><li><p><b>En muchos procesos, la mayor parte del tiempo total corresponde a:</b></p><ul><li class="">A) Actividades que agregan valor</li><li class="">B) Descansos</li><li class="ok">C) Esperas ✔</li><li class="">D) Capacitación</li></ul><p class="exp">Por eso reducir esperas tiene gran impacto.</p></li></ol>
+<h2 id="m3">Módulo 3. Los ocho desperdicios</h2>
+<h3>3.1 Reconocer y eliminar desperdicios <span class="meta">(35 min)</span></h3>
+<h3>Los ocho desperdicios</h3>
+<p>Taiichi Ohno describió siete desperdicios; más tarde se agregó el <strong>talento no aprovechado</strong>.</p>
+<table><thead><tr><th>Desperdicio</th><th>Industria / depósito</th><th>Oficina / servicios</th><th>Contramedidas típicas</th></tr></thead><tbody><tr><td><strong>Sobreproducción</strong></td><td>Producir antes o más de lo pedido</td><td>Informes que nadie lee, copias &quot;por las dudas&quot;</td><td>Producir según demanda (pull), revisar necesidades</td></tr><tr><td><strong>Esperas</strong></td><td>Máquina parada esperando material</td><td>Aprobaciones que demoran, clientes en cola</td><td>Balancear cargas, reducir aprobaciones, flujo continuo</td></tr><tr><td><strong>Transporte</strong></td><td>Traslados innecesarios de materiales</td><td>Documentos que pasan por muchas manos</td><td>Acercar procesos, digitalizar, reducir traspasos</td></tr><tr><td><strong>Sobreprocesamiento</strong></td><td>Tolerancias más estrictas que las necesarias</td><td>Firmas duplicadas, cargar el mismo dato dos veces</td><td>Simplificar según lo que el cliente valora</td></tr><tr><td><strong>Inventario</strong></td><td>Stock excesivo, productos en proceso acumulados</td><td>Bandejas de pendientes, correos sin procesar</td><td>Lotes pequeños, límites de trabajo en curso</td></tr><tr><td><strong>Movimientos innecesarios</strong></td><td>Caminar a buscar herramientas, agacharse</td><td>Buscar archivos, ir a la impresora lejana</td><td>5S, ergonomía, ubicar según uso</td></tr><tr><td><strong>Defectos y retrabajos</strong></td><td>Piezas no conformes, reprocesos</td><td>Datos mal cargados, facturas corregidas</td><td>Controles en la fuente, poka-yoke, estándares</td></tr><tr><td><strong>Talento no aprovechado</strong></td><td>Operarios sin participación en mejoras</td><td>Ideas del personal que nadie escucha</td><td>Sistemas de sugerencias, equipos de mejora</td></tr></tbody></table>
+<h3>Por qué la sobreproducción es la más grave</h3>
+<p>Producir de más <strong>oculta problemas</strong> y genera otros desperdicios: inventario, transporte, espacio, manipulación, riesgo de obsolescencia y defectos que se detectan tarde.</p>
+<h3>Esperas: el desperdicio más visible para el cliente</h3>
+<p>El cliente percibe las esperas directamente. Reducirlas mejora la satisfacción incluso sin cambiar el producto.</p>
+<h3>Retrabajos</h3>
+<p>Cada error que se corrige consume el tiempo del trabajo original más el de la corrección, y a veces llega al cliente. <strong>Hacer bien a la primera</strong> es el objetivo (ver CA-005).</p>
+<h3>Caminata de desperdicios</h3>
+<p>Recorrer el área con la tabla y anotar ejemplos concretos de cada desperdicio, con su frecuencia o magnitud estimada, ayuda a priorizar.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una planta de alimentos se producían lotes grandes para &#34;aprovechar&#34; la preparación de la máquina. El depósito estaba lleno, se vencían productos y había que trasladar pallets varias veces. Al producir lotes más chicos según los pedidos semanales, el inventario bajó a la mitad y casi desaparecieron los vencimientos.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>En el área de cuentas por pagar: las facturas llegan por correo, se imprimen, pasan por tres firmas, se escanean, se cargan a mano en el sistema (con errores frecuentes) y esperan en una bandeja hasta el día de pago. Identifique al menos cinco desperdicios distintos en este proceso y proponga una contramedida para cada uno.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Haga una caminata de desperdicios de 30 minutos en su área e identifique al menos un ejemplo concreto de cinco de los ocho desperdicios.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Lean identifica ocho desperdicios: sobreproducción, esperas, transporte, sobreprocesamiento, inventario, movimientos innecesarios, defectos y retrabajos, y talento no aprovechado. La sobreproducción se considera la más grave porque genera muchos de los demás.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué desperdicio se considera el más grave porque genera otros?</b></p><ul><li class="">A) Movimientos</li><li class="">B) Talento no aprovechado</li><li class="">C) Transporte</li><li class="ok">D) Sobreproducción ✔</li></ul><p class="exp">Genera inventario, traslados y oculta problemas.</p></li><li><p><b>Cargar el mismo dato dos veces en distintos sistemas es:</b></p><ul><li class="">A) Inventario</li><li class="">B) Transporte</li><li class="ok">C) Sobreprocesamiento ✔</li><li class="">D) Valor agregado</li></ul><p class="exp">Trabajo que el cliente no valora.</p></li><li><p><b>Caminar varias veces a buscar herramientas es un desperdicio de:</b></p><ul><li class="">A) Sobreproducción</li><li class="">B) Esperas</li><li class="">C) Defectos</li><li class="ok">D) Movimientos innecesarios ✔</li></ul><p class="exp">Se reduce con 5S y orden según uso.</p></li><li><p><b>Una contramedida típica para los defectos es:</b></p><ul><li class="">A) Producir más</li><li class="">B) Más inventario</li><li class="">C) Más inspección final únicamente</li><li class="ok">D) Controles en la fuente y dispositivos a prueba de errores ✔</li></ul><p class="exp">Evita que los errores ocurran o avancen.</p></li></ol>
+<h2 id="m4">Módulo 4. Herramientas Lean</h2>
+<h3>4.1 Caja de herramientas <span class="meta">(35 min)</span></h3>
+<h3>Flujo continuo y lotes pequeños</h3>
+<p>Hacer que el trabajo pase de un paso a otro <strong>sin acumularse</strong>. Reducir el tamaño de los lotes acorta el tiempo total y hace visibles los problemas.</p>
+<p><strong>Ejemplo:</strong> procesar las solicitudes de a una en lugar de juntarlas para revisarlas todas el viernes.</p>
+<h3>Sistema pull y kanban</h3>
+<p>En lugar de &quot;empujar&quot; producción según un pronóstico, cada proceso <strong>repone lo que el siguiente consumió</strong>. El <strong>kanban</strong> (tarjeta o señal) indica qué y cuánto reponer.</p>
+<p><strong>Ejemplo:</strong> dos cajas de tornillos en la línea; cuando se vacía una, su tarjeta se envía al depósito para reponerla.</p>
+<p>En oficinas, un <strong>tablero kanban</strong> (por hacer, en curso, terminado) con <strong>límite de tareas en curso</strong> ayuda a terminar antes de empezar más.</p>
+<h3>Trabajo estandarizado</h3>
+<p>La mejor forma conocida y segura de hacer una tarea, documentada de manera visual: secuencia, tiempos y puntos clave de calidad y seguridad. Es la base para mejorar (no hay mejora sin estándar).</p>
+<h3>SMED: reducción del tiempo de cambio</h3>
+<p>Método desarrollado por Shigeo Shingo para reducir el tiempo de cambio de formato de una máquina:</p>
+<ol>
+<li>Separar las tareas que se pueden hacer <strong>con la máquina funcionando</strong> (externas) de las que requieren detenerla (internas).</li>
+<li>Convertir tareas internas en externas (preparar herramientas y materiales antes).</li>
+<li>Simplificar las tareas internas (fijaciones rápidas, medidas prefijadas).</li>
+</ol>
+<p>El mismo principio aplica a la apertura de un local o la preparación de un quirófano.</p>
+<h3>Gestión visual</h3>
+<p>Hacer visible el estado del proceso: tableros de producción por hora, demarcaciones, señales andon (luces o avisos de problema), indicadores en el área (ver CA-001).</p>
+<h3>Calidad en la fuente (jidoka)</h3>
+<p>Detener el proceso ante una anomalía para que el defecto no avance, y dispositivos a prueba de errores (poka-yoke).</p>
+<h3>Balanceo de la carga (heijunka)</h3>
+<p>Nivelar el volumen y la mezcla de trabajo para evitar picos y valles que generan esperas y sobrecargas.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una línea de envasado, el cambio de formato tomaba 70 minutos. Aplicando SMED, el equipo preparó herramientas y piezas antes de detener la máquina, marcó las posiciones de ajuste y usó fijaciones rápidas. El cambio bajó a 25 minutos, lo que permitió producir lotes más pequeños según los pedidos.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un área de compras procesa las solicitudes internas &#34;cuando junta varias&#34;, lo que hace que algunas esperen hasta 10 días. Hay 45 solicitudes abiertas a la vez y cada comprador trabaja en muchas simultáneamente. Proponga cómo aplicar flujo continuo, un tablero kanban con límite de trabajo en curso y trabajo estandarizado en esta área.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Elija una herramienta de este módulo que sea aplicable en su área y describa cómo la implementaría en una prueba piloto de dos semanas.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las herramientas Lean más usadas son el flujo continuo, el sistema pull con kanban, el trabajo estandarizado, la reducción de tiempos de cambio (SMED), la gestión visual y el control de calidad en la fuente. Se aplican de forma gradual y adaptada a cada proceso.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué busca el sistema pull?</b></p><ul><li class="">A) Acumular inventario</li><li class="">B) Producir según pronóstico al máximo</li><li class="ok">C) Reponer solo lo que el proceso siguiente consumió ✔</li><li class="">D) Eliminar la planificación</li></ul><p class="exp">Evita la sobreproducción.</p></li><li><p><b>En SMED, el primer paso es:</b></p><ul><li class="">A) Comprar una máquina nueva</li><li class="">B) Aumentar los lotes</li><li class="ok">C) Separar tareas que se pueden hacer con la máquina funcionando de las que requieren detenerla ✔</li><li class="">D) Eliminar el cambio</li></ul><p class="exp">Luego se convierten internas en externas.</p></li><li><p><b>El trabajo estandarizado es:</b></p><ul><li class="">A) Una regla imposible de cambiar</li><li class="ok">B) La mejor forma conocida y segura de hacer una tarea, documentada ✔</li><li class="">C) Un tipo de inventario</li><li class="">D) Una forma de controlar a las personas</li></ul><p class="exp">Es la base para mejorar.</p></li><li><p><b>Limitar las tareas en curso en un tablero kanban ayuda a:</b></p><ul><li class="">A) Empezar más tareas</li><li class="">B) Trabajar menos</li><li class="">C) Ocultar problemas</li><li class="ok">D) Terminar más rápido y reducir esperas ✔</li></ul><p class="exp">Mejora el flujo.</p></li></ol>
+<h2 id="m5">Módulo 5. Implementación Lean y medición</h2>
+<h3>5.1 De la teoría a los resultados <span class="meta">(30 min)</span></h3>
+<h3>Pasos para empezar</h3>
+<ol>
+<li><strong>Elegir un proceso piloto</strong> importante para el cliente y con problemas visibles.</li>
+<li><strong>Formar el equipo</strong> con quienes realizan el trabajo, un facilitador y el apoyo de la dirección.</li>
+<li><strong>Mapear el estado actual</strong> (módulo 2) y medir la línea base.</li>
+<li><strong>Identificar desperdicios</strong> (módulo 3) y priorizar.</li>
+<li><strong>Diseñar el estado futuro</strong> y un plan de acciones.</li>
+<li><strong>Probar</strong> las mejoras a pequeña escala (PDCA, ver CA-003).</li>
+<li><strong>Estandarizar</strong> lo que funcionó y <strong>difundir</strong>.</li>
+</ol>
+<h3>Indicadores Lean</h3>
+<table><thead><tr><th>Indicador</th><th>Qué muestra</th></tr></thead><tbody><tr><td>Tiempo total de entrega (lead time)</td><td>Rapidez para el cliente</td></tr><tr><td>Proporción de valor agregado</td><td>Eficiencia del flujo</td></tr><tr><td>Trabajo en proceso o inventario</td><td>Acumulaciones</td></tr><tr><td>Calidad a la primera</td><td>% de unidades o trámites sin retrabajo</td></tr><tr><td>Productividad</td><td>Unidades o trámites por hora-persona</td></tr><tr><td>Entregas a tiempo</td><td>Cumplimiento con el cliente</td></tr><tr><td>Espacio liberado</td><td>Resultado de reducir inventarios y ordenar</td></tr></tbody></table>
+<h3>Ejemplo de medición</h3>
+<p>Proceso de emisión de órdenes de compra:</p>
+<ul>
+<li>Antes: lead time 8 días; 12% con errores; 60 órdenes en proceso.</li>
+<li>Después: lead time 2 días; 3% con errores; 15 órdenes en proceso.</li>
+</ul>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Usar Lean como excusa para <strong>recortar personal</strong>: destruye la confianza y la participación.</li>
+<li>Copiar herramientas sin entender el <strong>propósito</strong>.</li>
+<li>Hacer un &quot;evento&quot; y no <strong>sostener</strong> los cambios.</li>
+<li>No involucrar a quienes hacen el trabajo.</li>
+<li>Medir solo eficiencia y olvidar al <strong>cliente</strong> y la <strong>calidad</strong>.</li>
+</ul>
+<h3>Lean en oficinas y servicios</h3>
+<p>Los procesos administrativos suelen tener <strong>más desperdicio que los productivos</strong>, porque es menos visible: información que espera, aprobaciones, reprocesos de datos. Mapear y aplicar flujo, estandarización y gestión visual da resultados rápidos.</p>
+<h3>Cultura Lean</h3>
+<p>Lean funciona cuando se vuelve una <strong>forma de trabajar</strong>: ir al gemba, preguntar &quot;¿esto agrega valor al cliente?&quot;, resolver problemas en la causa y mejorar todos los días.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una municipalidad aplicó Lean al trámite de habilitación de comercios. Unificó requisitos en un solo formulario, eliminó una inspección duplicada y creó un tablero visible del estado de cada trámite. El plazo promedio bajó de 45 a 12 días, sin incorporar personal.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>La dirección de una empresa quiere &#34;implementar Lean en toda la compañía en un mes&#34; con un consultor que aplicará las herramientas en todas las áreas a la vez, y anuncia que espera &#34;reducir costos de personal&#34;. Identifique los riesgos de este enfoque y proponga un plan de implementación más adecuado.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Para el proceso que mapeó en el módulo 2, defina tres indicadores Lean con su línea base y una meta, y planifique una prueba piloto de mejora.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Una implementación Lean comienza por un proceso piloto, con el equipo que lo realiza, apoyo de la dirección e indicadores claros. Se mide el antes y el después —tiempo total, calidad, inventario, productividad— y se estandariza y difunde lo que funciona.</p></div>
+<h3>Evaluación del módulo 5</h3><ol class="quiz"><li><p><b>¿Por dónde conviene comenzar una implementación Lean?</b></p><ul><li class="">A) Comprando software</li><li class="ok">B) Un proceso piloto importante con su equipo ✔</li><li class="">C) Reduciendo personal</li><li class="">D) Toda la empresa a la vez</li></ul><p class="exp">Permite aprender y demostrar resultados.</p></li><li><p><b>¿Qué mide la calidad a la primera?</b></p><ul><li class="">A) Las ventas</li><li class="">B) La cantidad de inspectores</li><li class="">C) El espacio del depósito</li><li class="ok">D) El % de unidades o trámites sin retrabajo ✔</li></ul><p class="exp">Refleja cuánto se hace bien sin corregir.</p></li><li><p><b>Usar Lean como excusa para recortar personal:</b></p><ul><li class="">A) Es su objetivo principal</li><li class="ok">B) Destruye la confianza y la participación ✔</li><li class="">C) Mejora la participación</li><li class="">D) No tiene efectos</li></ul><p class="exp">Lean se apoya en las personas.</p></li><li><p><b>Los procesos administrativos suelen tener:</b></p><ul><li class="">A) Ningún desperdicio</li><li class="">B) Solo valor agregado</li><li class="">C) Siempre menos problemas que la producción</li><li class="ok">D) Mucho desperdicio poco visible ✔</li></ul><p class="exp">Esperas y reprocesos de información.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Cuál es el objetivo central de Lean?</b></p><ul><li class="">A) Trabajar más horas</li><li class="">B) Aumentar inventarios</li><li class="ok">C) Entregar el valor que el cliente necesita con el mínimo de recursos ✔</li><li class="">D) Reducir personal</li></ul><p class="exp">Se centra en el valor y la eliminación de desperdicios.</p></li><li><p><b>¿Cuál NO es uno de los cinco principios Lean?</b></p><ul><li class="">A) Flujo</li><li class="">B) Pull</li><li class="">C) Valor</li><li class="ok">D) Producción masiva por pronóstico ✔</li></ul><p class="exp">Lean produce según la demanda.</p></li><li><p><b>Un proceso con 60 minutos de valor agregado y 2.400 minutos de tiempo total tiene una proporción de valor agregado de:</b></p><ul><li class="ok">A) 2,5% ✔</li><li class="">B) 60%</li><li class="">C) 25%</li><li class="">D) 40%</li></ul><p class="exp">60 ÷ 2.400 × 100 = 2,5%.</p></li><li><p><b>Las esperas entre aprobaciones son un desperdicio de:</b></p><ul><li class="">A) Sobreproducción</li><li class="">B) Talento</li><li class="">C) Movimientos</li><li class="ok">D) Esperas ✔</li></ul><p class="exp">El trabajo queda detenido.</p></li><li><p><b>Imprimir informes &#34;por las dudas&#34; que nadie lee es:</b></p><ul><li class="ok">A) Sobreproducción ✔</li><li class="">B) Valor agregado</li><li class="">C) Calidad</li><li class="">D) Inventario necesario</li></ul><p class="exp">Se produce más de lo que se necesita.</p></li><li><p><b>Las ideas del personal que nadie escucha corresponden a:</b></p><ul><li class="ok">A) Talento no aprovechado ✔</li><li class="">B) Transporte</li><li class="">C) Esperas</li><li class="">D) Defectos</li></ul><p class="exp">Es el octavo desperdicio.</p></li><li><p><b>Un kanban es:</b></p><ul><li class="ok">A) Una señal que indica qué y cuánto reponer ✔</li><li class="">B) Un informe financiero</li><li class="">C) Una auditoría</li><li class="">D) Un tipo de máquina</li></ul><p class="exp">Herramienta del sistema pull.</p></li><li><p><b>Preparar herramientas antes de detener la máquina para un cambio de formato aplica:</b></p><ul><li class="">A) 5W2H</li><li class="ok">B) SMED ✔</li><li class="">C) SIPOC</li><li class="">D) Pareto</li></ul><p class="exp">Convierte tareas internas en externas.</p></li><li><p><b>Detener el proceso ante una anomalía para que el defecto no avance es:</b></p><ul><li class="">A) Heijunka</li><li class="ok">B) Jidoka (calidad en la fuente) ✔</li><li class="">C) Sobreproducción</li><li class="">D) Kanban</li></ul><p class="exp">Evita pasar defectos al paso siguiente.</p></li><li><p><b>Reducir el tamaño de los lotes generalmente:</b></p><ul><li class="">A) Aumenta el tiempo total</li><li class="">B) Aumenta el inventario</li><li class="">C) No tiene efecto</li><li class="ok">D) Acorta el tiempo total y hace visibles los problemas ✔</li></ul><p class="exp">Mejora el flujo.</p></li><li><p><b>Un error frecuente al implementar Lean es:</b></p><ul><li class="ok">A) Copiar herramientas sin entender su propósito ✔</li><li class="">B) Medir la línea base</li><li class="">C) Empezar con un piloto</li><li class="">D) Involucrar a quienes hacen el trabajo</li></ul><p class="exp">Las herramientas sin propósito no se sostienen.</p></li><li><p><b>El mapa del flujo de valor conviene construirlo:</b></p><ul><li class="">A) Copiando el manual</li><li class="ok">B) Caminando el proceso real en el gemba ✔</li><li class="">C) Sin medir tiempos</li><li class="">D) Desde suposiciones en la oficina</li></ul><p class="exp">Refleja la realidad del proceso.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla de mapa del flujo de valor simplificado:</b> Pasos, tiempos de proceso y espera, y cálculo de la proporción de valor agregado.</li><li><b>Hoja de caminata de los ocho desperdicios:</b> Con ejemplos para industria, depósito y oficina.</li><li><b>Guía SMED en tres pasos:</b> Formato para registrar y reducir tiempos de cambio.</li><li><b>Tablero kanban con límite de trabajo en curso:</b> Modelo para equipos administrativos.</li><li><b>Tablero de indicadores Lean:</b> Lead time, calidad a la primera, inventario y productividad.</li></ul>
+<h2>Referencias</h2><ul><li>Lean Thinking: Banish Waste and Create Wealth in Your Corporation. James P. Womack y Daniel T. Jones. Simon &#38; Schuster, 1996</li><li>The Machine That Changed the World. James P. Womack, Daniel T. Jones y Daniel Roos. Rawson Associates, 1990</li><li>Toyota Production System: Beyond Large-Scale Production. Taiichi Ohno. Productivity Press, 1988</li><li>Learning to See: Value Stream Mapping to Add Value and Eliminate Muda. Mike Rother y John Shook. Lean Enterprise Institute, 1999</li><li>A Revolution in Manufacturing: The SMED System. Shigeo Shingo. Productivity Press, 1985</li></ul></main></body></html>

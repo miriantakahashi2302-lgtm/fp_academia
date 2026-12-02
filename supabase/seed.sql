@@ -1730,6 +1730,265 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('bdce8e68-e5fa-453b-a137-fd4ce45e42af', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 12, '¿Qué actitud construye confianza en el proceso de auditoría?', '["Hallazgos objetivos y trato respetuoso","Buscar culpables","Hallazgos sin evidencia","Ocultar el informe"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('bdce8e68-e5fa-453b-a137-fd4ce45e42af', 0, 'Las áreas ven la auditoría como ayuda para mejorar.');
 
+-- CA-008 · Lean Management y eliminación de desperdicios (v1.0.0)
+delete from public.courses where id = '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', null, 'CA-008', 'Lean Management y eliminación de desperdicios', (select id from public.course_categories where code = 'CA'), 'Curso práctico sobre la gestión Lean: entregar más valor al cliente con menos recursos. Explica los cinco principios Lean, cómo mapear el flujo de valor, identificar y eliminar los desperdicios —sobreproducción, esperas, movimientos innecesarios, retrabajos y otros— y aplicar herramientas en planta, depósito y oficina.', 'Funcionarios de operaciones, logística, administración y servicios, supervisores, líderes de mejora y responsables de procesos.', 'intermedio', 200, array['Explicar los cinco principios del pensamiento Lean y el concepto de valor para el cliente.','Distinguir actividades que agregan valor, necesarias sin valor y desperdicio.','Identificar los ocho desperdicios en procesos industriales, logísticos y administrativos.','Elaborar un mapa simple del flujo de valor y calcular el tiempo de ciclo y la proporción de valor agregado.','Aplicar herramientas Lean básicas: flujo continuo, sistema pull, trabajo estandarizado, reducción de tiempos de cambio y gestión visual.','Planificar una mejora Lean y medir su resultado.']::text[], array['Recomendado: CA-001 Metodología 5S y CA-002 Mejora continua y metodología Kaizen.']::text[], array['Pensamiento Lean','Mejora de procesos','Eliminación de desperdicios','Orientación al cliente']::text[], 75, null, false, null, '{"references":[{"title":"Lean Thinking: Banish Waste and Create Wealth in Your Corporation","publisher":"James P. Womack y Daniel T. Jones. Simon & Schuster","year":1996},{"title":"The Machine That Changed the World","publisher":"James P. Womack, Daniel T. Jones y Daniel Roos. Rawson Associates","year":1990},{"title":"Toyota Production System: Beyond Large-Scale Production","publisher":"Taiichi Ohno. Productivity Press","year":1988},{"title":"Learning to See: Value Stream Mapping to Add Value and Eliminate Muda","publisher":"Mike Rother y John Shook. Lean Enterprise Institute","year":1999},{"title":"A Revolution in Manufacturing: The SMED System","publisher":"Shigeo Shingo. Productivity Press","year":1985}],"resources":[{"title":"Plantilla de mapa del flujo de valor simplificado","description":"Pasos, tiempos de proceso y espera, y cálculo de la proporción de valor agregado."},{"title":"Hoja de caminata de los ocho desperdicios","description":"Con ejemplos para industria, depósito y oficina."},{"title":"Guía SMED en tres pasos","description":"Formato para registrar y reducir tiempos de cambio."},{"title":"Tablero kanban con límite de trabajo en curso","description":"Modelo para equipos administrativos."},{"title":"Tablero de indicadores Lean","description":"Lead time, calidad a la primera, inventario y productividad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('b2a1fc14-29b5-4c5b-a039-9b424cc2776c', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 1, 'Valor y principios Lean', 'Lean es una forma de gestionar que busca entregar al cliente exactamente el valor que necesita, en el momento oportuno y con el mínimo de recursos. Se basa en cinco principios: definir el valor, identificar el flujo de valor, hacer que fluya, producir según la demanda y buscar la perfección.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3effba0e-0a2b-4ade-a9f5-77fb61471e72', 'b2a1fc14-29b5-4c5b-a039-9b424cc2776c', 1, 'Qué es Lean', '## Origen
+
+Lean se inspira en el **Sistema de Producción Toyota**, desarrollado en Japón durante la segunda mitad del siglo XX bajo la conducción de Taiichi Ohno, entre otros. El término *lean* ("esbelto") se difundió a partir del estudio sobre la industria automotriz *The Machine That Changed the World* (1990) y del libro *Lean Thinking* de James Womack y Daniel Jones (1996).
+
+Hoy se aplica en fábricas, hospitales, bancos, oficinas públicas, comercio y logística.
+
+## Valor
+
+**Valor** es lo que el cliente está dispuesto a pagar porque satisface su necesidad. Se define **desde el punto de vista del cliente**, no del proceso interno.
+
+## Tipos de actividades
+
+| Tipo | Definición | Ejemplo |
+|---|---|---|
+| **Agrega valor** | Transforma el producto o servicio de una forma que el cliente valora | Ensamblar, cocinar, reparar, entregar |
+| **Necesaria sin valor** | No agrega valor para el cliente, pero hoy es necesaria (por ley, seguridad o limitaciones actuales) | Registros obligatorios, ciertas inspecciones |
+| **Desperdicio** | Consume recursos sin agregar valor | Esperar, buscar, corregir, trasladar de más |
+
+En muchos procesos, las actividades que agregan valor son una **pequeña fracción** del tiempo total.
+
+## Los cinco principios Lean
+
+1. **Valor:** definirlo desde el cliente.
+2. **Flujo de valor:** identificar todos los pasos, desde el pedido hasta la entrega.
+3. **Flujo:** hacer que el trabajo avance sin interrupciones ni esperas.
+4. **Pull (tirar):** producir o hacer solo lo que el cliente o el proceso siguiente necesita, cuando lo necesita.
+5. **Perfección:** mejorar continuamente (ver CA-002 Kaizen).
+
+## Respeto por las personas
+
+Lean no es "trabajar más rápido" ni "reducir personal": es **eliminar lo que dificulta el trabajo** y aprovechar el conocimiento de quienes lo hacen.', 'Un hospital analizó el recorrido de un paciente para hacerse una radiografía: de 2 horas en total, solo 10 minutos correspondían a la atención y el estudio. El resto eran esperas y traslados. Reorganizando turnos y circuitos, el tiempo total bajó a 45 minutos sin agregar personal.', null, 'Elija un proceso de su área y liste sus pasos. Clasifique cada uno como agrega valor, necesario sin valor o desperdicio.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('54338c73-f3ce-450a-abe4-433a63f380d3', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 'b2a1fc14-29b5-4c5b-a039-9b424cc2776c', 'module', 'Evaluación: Valor y principios Lean');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('483f87db-540a-4d0b-a4c0-5c665cbd3a74', '54338c73-f3ce-450a-abe4-433a63f380d3', 1, 'En Lean, el valor se define desde el punto de vista de:', '["El auditor","El proveedor","El cliente","El gerente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('483f87db-540a-4d0b-a4c0-5c665cbd3a74', 2, 'Es lo que el cliente está dispuesto a pagar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('558b723e-4117-4103-a07e-14a4d638e601', '54338c73-f3ce-450a-abe4-433a63f380d3', 2, '¿Qué principio implica producir solo lo que el proceso siguiente necesita?', '["Pull","Valor","Perfección","Flujo de valor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('558b723e-4117-4103-a07e-14a4d638e601', 0, 'El sistema pull evita la sobreproducción.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ab1e6c36-78f6-434a-afba-b51f4495ba16', '54338c73-f3ce-450a-abe4-433a63f380d3', 3, 'Un registro exigido por la ley que el cliente no valora es una actividad:', '["Que agrega valor","Necesaria sin valor","Opcional","De desperdicio puro que debe eliminarse ya"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ab1e6c36-78f6-434a-afba-b51f4495ba16', 1, 'Se mantiene, pero se busca simplificarla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edb2efef-877a-475d-a155-0d320bec569a', '54338c73-f3ce-450a-abe4-433a63f380d3', 4, 'Lean se inspira principalmente en:', '["La publicidad","La banca","La contabilidad de costos","El Sistema de Producción Toyota"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edb2efef-877a-475d-a155-0d320bec569a', 3, 'Desarrollado en Japón en la segunda mitad del siglo XX.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('fc034e5a-eb3b-4c0f-aacd-45d0e4c952c7', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 2, 'Flujo de valor', 'El mapa del flujo de valor representa todos los pasos, esperas e información necesarios para entregar un producto o servicio. Permite ver dónde se acumula el tiempo, calcular la proporción de valor agregado y diseñar un estado futuro con mejor flujo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('0ab92fe2-9f4c-4c15-a246-2baa96cc0182', 'fc034e5a-eb3b-4c0f-aacd-45d0e4c952c7', 1, 'Mapear para ver', '## Mapa del flujo de valor
+
+Herramienta difundida por Mike Rother y John Shook en *Learning to See* (1999). Representa en una hoja:
+- Los **procesos** desde el pedido del cliente hasta la entrega.
+- Los **inventarios** o colas entre procesos.
+- El **flujo de información** (pedidos, programas).
+- Una **línea de tiempos**: tiempo de proceso y tiempo de espera.
+
+## Pasos para un mapa simple
+
+1. Elegir un **producto o servicio** y su cliente.
+2. **Caminar el proceso** en el lugar real (gemba), de la entrega hacia atrás.
+3. Para cada paso, registrar: **tiempo de proceso**, **tiempo de espera** antes del paso, cantidad en espera, personas, porcentaje de errores.
+4. Dibujar la secuencia y la línea de tiempos.
+5. Calcular indicadores.
+
+## Indicadores clave
+
+- **Tiempo total de entrega (lead time):** desde el pedido hasta la entrega.
+- **Tiempo de valor agregado:** suma de los tiempos de los pasos que agregan valor.
+- **Proporción de valor agregado** = tiempo de valor agregado ÷ tiempo total × 100.
+
+**Ejemplo (aprobación de un crédito):**
+
+| Paso | Tiempo de proceso | Espera previa |
+|---|---|---|
+| Recepción de solicitud | 10 min | — |
+| Verificación de documentos | 20 min | 1 día |
+| Análisis de riesgo | 30 min | 2 días |
+| Aprobación | 10 min | 1 día |
+| Notificación al cliente | 5 min | 0,5 día |
+
+Tiempo de proceso: 75 minutos. Tiempo total: 4,5 días (aproximadamente 36 horas laborales de 8 h) + 75 min.
+**Proporción de valor agregado ≈ 75 ÷ (36 × 60 + 75) ≈ 3,4%.** Casi todo el tiempo es espera.
+
+## Estado futuro
+
+Con el mapa actual, el equipo diseña un **estado futuro**: menos esperas, menos traspasos, pasos combinados, controles en la fuente. Luego define un plan para llegar a él.', 'Una empresa de seguros mapeó la emisión de pólizas: 9 traspasos entre áreas y 6 días de espera para 40 minutos de trabajo. El estado futuro unificó la verificación y la emisión en un mismo equipo y eliminó dos aprobaciones redundantes. El tiempo total bajó a 1 día.', 'Un taller de reparación de equipos registra estos datos: recepción 15 min (espera 0), diagnóstico 40 min (espera 1 día), aprobación del presupuesto por el cliente (espera 2 días), reparación 90 min (espera 1 día por repuestos), prueba 20 min (espera 0,5 día), entrega 10 min. Calcule el tiempo de proceso, el tiempo total aproximado en horas laborales (8 h por día) y la proporción de valor agregado. Proponga dos cambios para el estado futuro.', 'Haga un mapa simple de un proceso de su área con los tiempos de proceso y de espera de cada paso, y calcule la proporción de valor agregado.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d3d8ede7-2536-4f50-adc0-4ed1f1bf6cdd', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 'fc034e5a-eb3b-4c0f-aacd-45d0e4c952c7', 'module', 'Evaluación: Flujo de valor');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('42a8ad92-52db-4836-ab39-aeee2e23caa1', 'd3d8ede7-2536-4f50-adc0-4ed1f1bf6cdd', 1, '¿Qué muestra el mapa del flujo de valor?', '["Solo el organigrama","Las ventas por vendedor","Los sueldos","Los pasos, esperas e información desde el pedido hasta la entrega"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('42a8ad92-52db-4836-ab39-aeee2e23caa1', 3, 'Permite ver dónde se pierde el tiempo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('51699ebc-3b51-435e-a0e5-b3ca1809951b', 'd3d8ede7-2536-4f50-adc0-4ed1f1bf6cdd', 2, 'La proporción de valor agregado se calcula como:', '["Cantidad de pasos × 100","Personas ÷ pasos","Tiempo de espera ÷ tiempo total","Tiempo de valor agregado ÷ tiempo total × 100"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('51699ebc-3b51-435e-a0e5-b3ca1809951b', 3, 'Suele ser un porcentaje bajo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bb423191-b571-4ec3-ae1e-85a75d792ac6', 'd3d8ede7-2536-4f50-adc0-4ed1f1bf6cdd', 3, 'Al mapear, conviene:', '["Copiar el procedimiento escrito","Preguntar solo al gerente","Caminar el proceso en el lugar real","Hacerlo desde la oficina con suposiciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bb423191-b571-4ec3-ae1e-85a75d792ac6', 2, 'El proceso real suele diferir del escrito.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('56583b6a-dbd9-4eb1-aec0-81e52109207f', 'd3d8ede7-2536-4f50-adc0-4ed1f1bf6cdd', 4, 'En muchos procesos, la mayor parte del tiempo total corresponde a:', '["Actividades que agregan valor","Descansos","Esperas","Capacitación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('56583b6a-dbd9-4eb1-aec0-81e52109207f', 2, 'Por eso reducir esperas tiene gran impacto.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('46fb5d13-8e82-4638-ab8b-98e31986cd36', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 3, 'Los ocho desperdicios', 'Lean identifica ocho desperdicios: sobreproducción, esperas, transporte, sobreprocesamiento, inventario, movimientos innecesarios, defectos y retrabajos, y talento no aprovechado. La sobreproducción se considera la más grave porque genera muchos de los demás.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('380e4f44-dca1-4892-aab8-67f670498018', '46fb5d13-8e82-4638-ab8b-98e31986cd36', 1, 'Reconocer y eliminar desperdicios', '## Los ocho desperdicios
+
+Taiichi Ohno describió siete desperdicios; más tarde se agregó el **talento no aprovechado**.
+
+| Desperdicio | Industria / depósito | Oficina / servicios | Contramedidas típicas |
+|---|---|---|---|
+| **Sobreproducción** | Producir antes o más de lo pedido | Informes que nadie lee, copias "por las dudas" | Producir según demanda (pull), revisar necesidades |
+| **Esperas** | Máquina parada esperando material | Aprobaciones que demoran, clientes en cola | Balancear cargas, reducir aprobaciones, flujo continuo |
+| **Transporte** | Traslados innecesarios de materiales | Documentos que pasan por muchas manos | Acercar procesos, digitalizar, reducir traspasos |
+| **Sobreprocesamiento** | Tolerancias más estrictas que las necesarias | Firmas duplicadas, cargar el mismo dato dos veces | Simplificar según lo que el cliente valora |
+| **Inventario** | Stock excesivo, productos en proceso acumulados | Bandejas de pendientes, correos sin procesar | Lotes pequeños, límites de trabajo en curso |
+| **Movimientos innecesarios** | Caminar a buscar herramientas, agacharse | Buscar archivos, ir a la impresora lejana | 5S, ergonomía, ubicar según uso |
+| **Defectos y retrabajos** | Piezas no conformes, reprocesos | Datos mal cargados, facturas corregidas | Controles en la fuente, poka-yoke, estándares |
+| **Talento no aprovechado** | Operarios sin participación en mejoras | Ideas del personal que nadie escucha | Sistemas de sugerencias, equipos de mejora |
+
+## Por qué la sobreproducción es la más grave
+
+Producir de más **oculta problemas** y genera otros desperdicios: inventario, transporte, espacio, manipulación, riesgo de obsolescencia y defectos que se detectan tarde.
+
+## Esperas: el desperdicio más visible para el cliente
+
+El cliente percibe las esperas directamente. Reducirlas mejora la satisfacción incluso sin cambiar el producto.
+
+## Retrabajos
+
+Cada error que se corrige consume el tiempo del trabajo original más el de la corrección, y a veces llega al cliente. **Hacer bien a la primera** es el objetivo (ver CA-005).
+
+## Caminata de desperdicios
+
+Recorrer el área con la tabla y anotar ejemplos concretos de cada desperdicio, con su frecuencia o magnitud estimada, ayuda a priorizar.', 'En una planta de alimentos se producían lotes grandes para "aprovechar" la preparación de la máquina. El depósito estaba lleno, se vencían productos y había que trasladar pallets varias veces. Al producir lotes más chicos según los pedidos semanales, el inventario bajó a la mitad y casi desaparecieron los vencimientos.', 'En el área de cuentas por pagar: las facturas llegan por correo, se imprimen, pasan por tres firmas, se escanean, se cargan a mano en el sistema (con errores frecuentes) y esperan en una bandeja hasta el día de pago. Identifique al menos cinco desperdicios distintos en este proceso y proponga una contramedida para cada uno.', 'Haga una caminata de desperdicios de 30 minutos en su área e identifique al menos un ejemplo concreto de cinco de los ocho desperdicios.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c19dd275-1ab5-4c47-a7c1-5ef8a03c1bf3', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', '46fb5d13-8e82-4638-ab8b-98e31986cd36', 'module', 'Evaluación: Los ocho desperdicios');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bf73d746-4729-4b7e-a88b-b2b1970f464f', 'c19dd275-1ab5-4c47-a7c1-5ef8a03c1bf3', 1, '¿Qué desperdicio se considera el más grave porque genera otros?', '["Movimientos","Talento no aprovechado","Transporte","Sobreproducción"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bf73d746-4729-4b7e-a88b-b2b1970f464f', 3, 'Genera inventario, traslados y oculta problemas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('950393d5-bacd-40ae-ae82-25631ab2eba4', 'c19dd275-1ab5-4c47-a7c1-5ef8a03c1bf3', 2, 'Cargar el mismo dato dos veces en distintos sistemas es:', '["Inventario","Transporte","Sobreprocesamiento","Valor agregado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('950393d5-bacd-40ae-ae82-25631ab2eba4', 2, 'Trabajo que el cliente no valora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('eb084cb9-36c1-44c1-a513-d8a8df9060d7', 'c19dd275-1ab5-4c47-a7c1-5ef8a03c1bf3', 3, 'Caminar varias veces a buscar herramientas es un desperdicio de:', '["Sobreproducción","Esperas","Defectos","Movimientos innecesarios"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('eb084cb9-36c1-44c1-a513-d8a8df9060d7', 3, 'Se reduce con 5S y orden según uso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e0073371-3b54-4faa-a900-52849741d2b2', 'c19dd275-1ab5-4c47-a7c1-5ef8a03c1bf3', 4, 'Una contramedida típica para los defectos es:', '["Producir más","Más inventario","Más inspección final únicamente","Controles en la fuente y dispositivos a prueba de errores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e0073371-3b54-4faa-a900-52849741d2b2', 3, 'Evita que los errores ocurran o avancen.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('57462528-9a53-41fa-aa49-149703637ce3', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 4, 'Herramientas Lean', 'Las herramientas Lean más usadas son el flujo continuo, el sistema pull con kanban, el trabajo estandarizado, la reducción de tiempos de cambio (SMED), la gestión visual y el control de calidad en la fuente. Se aplican de forma gradual y adaptada a cada proceso.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('93efe4b7-3e36-4302-ada2-0a3b7e36d934', '57462528-9a53-41fa-aa49-149703637ce3', 1, 'Caja de herramientas', '## Flujo continuo y lotes pequeños
+
+Hacer que el trabajo pase de un paso a otro **sin acumularse**. Reducir el tamaño de los lotes acorta el tiempo total y hace visibles los problemas.
+
+**Ejemplo:** procesar las solicitudes de a una en lugar de juntarlas para revisarlas todas el viernes.
+
+## Sistema pull y kanban
+
+En lugar de "empujar" producción según un pronóstico, cada proceso **repone lo que el siguiente consumió**. El **kanban** (tarjeta o señal) indica qué y cuánto reponer.
+
+**Ejemplo:** dos cajas de tornillos en la línea; cuando se vacía una, su tarjeta se envía al depósito para reponerla.
+
+En oficinas, un **tablero kanban** (por hacer, en curso, terminado) con **límite de tareas en curso** ayuda a terminar antes de empezar más.
+
+## Trabajo estandarizado
+
+La mejor forma conocida y segura de hacer una tarea, documentada de manera visual: secuencia, tiempos y puntos clave de calidad y seguridad. Es la base para mejorar (no hay mejora sin estándar).
+
+## SMED: reducción del tiempo de cambio
+
+Método desarrollado por Shigeo Shingo para reducir el tiempo de cambio de formato de una máquina:
+1. Separar las tareas que se pueden hacer **con la máquina funcionando** (externas) de las que requieren detenerla (internas).
+2. Convertir tareas internas en externas (preparar herramientas y materiales antes).
+3. Simplificar las tareas internas (fijaciones rápidas, medidas prefijadas).
+
+El mismo principio aplica a la apertura de un local o la preparación de un quirófano.
+
+## Gestión visual
+
+Hacer visible el estado del proceso: tableros de producción por hora, demarcaciones, señales andon (luces o avisos de problema), indicadores en el área (ver CA-001).
+
+## Calidad en la fuente (jidoka)
+
+Detener el proceso ante una anomalía para que el defecto no avance, y dispositivos a prueba de errores (poka-yoke).
+
+## Balanceo de la carga (heijunka)
+
+Nivelar el volumen y la mezcla de trabajo para evitar picos y valles que generan esperas y sobrecargas.', 'En una línea de envasado, el cambio de formato tomaba 70 minutos. Aplicando SMED, el equipo preparó herramientas y piezas antes de detener la máquina, marcó las posiciones de ajuste y usó fijaciones rápidas. El cambio bajó a 25 minutos, lo que permitió producir lotes más pequeños según los pedidos.', 'Un área de compras procesa las solicitudes internas "cuando junta varias", lo que hace que algunas esperen hasta 10 días. Hay 45 solicitudes abiertas a la vez y cada comprador trabaja en muchas simultáneamente. Proponga cómo aplicar flujo continuo, un tablero kanban con límite de trabajo en curso y trabajo estandarizado en esta área.', 'Elija una herramienta de este módulo que sea aplicable en su área y describa cómo la implementaría en una prueba piloto de dos semanas.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('282feaf2-222b-4831-a87b-2fae32840afa', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', '57462528-9a53-41fa-aa49-149703637ce3', 'module', 'Evaluación: Herramientas Lean');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7a524697-4592-4808-aa92-ecbafb636f91', '282feaf2-222b-4831-a87b-2fae32840afa', 1, '¿Qué busca el sistema pull?', '["Acumular inventario","Producir según pronóstico al máximo","Reponer solo lo que el proceso siguiente consumió","Eliminar la planificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7a524697-4592-4808-aa92-ecbafb636f91', 2, 'Evita la sobreproducción.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('682bf985-d4af-4f90-a74f-682ad7f584a4', '282feaf2-222b-4831-a87b-2fae32840afa', 2, 'En SMED, el primer paso es:', '["Comprar una máquina nueva","Aumentar los lotes","Separar tareas que se pueden hacer con la máquina funcionando de las que requieren detenerla","Eliminar el cambio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('682bf985-d4af-4f90-a74f-682ad7f584a4', 2, 'Luego se convierten internas en externas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edf7fa16-7731-472e-a4bb-12b81c30f469', '282feaf2-222b-4831-a87b-2fae32840afa', 3, 'El trabajo estandarizado es:', '["Una regla imposible de cambiar","La mejor forma conocida y segura de hacer una tarea, documentada","Un tipo de inventario","Una forma de controlar a las personas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edf7fa16-7731-472e-a4bb-12b81c30f469', 1, 'Es la base para mejorar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bda8d8c7-2c68-4b14-a076-efd67c2dd369', '282feaf2-222b-4831-a87b-2fae32840afa', 4, 'Limitar las tareas en curso en un tablero kanban ayuda a:', '["Empezar más tareas","Trabajar menos","Ocultar problemas","Terminar más rápido y reducir esperas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bda8d8c7-2c68-4b14-a076-efd67c2dd369', 3, 'Mejora el flujo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('abc3c98b-6609-4625-aaae-db5c766cb1dc', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 5, 'Implementación Lean y medición', 'Una implementación Lean comienza por un proceso piloto, con el equipo que lo realiza, apoyo de la dirección e indicadores claros. Se mide el antes y el después —tiempo total, calidad, inventario, productividad— y se estandariza y difunde lo que funciona.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3cd9513a-0956-465b-aecc-6a743fbb7adf', 'abc3c98b-6609-4625-aaae-db5c766cb1dc', 1, 'De la teoría a los resultados', '## Pasos para empezar
+
+1. **Elegir un proceso piloto** importante para el cliente y con problemas visibles.
+2. **Formar el equipo** con quienes realizan el trabajo, un facilitador y el apoyo de la dirección.
+3. **Mapear el estado actual** (módulo 2) y medir la línea base.
+4. **Identificar desperdicios** (módulo 3) y priorizar.
+5. **Diseñar el estado futuro** y un plan de acciones.
+6. **Probar** las mejoras a pequeña escala (PDCA, ver CA-003).
+7. **Estandarizar** lo que funcionó y **difundir**.
+
+## Indicadores Lean
+
+| Indicador | Qué muestra |
+|---|---|
+| Tiempo total de entrega (lead time) | Rapidez para el cliente |
+| Proporción de valor agregado | Eficiencia del flujo |
+| Trabajo en proceso o inventario | Acumulaciones |
+| Calidad a la primera | % de unidades o trámites sin retrabajo |
+| Productividad | Unidades o trámites por hora-persona |
+| Entregas a tiempo | Cumplimiento con el cliente |
+| Espacio liberado | Resultado de reducir inventarios y ordenar |
+
+## Ejemplo de medición
+
+Proceso de emisión de órdenes de compra:
+- Antes: lead time 8 días; 12% con errores; 60 órdenes en proceso.
+- Después: lead time 2 días; 3% con errores; 15 órdenes en proceso.
+
+## Errores frecuentes
+
+- Usar Lean como excusa para **recortar personal**: destruye la confianza y la participación.
+- Copiar herramientas sin entender el **propósito**.
+- Hacer un "evento" y no **sostener** los cambios.
+- No involucrar a quienes hacen el trabajo.
+- Medir solo eficiencia y olvidar al **cliente** y la **calidad**.
+
+## Lean en oficinas y servicios
+
+Los procesos administrativos suelen tener **más desperdicio que los productivos**, porque es menos visible: información que espera, aprobaciones, reprocesos de datos. Mapear y aplicar flujo, estandarización y gestión visual da resultados rápidos.
+
+## Cultura Lean
+
+Lean funciona cuando se vuelve una **forma de trabajar**: ir al gemba, preguntar "¿esto agrega valor al cliente?", resolver problemas en la causa y mejorar todos los días.', 'Una municipalidad aplicó Lean al trámite de habilitación de comercios. Unificó requisitos en un solo formulario, eliminó una inspección duplicada y creó un tablero visible del estado de cada trámite. El plazo promedio bajó de 45 a 12 días, sin incorporar personal.', 'La dirección de una empresa quiere "implementar Lean en toda la compañía en un mes" con un consultor que aplicará las herramientas en todas las áreas a la vez, y anuncia que espera "reducir costos de personal". Identifique los riesgos de este enfoque y proponga un plan de implementación más adecuado.', 'Para el proceso que mapeó en el módulo 2, defina tres indicadores Lean con su línea base y una meta, y planifique una prueba piloto de mejora.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('0024452c-95e2-41d5-a8dd-fa60734a4254', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 'abc3c98b-6609-4625-aaae-db5c766cb1dc', 'module', 'Evaluación: Implementación Lean y medición');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ffaafece-a48c-4af5-af3c-8572692a955e', '0024452c-95e2-41d5-a8dd-fa60734a4254', 1, '¿Por dónde conviene comenzar una implementación Lean?', '["Comprando software","Un proceso piloto importante con su equipo","Reduciendo personal","Toda la empresa a la vez"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ffaafece-a48c-4af5-af3c-8572692a955e', 1, 'Permite aprender y demostrar resultados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('715970d7-f84c-43d2-a6d9-673b48700df8', '0024452c-95e2-41d5-a8dd-fa60734a4254', 2, '¿Qué mide la calidad a la primera?', '["Las ventas","La cantidad de inspectores","El espacio del depósito","El % de unidades o trámites sin retrabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('715970d7-f84c-43d2-a6d9-673b48700df8', 3, 'Refleja cuánto se hace bien sin corregir.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3e71204b-7890-428a-ad5d-b67aa8da5818', '0024452c-95e2-41d5-a8dd-fa60734a4254', 3, 'Usar Lean como excusa para recortar personal:', '["Es su objetivo principal","Destruye la confianza y la participación","Mejora la participación","No tiene efectos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3e71204b-7890-428a-ad5d-b67aa8da5818', 1, 'Lean se apoya en las personas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d3fb2f6a-7826-4952-a1d9-8174c3417d61', '0024452c-95e2-41d5-a8dd-fa60734a4254', 4, 'Los procesos administrativos suelen tener:', '["Ningún desperdicio","Solo valor agregado","Siempre menos problemas que la producción","Mucho desperdicio poco visible"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d3fb2f6a-7826-4952-a1d9-8174c3417d61', 3, 'Esperas y reprocesos de información.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('f11776a4-b0d9-4296-a6fb-af492e97d372', '1a0d6aa4-2744-4dfb-aa66-2f4bdc4bca91', 'final', 'Evaluación final: Lean Management y eliminación de desperdicios', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('20d8c84a-e0ae-4f06-ab12-e2241f6a007f', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 1, '¿Cuál es el objetivo central de Lean?', '["Trabajar más horas","Aumentar inventarios","Entregar el valor que el cliente necesita con el mínimo de recursos","Reducir personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('20d8c84a-e0ae-4f06-ab12-e2241f6a007f', 2, 'Se centra en el valor y la eliminación de desperdicios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('442a1387-1231-4e51-a53d-596d40529f2c', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 2, '¿Cuál NO es uno de los cinco principios Lean?', '["Flujo","Pull","Valor","Producción masiva por pronóstico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('442a1387-1231-4e51-a53d-596d40529f2c', 3, 'Lean produce según la demanda.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8af3a0fe-3e2c-4aad-a9e6-8f0cf5fc6013', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 3, 'Un proceso con 60 minutos de valor agregado y 2.400 minutos de tiempo total tiene una proporción de valor agregado de:', '["2,5%","60%","25%","40%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8af3a0fe-3e2c-4aad-a9e6-8f0cf5fc6013', 0, '60 ÷ 2.400 × 100 = 2,5%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('896376a9-4fb0-4591-ab71-27a8878545c2', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 4, 'Las esperas entre aprobaciones son un desperdicio de:', '["Sobreproducción","Talento","Movimientos","Esperas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('896376a9-4fb0-4591-ab71-27a8878545c2', 3, 'El trabajo queda detenido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6b06b0cb-c1e9-424f-a83e-beab1974f7d9', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 5, 'Imprimir informes "por las dudas" que nadie lee es:', '["Sobreproducción","Valor agregado","Calidad","Inventario necesario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6b06b0cb-c1e9-424f-a83e-beab1974f7d9', 0, 'Se produce más de lo que se necesita.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2baa42e-0117-4eb5-a108-64d4ef8958e0', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 6, 'Las ideas del personal que nadie escucha corresponden a:', '["Talento no aprovechado","Transporte","Esperas","Defectos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2baa42e-0117-4eb5-a108-64d4ef8958e0', 0, 'Es el octavo desperdicio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ae0dd4ce-83fb-4932-aa7f-708e7186d838', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 7, 'Un kanban es:', '["Una señal que indica qué y cuánto reponer","Un informe financiero","Una auditoría","Un tipo de máquina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ae0dd4ce-83fb-4932-aa7f-708e7186d838', 0, 'Herramienta del sistema pull.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a7f4d101-1504-477a-ab3e-de8408a7e600', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 8, 'Preparar herramientas antes de detener la máquina para un cambio de formato aplica:', '["5W2H","SMED","SIPOC","Pareto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a7f4d101-1504-477a-ab3e-de8408a7e600', 1, 'Convierte tareas internas en externas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b47eca2e-2800-41f3-ab7e-eb4f248c1402', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 9, 'Detener el proceso ante una anomalía para que el defecto no avance es:', '["Heijunka","Jidoka (calidad en la fuente)","Sobreproducción","Kanban"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b47eca2e-2800-41f3-ab7e-eb4f248c1402', 1, 'Evita pasar defectos al paso siguiente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8254739d-949b-4124-ac67-cfb7f945f9a2', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 10, 'Reducir el tamaño de los lotes generalmente:', '["Aumenta el tiempo total","Aumenta el inventario","No tiene efecto","Acorta el tiempo total y hace visibles los problemas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8254739d-949b-4124-ac67-cfb7f945f9a2', 3, 'Mejora el flujo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f8f2ed79-dfc4-4b97-a7bd-319b19579e51', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 11, 'Un error frecuente al implementar Lean es:', '["Copiar herramientas sin entender su propósito","Medir la línea base","Empezar con un piloto","Involucrar a quienes hacen el trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f8f2ed79-dfc4-4b97-a7bd-319b19579e51', 0, 'Las herramientas sin propósito no se sostienen.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('44cc3043-dd13-49ba-ae13-b5d07f9d8144', 'f11776a4-b0d9-4296-a6fb-af492e97d372', 12, 'El mapa del flujo de valor conviene construirlo:', '["Copiando el manual","Caminando el proceso real en el gemba","Sin medir tiempos","Desde suposiciones en la oficina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('44cc3043-dd13-49ba-ae13-b5d07f9d8144', 1, 'Refleja la realidad del proceso.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
