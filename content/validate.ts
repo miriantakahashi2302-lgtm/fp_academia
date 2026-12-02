@@ -9,7 +9,7 @@ export function validateCourse(c: Course): string[] {
     if (new Set(q.options.map((o) => o.trim().toLowerCase())).size !== q.options.length) e.push(`${where}: opciones duplicadas`);
     if (q.explanation.trim().length < 10) e.push(`${where}: falta explicación`);
   };
-  if (!/^(CS|IA|CA|BM)-\d{3}$/.test(c.code)) e.push("código inválido");
+  if (!/^(CS|IA|CA|BM|HB)-\d{3}$/.test(c.code)) e.push("código inválido");
   if (!c.code.startsWith(c.academy)) e.push("academia no coincide con el código");
   if (c.modules.length < 4 || c.modules.length > 8) e.push(`debe tener entre 4 y 8 módulos (tiene ${c.modules.length})`);
   if (c.objectives.length < 3) e.push("mínimo 3 objetivos de aprendizaje");

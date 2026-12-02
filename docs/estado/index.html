@@ -36,7 +36,7 @@ h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:
 .legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
 h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
 .lead{color:var(--mut);margin:0 0 20px;max-width:70ch}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .card{background:var(--panel);border-radius:10px;padding:16px 18px}
 .card h3{font-size:17px;margin-bottom:6px}.card ul{margin:0;padding-left:18px}.card li{margin:4px 0;font-size:15px}
 .shots{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
@@ -55,7 +55,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 <header class="band hero">
   <div class="wrap">
-    <h1>FP Academia Corporativa: plataforma lista y 17 de 25 cursos completos</h1>
+    <h1>FP Academia Corporativa: plataforma lista y 18 de 33 cursos completos</h1>
     <p>Estado al 2 de diciembre de 2026. El núcleo SaaS multiempresa funciona y está probado sobre la base de datos; las academias de Ciberseguridad e Inteligencia Artificial están completas y listas para revisión editorial. Falta conectar Supabase y GitHub para probar la aplicación de punta a punta.</p>
     <div class="figs" id="figs"></div>
   </div>
@@ -94,9 +94,14 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
         <li>Certificados PDF con QR y verificación pública</li>
         <li>Informes de cumplimiento, exportación CSV y vista del supervisor</li>
         <li>Cursos propios con preguntas generadas por IA y revisión humana</li></ul></div>
+      <div class="card" style="background:var(--bg)"><h3>Indicadores y administración <span style="color:var(--amber)">· nuevo</span></h3><ul>
+        <li>Panel por empresa: alumnos activos, ranking de cursos, puntajes promedio y cumplimiento por colaborador y sector</li>
+        <li>Solicitudes de cursos con apoyos de los colegas</li>
+        <li>Consola de clientes: planes y precios en guaraníes editables, pagos, vigencia y uso de licencias</li>
+        <li>Vencimiento automático: pago pendiente y suspensión tras días de gracia</li></ul></div>
     </div>
     <div class="shots" style="margin-top:22px">
-      <figure><img src="capturas/inicio.png" alt="Portada de FP Academia Corporativa con el catálogo y los planes" loading="lazy"><figcaption>Portada pública con catálogo y planes de referencia.</figcaption></figure>
+      <figure><img src="capturas/inicio.png" alt="Portada de FP Academia Corporativa con el catálogo y los planes" loading="lazy"><figcaption>Portada pública (captura anterior: los precios ahora se leen de la base, en guaraníes).</figcaption></figure>
       <figure><img src="capturas/leccion-ejemplo.png" alt="Lección La técnica de tarjeta roja del curso CA-001" loading="lazy"><figcaption>Una lección real de CA-001. <a href="capturas/certificado-ejemplo.pdf">Ver certificado de ejemplo (PDF)</a>.</figcaption></figure>
     </div>
   </div>
@@ -107,9 +112,9 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
     <h2>Qué está verificado y qué no</h2>
     <div class="ver">
       <div class="card ok"><h3>Verificado</h3><ul>
-        <li>66 pruebas automáticas en verde, 26 de ellas sobre PostgreSQL real (aislamiento, roles, flujo de aprendizaje)</li>
+        <li>78 pruebas automáticas en verde, 37 de ellas sobre PostgreSQL real (aislamiento, roles, aprendizaje, panel, pagos y vigencia)</li>
         <li>Compilación de producción, tipos y estilo de código</li>
-        <li>Los 17 cursos cumplen las reglas editoriales y cargan en la base</li>
+        <li>Los 18 cursos cumplen las reglas editoriales y cargan en la base</li>
         <li>Portada, acceso y estado del servidor abiertos en navegador</li></ul></div>
       <div class="card no"><h3>Pendiente de verificar</h3><ul>
         <li>Recorrido completo con sesión iniciada: requiere un proyecto Supabase</li>
@@ -124,11 +129,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
   <div class="wrap">
     <h2>Próximos pasos</h2>
     <ol class="next">
-      <li><span><b>Respaldar el código en GitHub.</b> Hoy existe solo en la sesión de trabajo (11 commits). Requiere crear el repositorio privado <code>fp-academia-corporativa</code> y reconectar GitHub.</span></li>
+      <li><span><b>Respaldar el código en GitHub.</b> Hoy existe solo en la sesión de trabajo. Requiere crear el repositorio privado <code>fp-academia-corporativa</code> y reconectar GitHub.</span></li>
       <li><span><b>Conectar Supabase</b> para probar la aplicación completa con usuarios reales de prueba.</span></li>
-      <li><span><b>Academia de Calidad:</b> CA-002 Kaizen, CA-003 PDCA, CA-004, CA-005 Causa raíz, CA-007 y CA-008 Lean.</span></li>
+      <li><span><b>Academia de Habilidades:</b> HB-002 Liderazgo, HB-003 Inteligencia emocional, HB-004 Comunicación interna y HB-005 a HB-008; luego CA-008 Lean.</span></li>
       <li><span><b>Cursos regulatorios</b> (CA-006 ISO 9001 y BM-001 a BM-006) con revisión de especialistas. El temario de BM-006 llegó incompleto.</span></li>
-      <li><span><b>Funciones pendientes:</b> pantalla de usuarios y roles, carga de logo y materiales, cobro automático y dominios propios.</span></li>
+      <li><span><b>Funciones pendientes:</b> pantalla de usuarios y roles, carga de logo y materiales, cobro automático con pasarela de pago local y dominios propios.</span></li>
     </ol>
   </div>
 </section>
@@ -137,11 +142,11 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 <script>
 {
-const C=[{"c":"CS-001","t":"Ciberseguridad para todos los funcionarios","s":1,"r":0,"mod":5,"les":6,"q":32},{"c":"CS-002","t":"Prevención de phishing e ingeniería social","s":1,"r":0,"mod":4,"les":4,"q":27},{"c":"CS-003","t":"Protección de datos y confidencialidad","s":1,"r":1,"mod":4,"les":4,"q":27},{"c":"CS-004","t":"Uso seguro de Internet y herramientas digitales","s":1,"r":0,"mod":4,"les":6,"q":26},{"c":"CS-005","t":"Prevención de fraudes digitales empresariales","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"CS-006","t":"Gestión y reporte de incidentes de seguridad","s":1,"r":0,"mod":4,"les":4,"q":28},{"c":"IA-001","t":"Introducción a la inteligencia artificial en las empresas","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"IA-002","t":"ChatGPT y herramientas de IA para el trabajo","s":1,"r":0,"mod":4,"les":5,"q":25},{"c":"IA-003","t":"Ingeniería de prompts para funcionarios","s":1,"r":0,"mod":4,"les":5,"q":27},{"c":"IA-004","t":"Inteligencia artificial responsable y confidencialidad","s":1,"r":0,"mod":4,"les":6,"q":28},{"c":"IA-005","t":"Productividad y automatización con IA","s":1,"r":0,"mod":4,"les":5,"q":28},{"c":"CA-001","t":"Metodología 5S","s":1,"r":0,"mod":6,"les":12,"q":39},{"c":"CA-002","t":"Mejora continua y metodología Kaizen","s":1,"r":0,"mod":5,"les":5,"q":33},{"c":"CA-003","t":"Ciclo PDCA","s":1,"r":0,"mod":5,"les":5,"q":29},{"c":"CA-004","t":"Introducción a la gestión de calidad","s":1,"r":0,"mod":5,"les":5,"q":31},{"c":"CA-005","t":"Resolución de problemas y análisis de causa raíz","s":1,"r":0,"mod":5,"les":5,"q":32},{"c":"CA-006","t":"Introducción a ISO 9001","s":0,"r":1},{"c":"CA-007","t":"Auditorías internas y gestión de no conformidades","s":1,"r":0,"mod":5,"les":6,"q":32},{"c":"CA-008","t":"Lean Management y eliminación de desperdicios","s":0,"r":0},{"c":"BM-001","t":"Buenas Prácticas de Manufactura — BPM","s":0,"r":1},{"c":"BM-002","t":"Manipulación higiénica de alimentos","s":0,"r":1},{"c":"BM-003","t":"Limpieza y desinfección","s":0,"r":1},{"c":"BM-004","t":"Introducción a HACCP","s":0,"r":1},{"c":"BM-005","t":"Trazabilidad de productos","s":0,"r":1},{"c":"BM-006","t":"Gestión de alérgenos alimentarios","s":0,"r":1}];
-const A=[["CS","Ciberseguridad y Cultura Digital"],["IA","Inteligencia Artificial y Productividad"],["CA","Calidad y Mejora Continua"],["BM","Buenas Prácticas de Manufactura e Inocuidad"]];
+const C=[{"c":"CS-001","t":"Ciberseguridad para todos los funcionarios","s":1,"r":0,"mod":5,"les":6,"q":32},{"c":"CS-002","t":"Prevención de phishing e ingeniería social","s":1,"r":0,"mod":4,"les":4,"q":27},{"c":"CS-003","t":"Protección de datos y confidencialidad","s":1,"r":1,"mod":4,"les":4,"q":27},{"c":"CS-004","t":"Uso seguro de Internet y herramientas digitales","s":1,"r":0,"mod":4,"les":6,"q":26},{"c":"CS-005","t":"Prevención de fraudes digitales empresariales","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"CS-006","t":"Gestión y reporte de incidentes de seguridad","s":1,"r":0,"mod":4,"les":4,"q":28},{"c":"IA-001","t":"Introducción a la inteligencia artificial en las empresas","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"IA-002","t":"ChatGPT y herramientas de IA para el trabajo","s":1,"r":0,"mod":4,"les":5,"q":25},{"c":"IA-003","t":"Ingeniería de prompts para funcionarios","s":1,"r":0,"mod":4,"les":5,"q":27},{"c":"IA-004","t":"Inteligencia artificial responsable y confidencialidad","s":1,"r":0,"mod":4,"les":6,"q":28},{"c":"IA-005","t":"Productividad y automatización con IA","s":1,"r":0,"mod":4,"les":5,"q":28},{"c":"CA-001","t":"Metodología 5S","s":1,"r":0,"mod":6,"les":12,"q":39},{"c":"CA-002","t":"Mejora continua y metodología Kaizen","s":1,"r":0,"mod":5,"les":5,"q":33},{"c":"CA-003","t":"Ciclo PDCA","s":1,"r":0,"mod":5,"les":5,"q":29},{"c":"CA-004","t":"Introducción a la gestión de calidad","s":1,"r":0,"mod":5,"les":5,"q":31},{"c":"CA-005","t":"Resolución de problemas y análisis de causa raíz","s":1,"r":0,"mod":5,"les":5,"q":32},{"c":"CA-006","t":"Introducción a ISO 9001","s":0,"r":1},{"c":"CA-007","t":"Auditorías internas y gestión de no conformidades","s":1,"r":0,"mod":5,"les":6,"q":32},{"c":"CA-008","t":"Lean Management y eliminación de desperdicios","s":0,"r":0},{"c":"BM-001","t":"Buenas Prácticas de Manufactura — BPM","s":0,"r":1},{"c":"BM-002","t":"Manipulación higiénica de alimentos","s":0,"r":1},{"c":"BM-003","t":"Limpieza y desinfección","s":0,"r":1},{"c":"BM-004","t":"Introducción a HACCP","s":0,"r":1},{"c":"BM-005","t":"Trazabilidad de productos","s":0,"r":1},{"c":"BM-006","t":"Gestión de alérgenos alimentarios","s":0,"r":1},{"c":"HB-001","t":"Atención al cliente (ATC) de excelencia","s":1,"r":0,"mod":5,"les":5,"q":31},{"c":"HB-002","t":"Liderazgo para jefes y supervisores","s":0,"r":0},{"c":"HB-003","t":"Inteligencia emocional en el trabajo","s":0,"r":0},{"c":"HB-004","t":"Comunicación interna eficiente","s":0,"r":0},{"c":"HB-005","t":"Trabajo en equipo y colaboración","s":0,"r":0},{"c":"HB-006","t":"Gestión del tiempo y organización personal","s":0,"r":0},{"c":"HB-007","t":"Manejo de conflictos y negociación","s":0,"r":0},{"c":"HB-008","t":"Ética, valores y conducta profesional","s":0,"r":0}];
+const A=[["CS","Ciberseguridad y Cultura Digital"],["IA","Inteligencia Artificial y Productividad"],["CA","Calidad y Mejora Continua"],["BM","Buenas Prácticas de Manufactura e Inocuidad"],["HB","Habilidades y Desarrollo Profesional"]];
 const done=C.filter(x=>x.s);
 const sum=k=>done.reduce((a,x)=>a+x[k],0);
-const figs=[[done.length+" / "+C.length,"cursos completos"],[sum("les"),"lecciones redactadas"],[sum("q"),"preguntas con explicación"],["66","pruebas automáticas en verde"]];
+const figs=[[done.length+" / "+C.length,"cursos completos"],[sum("les"),"lecciones redactadas"],[sum("q"),"preguntas con explicación"],["78","pruebas automáticas en verde"]];
 document.getElementById("figs").innerHTML=figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
 document.getElementById("cat").innerHTML=A.map(([k,n])=>{
   const xs=C.filter(x=>x.c.startsWith(k)),d=xs.filter(x=>x.s).length;

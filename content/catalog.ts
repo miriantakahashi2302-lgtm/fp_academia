@@ -43,6 +43,15 @@ export const CATALOG: CatalogEntry[] = [
   { code: "BM-004", title: "Introducción a HACCP", status: "planned", regulatory: true, topics: ["Peligros biológicos, físicos y químicos", "Principios HACCP", "Puntos críticos de control", "Monitoreo", "Acciones correctivas"] },
   { code: "BM-005", title: "Trazabilidad de productos", status: "planned", regulatory: true, topics: ["Lotes", "Registros", "Identificación", "Seguimiento", "Retiro de productos"] },
   { code: "BM-006", title: "Gestión de alérgenos alimentarios", status: "planned", regulatory: true, topics: ["Identificación", "Contaminación cruzada"], note: "Temario recibido incompleto (la especificación se interrumpe en este punto). Completar con el cliente." },
+  // ACADEMIA 5 — Habilidades y Desarrollo Profesional
+  { code: "HB-001", title: "Atención al cliente (ATC) de excelencia", status: "complete", topics: ["Cliente y experiencia", "Comunicación con el cliente", "Atención presencial, telefónica y digital", "Clientes difíciles y reclamos", "Calidad de servicio y fidelización"] },
+  { code: "HB-002", title: "Liderazgo para jefes y supervisores", status: "planned", topics: ["Rol del líder", "Estilos de liderazgo", "Delegación", "Retroalimentación", "Motivación y desarrollo del equipo", "Seguimiento de resultados"] },
+  { code: "HB-003", title: "Inteligencia emocional en el trabajo", status: "planned", topics: ["Autoconocimiento", "Autorregulación", "Motivación", "Empatía", "Habilidades sociales", "Manejo del estrés"] },
+  { code: "HB-004", title: "Comunicación interna eficiente", status: "planned", topics: ["Proceso de comunicación", "Canales internos", "Reuniones efectivas", "Comunicación escrita", "Escucha activa", "Comunicación entre áreas"] },
+  { code: "HB-005", title: "Trabajo en equipo y colaboración", status: "planned", topics: ["Equipos de alto desempeño", "Roles y responsabilidades", "Confianza", "Colaboración entre áreas", "Herramientas colaborativas"] },
+  { code: "HB-006", title: "Gestión del tiempo y organización personal", status: "planned", topics: ["Prioridades", "Planificación", "Interrupciones", "Hábitos productivos", "Equilibrio"] },
+  { code: "HB-007", title: "Manejo de conflictos y negociación", status: "planned", topics: ["Origen de los conflictos", "Estilos de respuesta", "Conversaciones difíciles", "Negociación colaborativa", "Acuerdos"] },
+  { code: "HB-008", title: "Ética, valores y conducta profesional", status: "planned", topics: ["Ética en el trabajo", "Código de conducta", "Conflictos de interés", "Respeto y no discriminación", "Canales de denuncia"] },
 ];
 
 export const REGULATORY_DISCLAIMER =

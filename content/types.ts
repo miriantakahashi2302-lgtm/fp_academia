@@ -26,7 +26,7 @@ export type Reference = { title: string; publisher: string; url?: string; year?:
 
 export type Course = {
   code: string;
-  academy: "CS" | "IA" | "CA" | "BM";
+  academy: "CS" | "IA" | "CA" | "BM" | "HB";
   title: string;
   description: string;
   audience: string;
@@ -52,4 +52,5 @@ export const ACADEMIES = {
   IA: { name: "Inteligencia Artificial y Productividad", order: 2 },
   CA: { name: "Calidad y Mejora Continua", order: 3 },
   BM: { name: "Buenas Prácticas de Manufactura e Inocuidad", order: 4 },
+  HB: { name: "Habilidades y Desarrollo Profesional", order: 5 },
 } as const;

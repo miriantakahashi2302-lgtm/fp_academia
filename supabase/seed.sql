@@ -15,6 +15,7 @@ insert into public.course_categories (id, code, name, sort_order) values ('38fdb
 insert into public.course_categories (id, code, name, sort_order) values ('d27c4343-1cfc-44c7-ae03-d919b463b595', 'IA', 'Inteligencia Artificial y Productividad', 2) on conflict (code) do update set name = excluded.name;
 insert into public.course_categories (id, code, name, sort_order) values ('e32fe501-023b-4a03-abab-53ee8393a87e', 'CA', 'Calidad y Mejora Continua', 3) on conflict (code) do update set name = excluded.name;
 insert into public.course_categories (id, code, name, sort_order) values ('28329946-8960-40ca-aeb7-ade7927ef578', 'BM', 'Buenas Prácticas de Manufactura e Inocuidad', 4) on conflict (code) do update set name = excluded.name;
+insert into public.course_categories (id, code, name, sort_order) values ('b0b26621-6652-41d2-a576-0d5ff3bebb64', 'HB', 'Habilidades y Desarrollo Profesional', 5) on conflict (code) do update set name = excluded.name;
 
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
@@ -2910,6 +2911,267 @@ insert into public.questions (id, assessment_id, position, prompt, options) valu
 insert into public.question_keys (question_id, correct_option, explanation) values ('f03c7454-4056-4342-a43d-1f8054d8314b', 3, 'Es un facilitador clave de la respuesta.');
 insert into public.questions (id, assessment_id, position, prompt, options) values ('b9f2b5db-e8f3-423c-a6fa-f37658407e84', '5000e2a5-e594-48c8-a848-f71a565eaddb', 12, 'Una vulnerabilidad es:', '["Una debilidad que podría ser aprovechada","Un antivirus","Un tipo de reporte","Un incidente ya ocurrido"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('b9f2b5db-e8f3-423c-a6fa-f37658407e84', 0, 'Corregirla previene incidentes.');
+
+-- HB-001 · Atención al cliente (ATC) de excelencia (v1.0.0)
+delete from public.courses where id = '675b7618-ccb1-4f6a-a11b-6282802ce59e';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('675b7618-ccb1-4f6a-a11b-6282802ce59e', null, 'HB-001', 'Atención al cliente (ATC) de excelencia', (select id from public.course_categories where code = 'HB'), 'Curso práctico para brindar una atención al cliente cordial, eficaz y coherente en todos los canales: presencial, telefónico, correo, WhatsApp y redes. Incluye técnicas de comunicación, manejo de clientes molestos y reclamos, y prácticas para medir y mejorar la experiencia del cliente.', 'Personal de atención al público, cajas, recepción, ventas, centros de llamadas, soporte, cobranzas y cualquier funcionario en contacto con clientes.', 'basico', 180, array['Explicar qué es la experiencia del cliente y la importancia de cada momento de contacto.','Aplicar técnicas de comunicación verbal, no verbal y escrita en la atención.','Atender con un protocolo claro en los canales presencial, telefónico y digital.','Manejar clientes molestos y gestionar reclamos de forma profesional.','Contribuir a medir y mejorar la calidad del servicio y la fidelidad de los clientes.']::text[], array['Ninguno.']::text[], array['Orientación al cliente','Comunicación efectiva','Manejo de situaciones difíciles','Resolución de problemas']::text[], 70, 24, false, null, '{"references":[{"title":"Moments of Truth","publisher":"Jan Carlzon. Ballinger Publishing","year":1987},{"title":"The One Number You Need to Grow","publisher":"Frederick F. Reichheld. Harvard Business Review","year":2003},{"title":"SERVQUAL: A Multiple-Item Scale for Measuring Consumer Perceptions of Service Quality","publisher":"A. Parasuraman, V. A. Zeithaml y L. L. Berry. Journal of Retailing, 64(1)","year":1988},{"title":"ISO 10002 — Satisfacción del cliente: directrices para el tratamiento de las quejas (referencia general)","publisher":"International Organization for Standardization (ISO)"}],"resources":[{"title":"Guion de atención telefónica","description":"Saludo, preguntas, espera, transferencia y cierre."},{"title":"Plantillas de respuesta por WhatsApp y correo","description":"Recepción, demora, solución y cierre."},{"title":"Tarjeta del método ESCUCHAR","description":"Siete pasos para atender reclamos, para tener a mano."},{"title":"Tablero de indicadores de atención","description":"Tiempo de respuesta, resolución en primer contacto, satisfacción y recomendación."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('caba88d0-1002-4b05-a844-ac7ae8e2e3bc', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 1, 'El cliente y su experiencia', 'La experiencia del cliente es la suma de todas sus interacciones con la empresa. Cada contacto es un "momento de la verdad" que fortalece o debilita la relación. Un cliente bien atendido vuelve y recomienda; uno mal atendido se va y lo cuenta.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('903a745c-076c-4dba-af7d-c48cf3a0c42d', 'caba88d0-1002-4b05-a844-ac7ae8e2e3bc', 1, 'Momentos de la verdad', '## ¿Quién es el cliente?
+
+- **Cliente externo:** quien compra, usa o podría usar nuestros productos y servicios.
+- **Cliente interno:** el compañero o área que depende de nuestro trabajo. Una mala atención interna termina afectando al cliente externo.
+
+## Experiencia del cliente
+
+Es la **percepción global** que el cliente se forma a partir de todos sus contactos: publicidad, llamada, visita al local, entrega, factura, servicio posventa, reclamo.
+
+## Momentos de la verdad
+
+Jan Carlzon, ex presidente de la aerolínea SAS, popularizó la idea de los **momentos de la verdad**: cada instante en que el cliente entra en contacto con la empresa y se forma una opinión. Ejemplos:
+- El saludo al entrar al local.
+- El tiempo de espera en la línea telefónica.
+- La respuesta a un mensaje de WhatsApp.
+- La forma en que se le explica una demora.
+
+**Un solo momento negativo puede borrar varios positivos.**
+
+## Lo que el cliente espera (en casi todos los rubros)
+
+1. **Que lo atiendan con respeto y amabilidad.**
+2. **Que le resuelvan** su necesidad, o le digan con claridad cómo y cuándo.
+3. **Rapidez** razonable.
+4. **Que se cumpla lo prometido.**
+5. **No tener que repetir** su caso a varias personas.
+
+## Por qué importa
+
+- Retener un cliente suele costar mucho menos que conseguir uno nuevo.
+- Los clientes satisfechos **recomiendan**; los insatisfechos lo **comentan** a muchas más personas, hoy también en redes sociales.
+- Muchos clientes insatisfechos **no reclaman**: simplemente dejan de comprar.', 'Una farmacia de barrio compite con cadenas grandes gracias a su atención: los empleados recuerdan el nombre de los clientes frecuentes, avisan por WhatsApp cuando llega un medicamento encargado y explican con paciencia las indicaciones. Su clientela se mantiene fiel aunque los precios no siempre sean los más bajos.', null, 'Dibuje el recorrido de un cliente de su empresa desde el primer contacto hasta el servicio posventa e identifique tres momentos de la verdad. Indique qué podría salir mal en cada uno.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('293a4bc7-3e9b-4ed6-a41b-077f26aec80e', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 'caba88d0-1002-4b05-a844-ac7ae8e2e3bc', 'module', 'Evaluación: El cliente y su experiencia');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0f6d3f79-a327-4ee8-a5c6-ed5b2acf172d', '293a4bc7-3e9b-4ed6-a41b-077f26aec80e', 1, '¿Qué es un momento de la verdad?', '["El cierre del mes","Cada instante en que el cliente entra en contacto con la empresa y se forma una opinión","La firma de un contrato","Una auditoría"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0f6d3f79-a327-4ee8-a5c6-ed5b2acf172d', 1, 'Cada contacto suma o resta en la percepción del cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4858c787-a97a-4e2d-a770-15442a19f9cf', '293a4bc7-3e9b-4ed6-a41b-077f26aec80e', 2, '¿Quién es un cliente interno?', '["Un cliente que entra al local","El dueño de la empresa","Un proveedor externo","El compañero o área que depende de nuestro trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4858c787-a97a-4e2d-a770-15442a19f9cf', 3, 'La calidad interna impacta en la atención externa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5883627d-f056-42ef-a614-4319c83c21a1', '293a4bc7-3e9b-4ed6-a41b-077f26aec80e', 3, '¿Qué hacen muchos clientes insatisfechos?', '["Dejan de comprar sin reclamar","Compran más","Felicitan a la empresa","Siempre reclaman"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5883627d-f056-42ef-a614-4319c83c21a1', 0, 'Por eso cada reclamo es una oportunidad valiosa.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ce09200e-39db-49a2-aa22-831dace09203', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 2, 'Comunicación con el cliente', 'La atención de calidad se apoya en la escucha activa, un lenguaje claro y positivo, una comunicación no verbal coherente y la empatía. Lo que se dice importa, y la forma en que se dice importa tanto o más.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('618690d4-1593-4d33-a99b-7819765eb50a', 'ce09200e-39db-49a2-aa22-831dace09203', 1, 'Escuchar, comprender y responder', '## Escucha activa
+
+1. **Prestar atención completa:** dejar otras tareas, mirar a la persona.
+2. **No interrumpir.**
+3. **Preguntar** para comprender: "¿Me podría contar qué ocurrió?", "¿Desde cuándo?".
+4. **Parafrasear:** "Si entiendo bien, el pedido llegó incompleto y necesita el producto para el jueves".
+5. **Confirmar** el siguiente paso.
+
+## Lenguaje positivo
+
+| Evite | Prefiera |
+|---|---|
+| "No se puede." | "Lo que sí podemos hacer es…" |
+| "No es mi área." | "Le comunico con la persona que lo resuelve" o "Me encargo de derivarlo" |
+| "Usted se equivocó." | "Revisemos juntos los datos." |
+| "Es la política de la empresa." | "Esto se hace así por… y la alternativa es…" |
+| "Espere." | "¿Me permite un momento para verificarlo?" |
+
+## Comunicación no verbal
+
+- Contacto visual y sonrisa genuina.
+- Postura abierta, sin brazos cruzados.
+- Tono de voz cordial y volumen adecuado.
+- Presentación personal acorde a la imagen de la empresa.
+- En el teléfono, **la sonrisa se escucha**: el tono transmite actitud.
+
+## Empatía
+
+Es ponerse en el lugar del cliente y **reconocer su situación**, aunque no se pueda darle todo lo que pide: "Entiendo que es muy molesto esperar un repuesto cuando necesita el vehículo para trabajar".
+
+Empatía **no es** darle siempre la razón ni prometer lo imposible.
+
+## Claridad
+
+- Use palabras sencillas; evite siglas internas.
+- Confirme datos importantes (fechas, montos, direcciones).
+- Diga **qué** va a pasar, **quién** lo hará y **cuándo**.', 'Un cliente llama molesto porque su conexión de internet no funciona. El agente escucha sin interrumpir, resume el problema, reconoce la molestia, explica que hay un corte en la zona con reparación estimada para las 18 horas y se compromete a enviar un mensaje cuando se normalice. El cliente cierra la llamada tranquilo, aunque el problema sigue.', 'Una cliente pregunta en caja por una promoción que terminó ayer. El cajero responde: "Eso ya no existe, es la política". La cliente se va molesta. Reescriba la respuesta aplicando lenguaje positivo y empatía, y proponga una alternativa razonable.', 'Escriba cinco frases que se usan habitualmente en su área y que convendría reemplazar por lenguaje positivo. Proponga la versión mejorada de cada una.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a8206e1a-36ed-497c-a5fc-4fb07cfe4873', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 'ce09200e-39db-49a2-aa22-831dace09203', 'module', 'Evaluación: Comunicación con el cliente');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dd591e49-5d80-4d67-a323-d3cdeafcfe0e', 'a8206e1a-36ed-497c-a5fc-4fb07cfe4873', 1, '¿Qué es parafrasear?', '["Repetir textualmente","Resumir con sus palabras lo que dijo el cliente para confirmar que entendió","Interrumpir","Cambiar de tema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dd591e49-5d80-4d67-a323-d3cdeafcfe0e', 1, 'Demuestra comprensión y evita malentendidos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5d8067a6-4317-40a7-a8e8-0de393b62ce3', 'a8206e1a-36ed-497c-a5fc-4fb07cfe4873', 2, '¿Cuál es un ejemplo de lenguaje positivo?', '["\"Lo que sí podemos hacer es…\"","\"No se puede\"","\"No es mi área\"","\"Usted se equivocó\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5d8067a6-4317-40a7-a8e8-0de393b62ce3', 0, 'Orienta hacia soluciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1cc3d6db-92f6-4e3a-a62e-89429a68a964', 'a8206e1a-36ed-497c-a5fc-4fb07cfe4873', 3, 'La empatía significa:', '["Evitar al cliente","Reconocer la situación del cliente y su sentir","Prometer lo que pida","Darle siempre la razón al cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1cc3d6db-92f6-4e3a-a62e-89429a68a964', 1, 'Se puede ser empático sin prometer lo imposible.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b6c51bf1-485d-423b-afc9-8b41f8a2f42d', 'a8206e1a-36ed-497c-a5fc-4fb07cfe4873', 4, 'En la atención telefónica, ¿qué transmite la actitud?', '["Nada","El tamaño del escritorio","El tono de voz","El color del uniforme"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b6c51bf1-485d-423b-afc9-8b41f8a2f42d', 2, '"La sonrisa se escucha".');
+insert into public.course_modules (id, course_id, position, title, summary) values ('e610fffe-4a6e-421e-a539-77798975571e', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 3, 'Atención presencial, telefónica y digital', 'Cada canal tiene su protocolo, pero todos comparten los mismos principios: saludo, identificación de la necesidad, solución o derivación clara, confirmación y cierre. En los canales digitales se suman la rapidez de respuesta, la redacción cuidada y la protección de datos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('982bf940-9f3c-4563-a04c-3972c4263eb9', 'e610fffe-4a6e-421e-a539-77798975571e', 1, 'Protocolos por canal', '## Protocolo base de atención (5 pasos)
+
+1. **Saludo** cordial y presentación.
+2. **Identificación** de la necesidad con preguntas y escucha.
+3. **Solución** o derivación responsable (sin "pasar la pelota").
+4. **Confirmación** de lo acordado: qué, quién y cuándo.
+5. **Cierre** amable: "¿Hay algo más en lo que pueda ayudarle?"
+
+## Presencial
+
+- Saludar apenas el cliente llega, aunque esté atendiendo a otro: "En un momento lo atiendo".
+- Respetar el orden de llegada.
+- Mantener el puesto ordenado y el teléfono personal guardado.
+- Acompañar o indicar con claridad si debe ir a otro sector.
+
+## Telefónica
+
+- Atender rápido (idealmente antes del tercer timbre).
+- Saludo estándar: empresa, nombre, ofrecimiento de ayuda.
+- Pedir permiso antes de poner en espera e informar el tiempo aproximado.
+- Si se transfiere, explicar el caso a quien recibe para que el cliente no repita.
+- Tomar nota de los datos y confirmar los números.
+
+## Correo electrónico
+
+- Asunto claro, saludo, respuesta concreta, próximos pasos y firma completa.
+- Responder dentro del plazo definido por la empresa.
+- Revisar ortografía y destinatarios antes de enviar.
+
+## WhatsApp, chat y redes sociales
+
+- Responder con **rapidez**; si no es posible resolver de inmediato, confirmar recepción y plazo.
+- Tono cordial y profesional, sin exceso de emojis ni abreviaturas.
+- Usar mensajes breves y ordenados.
+- **No solicitar datos sensibles** (contraseñas, números completos de tarjeta) por estos canales.
+- En redes sociales, ante un reclamo público: responder con cortesía y **pasar a un canal privado** para los datos.
+- Usar solo las cuentas oficiales de la empresa.
+
+## Consistencia
+
+El cliente espera la **misma calidad y la misma información** por cualquier canal. Registre las interacciones en el sistema para que cualquier compañero pueda continuar el caso.', 'Una empresa de seguros definió que todo mensaje de WhatsApp recibido en horario laboral debe tener respuesta en menos de 15 minutos, aunque sea para informar que se está revisando el caso. Las quejas por "nadie me responde" prácticamente desaparecieron.', 'Un cliente escribe por la red social de la empresa, en un comentario público: "Tres días esperando y nadie me resuelve, pésimo servicio". El community manager quiere borrar el comentario. ¿Qué debería hacer? Redacte la respuesta pública y describa los pasos siguientes.', 'Redacte el saludo telefónico estándar y una plantilla de respuesta por WhatsApp para su área, aplicando el protocolo de cinco pasos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('0847d207-2bf3-4cd4-ac6d-3fb46b851623', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 'e610fffe-4a6e-421e-a539-77798975571e', 'module', 'Evaluación: Atención presencial, telefónica y digital');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f834e642-6658-4de7-a023-46f647dce48e', '0847d207-2bf3-4cd4-ac6d-3fb46b851623', 1, '¿Qué paso del protocolo evita malentendidos sobre lo acordado?', '["Confirmación","Despedida","Cierre","Saludo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f834e642-6658-4de7-a023-46f647dce48e', 0, 'Se confirma qué, quién y cuándo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9684616f-94e4-4423-a226-1db9a5b01312', '0847d207-2bf3-4cd4-ac6d-3fb46b851623', 2, 'Al transferir una llamada, conviene:', '["Cortar si no sabe","Transferir sin explicar","Dejar en espera indefinida","Explicar el caso a quien recibe para que el cliente no repita"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9684616f-94e4-4423-a226-1db9a5b01312', 3, 'Evita que el cliente cuente todo de nuevo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aa90565a-7d6c-4c04-aa4c-ec57348ff8e0', '0847d207-2bf3-4cd4-ac6d-3fb46b851623', 3, 'Ante un reclamo público en redes sociales:', '["Ignorarlo","Responder con cortesía y continuar por un canal privado","Discutir públicamente","Borrarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aa90565a-7d6c-4c04-aa4c-ec57348ff8e0', 1, 'Muestra compromiso y protege los datos del cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0ac1ed84-b684-41a9-ab35-0afd1750123d', '0847d207-2bf3-4cd4-ac6d-3fb46b851623', 4, '¿Qué no se debe pedir por WhatsApp?', '["El número de pedido","El nombre","Datos sensibles como contraseñas o números completos de tarjeta","El horario de contacto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0ac1ed84-b684-41a9-ab35-0afd1750123d', 2, 'Protege al cliente y a la empresa.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c49eda97-9454-466d-aa8a-6eebe251ef14', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 4, 'Clientes difíciles y reclamos', 'Un cliente molesto necesita primero ser escuchado. Con calma, empatía y un método claro —escuchar, reconocer, disculparse cuando corresponde, resolver, confirmar y registrar— la mayoría de los reclamos se convierten en oportunidades para recuperar la confianza.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c96a51d8-2a5d-4c6d-a32e-cd937184494d', 'c49eda97-9454-466d-aa8a-6eebe251ef14', 1, 'Método para atender reclamos', '## Comprender el enojo
+
+Detrás del enojo suele haber una **necesidad no atendida**, una expectativa incumplida o la sensación de no ser escuchado. El cliente está enojado con la situación, **no con usted** personalmente.
+
+## Método ESCUCHAR
+
+| Paso | Qué hacer |
+|---|---|
+| **Escuchar** | Dejar que se exprese sin interrumpir ni justificarse |
+| **Reconocer** | "Entiendo su molestia; tiene razón en que esto no debió ocurrir" |
+| **Disculparse** | Cuando corresponde, en nombre de la empresa, sin culpar a otros |
+| **Preguntar** | Datos necesarios para resolver |
+| **Resolver** | Ofrecer la solución posible o alternativas concretas |
+| **Confirmar** | Qué se hará, quién y cuándo; verificar que el cliente está de acuerdo |
+| **Registrar** | Dejar el caso documentado para seguimiento y análisis |
+
+## Qué evitar
+
+- Discutir, alzar la voz o ponerse a la defensiva.
+- Culpar a otra área o a un compañero frente al cliente.
+- Prometer lo que no puede cumplir.
+- Frases como "cálmese" (suelen aumentar el enojo).
+
+## Límites
+
+La empresa no debe tolerar **insultos, amenazas ni agresiones**. Ante estas situaciones:
+- Mantener la calma y advertir con respeto: "Quiero ayudarle, pero necesito que hablemos sin insultos".
+- Si continúa, **pedir apoyo** al supervisor o a seguridad según el procedimiento.
+- Registrar lo ocurrido.
+
+## Después del reclamo
+
+- Hacer **seguimiento** hasta que el caso se resuelva.
+- Informar al cliente si hay demoras.
+- Aportar la información para que la empresa **analice causas** y evite que se repita (ver CA-005).
+
+> Un reclamo bien resuelto puede generar más lealtad que una compra sin problemas.', 'Un cliente llega a la ferretería furioso porque la pintura comprada no era del color indicado. La vendedora escucha, reconoce el error de mezcla, se disculpa, prepara de nuevo la pintura sin costo y le regala el envío. El cliente vuelve la semana siguiente y comenta lo bien que fue atendido.', 'Un cliente telefónico grita porque le cobraron dos veces la cuota. El agente responde: "Señor, cálmese, eso lo hace el área de cobranzas, no yo". Identifique los errores y reescriba la interacción aplicando el método ESCUCHAR.', 'Recuerde un reclamo real que haya atendido o presenciado. Analícelo con el método ESCUCHAR: qué pasos se cumplieron y cuáles faltaron.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('539a5a47-b93f-43d1-a311-cb4c2b1619e6', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 'c49eda97-9454-466d-aa8a-6eebe251ef14', 'module', 'Evaluación: Clientes difíciles y reclamos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d8277067-781c-487f-a85d-089713034c62', '539a5a47-b93f-43d1-a311-cb4c2b1619e6', 1, '¿Cuál es el primer paso ante un cliente molesto?', '["Derivarlo de inmediato","Explicar la política","Escuchar sin interrumpir","Pedirle que se calme"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d8277067-781c-487f-a85d-089713034c62', 2, 'El cliente necesita primero ser escuchado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('35d70c12-d686-4e61-a2d8-f48b1175180b', '539a5a47-b93f-43d1-a311-cb4c2b1619e6', 2, '¿Qué frase conviene evitar con un cliente enojado?', '["\"Gracias por avisarnos\"","\"Vamos a resolverlo\"","\"Cálmese\"","\"Entiendo su molestia\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('35d70c12-d686-4e61-a2d8-f48b1175180b', 2, 'Suele aumentar el enojo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5b11918a-4900-4082-a2b0-a354f68c9159', '539a5a47-b93f-43d1-a311-cb4c2b1619e6', 3, 'Ante insultos o amenazas, el funcionario debe:', '["Responder de la misma forma","Mantener la calma, poner un límite respetuoso y pedir apoyo si continúa","Cortar sin decir nada","Tolerar todo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5b11918a-4900-4082-a2b0-a354f68c9159', 1, 'Se protege al funcionario y se mantiene el profesionalismo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dc3ef9f4-5d2c-464c-a5cf-797cfad394e9', '539a5a47-b93f-43d1-a311-cb4c2b1619e6', 4, '¿Por qué registrar cada reclamo?', '["Para sancionar al cliente","No es necesario","Para dar seguimiento y analizar causas que eviten su repetición","Por costumbre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dc3ef9f4-5d2c-464c-a5cf-797cfad394e9', 2, 'Los reclamos son información para mejorar.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('44bedf10-3190-49ba-ae37-d95c82cdb57b', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 5, 'Calidad de servicio y fidelización', 'La calidad del servicio se mide con indicadores como tiempo de respuesta, resolución en el primer contacto, satisfacción y recomendación. Los estándares de servicio, la retroalimentación y los pequeños detalles construyen clientes fieles.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ae039db6-bf20-4986-ae35-ea883353161f', '44bedf10-3190-49ba-ae37-d95c82cdb57b', 1, 'Medir y mejorar la atención', '## Indicadores frecuentes
+
+| Indicador | Qué mide |
+|---|---|
+| Tiempo de espera / de primera respuesta | Rapidez |
+| Resolución en el primer contacto | Eficacia |
+| Satisfacción del cliente (por ejemplo, encuesta de 1 a 5 al finalizar) | Percepción del servicio |
+| Índice de recomendación (escala de 0 a 10: "¿Recomendaría…?") | Lealtad |
+| Reclamos por cada 1.000 atenciones | Problemas |
+| Clientes recurrentes | Fidelidad |
+
+## Índice de recomendación (cálculo habitual)
+
+Se pregunta: "Del 0 al 10, ¿qué tan probable es que nos recomiende?"
+- **Promotores:** 9–10. **Pasivos:** 7–8. **Detractores:** 0–6.
+- **Índice = % promotores − % detractores.**
+
+Ejemplo: 200 respuestas; 120 promotores (60%), 50 pasivos, 30 detractores (15%). Índice = 60 − 15 = **45**.
+
+## Estándares de servicio
+
+Compromisos concretos y medibles, por ejemplo:
+- Saludar a todo cliente dentro de los 10 segundos de su llegada.
+- Responder mensajes en menos de 15 minutos en horario laboral.
+- Resolver o dar respuesta a reclamos en un máximo de 48 horas.
+
+## Fidelización
+
+- **Recordar** al cliente y sus preferencias (respetando la privacidad).
+- **Cumplir siempre** lo prometido; si algo cambia, avisar antes.
+- **Agradecer** la preferencia.
+- **Pequeños detalles** que sorprenden positivamente.
+- **Pedir opinión** y mostrar que se actuó a partir de ella.
+
+## Su aporte
+
+Cada funcionario influye en estos resultados. Comparta con su equipo lo que los clientes piden o critican con frecuencia: es información valiosa para mejorar procesos (ver CA-002 Kaizen).', 'Un taller mecánico empezó a enviar un mensaje a cada cliente dos días después del servicio preguntando cómo funciona el vehículo. Detectaron problemas antes de que se convirtieran en reclamos y su índice de recomendación mejoró notablemente en seis meses.', 'Un local de comidas obtuvo en un mes: 400 encuestas de recomendación, 180 promotores, 140 pasivos y 80 detractores. Los comentarios de detractores mencionan demoras en la entrega. Calcule el índice de recomendación y proponga dos estándares de servicio y un indicador para mejorar.', 'Proponga tres estándares de servicio medibles para su área y el indicador con el que verificaría cada uno.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a0daee66-8afe-413c-ad27-3993cc9ad899', '675b7618-ccb1-4f6a-a11b-6282802ce59e', '44bedf10-3190-49ba-ae37-d95c82cdb57b', 'module', 'Evaluación: Calidad de servicio y fidelización');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6b8537a3-ef25-4aeb-a373-05da575abe20', 'a0daee66-8afe-413c-ad27-3993cc9ad899', 1, 'En el índice de recomendación, ¿quiénes son promotores?', '["Quienes responden 9 o 10","Quienes responden 0 a 6","Quienes responden 7 u 8","Todos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6b8537a3-ef25-4aeb-a373-05da575abe20', 0, 'Los más dispuestos a recomendar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('59b5c62e-5eec-443c-aa39-c4e53b3ac930', 'a0daee66-8afe-413c-ad27-3993cc9ad899', 2, 'Con 50% de promotores y 20% de detractores, el índice es:', '["20","70","50","30"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('59b5c62e-5eec-443c-aa39-c4e53b3ac930', 3, '50 − 20 = 30.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a2335d4c-b0c3-41f2-a3c8-b423ea71243c', 'a0daee66-8afe-413c-ad27-3993cc9ad899', 3, '¿Qué mide la resolución en el primer contacto?', '["La eficacia para resolver sin que el cliente vuelva a contactar","El tiempo de almuerzo","La rapidez del saludo","La cantidad de llamadas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a2335d4c-b0c3-41f2-a3c8-b423ea71243c', 0, 'Es un indicador clave de eficacia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c310693b-dc33-4d69-a9a2-94bf38c6593f', 'a0daee66-8afe-413c-ad27-3993cc9ad899', 4, '¿Cuál es un estándar de servicio bien definido?', '["\"Atender bien\"","\"Ser amables\"","\"Responder mensajes en menos de 15 minutos en horario laboral\"","\"Hacer lo posible\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c310693b-dc33-4d69-a9a2-94bf38c6593f', 2, 'Es concreto y medible.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('57bde7ea-d14c-4e51-a608-27ba7032f604', '675b7618-ccb1-4f6a-a11b-6282802ce59e', 'final', 'Evaluación final: Atención al cliente (ATC) de excelencia', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3ad1cdcf-f498-428a-ae0a-ea5da4131af5', '57bde7ea-d14c-4e51-a608-27ba7032f604', 1, 'La experiencia del cliente es:', '["El producto únicamente","La percepción global formada en todos sus contactos con la empresa","Solo el precio","La publicidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3ad1cdcf-f498-428a-ae0a-ea5da4131af5', 1, 'Incluye cada interacción.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('743c0065-f1f2-42eb-ab44-8f42fc71319e', '57bde7ea-d14c-4e51-a608-27ba7032f604', 2, 'Un momento negativo en la atención:', '["Siempre se olvida","Mejora la relación","No tiene efecto","Puede borrar varias experiencias positivas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('743c0065-f1f2-42eb-ab44-8f42fc71319e', 3, 'Por eso cada contacto importa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f4fc30eb-119e-424e-a6d4-4c5c5abc3a58', '57bde7ea-d14c-4e51-a608-27ba7032f604', 3, '¿Qué evita que el cliente repita su caso varias veces?', '["Registrar las interacciones y explicar el caso al derivar","Pedir que vuelva mañana","Transferir sin explicar","Cortar la llamada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f4fc30eb-119e-424e-a6d4-4c5c5abc3a58', 0, 'La continuidad mejora la experiencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ccdfcb57-2115-4884-ae0f-c2d355510856', '57bde7ea-d14c-4e51-a608-27ba7032f604', 4, '"No es mi área" debería reemplazarse por:', '["\"Llame a otro número\"","\"No sé\"","\"Me encargo de derivarlo con quien lo resuelve\"","\"Vuelva otro día\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ccdfcb57-2115-4884-ae0f-c2d355510856', 2, 'Asume la responsabilidad de la derivación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ed455afc-96c1-4914-a151-6ac41286bd75', '57bde7ea-d14c-4e51-a608-27ba7032f604', 5, '¿Qué significa escuchar activamente?', '["Interrumpir para ahorrar tiempo","Pensar la respuesta mientras el cliente habla","Escribir mensajes mientras escucha","Prestar atención, no interrumpir, preguntar y parafrasear"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ed455afc-96c1-4914-a151-6ac41286bd75', 3, 'Asegura comprender la necesidad real.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7697053d-0589-4136-a817-f0f02b7f0174', '57bde7ea-d14c-4e51-a608-27ba7032f604', 6, 'Antes de poner una llamada en espera, conviene:', '["Cortar","Pedir permiso e indicar el tiempo aproximado","Transferir a cualquier interno","Hacerlo sin avisar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7697053d-0589-4136-a817-f0f02b7f0174', 1, 'Respeta el tiempo del cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bd6da350-ca0e-4a3e-acc7-714c7d3fb856', '57bde7ea-d14c-4e51-a608-27ba7032f604', 7, 'Por WhatsApp, si no puede resolver de inmediato:', '["Envía muchos emojis","No responde hasta tener la solución","Confirma la recepción e informa un plazo","Pide la contraseña del cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bd6da350-ca0e-4a3e-acc7-714c7d3fb856', 2, 'El cliente necesita saber que fue atendido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c66fcc61-eab2-4c87-ae21-2d692ea80185', '57bde7ea-d14c-4e51-a608-27ba7032f604', 8, 'En el método ESCUCHAR, después de reconocer y disculparse corresponde:', '["Discutir","Derivar sin explicación","Cerrar el caso","Preguntar y resolver"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c66fcc61-eab2-4c87-ae21-2d692ea80185', 3, 'Se recopilan los datos y se ofrece solución.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a0374b1c-61c6-44aa-a049-fcdff2f2dfc1', '57bde7ea-d14c-4e51-a608-27ba7032f604', 9, 'Culpar a otra área frente al cliente:', '["Es recomendable","Es obligatorio","Resuelve el problema","Daña la imagen de toda la empresa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a0374b1c-61c6-44aa-a049-fcdff2f2dfc1', 3, 'Para el cliente, la empresa es una sola.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1b402f68-03f1-424b-a6df-6aabe6eacccc', '57bde7ea-d14c-4e51-a608-27ba7032f604', 10, 'Con 300 respuestas, 150 promotores y 60 detractores, el índice de recomendación es:', '["20","30","70","50"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1b402f68-03f1-424b-a6df-6aabe6eacccc', 1, '50% − 20% = 30.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b2275aad-4daf-4cd8-aaca-fe3eee886b7d', '57bde7ea-d14c-4e51-a608-27ba7032f604', 11, '¿Qué práctica fideliza clientes?', '["Ignorar opiniones","Responder solo reclamos públicos","Prometer más de lo posible","Cumplir siempre lo prometido y avisar antes si algo cambia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b2275aad-4daf-4cd8-aaca-fe3eee886b7d', 3, 'La confianza se construye cumpliendo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0a18a8d3-5b66-456f-ad6b-e1e27dd28799', '57bde7ea-d14c-4e51-a608-27ba7032f604', 12, 'Un reclamo bien resuelto puede:', '["Aumentar los costos sin beneficio","Generar más lealtad que una compra sin problemas","Perder siempre al cliente","No tener efecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0a18a8d3-5b66-456f-ad6b-e1e27dd28799', 1, 'Demuestra compromiso de la empresa.');
 
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';

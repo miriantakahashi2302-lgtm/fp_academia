@@ -17,6 +17,7 @@ import ca003 from "./courses/CA-003-ciclo-pdca";
 import ca004 from "./courses/CA-004-introduccion-gestion-calidad";
 import ca005 from "./courses/CA-005-causa-raiz";
 import ca007 from "./courses/CA-007-auditorias-internas";
+import hb001 from "./courses/HB-001-atencion-al-cliente";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [ca001, ca002, ca003, ca004, ca005, ca007, cs001, cs002, cs003, cs004, cs005, cs006, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
+export const COURSES: Course[] = [ca001, ca002, ca003, ca004, ca005, ca007, cs001, cs002, cs003, cs004, cs005, cs006, hb001, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
