@@ -15,6 +15,391 @@ insert into public.course_categories (id, code, name, sort_order) values ('d27c4
 insert into public.course_categories (id, code, name, sort_order) values ('e32fe501-023b-4a03-abab-53ee8393a87e', 'CA', 'Calidad y Mejora Continua', 3) on conflict (code) do update set name = excluded.name;
 insert into public.course_categories (id, code, name, sort_order) values ('28329946-8960-40ca-aeb7-ade7927ef578', 'BM', 'Buenas Prácticas de Manufactura e Inocuidad', 4) on conflict (code) do update set name = excluded.name;
 
+-- CA-001 · Metodología 5S (v1.0.0)
+delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('7ec5e567-911b-4319-a73b-d4956ce27b6f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 1, 'Fundamentos de la metodología 5S', 'Las 5S son cinco prácticas de origen japonés —clasificar, ordenar, limpiar, estandarizar y disciplina— que crean un lugar de trabajo seguro, eficiente y visualmente controlado. Son la base de otras herramientas de mejora y requieren participación de todos, apoyo de la dirección y medición periódica.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1532f745-07b3-4d4c-a936-a0e20b23a588', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 1, '¿Qué son las 5S y por qué importan?', '## Origen y significado
+
+La metodología 5S se desarrolló en la industria japonesa durante la segunda mitad del siglo XX y se difundió ampliamente como parte de los sistemas de producción orientados a la calidad. Su nombre proviene de cinco palabras japonesas que comienzan con **S**:
+
+1. **Seiri** — Clasificar: separar lo necesario de lo innecesario y eliminar lo que no se usa.
+2. **Seiton** — Ordenar: un lugar para cada cosa y cada cosa en su lugar.
+3. **Seiso** — Limpiar: eliminar la suciedad e inspeccionar mientras se limpia.
+4. **Seiketsu** — Estandarizar: fijar reglas visuales y rutinas para mantener las tres primeras S.
+5. **Shitsuke** — Disciplina: convertir las prácticas en hábitos y mejorarlas continuamente.
+
+## ¿Por qué una empresa aplica 5S?
+
+Un puesto de trabajo desordenado genera pérdidas que rara vez aparecen en los informes financieros, pero que se pagan todos los días:
+
+- **Tiempo de búsqueda:** herramientas, documentos o repuestos que no se encuentran.
+- **Accidentes:** cajas en pasillos, cables sueltos, derrames no detectados.
+- **Errores de calidad:** uso de materiales equivocados o vencidos.
+- **Espacio desperdiciado:** estanterías ocupadas con objetos que nadie usa.
+- **Compras duplicadas:** se compra lo que ya existe porque no se sabe dónde está.
+- **Imagen ante clientes y auditores:** el orden comunica control.
+
+## Lo que las 5S no son
+
+- **No son una campaña de limpieza** de un fin de semana. Sin estandarización y disciplina, el desorden vuelve en pocas semanas.
+- **No son tarea exclusiva del personal de limpieza.** Cada persona es responsable de su área.
+- **No son un fin en sí mismo.** Son la base para trabajar con calidad, seguridad y productividad, y facilitan otras herramientas como Kaizen o Lean.', 'Una distribuidora de repuestos midió durante una semana el tiempo que sus vendedores de mostrador demoraban en encontrar piezas: en promedio 4 minutos por pedido. Con 120 pedidos diarios, eso representaba 8 horas de trabajo perdidas por día, el equivalente a una persona a tiempo completo dedicada solamente a buscar.', null, 'Durante una jornada, anote cada vez que busca algo (un archivo, una herramienta, un insumo) y cuánto tiempo le lleva. Al final del día sume el total y compárelo con su jornada laboral.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('47a390e7-8aca-4770-a893-e5608a6f80f5', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 2, 'Roles, beneficios y factores de éxito', '## Roles en un programa 5S
+
+- **Dirección:** aprueba el programa, asigna tiempo y recursos, participa en recorridos y reconoce los avances.
+- **Coordinador 5S:** planifica, capacita, organiza auditorías y consolida indicadores.
+- **Líderes de área:** conducen la implementación en su sector y resuelven obstáculos.
+- **Todos los funcionarios:** aplican las prácticas en su puesto, proponen mejoras y respetan los estándares.
+
+## Beneficios esperados
+
+| Dimensión | Beneficio típico |
+|---|---|
+| Seguridad | Menos tropiezos, golpes y derrames no detectados |
+| Productividad | Menos tiempo de búsqueda y traslados |
+| Calidad | Menos errores por confusión de materiales |
+| Costos | Liberación de espacio, menos compras duplicadas |
+| Clima laboral | Ambiente más agradable y sentido de pertenencia |
+
+## Factores de éxito
+
+1. **Compromiso visible de la dirección.** Si los jefes no respetan los estándares, nadie lo hará.
+2. **Empezar por un área piloto** con alto impacto y un equipo motivado.
+3. **Medir desde el inicio:** fotografía "antes", auditoría base y metas.
+4. **Asignar tiempo dentro de la jornada** para actividades 5S.
+5. **Comunicar resultados** con fotografías "antes y después" y puntajes.
+
+## Errores frecuentes
+
+- Comprar etiquetas y estanterías antes de clasificar.
+- Hacer las 5S "para la auditoría" y abandonarlas después.
+- Imponer cambios sin consultar a quienes usan el puesto.
+- No eliminar las causas de la suciedad y limpiar siempre lo mismo.', null, 'Una empresa de servicios contables lanzó un "Día 5S" en todas sus oficinas sin preparación previa. Se descartaron carpetas que luego resultaron necesarias para una inspección tributaria y, tres meses después, los escritorios estaban igual que antes. ¿Qué factores de éxito se omitieron? Proponga cómo debería haberse planificado.', 'Identifique en su empresa un área candidata a piloto. Justifique su elección con tres criterios: impacto, visibilidad y disposición del equipo.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 'cf32a381-c92d-4f23-a47f-6243b1459603', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 'module', 'Evaluación: Fundamentos de la metodología 5S');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2c8c2da4-0ca9-438e-a8a7-fc7c4ee64f07', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 1, '¿Cuál es el orden correcto de las 5S?', '["Ordenar, clasificar, estandarizar, limpiar, disciplina","Estandarizar, clasificar, ordenar, limpiar, disciplina","Limpiar, ordenar, clasificar, disciplina, estandarizar","Clasificar, ordenar, limpiar, estandarizar, disciplina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2c8c2da4-0ca9-438e-a8a7-fc7c4ee64f07', 3, 'La secuencia es Seiri (clasificar), Seiton (ordenar), Seiso (limpiar), Seiketsu (estandarizar) y Shitsuke (disciplina). Cada etapa se apoya en la anterior.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e8a5857d-fadb-48f7-adfd-06d1819bbbbe', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 2, '¿Por qué una jornada de limpieza aislada no equivale a implementar 5S?', '["Porque sin estandarización y disciplina el desorden reaparece","Porque la limpieza no forma parte de las 5S","Porque las 5S solo se aplican en fábricas","Porque requiere certificación externa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e8a5857d-fadb-48f7-adfd-06d1819bbbbe', 0, 'Las 5S buscan sostener las mejoras en el tiempo. Sin estándares y hábitos, las condiciones vuelven a deteriorarse.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('142fa60c-9412-439b-a148-d5ebd3d5acc4', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 3, '¿Quién es responsable de aplicar las 5S en un puesto de trabajo?', '["Cada persona en su propia área, con apoyo de su líder","Un auditor externo","Solo el coordinador 5S","Solo el personal de limpieza"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('142fa60c-9412-439b-a148-d5ebd3d5acc4', 0, 'Cada funcionario es responsable de su área; los líderes y el coordinador facilitan, capacitan y verifican.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1fe12bde-2168-4a59-a192-3f5de11ed252', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 4, '¿Cuál es un error frecuente al iniciar un programa 5S?', '["Tomar fotografías del estado inicial","Medir con una auditoría base","Comprar estanterías y etiquetas antes de clasificar","Elegir un área piloto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1fe12bde-2168-4a59-a192-3f5de11ed252', 2, 'Primero se elimina lo innecesario. Comprar mobiliario antes de clasificar suele llevar a ordenar objetos que deberían descartarse.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 'cf32a381-c92d-4f23-a47f-6243b1459603', 2, 'Seiri — Clasificar', 'Clasificar consiste en separar lo necesario de lo innecesario y decidir qué hacer con cada elemento. La técnica de tarjeta roja, un área de cuarentena y criterios claros de frecuencia de uso permiten liberar espacio sin descartar elementos valiosos ni documentos con obligación de conservación.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('da2de080-fb93-4a44-a50e-41b765254e34', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 1, 'Criterios para distinguir lo necesario', '## La pregunta central
+
+Para cada elemento del área se pregunta: **¿es necesario para el trabajo que se realiza aquí, en la cantidad que hay y con la frecuencia con que se usa?**
+
+## Criterio de frecuencia de uso
+
+| Frecuencia de uso | Decisión habitual |
+|---|---|
+| Varias veces por hora o por día | Mantener al alcance del puesto |
+| Semanal | Mantener en el área, en ubicación cercana |
+| Mensual | Almacenar en el sector, en zona menos accesible |
+| Ocasional (una vez al año o menos) | Archivo o depósito general |
+| Nunca o se desconoce | Tarjeta roja: evaluar descarte, reubicación o venta |
+
+## Categorías de elementos innecesarios
+
+- **Obsoletos:** equipos fuera de uso, formularios de versiones anteriores, repuestos de máquinas que ya no existen.
+- **Defectuosos:** herramientas rotas, sillas dañadas, productos no conformes sin disposición.
+- **Excedentes:** cantidades superiores a las que el proceso necesita.
+- **Personales o ajenos al proceso:** objetos que no corresponden al puesto.
+
+## Precauciones antes de descartar
+
+- **Documentos:** verificar los plazos legales y contractuales de conservación con el área responsable (administración, legal, calidad) antes de eliminar cualquier registro.
+- **Información confidencial:** destruirla de forma segura (trituradora, borrado seguro), nunca en la basura común.
+- **Residuos especiales:** químicos, baterías, aparatos electrónicos o aceites requieren disposición según la normativa ambiental local.
+- **Activos fijos:** su baja requiere autorización y registro contable.', 'En el depósito de una industria plástica se encontraron 37 moldes de productos discontinuados hacía más de cinco años. Tras evaluarlos con producción y comercial, se vendieron 30 como chatarra y se liberaron 60 m² de estanterías.', null, 'Recorra su puesto de trabajo y haga una lista de 10 elementos. Clasifique cada uno según la tabla de frecuencia de uso e indique la decisión que tomaría.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('da46e5df-9ceb-47b8-a53a-a68c46f851e9', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 2, 'La técnica de tarjeta roja', '## ¿Qué es?
+
+La **tarjeta roja** es una etiqueta visible que se coloca sobre elementos cuya necesidad está en duda. Permite tomar decisiones de manera ordenada y participativa, en lugar de descartar impulsivamente.
+
+## Datos mínimos de la tarjeta
+
+- Número correlativo.
+- Fecha de colocación.
+- Descripción del elemento y cantidad.
+- Categoría (obsoleto, defectuoso, excedente, desconocido).
+- Área y responsable que la colocó.
+- Acción propuesta (descartar, reubicar, vender, donar, reparar).
+- Fecha límite de decisión.
+
+## Procedimiento paso a paso
+
+1. **Definir criterios** con el equipo: qué se considera innecesario y el plazo de cuarentena (por ejemplo, 30 días).
+2. **Preparar un área de cuarentena** señalizada para elementos con tarjeta roja.
+3. **Recorrer el área** y etiquetar los elementos dudosos. Fotografiar el estado inicial.
+4. **Registrar** cada tarjeta en una planilla de control.
+5. **Comunicar**: durante la cuarentena, cualquier sector puede reclamar un elemento justificando su uso.
+6. **Decidir** al vencer el plazo, con autorización del responsable designado.
+7. **Ejecutar** la disposición final y actualizar la planilla.
+
+## Indicadores de la etapa
+
+- Número de tarjetas colocadas y resueltas.
+- Metros cuadrados o metros lineales de estantería liberados.
+- Valor recuperado por venta de excedentes.', null, 'En una oficina administrativa se colocaron 85 tarjetas rojas. A los 30 días se habían resuelto 40 y las demás seguían en el área de cuarentena, que se convirtió en un nuevo depósito desordenado. Identifique qué falló en el procedimiento y proponga tres medidas correctivas.', 'Diseñe una tarjeta roja para su empresa con los datos mínimos indicados y defina quién autoriza la disposición final de cada categoría.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('957e45d7-1337-4379-ab44-78f5e22bb490', 'cf32a381-c92d-4f23-a47f-6243b1459603', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 'module', 'Evaluación: Seiri — Clasificar');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a188bb0a-78bb-47c9-a580-d6b5113613fe', '957e45d7-1337-4379-ab44-78f5e22bb490', 1, 'Un elemento se usa aproximadamente una vez al mes. ¿Dónde conviene ubicarlo?', '["En el sector, en una zona menos accesible","En el área de cuarentena","Descartarlo inmediatamente","Sobre el escritorio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a188bb0a-78bb-47c9-a580-d6b5113613fe', 0, 'Los elementos de uso mensual permanecen en el sector, pero no ocupan el espacio de acceso inmediato reservado a los de uso diario.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('34c65a07-06ff-47f1-a79f-28b9b5a42aa1', '957e45d7-1337-4379-ab44-78f5e22bb490', 2, '¿Para qué sirve el área de cuarentena?', '["Para guardar objetos personales","Para guardar productos terminados","Para almacenar definitivamente lo innecesario","Para dar un plazo en que otros sectores puedan reclamar elementos antes de decidir su destino"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('34c65a07-06ff-47f1-a79f-28b9b5a42aa1', 3, 'La cuarentena evita descartes impulsivos y permite que alguien justifique el uso de un elemento antes de la decisión final.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('17ec5814-911d-4d67-a6c3-c1c9843cb387', '957e45d7-1337-4379-ab44-78f5e22bb490', 3, 'Antes de descartar archivos antiguos, ¿qué debe verificarse?', '["Nada, si están en papel","Que ocupen mucho espacio","Los plazos legales y contractuales de conservación con el área responsable","Que tengan más de un año"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('17ec5814-911d-4d67-a6c3-c1c9843cb387', 2, 'Muchos documentos tienen plazos obligatorios de conservación. Su eliminación sin verificar puede generar incumplimientos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aa679553-ea26-421e-a497-49611c212107', '957e45d7-1337-4379-ab44-78f5e22bb490', 4, '¿Cuál es un indicador adecuado para la etapa de clasificación?', '["Cantidad de horas extra","Número de clientes nuevos","Metros de estantería liberados","Temperatura del depósito"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aa679553-ea26-421e-a497-49611c212107', 2, 'El espacio liberado y las tarjetas resueltas reflejan directamente el resultado de clasificar.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d7fbbb56-a7ff-4486-a719-c9ade4a36eee', 'cf32a381-c92d-4f23-a47f-6243b1459603', 3, 'Seiton — Ordenar', 'Ordenar es asignar un lugar definido, identificado y lógico a cada elemento necesario, según su frecuencia de uso y la secuencia del trabajo. Los controles visuales —demarcaciones, siluetas, etiquetas y códigos de color— permiten detectar de un vistazo lo que falta o está fuera de lugar.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9e13a1ec-d629-4338-ac32-0ad4716d7192', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 1, 'Principios para ubicar los elementos', '## Un lugar para cada cosa y cada cosa en su lugar
+
+Ordenar no es acomodar para que se vea prolijo: es **diseñar la ubicación** para que encontrar, usar y devolver cualquier elemento lleve el menor tiempo y esfuerzo posible.
+
+## Principios de ubicación
+
+1. **Frecuencia de uso:** lo que se usa más, más cerca del punto de uso.
+2. **Secuencia del proceso:** ubicar los elementos en el orden en que se utilizan.
+3. **Ergonomía:** lo pesado entre la altura de la cintura y del hombro; evitar estirarse o agacharse con carga.
+4. **Seguridad:** productos químicos separados y señalizados; pasillos y salidas libres.
+5. **FIFO (primero en entrar, primero en salir):** organizar insumos y productos con vencimiento para que se use primero lo más antiguo.
+6. **Cantidades definidas:** establecer mínimos y máximos para evitar excedentes y faltantes.
+
+## La regla de los 30 segundos
+
+Una meta práctica habitual es que cualquier persona del área —no solo quien lo guardó— pueda encontrar un elemento en **30 segundos o menos**. Es una referencia útil para evaluar el orden, no una norma.
+
+## Nomenclatura de ubicaciones
+
+Usar un código simple y consistente, por ejemplo **Estante–Nivel–Posición** (E2-N3-P05). La codificación debe estar escrita en el lugar y en el listado o sistema de inventario.', 'En un taller de mantenimiento se pintaron siluetas de cada herramienta en un tablero junto a la línea. El supervisor detecta en segundos qué herramienta falta al final del turno y se redujeron las pérdidas de herramientas.', null, 'Dibuje un croquis de su puesto o estantería y proponga una nueva ubicación aplicando al menos tres de los principios vistos.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('42472ba4-b2bc-4d3e-a7af-33ab6fe6e100', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 2, 'Controles visuales', '## Gestión visual
+
+Un **control visual** permite saber, sin preguntar ni buscar, si una situación es normal o anormal.
+
+## Herramientas habituales
+
+- **Demarcación de pisos:** líneas que delimitan pasillos, áreas de trabajo, zonas de almacenamiento y de producto no conforme. Definir en el manual interno un código de colores y respetarlo en todas las áreas.
+- **Siluetas o sombras:** contornos de herramientas en tableros o cajones.
+- **Etiquetas e identificación:** en estantes, cajas, carpetas y archivos digitales.
+- **Indicadores de nivel mínimo y máximo:** marcas en estanterías o recipientes.
+- **Tarjetas kanban** o señales de reposición.
+- **Tableros de gestión:** estado de las 5S, indicadores y responsables por área.
+
+## Orden en entornos administrativos y digitales
+
+Las 5S aplican también a la información:
+
+- Estructura de carpetas compartidas con nombres estandarizados (por ejemplo, `AAAA-MM-DD_Cliente_TipoDocumento_v01`).
+- Eliminación de duplicados y versiones obsoletas, respetando las políticas de conservación.
+- Escritorio de computadora sin archivos sueltos.
+- Bandeja de correo organizada con reglas y carpetas.
+
+> El objetivo es el mismo: encontrar rápido, evitar errores y reducir el riesgo de usar información desactualizada.', null, 'En el depósito de una distribuidora de alimentos se demarcaron áreas con cinta amarilla, pero no se definió qué significaba cada color. A los dos meses había cajas en zonas de tránsito y productos vencidos mezclados con los vigentes. Proponga un código de colores y una regla FIFO aplicable a ese depósito.', 'Proponga una estructura de carpetas para la información digital de su área con una convención de nombres de archivos.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 'module', 'Evaluación: Seiton — Ordenar');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6611a610-fcc4-4ee8-af06-6ad9580ed5db', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 1, '¿Qué principio indica ubicar más cerca lo que se usa con mayor frecuencia?', '["Demarcación","Frecuencia de uso","FIFO","Tarjeta roja"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6611a610-fcc4-4ee8-af06-6ad9580ed5db', 1, 'La frecuencia de uso determina la distancia al punto de trabajo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6cfc6291-04f5-4f66-ac9e-c0a79d73af5e', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 2, '¿Qué significa FIFO aplicado al almacenamiento?', '["Lo último que ingresa se usa primero","Lo primero que ingresa se usa primero","Se almacena por tamaño","Se almacena por color"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6cfc6291-04f5-4f66-ac9e-c0a79d73af5e', 1, 'FIFO (first in, first out) asegura que se utilicen primero los productos más antiguos y reduce vencimientos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c9993151-bd7b-4bd3-af2d-c7520eed4375', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 3, '¿Cuál es la función principal de un control visual?', '["Decorar el área","Reemplazar la capacitación","Registrar asistencia","Mostrar de inmediato si una situación es normal o anormal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c9993151-bd7b-4bd3-af2d-c7520eed4375', 3, 'La gestión visual permite detectar anomalías sin buscar ni preguntar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('61d2d8d6-6229-4df9-a3dd-b466f53c5a07', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 4, '¿Las 5S se pueden aplicar a la información digital?', '["Sí, por ejemplo con estructuras de carpetas y nombres estandarizados","Solo si hay un sistema ERP","Solo en empresas tecnológicas","No, solo a objetos físicos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('61d2d8d6-6229-4df9-a3dd-b466f53c5a07', 0, 'Clasificar, ordenar y estandarizar archivos digitales reduce tiempos de búsqueda y errores por versiones desactualizadas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c33e96eb-1352-44fa-afee-831018eb0c33', 'cf32a381-c92d-4f23-a47f-6243b1459603', 4, 'Seiso — Limpiar', 'Limpiar en el sentido de las 5S es también inspeccionar: al limpiar se detectan fugas, desgastes y anomalías. Se asignan responsables y frecuencias, y se atacan las fuentes de suciedad para que la limpieza sea cada vez más simple.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7c125d3d-6e0f-4561-a9a3-9185261b70e9', 'c33e96eb-1352-44fa-afee-831018eb0c33', 1, 'Limpiar es inspeccionar', '## Más allá de la apariencia
+
+En Seiso, la limpieza es una **actividad de inspección**. Al limpiar una máquina, un vehículo o un puesto de trabajo, el operador observa y detecta:
+
+- Fugas de aceite, aire o agua.
+- Tornillos flojos, piezas desgastadas o vibraciones anormales.
+- Cables pelados o conexiones dañadas.
+- Plagas o indicios de ellas.
+- Daños en pisos y estructuras que pueden causar accidentes.
+
+## Plan de limpieza
+
+Para cada área se define:
+
+| Elemento | Qué limpiar | Método y materiales | Frecuencia | Responsable | Tiempo estimado |
+|---|---|---|---|---|---|
+
+La limpieza diaria del propio puesto suele requerir pocos minutos al inicio o al final del turno. Las tareas más complejas se programan con frecuencia semanal o mensual.
+
+## Seguridad durante la limpieza
+
+- Usar los elementos de protección personal indicados.
+- No limpiar equipos en movimiento ni energizados: aplicar los procedimientos de bloqueo definidos por la empresa.
+- Utilizar productos de limpieza según su ficha técnica y no mezclarlos.', 'En una planta de envasado, los operadores comenzaron a limpiar sus máquinas cinco minutos antes del cierre de turno con una lista de verificación. En el primer mes detectaron dos rodamientos con ruido anormal que fueron reemplazados antes de que provocaran una parada.', null, 'Elabore el plan de limpieza de su puesto con la tabla propuesta e incluya al menos dos puntos de inspección.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c8136e50-50c1-4b2c-af39-008117a90221', 'c33e96eb-1352-44fa-afee-831018eb0c33', 2, 'Eliminar las fuentes de suciedad', '## Limpiar menos, ensuciando menos
+
+Si siempre se limpia lo mismo, el problema no está resuelto. El siguiente nivel de Seiso es **identificar y eliminar las fuentes de suciedad**.
+
+## Pasos
+
+1. **Registrar** dónde aparece la suciedad, de qué tipo es y con qué frecuencia.
+2. **Rastrear el origen:** goteo, polvo del proceso, embalajes, tránsito de personas o vehículos.
+3. **Analizar la causa** con herramientas simples como los cinco porqués.
+4. **Implementar contramedidas:** reparar fugas, instalar protecciones o colectores, cambiar el embalaje, modificar el recorrido.
+5. **Verificar** si la frecuencia o el tiempo de limpieza disminuyeron.
+
+## Lugares de difícil acceso
+
+Si un lugar es difícil de limpiar, suele ser también difícil de inspeccionar. Proponer mejoras: tapas transparentes, accesos desmontables, mobiliario elevado del piso.', null, 'En un centro de distribución se barría el mismo pasillo tres veces por turno por restos de film plástico. Al analizar la causa se encontró que el corte del film se hacía en el pasillo por falta de una mesa de embalaje. ¿Qué contramedida propondría y cómo mediría su efecto?', 'Identifique una fuente de suciedad recurrente en su área y aplique los cinco porqués para encontrar su causa.', 15);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('566909de-0d4c-46dd-a4a1-33f75ad12fdc', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'c33e96eb-1352-44fa-afee-831018eb0c33', 'module', 'Evaluación: Seiso — Limpiar');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fd660735-05c2-4a2c-a334-5d7a5cb101d2', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 1, 'En las 5S, ¿por qué se dice que limpiar es inspeccionar?', '["Porque la limpieza la hace un inspector","Porque se debe limpiar antes de cada auditoría","Porque al limpiar se detectan anomalías como fugas o desgastes","Porque reemplaza el mantenimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fd660735-05c2-4a2c-a334-5d7a5cb101d2', 2, 'El contacto cercano con el equipo durante la limpieza permite detectar problemas antes de que causen fallas o accidentes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e574e1d3-708d-423e-ae8d-1b8a0c1e4afc', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 2, '¿Qué indica que hay que atacar la fuente de suciedad?', '["Que se limpia repetidamente el mismo lugar por la misma causa","Que el área está limpia","Que el personal es nuevo","Que hay pocos productos de limpieza"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e574e1d3-708d-423e-ae8d-1b8a0c1e4afc', 0, 'La suciedad recurrente señala una causa que, si se elimina, reduce el esfuerzo de limpieza.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4594463d-b2ac-4b3a-a441-e8b9c2272bac', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 3, '¿Qué precaución de seguridad corresponde al limpiar una máquina?', '["Aplicar los procedimientos de bloqueo y no limpiar equipos energizados","Limpiarla en funcionamiento para ahorrar tiempo","Mezclar productos para mayor eficacia","No usar protección personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4594463d-b2ac-4b3a-a441-e8b9c2272bac', 0, 'Limpiar equipos en movimiento o energizados es una causa frecuente de accidentes graves.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('16f5c169-c4b5-4a90-a3cb-7a62400ee2d4', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 4, '¿Qué elementos debe incluir un plan de limpieza?', '["Solo el nombre del área","Solo el horario","Solo la lista de productos","Qué limpiar, método, frecuencia, responsable y tiempo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('16f5c169-c4b5-4a90-a3cb-7a62400ee2d4', 3, 'Un plan completo define qué, cómo, cuándo y quién, lo que permite verificar su cumplimiento.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 5, 'Seiketsu y Shitsuke — Estandarizar y sostener', 'Estandarizar fija por escrito y de forma visual cómo deben mantenerse las condiciones logradas. La disciplina convierte esos estándares en hábitos mediante el ejemplo de los líderes, la capacitación, las rutinas breves, las auditorías y el reconocimiento.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('15b620c6-7e46-4fe2-ad66-cfb654c97032', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 1, 'Estandarizar: hacer fácil lo correcto', '## ¿Qué se estandariza?
+
+Las condiciones logradas con las tres primeras S: qué elementos deben estar en el área, dónde, en qué cantidad, cómo se limpian y con qué frecuencia.
+
+## Herramientas de estandarización
+
+- **Estándar visual del área:** fotografía del estado correcto, exhibida en el lugar, con los elementos identificados.
+- **Lista de verificación 5S** del puesto, breve (no más de 10 puntos).
+- **Procedimiento de una página (one point lesson):** explica una práctica concreta con imágenes y pocas palabras.
+- **Asignación de responsabilidades** en un tablero por zona.
+- **Código de colores** uniforme para toda la empresa.
+
+## Características de un buen estándar
+
+1. Es **visual** y se entiende sin leer un manual.
+2. Lo elaboran **quienes trabajan en el área**, con apoyo del líder.
+3. Es **verificable**: cualquiera puede comprobar si se cumple.
+4. Se **revisa y mejora** cuando cambia el proceso o se encuentra una forma mejor.
+
+## Prevención
+
+El nivel más alto de estandarización busca **evitar** que el desorden ocurra: eliminar lugares donde se acumulan objetos, limitar el espacio de almacenamiento, diseñar formularios que solo permitan completar lo necesario.', 'Una cadena de farmacias creó un estándar fotográfico para la trastienda de todas sus sucursales. Los supervisores zonales verifican en cada visita comparando con la foto, y las sucursales nuevas se habilitan ya ordenadas desde el primer día.', null, 'Tome una fotografía de su puesto ordenado y conviértala en un estándar visual: señale con flechas o números los elementos y su ubicación.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('cfdcfb8d-9f79-4887-aabf-34b41cfd136c', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 2, 'Disciplina: del cumplimiento al hábito', '## La S más difícil
+
+Shitsuke es lograr que las personas **mantengan los estándares sin necesidad de control** y que busquen mejorarlos. No se impone: se construye.
+
+## Prácticas que generan disciplina
+
+- **Ejemplo de los líderes:** los jefes respetan los estándares y participan en las rutinas.
+- **Rutinas cortas y diarias:** cinco minutos de 5S al inicio o cierre de turno.
+- **Capacitación de nuevos ingresos:** las 5S forman parte de la inducción.
+- **Auditorías periódicas** con retroalimentación constructiva, no punitiva.
+- **Reconocimiento:** destacar áreas con mejor puntaje o mayor mejora.
+- **Participación:** buzón o tablero de propuestas de mejora.
+
+## Señales de que la disciplina se debilita
+
+- Los estándares visuales están desactualizados o deteriorados.
+- Aparecen objetos sin identificación o fuera de su lugar.
+- Las auditorías se postergan.
+- Los puntajes bajan durante dos o más períodos consecutivos.
+
+Ante estas señales, el líder debe actuar rápido: conversar con el equipo, identificar causas y renovar compromisos.', null, 'Una planta logró 90% de cumplimiento 5S en la primera auditoría. Seis meses después el puntaje bajó a 62%. En entrevistas, los operarios señalaron que los supervisores dejaron de participar y que las auditorías se hacían solo antes de visitas de clientes. Elabore un plan de acción de tres meses para recuperar la disciplina.', 'Defina una rutina 5S diaria de cinco minutos para su equipo: qué se hace, quién la lidera y cómo se registra.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('5e6c87ed-2d12-42c9-a223-53d35473f1c1', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 'module', 'Evaluación: Seiketsu y Shitsuke — Estandarizar y sostener');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('40abb3b7-bd9d-4342-a50f-74925fa1c9d3', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 1, '¿Cuál es una característica de un buen estándar 5S?', '["Lo elabora solo la gerencia","Es extenso y detallado","No se modifica nunca","Es visual y verificable por cualquier persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('40abb3b7-bd9d-4342-a50f-74925fa1c9d3', 3, 'Un estándar visual y verificable facilita su cumplimiento y control por todo el equipo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a2744634-2ced-40cb-aa4b-1c43fb25b122', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 2, '¿Qué práctica contribuye más a la disciplina?', '["Hacer auditorías solo antes de visitas de clientes","Sancionar cada desvío","Delegar todo al coordinador","El ejemplo de los líderes y las rutinas diarias breves"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a2744634-2ced-40cb-aa4b-1c43fb25b122', 3, 'La disciplina se construye con ejemplo, hábitos y reconocimiento, no solo con control.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9a0dd7f6-1b28-44f0-a213-586b8e0536b3', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 3, '¿Qué es una lección de un punto (one point lesson)?', '["Una auditoría de un solo punto","Una sanción","Un indicador financiero","Un documento breve y visual que explica una práctica concreta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9a0dd7f6-1b28-44f0-a213-586b8e0536b3', 3, 'Es una herramienta de capacitación rápida, con imágenes y pocas palabras.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ef09d81e-cde3-4d69-af26-46852be20f23', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 4, '¿Cuál es una señal de que la disciplina se está debilitando?', '["Los nuevos ingresos reciben capacitación 5S","Aumentan las propuestas de mejora","Los estándares se actualizan","Los puntajes de auditoría bajan durante varios períodos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ef09d81e-cde3-4d69-af26-46852be20f23', 3, 'Una tendencia descendente en las auditorías indica que los hábitos no se están sosteniendo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('776325b2-cf46-47a8-a36c-12db9f524b6f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 6, 'Implementación, auditorías e indicadores', 'Una implementación 5S exitosa se planifica por etapas, comienza por un área piloto y se mide con auditorías periódicas de puntaje estandarizado. Los indicadores de cumplimiento y los casos administrativos, industriales y logísticos muestran cómo adaptar la metodología a cada realidad.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('930910d7-c4e8-4d5d-ab27-69366fbd68e9', '776325b2-cf46-47a8-a36c-12db9f524b6f', 1, 'Plan de implementación y auditorías 5S', '## Etapas de implementación
+
+1. **Preparación:** compromiso de la dirección, designación de coordinador, capacitación básica, selección del área piloto.
+2. **Diagnóstico:** fotografías del estado inicial y auditoría base.
+3. **Ejecución piloto:** aplicar Seiri, Seiton y Seiso con el equipo del área en jornadas programadas.
+4. **Estandarización:** estándares visuales, listas de verificación y responsables.
+5. **Evaluación:** auditoría posterior y comparación con la base.
+6. **Extensión:** replicar en otras áreas con las lecciones aprendidas.
+7. **Sostenimiento:** auditorías periódicas, reconocimiento y mejora de estándares.
+
+## Auditoría 5S
+
+Una auditoría 5S compara el estado real del área con criterios definidos. Recomendaciones:
+
+- Usar una **lista de verificación con criterios por cada S** (por ejemplo, cuatro o cinco ítems por S).
+- Calificar cada ítem con una escala definida, por ejemplo **0 a 4**:
+  - 0 = no se aplica; 1 = aplicación mínima; 2 = parcial; 3 = mayormente cumplido; 4 = totalmente cumplido.
+- Auditar con **frecuencia fija** (por ejemplo, mensual) y en **equipos rotativos**: personas de otra área aportan una mirada objetiva.
+- Registrar **evidencias fotográficas** de hallazgos.
+- Entregar **retroalimentación el mismo día** y acordar acciones con responsables y fechas.
+
+## Ejemplo de ítems
+
+- Seiri: "No hay elementos innecesarios en el área ni en los cajones."
+- Seiton: "Cada elemento tiene una ubicación identificada y se encuentra en ella."
+- Seiso: "Pisos, equipos y mobiliario están limpios; no hay fugas sin reportar."
+- Seiketsu: "El estándar visual está exhibido, vigente y coincide con el estado real."
+- Shitsuke: "La rutina 5S se cumplió según el registro del período."', 'Una empresa metalúrgica audita mensualmente 12 áreas con equipos rotativos de dos personas. Los resultados se publican en un tablero en el comedor y el área con mayor mejora recibe un reconocimiento simbólico.', null, 'Construya una lista de verificación de 15 ítems (tres por cada S) para un área de su empresa usando la escala de 0 a 4.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('26bc1182-0004-451b-a1b7-acc3695839b9', '776325b2-cf46-47a8-a36c-12db9f524b6f', 2, 'Indicadores de cumplimiento y casos por tipo de organización', '## Indicadores
+
+- **Porcentaje de cumplimiento 5S** = (puntaje obtenido ÷ puntaje máximo posible) × 100.
+  - Ejemplo: 15 ítems con escala 0–4 → máximo 60 puntos. Si el área obtiene 45, el cumplimiento es 45 ÷ 60 × 100 = **75%**.
+- **Cumplimiento por S:** permite identificar cuál etapa es la más débil.
+- **Acciones cerradas en plazo** = acciones cerradas a tiempo ÷ acciones vencidas en el período × 100.
+- **Tendencia:** evolución del puntaje mes a mes.
+- **Indicadores de resultado:** tiempo de búsqueda, espacio liberado, incidentes por tropiezos o golpes, errores de despacho.
+
+Fijar **metas progresivas**, por ejemplo: 60% a los tres meses, 75% a los seis y 85% al año, y revisarlas con la dirección.
+
+## Caso administrativo
+
+Un estudio jurídico implementó 5S en su área de expedientes. Clasificó carpetas según plazos de conservación definidos por la dirección legal, digitalizó copias de consulta frecuente y estableció una nomenclatura de carpetas digitales. El tiempo promedio de búsqueda de un expediente bajó de 12 a 2 minutos.
+
+## Caso industrial
+
+Una planta de alimentos balanceados aplicó 5S en el área de mantenimiento: tableros con siluetas, carros de herramientas por tipo de intervención y demarcación de repuestos con mínimos y máximos. Las paradas por espera de herramientas o repuestos se redujeron de forma notable en el semestre siguiente.
+
+## Caso logístico
+
+Un centro de distribución demarcó zonas de recepción, almacenamiento, picking y despacho; implementó ubicaciones codificadas y FIFO con etiquetas de color por mes de ingreso. Disminuyeron los errores de picking y los productos vencidos en góndola.
+
+> Los resultados de cada caso son ilustrativos: cada organización debe medir su propia línea base y sus avances.', null, 'Un área obtuvo en su auditoría: Seiri 14/16, Seiton 10/16, Seiso 12/16, Seiketsu 6/16 y Shitsuke 8/16. Calcule el porcentaje de cumplimiento total y por S, identifique las dos etapas más débiles y proponga dos acciones para cada una.', 'Defina tres indicadores para el programa 5S de su área, con fórmula, frecuencia de medición, responsable y meta.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('2a562799-2f36-48b6-a297-9f0e24e92c1b', 'cf32a381-c92d-4f23-a47f-6243b1459603', '776325b2-cf46-47a8-a36c-12db9f524b6f', 'module', 'Evaluación: Implementación, auditorías e indicadores');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0122c0e6-c4d3-443f-aab8-36f5a424de7e', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 1, 'Un área obtiene 48 puntos sobre un máximo de 60. ¿Cuál es su porcentaje de cumplimiento?', '["80%","60%","75%","48%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0122c0e6-c4d3-443f-aab8-36f5a424de7e', 0, '48 ÷ 60 × 100 = 80%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('52b1b114-8a32-484f-aee6-34f665774fbd', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 2, '¿Por qué se recomiendan auditores rotativos de otras áreas?', '["Para reducir costos","Para sancionar a otras áreas","Para aportar una mirada más objetiva","Porque el área no puede autoevaluarse nunca"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('52b1b114-8a32-484f-aee6-34f665774fbd', 2, 'Quien no trabaja a diario en el área detecta con más facilidad lo que el equipo ya naturalizó.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3f752d14-4a99-4f32-a477-50ffd88ca912', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 3, '¿Qué etapa va inmediatamente después del diagnóstico inicial?', '["Reconocimiento","Extensión a toda la empresa","Compra de mobiliario","Ejecución en el área piloto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3f752d14-4a99-4f32-a477-50ffd88ca912', 3, 'Con la línea base registrada, se ejecuta el piloto para aprender antes de extender.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5b2a3e95-3c02-42aa-a920-52bb3d0b95fc', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 4, '¿Para qué sirve medir el cumplimiento por cada S?', '["Para identificar la etapa más débil y enfocar acciones","No tiene utilidad","Para premiar a individuos","Para reemplazar el puntaje total"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5b2a3e95-3c02-42aa-a920-52bb3d0b95fc', 0, 'El detalle por S permite priorizar acciones donde más se necesitan.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('0393d54d-1539-4036-af23-93d5f7d64aed', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'final', 'Evaluación final: Metodología 5S', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9ddae2fb-bc09-4745-abf0-397db6f104ca', '0393d54d-1539-4036-af23-93d5f7d64aed', 1, '¿Qué significa Seiri?', '["Limpiar","Ordenar","Clasificar","Estandarizar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9ddae2fb-bc09-4745-abf0-397db6f104ca', 2, 'Seiri es clasificar: separar lo necesario de lo innecesario.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('60dbbc0d-c3db-4b07-aed0-8224c422b1d9', '0393d54d-1539-4036-af23-93d5f7d64aed', 2, '¿Qué significa Seiton?', '["Disciplina","Clasificar","Limpiar","Ordenar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('60dbbc0d-c3db-4b07-aed0-8224c422b1d9', 3, 'Seiton es ordenar: un lugar para cada cosa y cada cosa en su lugar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b58b75db-23de-46e2-aa3b-a31a188e8bed', '0393d54d-1539-4036-af23-93d5f7d64aed', 3, '¿Qué significa Seiso?', '["Disciplina","Limpiar","Estandarizar","Ordenar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b58b75db-23de-46e2-aa3b-a31a188e8bed', 1, 'Seiso es limpiar, entendido también como inspeccionar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c45e74d3-30e0-407f-acee-7d1a6c86bfb6', '0393d54d-1539-4036-af23-93d5f7d64aed', 4, '¿Qué significa Seiketsu?', '["Ordenar","Clasificar","Estandarizar","Limpiar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c45e74d3-30e0-407f-acee-7d1a6c86bfb6', 2, 'Seiketsu es estandarizar para mantener las tres primeras S.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b11814a3-3aca-4e27-adaf-88d6c786ec42', '0393d54d-1539-4036-af23-93d5f7d64aed', 5, '¿Qué significa Shitsuke?', '["Limpiar","Disciplina","Ordenar","Clasificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b11814a3-3aca-4e27-adaf-88d6c786ec42', 1, 'Shitsuke es disciplina: convertir las prácticas en hábitos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('db1d6b35-8f3a-4c80-a747-4c07867ad000', '0393d54d-1539-4036-af23-93d5f7d64aed', 6, '¿Qué herramienta se utiliza para identificar elementos cuya necesidad está en duda?', '["Kanban","Diagrama de Pareto","Siluetas","Tarjeta roja"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('db1d6b35-8f3a-4c80-a747-4c07867ad000', 3, 'La tarjeta roja identifica elementos a evaluar durante la clasificación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b0a9c666-f4c6-4ecc-a2f5-c5c51df8c22a', '0393d54d-1539-4036-af23-93d5f7d64aed', 7, 'Un elemento que nunca se usa y cuyo responsable se desconoce debe:', '["Guardarse en el escritorio del jefe","Recibir tarjeta roja y pasar a cuarentena para decidir su destino","Descartarse sin registro","Quedarse en el puesto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b0a9c666-f4c6-4ecc-a2f5-c5c51df8c22a', 1, 'Se etiqueta y evalúa ordenadamente antes de su disposición final.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1fbb5461-4efc-42b2-a226-71f6e386129a', '0393d54d-1539-4036-af23-93d5f7d64aed', 8, '¿Cuál es el propósito de las siluetas en un tablero de herramientas?', '["Decorar","Señalar herramientas defectuosas","Mostrar de inmediato qué herramienta falta","Reemplazar el inventario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1fbb5461-4efc-42b2-a226-71f6e386129a', 2, 'Es un control visual que hace evidente la ausencia de una herramienta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c31f0d37-07af-4462-a3de-36f40216dea4', '0393d54d-1539-4036-af23-93d5f7d64aed', 9, 'Si se limpia el mismo lugar varias veces por turno, lo recomendable es:', '["Identificar y eliminar la fuente de suciedad","Cambiar el producto de limpieza","Aumentar la frecuencia de limpieza","Ignorarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c31f0d37-07af-4462-a3de-36f40216dea4', 0, 'Eliminar la causa reduce el esfuerzo de limpieza de forma permanente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('393d9e32-67bb-4103-a1ec-a2477e90c0ab', '0393d54d-1539-4036-af23-93d5f7d64aed', 10, '¿Qué caracteriza a un buen estándar 5S?', '["Es visual, verificable y elaborado con quienes trabajan en el área","Es largo y técnico","Lo define un consultor externo sin consultar","Se mantiene sin cambios por años"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('393d9e32-67bb-4103-a1ec-a2477e90c0ab', 0, 'La participación y la claridad visual facilitan su cumplimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dc0399ed-ad1b-41ff-ab02-ae2235b7157b', '0393d54d-1539-4036-af23-93d5f7d64aed', 11, '¿Qué práctica fortalece la disciplina 5S?', '["Auditar solo cuando hay visitas","Sanciones sin retroalimentación","Rutinas diarias breves y ejemplo de los líderes","Eliminar el reconocimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dc0399ed-ad1b-41ff-ab02-ae2235b7157b', 2, 'Los hábitos se construyen con constancia, ejemplo y reconocimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1af58df6-8121-462d-a6c7-b3ce8ccfadf0', '0393d54d-1539-4036-af23-93d5f7d64aed', 12, 'En una auditoría con 20 ítems calificados de 0 a 4, el área obtiene 60 puntos. Su cumplimiento es:', '["60%","75%","80%","65%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1af58df6-8121-462d-a6c7-b3ce8ccfadf0', 1, 'Máximo: 20 × 4 = 80. Cumplimiento: 60 ÷ 80 × 100 = 75%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bda6cb45-6474-4251-a712-f6969d8a9bfe', '0393d54d-1539-4036-af23-93d5f7d64aed', 13, '¿Qué debe verificarse antes de eliminar documentos durante Seiri?', '["Su tamaño","Los plazos legales y contractuales de conservación","Su color","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bda6cb45-6474-4251-a712-f6969d8a9bfe', 1, 'Algunos documentos deben conservarse por obligación legal o contractual.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('47dcf24c-e2bd-4567-adc7-c828a3a9131b', '0393d54d-1539-4036-af23-93d5f7d64aed', 14, '¿Por qué conviene comenzar con un área piloto?', '["Para evitar involucrar a la dirección","Para no medir","Para aprender y demostrar resultados antes de extender","Porque las 5S solo funcionan en un área"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('47dcf24c-e2bd-4567-adc7-c828a3a9131b', 2, 'El piloto permite ajustar el método y generar evidencia que motive a otras áreas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('21840fa2-7f54-4883-a147-83e92c3127f6', '0393d54d-1539-4036-af23-93d5f7d64aed', 15, '¿Cuál de estas afirmaciones sobre las 5S en oficinas es correcta?', '["Solo aplican al depósito de la oficina","Solo las aplica el personal de limpieza","Aplican a documentos físicos y digitales, escritorios y archivos","No aplican en oficinas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('21840fa2-7f54-4883-a147-83e92c3127f6', 2, 'Las 5S se adaptan a cualquier entorno, incluidos los administrativos y digitales.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
@@ -439,6 +824,396 @@ insert into public.questions (id, assessment_id, position, prompt, options) valu
 insert into public.question_keys (question_id, correct_option, explanation) values ('aec262b5-e1e1-4e04-ae42-c2984ccd8da6', 1, 'Aislar a la víctima impide que alguien detecte el engaño.');
 insert into public.questions (id, assessment_id, position, prompt, options) values ('366d728a-dbb6-4e3f-a61e-05186ec0daf1', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 12, '¿Qué indica que muchos fraudes actuales estén bien redactados?', '["Que la ortografía no sirve como única señal de alerta","Que vienen de bancos","Que no hay que reportarlos","Que son legítimos"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('366d728a-dbb6-4e3f-a61e-05186ec0daf1', 0, 'Hay que analizar remitente, enlaces, adjuntos y pedido, no solo la redacción.');
+
+-- CS-003 · Protección de datos y confidencialidad (v1.0.0)
+delete from public.courses where id = 'f26920f6-9787-43a5-a5a3-33235151f9a5';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('f26920f6-9787-43a5-a5a3-33235151f9a5', null, 'CS-003', 'Protección de datos y confidencialidad', (select id from public.course_categories where code = 'CS'), 'Curso para comprender qué información de la empresa es confidencial, cómo se clasifica, cómo tratar correctamente los datos personales de clientes, funcionarios y proveedores, y cómo compartir documentos de forma segura en el trabajo diario.', 'Todos los funcionarios que acceden a información de clientes, personal, proveedores o información interna de la empresa.', 'basico', 150, array['Reconocer la información confidencial y su valor para la empresa.','Aplicar un esquema de clasificación de la información y sus reglas de manejo.','Tratar los datos personales respetando los principios generales de protección de datos.','Compartir documentos de forma segura por medios digitales y físicos.','Actuar correctamente ante una fuga o exposición de información.']::text[], array['Recomendado: CS-001 Ciberseguridad para todos los funcionarios.']::text[], array['Manejo seguro de la información','Protección de datos personales','Discreción profesional']::text[], 75, 12, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. Las obligaciones legales sobre datos personales varían según el país; consulte la normativa vigente y al responsable de protección de datos de su empresa.', '{"references":[{"title":"Estándares de Protección de Datos Personales para los Estados Iberoamericanos","publisher":"Red Iberoamericana de Protección de Datos (RIPD)","year":2017,"url":"https://www.redipd.org/"},{"title":"NIST Privacy Framework: A Tool for Improving Privacy through Enterprise Risk Management, Version 1.0","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2020,"url":"https://www.nist.gov/privacy-framework"},{"title":"ISO/IEC 27001 — Sistemas de gestión de la seguridad de la información (referencia general)","publisher":"International Organization for Standardization (ISO) / IEC"},{"title":"Protege tu empresa — guías sobre protección de la información","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Matriz de clasificación y reglas de manejo","description":"Tabla editable de niveles y acciones permitidas."},{"title":"Lista de verificación antes de enviar información","description":"Cinco preguntas para cada envío de documentos."},{"title":"Procedimiento de reporte de fugas de información","description":"Modelo de flujo y contactos responsables."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('a3cb7fc2-bf76-44db-ab07-8d0aeb5389db', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 1, 'Información confidencial', 'La información confidencial es aquella cuya divulgación no autorizada puede causar daños a la empresa, a sus clientes o a las personas. Incluye información comercial, financiera, técnica, de personal y de terceros confiada a la empresa. Su protección es un deber de todos los funcionarios.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7729f0ca-e4db-4553-ae17-6dd3aaa50d8b', 'a3cb7fc2-bf76-44db-ab07-8d0aeb5389db', 1, '¿Qué es confidencial y por qué protegerlo?', '## Información confidencial en la empresa
+
+Es toda información que **no debe divulgarse fuera de las personas autorizadas** porque su conocimiento por terceros podría causar perjuicios. Ejemplos habituales:
+
+- **Comercial:** listas de clientes, precios y márgenes, condiciones negociadas, propuestas, planes de marketing.
+- **Financiera:** estados contables no publicados, flujos de caja, deudas, inversiones.
+- **Técnica:** fórmulas, procesos, diseños, código fuente, especificaciones de productos.
+- **Estratégica:** proyectos de expansión, fusiones, cambios organizacionales.
+- **De personal:** sueldos, evaluaciones, legajos, sanciones, información de salud.
+- **De terceros:** información que clientes o proveedores confían a la empresa, frecuentemente bajo acuerdos de confidencialidad.
+
+## Consecuencias de una divulgación
+
+| Tipo de impacto | Ejemplo |
+|---|---|
+| Económico | Un competidor conoce los precios de una licitación |
+| Legal | Incumplimiento de un acuerdo de confidencialidad o de normas de protección de datos |
+| Reputacional | Publicación de datos de clientes |
+| Personal | Exposición del sueldo o la salud de un colega |
+| Operativo | Divulgación de procedimientos de seguridad |
+
+## El deber de confidencialidad
+
+Los funcionarios suelen tener un **deber de confidencialidad** establecido en el contrato, el reglamento interno o acuerdos específicos, que en muchos casos **continúa después de terminar la relación laboral**.
+
+## Situaciones cotidianas de riesgo
+
+- Conversaciones sobre clientes en ascensores, restaurantes o transporte público.
+- Llamadas laborales en lugares públicos.
+- Pantallas visibles para terceros, documentos sobre el escritorio.
+- Publicaciones en redes sociales con fotos del lugar de trabajo.
+- Comentar temas internos en grupos de mensajería familiares o de amigos.', 'Un vendedor comentó en una reunión social el descuento especial que la empresa daría a un cliente importante. Un asistente trabajaba para la competencia, que mejoró su oferta y ganó el contrato.', null, 'Haga una lista de cinco tipos de información confidencial que usted maneja y, para cada una, indique qué daño causaría su divulgación.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a1a59cd6-be49-4524-a95b-9b8e2a6fcec0', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 'a3cb7fc2-bf76-44db-ab07-8d0aeb5389db', 'module', 'Evaluación: Información confidencial');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('38f665cc-9694-4ec5-a1af-07ef60d35c99', 'a1a59cd6-be49-4524-a95b-9b8e2a6fcec0', 1, '¿Cuál es un ejemplo de información confidencial?', '["La dirección de la casa matriz","El horario de atención publicado en el sitio web","El catálogo público de productos","Los márgenes de ganancia por cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('38f665cc-9694-4ec5-a1af-07ef60d35c99', 3, 'Los márgenes son información comercial sensible.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b1d24c5a-911a-422e-a698-c43e02ebbfde', 'a1a59cd6-be49-4524-a95b-9b8e2a6fcec0', 2, '¿El deber de confidencialidad termina al renunciar?', '["En muchos casos continúa después de la relación laboral","Solo si la empresa lo pide verbalmente","No existe","Sí, siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b1d24c5a-911a-422e-a698-c43e02ebbfde', 0, 'Contratos y acuerdos suelen extender la obligación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d9b48245-bda0-400a-afa8-8d10c25770f8', 'a1a59cd6-be49-4524-a95b-9b8e2a6fcec0', 3, '¿Qué situación representa un riesgo de divulgación?', '["Usar herramientas aprobadas","Bloquear la pantalla","Hablar de un cliente en un transporte público","Guardar documentos bajo llave"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d9b48245-bda0-400a-afa8-8d10c25770f8', 2, 'Terceros pueden escuchar información confidencial.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ab1e3f92-3ab6-493f-a25f-0074f1ef4a81', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 2, 'Clasificación de la información', 'Clasificar la información según su sensibilidad permite aplicar el nivel de protección adecuado. Un esquema simple de cuatro niveles —pública, interna, confidencial y restringida— define reglas de acceso, almacenamiento, envío, impresión y destrucción.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7f1d4bc7-4fb7-414d-a85c-33c8799ba1a8', 'ab1e3f92-3ab6-493f-a25f-0074f1ef4a81', 1, 'Niveles y reglas de manejo', '## Un esquema de cuatro niveles
+
+| Nivel | Definición | Ejemplos |
+|---|---|---|
+| **Pública** | Autorizada para difusión externa | Sitio web, catálogos, avisos publicados |
+| **Interna** | Para uso del personal; su divulgación tendría bajo impacto | Procedimientos generales, comunicados internos |
+| **Confidencial** | Acceso limitado a quienes la necesitan; impacto significativo | Contratos, precios, datos de clientes, planillas de sueldos |
+| **Restringida** | Acceso muy limitado; impacto grave | Datos de salud, credenciales, estrategias críticas, información sujeta a secreto |
+
+Cada empresa adapta los nombres y criterios. Lo importante es que **todos sepan aplicarlos**.
+
+## Reglas de manejo por nivel
+
+| Acción | Interna | Confidencial | Restringida |
+|---|---|---|---|
+| Acceso | Personal de la empresa | Solo quien lo necesita | Personas nominadas |
+| Almacenamiento | Ubicaciones corporativas | Carpetas con permisos limitados | Ubicaciones cifradas y controladas |
+| Envío externo | Con criterio | Solo autorizado y por medio seguro | Solo con autorización expresa y cifrado |
+| Impresión | Permitida | Retirar de inmediato, no dejar en la impresora | Evitar; si es necesario, control estricto |
+| Destrucción | Papelera de reciclaje | Trituradora / borrado seguro | Destrucción certificada |
+
+## Principio de necesidad de conocer
+
+Acceda solo a la información **que necesita para su trabajo**, aunque el sistema le permita ver más. Si detecta que tiene accesos que no corresponden, infórmelo.
+
+## Etiquetado
+
+Marcar los documentos ("CONFIDENCIAL") en el encabezado, el nombre del archivo o las propiedades ayuda a que quienes los reciben sepan cómo tratarlos.
+
+## ¿Quién clasifica?
+
+Generalmente el **dueño de la información** (el área que la genera o es responsable). Ante dudas, trate la información con el nivel más alto que razonablemente le corresponda y consulte.', 'Una empresa de alimentos clasificó sus fórmulas como restringidas: solo tres personas tienen acceso, las fórmulas están en una carpeta cifrada y la planta trabaja con códigos de mezcla que no revelan los ingredientes exactos.', 'En una carpeta compartida llamada "Varios" hay planillas de sueldos, presentaciones comerciales públicas, contratos con clientes y fotos de un evento. Todo el personal tiene acceso. Clasifique cada tipo de documento y proponga cómo reorganizar la carpeta y sus permisos.', 'Revise tres documentos que creó o recibió esta semana y asigne a cada uno un nivel de clasificación, justificando su decisión.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('dec07f85-1efb-4aa4-a668-a7e30e6afe5f', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 'ab1e3f92-3ab6-493f-a25f-0074f1ef4a81', 'module', 'Evaluación: Clasificación de la información');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('27f12122-b502-4e5c-a776-207e7d7173d2', 'dec07f85-1efb-4aa4-a668-a7e30e6afe5f', 1, 'Una planilla con los sueldos de todo el personal corresponde, como mínimo, al nivel:', '["Pública","No requiere clasificación","Interna","Confidencial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('27f12122-b502-4e5c-a776-207e7d7173d2', 3, 'Su divulgación tiene un impacto significativo sobre las personas y la empresa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4a485810-0284-463c-aa7a-65bb8439d73d', 'dec07f85-1efb-4aa4-a668-a7e30e6afe5f', 2, '¿Qué indica el principio de necesidad de conocer?', '["Preguntar a la competencia","Compartir todo con su equipo","Acceder a todo lo que el sistema permite","Acceder solo a la información necesaria para su trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4a485810-0284-463c-aa7a-65bb8439d73d', 3, 'Limita la exposición de la información.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('887d947e-9b33-4386-a104-ea756d9ef7c7', 'dec07f85-1efb-4aa4-a668-a7e30e6afe5f', 3, 'Ante la duda sobre la clasificación de un documento, conviene:', '["Borrarlo","Tratarlo con el nivel más alto razonable y consultar","Tratarlo como público","Publicarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('887d947e-9b33-4386-a104-ea756d9ef7c7', 1, 'Es preferible sobreproteger que exponer.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e61352a7-460e-4ca8-a937-80a5e2d335fb', 'dec07f85-1efb-4aa4-a668-a7e30e6afe5f', 4, '¿Cómo se destruye un documento confidencial en papel?', '["En la papelera común","Rompiéndolo en dos","Reutilizándolo como borrador","Con trituradora u otro método seguro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e61352a7-460e-4ca8-a937-80a5e2d335fb', 3, 'Los documentos en la basura común pueden recuperarse.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('8510cdd5-a475-4c74-a103-646c1ab68d30', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 3, 'Manejo de datos personales', 'Los datos personales identifican o permiten identificar a una persona. Su tratamiento se rige por principios ampliamente reconocidos —licitud, finalidad, proporcionalidad, calidad, seguridad, confidencialidad y respeto de los derechos de los titulares— que se concretan en la normativa de cada país.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9bdeb226-3e9e-46b8-a24d-d1d76ead1ae5', '8510cdd5-a475-4c74-a103-646c1ab68d30', 1, 'Principios y derechos', '## ¿Qué es un dato personal?
+
+Cualquier información sobre una **persona identificada o identificable**: nombre, número de documento, dirección, teléfono, correo, fotografía, voz, datos de ubicación, número de cuenta, entre otros.
+
+**Datos sensibles:** aquellos cuyo uso indebido puede causar discriminación o daños graves, como salud, origen étnico, opiniones políticas, convicciones religiosas, vida sexual, datos biométricos o genéticos. Requieren protección reforzada.
+
+## Principios generales
+
+Las normativas de protección de datos de distintos países, y estándares de referencia regionales, coinciden en principios como:
+
+1. **Licitud y lealtad:** tratar datos con una base legítima (consentimiento, contrato, obligación legal u otra prevista en la ley).
+2. **Finalidad:** usarlos solo para los fines informados.
+3. **Proporcionalidad o minimización:** solo los datos necesarios.
+4. **Calidad:** datos exactos y actualizados.
+5. **Conservación limitada:** no guardarlos más tiempo del necesario.
+6. **Seguridad:** medidas técnicas y organizativas adecuadas.
+7. **Confidencialidad:** deber de reserva de quienes acceden a ellos.
+8. **Responsabilidad:** poder demostrar el cumplimiento.
+
+## Derechos de los titulares
+
+Las personas suelen tener derecho a **acceder** a sus datos, **rectificarlos**, solicitar su **supresión** u **oponerse** a ciertos tratamientos, entre otros, según la normativa aplicable. Si recibe un pedido de este tipo, **derívelo al área responsable** de la empresa: suele haber plazos legales para responder.
+
+## En la práctica
+
+- No use datos de clientes para fines personales ni para fines no informados.
+- No comparta bases de datos por correo o mensajería sin autorización.
+- No consulte datos de personas (clientes, colegas) por curiosidad.
+- No pida más datos de los necesarios en formularios.
+- Cuide los datos en papel: formularios, legajos, recetas, fotocopias de documentos.', 'Una clínica capacitó a su personal de recepción para no anunciar en voz alta el motivo de la consulta de los pacientes y para no dejar planillas de turnos visibles en el mostrador.', 'Un empleado de atención al cliente usa el teléfono de una clienta, obtenido de la base de datos de la empresa, para escribirle por motivos personales. ¿Qué principios se vulneraron? ¿Qué consecuencias puede tener para el empleado y la empresa?', 'Revise un formulario que use su área (alta de clientes, postulación, encuesta) e identifique si solicita datos innecesarios para su finalidad.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('71a6705c-b6f9-4022-aa63-0af7264f3399', 'f26920f6-9787-43a5-a5a3-33235151f9a5', '8510cdd5-a475-4c74-a103-646c1ab68d30', 'module', 'Evaluación: Manejo de datos personales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('72fc50d9-29ff-44bc-a8d1-500891f9e9ff', '71a6705c-b6f9-4022-aa63-0af7264f3399', 1, '¿Cuál de estos es un dato sensible?', '["El nombre de la empresa","El horario de atención","El precio de un producto","Información de salud de una persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('72fc50d9-29ff-44bc-a8d1-500891f9e9ff', 3, 'Los datos de salud requieren protección reforzada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cf798868-9790-4cb6-a259-22f0362d3d1c', '71a6705c-b6f9-4022-aa63-0af7264f3399', 2, '¿Qué indica el principio de finalidad?', '["Guardar los datos para siempre","Usar los datos solo para los fines informados","Vender los datos","Usar los datos para cualquier fin"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cf798868-9790-4cb6-a259-22f0362d3d1c', 1, 'El uso debe ser coherente con el propósito por el que se recolectaron.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9f94d1f8-5fbe-4faf-aaab-80c8ae1f8d39', '71a6705c-b6f9-4022-aa63-0af7264f3399', 3, 'Un cliente pide saber qué datos suyos tiene la empresa. ¿Qué hace?', '["Le dice que no tiene derecho","Le envía toda la base de clientes","Deriva el pedido al área responsable","Lo ignora"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9f94d1f8-5fbe-4faf-aaab-80c8ae1f8d39', 2, 'Suele existir un derecho de acceso con plazos de respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ff63b724-7bcf-4cf4-ad8a-069f498f2306', '71a6705c-b6f9-4022-aa63-0af7264f3399', 4, 'Consultar datos de un colega en el sistema por curiosidad es:', '["Parte del trabajo","Recomendable","Un uso indebido de datos personales","Aceptable si nadie se entera"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ff63b724-7bcf-4cf4-ad8a-069f498f2306', 2, 'Solo se accede a datos con una finalidad laboral legítima.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('b8847faa-81a1-40d9-aa88-9891d231c003', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 4, 'Intercambio seguro de documentos y protección de la información empresarial', 'Compartir información de forma segura implica elegir el canal correcto, verificar destinatarios, limitar permisos y plazos, proteger archivos y cuidar los documentos físicos. Ante una fuga o envío erróneo, se reporta de inmediato para limitar el daño.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('bc9364b4-f1a8-4606-a7ca-5d5a0a108400', 'b8847faa-81a1-40d9-aa88-9891d231c003', 1, 'Compartir sin exponer', '## Antes de enviar
+
+1. **¿Debe compartirse?** ¿El destinatario necesita esta información o solo una parte?
+2. **¿Por qué canal?** Prefiera los medios corporativos aprobados (enlaces de la nube corporativa con permisos) sobre adjuntos o mensajería personal.
+3. **¿A quién?** Verifique la dirección: el **autocompletado** del correo es una causa frecuente de envíos erróneos.
+4. **¿Con qué permisos?** Solo lectura cuando no se requiere edición; enlaces **nominales** (no "cualquiera con el enlace"); fecha de **vencimiento** del acceso.
+5. **¿Está protegido?** Para archivos confidenciales, cifrado o contraseña enviada **por otro canal**.
+
+## Errores frecuentes
+
+- Usar "Responder a todos" con información sensible.
+- Poner muchos destinatarios externos en "Para" o "CC" en lugar de "CCO", exponiendo sus correos.
+- Compartir carpetas completas cuando solo se necesitaba un archivo.
+- Enviar documentos con **metadatos, comentarios o control de cambios** que revelan información.
+- Subir archivos de la empresa a servicios personales.
+
+## Documentos físicos
+
+- **Escritorio limpio:** guarde documentos al retirarse.
+- Retire de inmediato las impresiones.
+- Use sobres cerrados y registros para documentos confidenciales.
+- Destruya con trituradora.
+
+## Si ocurre una fuga o envío erróneo
+
+1. **Reporte de inmediato** al responsable de seguridad o protección de datos.
+2. Si es posible, **revoque el acceso** al enlace o pida al destinatario que elimine el mensaje (por escrito).
+3. **No intente ocultarlo:** la empresa puede tener obligaciones de notificación a autoridades o personas afectadas en plazos cortos, según la normativa aplicable.', 'Un analista de RRHH debía enviar el recibo de sueldo a un funcionario y el autocompletado eligió a otra persona con el mismo nombre. Lo reportó de inmediato, se contactó al receptor, que confirmó la eliminación por escrito, y la empresa revisó el caso con su responsable de protección de datos.', 'Para trabajar desde su casa el fin de semana, una contadora reenvía a su correo personal una planilla con datos bancarios de 300 proveedores. Identifique los riesgos y proponga cómo podría haber trabajado de forma segura.', 'Revise los enlaces compartidos de su nube corporativa: identifique alguno con acceso "cualquiera con el enlace" o sin vencimiento y corrija sus permisos si corresponde.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('5b794a75-362e-4d49-a6cf-fdd33ae2660a', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 'b8847faa-81a1-40d9-aa88-9891d231c003', 'module', 'Evaluación: Intercambio seguro de documentos y protección de la información empresarial');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('370f0968-7975-46e1-a6a4-e494e55ab3ee', '5b794a75-362e-4d49-a6cf-fdd33ae2660a', 1, '¿Qué opción es más segura para compartir un documento confidencial?', '["Adjunto por mensajería personal","Enlace corporativo nominal con permisos limitados y vencimiento","Enlace público","Subirlo a una red social privada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('370f0968-7975-46e1-a6a4-e494e55ab3ee', 1, 'Permite controlar quién accede y por cuánto tiempo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e580a54f-feee-420c-a029-ebb1c627178e', '5b794a75-362e-4d49-a6cf-fdd33ae2660a', 2, 'Al enviar un correo a muchos clientes externos, conviene usar:', '["Responder a todos","CC","CCO","Para"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e580a54f-feee-420c-a029-ebb1c627178e', 2, 'CCO evita exponer las direcciones de los destinatarios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1042a8af-e69c-4eea-a6a2-81e6493ffd8f', '5b794a75-362e-4d49-a6cf-fdd33ae2660a', 3, 'Envió información confidencial al destinatario equivocado. ¿Qué hace?', '["Esperar que no lo lea","Nada","Enviar otro correo pidiendo que lo ignore y no avisar a nadie","Reportarlo de inmediato y gestionar la eliminación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1042a8af-e69c-4eea-a6a2-81e6493ffd8f', 3, 'El reporte rápido permite mitigar y cumplir eventuales obligaciones de notificación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ace90b74-ac7e-43ce-aebc-9d60d971e5e7', '5b794a75-362e-4d49-a6cf-fdd33ae2660a', 4, '¿Qué información pueden revelar los metadatos de un archivo?', '["Solo la fecha de hoy","Ninguna","Solo el tamaño","Autor, comentarios o versiones anteriores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ace90b74-ac7e-43ce-aebc-9d60d971e5e7', 3, 'Conviene revisarlos antes de enviar documentos externos.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('a65697b4-5663-4cc5-a5be-a1ad9def298b', 'f26920f6-9787-43a5-a5a3-33235151f9a5', 'final', 'Evaluación final: Protección de datos y confidencialidad', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('49ed6bdf-7203-4758-aeff-f9d580276c3a', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 1, '¿Qué es la información confidencial?', '["Solo los documentos en papel","Solo la información financiera","La que no debe divulgarse fuera de las personas autorizadas","Toda la información de Internet"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('49ed6bdf-7203-4758-aeff-f9d580276c3a', 2, 'Su divulgación puede causar perjuicios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9fb33966-ef4e-4757-a19e-2f27c81610c0', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 2, '¿Qué nivel corresponde a un catálogo publicado en el sitio web?', '["Interna","Pública","Confidencial","Restringida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9fb33966-ef4e-4757-a19e-2f27c81610c0', 1, 'Está autorizado para difusión externa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7fbc3f1c-1fdd-460b-a9f8-d3c4c2e40f16', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 3, '¿Qué es un dato personal?', '["Solo el número de documento","Solo los datos de salud","Cualquier información sobre una persona identificada o identificable","Solo los datos de empleados"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7fbc3f1c-1fdd-460b-a9f8-d3c4c2e40f16', 2, 'Incluye nombre, contacto, imagen, ubicación y más.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3264240c-c0d3-4d7a-a2ba-17f173d6d768', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 4, '¿Qué principio indica no guardar datos más tiempo del necesario?', '["Calidad","Transparencia","Conservación limitada","Licitud"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3264240c-c0d3-4d7a-a2ba-17f173d6d768', 2, 'Los datos deben eliminarse cuando ya no son necesarios, respetando plazos legales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('003e202c-24e9-4bee-a43a-a0c04581956c', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 5, 'Usar la base de clientes para enviar ofertas de un negocio personal es:', '["Obligatorio","Aceptable","Una violación de la finalidad y la confidencialidad","Una buena práctica comercial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('003e202c-24e9-4bee-a43a-a0c04581956c', 2, 'Los datos solo se usan para fines legítimos de la empresa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4256b6e9-8b45-4bd7-a1ce-293c11bc62d3', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 6, '¿Qué hacer con una impresión confidencial?', '["Dejarla en la impresora","Reutilizarla como borrador","Retirarla de inmediato","Dejarla en la sala de reuniones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4256b6e9-8b45-4bd7-a1ce-293c11bc62d3', 2, 'Las impresiones abandonadas son una fuente frecuente de fugas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6e6fc06e-15e5-4b03-ada4-afd2ca6ae629', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 7, 'La contraseña de un archivo cifrado debe enviarse:', '["No hace falta contraseña","En el mismo correo","En el nombre del archivo","Por otro canal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6e6fc06e-15e5-4b03-ada4-afd2ca6ae629', 3, 'Si ambos viajan juntos, la protección no sirve.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1eb4f666-9305-4845-a82b-7d0136ea0cac', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 8, 'Un sistema le permite ver legajos de todo el personal, pero usted solo necesita los de su área. ¿Qué hace?', '["Los consulta todos","Los comparte con su jefe","Accede solo a lo necesario e informa el exceso de permisos","Los descarga"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1eb4f666-9305-4845-a82b-7d0136ea0cac', 2, 'Principio de necesidad de conocer.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aa6f96e9-e9f2-4d92-a2e4-3fd9db418c38', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 9, '¿Qué hace ante un pedido de supresión de datos de un cliente?', '["Le pide que lo haga él mismo","Lo deriva al área responsable","Lo ignora","Lo resuelve borrando todo de inmediato por su cuenta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aa6f96e9-e9f2-4d92-a2e4-3fd9db418c38', 1, 'El área responsable evalúa el pedido según la normativa y los plazos legales de conservación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a7646d21-dfab-4396-af74-7d4078b412bf', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 10, '¿Por qué no ocultar una fuga de datos?', '["Porque la empresa puede tener obligaciones de notificación en plazos cortos","Porque la ley prohíbe trabajar","Porque siempre se descubre","Porque no importa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a7646d21-dfab-4396-af74-7d4078b412bf', 0, 'El reporte oportuno permite cumplir y mitigar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6dc2624a-e8c3-44de-a517-85c6eaea5dbc', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 11, '¿Qué práctica reduce riesgos con documentos físicos?', '["Escritorio limpio al retirarse","Fotocopiar documentos de identidad de más","Tirar documentos en la basura común","Dejar carpetas abiertas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6dc2624a-e8c3-44de-a517-85c6eaea5dbc', 0, 'Evita accesos no autorizados fuera del horario.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('90b56a1d-a5f2-4992-a041-bd0798e525b0', 'a65697b4-5663-4cc5-a5be-a1ad9def298b', 12, 'Reenviar información de la empresa al correo personal para trabajar en casa:', '["No tiene riesgos","Expone la información fuera de los controles de la empresa","Es obligatorio","Es recomendable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('90b56a1d-a5f2-4992-a041-bd0798e525b0', 1, 'Deben usarse los medios corporativos de trabajo remoto.');
+
+-- CS-004 · Uso seguro de Internet y herramientas digitales (v1.0.0)
+delete from public.courses where id = 'f1cb932a-e91e-4c6c-a178-e0889029cfa0';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('f1cb932a-e91e-4c6c-a178-e0889029cfa0', null, 'CS-004', 'Uso seguro de Internet y herramientas digitales', (select id from public.course_categories where code = 'CS'), 'Curso práctico sobre hábitos digitales seguros: navegación, descargas, redes Wi-Fi, uso de dispositivos personales, trabajo remoto y buenas prácticas con las herramientas colaborativas que se usan a diario en la empresa.', 'Todos los funcionarios que usan Internet, correo, aplicaciones en la nube o trabajan de forma remota o híbrida.', 'basico', 140, array['Navegar de forma segura reconociendo sitios fraudulentos y configuraciones riesgosas del navegador.','Descargar e instalar software solo desde fuentes confiables y autorizadas.','Usar redes Wi-Fi de forma segura dentro y fuera de la empresa.','Aplicar reglas de seguridad al usar dispositivos personales para tareas laborales.','Trabajar de forma remota protegiendo la información y los equipos.']::text[], array['Recomendado: CS-001 Ciberseguridad para todos los funcionarios.']::text[], array['Uso seguro de la tecnología','Trabajo remoto seguro','Higiene digital']::text[], 70, 12, false, null, '{"references":[{"title":"Telework Guidance and Resources","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/topics/risk-management/telework"},{"title":"NIST Special Publication 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and Bring Your Own Device (BYOD) Security","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2016},{"title":"Oficina de Seguridad del Internauta (OSI) — guías para usuarios","publisher":"INCIBE (España)","url":"https://www.osi.es/es"}],"resources":[{"title":"Lista de verificación de trabajo remoto seguro","description":"Entorno físico, equipo, red y videollamadas."},{"title":"Guía de configuración del router doméstico","description":"Pasos generales para cifrado, contraseñas y red de invitados."},{"title":"Modelo de política BYOD","description":"Requisitos mínimos para usar dispositivos personales en el trabajo."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('3bf4624a-a812-4e3c-a5db-17d654426973', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', 1, 'Navegación segura y descargas', 'La navegación segura combina un navegador actualizado, extensiones mínimas y aprobadas, atención a las direcciones y desconfianza ante ventanas emergentes y ofertas engañosas. El software se descarga solo de fuentes oficiales o del catálogo aprobado por la empresa.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('de7a2393-65b5-4e1d-a338-a54534fabec5', '3bf4624a-a812-4e3c-a5db-17d654426973', 1, 'Navegar sin caer en trampas', '## El navegador, su principal herramienta
+
+- **Manténgalo actualizado:** las actualizaciones corrigen vulnerabilidades que se explotan solo con visitar un sitio.
+- **Extensiones mínimas:** cada extensión puede leer lo que usted ve. Use solo las aprobadas.
+- **No guarde contraseñas laborales** en el navegador si la empresa indica usar un gestor de contraseñas.
+- **Cierre sesión** en equipos compartidos y no marque "recordarme".
+
+## Señales de sitios peligrosos
+
+- Dirección con errores o dominios extraños (`banco-seguro-login.xyz`).
+- Ventanas que avisan de un "virus detectado" y piden llamar a un número o instalar algo: **son falsas alertas**. Cierre la pestaña; si no puede, cierre el navegador.
+- Mensajes que piden permitir **notificaciones** para "continuar": luego envían publicidad engañosa o enlaces maliciosos.
+- Ofertas imposibles, sorteos y encuestas con premios.
+- Resultados patrocinados en buscadores que imitan sitios oficiales: verifique la dirección antes de ingresar credenciales.
+
+## Consejo práctico
+
+Para sitios sensibles (banca, sistemas de la empresa), **guárdelos como favoritos** e ingrese siempre desde allí, en lugar de buscarlos o hacer clic en enlaces recibidos.', 'Un empleado buscó el portal de su banco en un buscador y entró al primer resultado, un anuncio que imitaba al sitio oficial. Notó que la dirección no coincidía con la que tenía en favoritos y no ingresó sus datos.', null, 'Revise su navegador de trabajo: verifique que esté actualizado, liste las extensiones instaladas y revise qué sitios tienen permiso para enviarle notificaciones.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6b67437e-2fcb-415c-ae58-e989f77db91b', '3bf4624a-a812-4e3c-a5db-17d654426973', 2, 'Descargas e instalación de software', '## Reglas básicas
+
+1. Descargue software **solo del sitio oficial del fabricante** o del **catálogo aprobado por la empresa**.
+2. No instale programas sin autorización en equipos de la empresa, aunque tenga permisos para hacerlo.
+3. Desconfíe de "versiones gratis" de programas pagos, activadores, generadores de claves y programas "crackeados": son una vía frecuente de malware.
+4. Durante la instalación, **lea cada paso** y rechace programas adicionales no solicitados.
+5. En el teléfono, use solo las **tiendas oficiales** y revise los permisos que pide cada aplicación.
+
+## Archivos descargados
+
+- Verifique la **extensión real** del archivo: un "factura.pdf.exe" es un ejecutable.
+- No ejecute archivos que no esperaba.
+- Los archivos comprimidos con contraseña enviados por desconocidos son una técnica para evadir el antivirus.
+
+## Software no autorizado (TI en la sombra)
+
+Usar aplicaciones o servicios no aprobados —aunque sea con buena intención— puede **sacar información de la empresa** fuera de sus controles y generar problemas de licencias. Si necesita una herramienta, **solicítela** al área de tecnología.', null, 'Un diseñador necesitaba editar un video urgente y descargó de un sitio no oficial una versión "completa y gratuita" de un programa de edición. Al día siguiente, su equipo mostraba publicidad constante y el antivirus registró alertas. ¿Qué riesgos generó para la empresa y qué debió hacer?', 'Averigüe cómo se solicita software nuevo en su empresa y cuál es el catálogo de aplicaciones aprobadas.', 15);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7dd37e14-7784-452f-a77c-fbd786f7554d', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', '3bf4624a-a812-4e3c-a5db-17d654426973', 'module', 'Evaluación: Navegación segura y descargas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('efd8cc27-8d22-4e41-a68b-3ef2f49a4f25', '7dd37e14-7784-452f-a77c-fbd786f7554d', 1, 'Aparece una ventana que dice "Su equipo tiene un virus, llame a este número". ¿Qué hace?', '["Ingresa su contraseña","Instala lo que indica","Llama al número","Cierra la pestaña o el navegador y, si persiste, avisa a soporte"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('efd8cc27-8d22-4e41-a68b-3ef2f49a4f25', 3, 'Es una falsa alerta para engañarlo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f483988c-00ef-4517-afd0-9e47b31fa2ac', '7dd37e14-7784-452f-a77c-fbd786f7554d', 2, '¿Cuál es la forma más segura de ingresar al portal de su banco?', '["Desde un enlace recibido por SMS","Desde una publicidad","Buscarlo en un buscador y entrar al primer resultado","Desde un favorito guardado con la dirección oficial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f483988c-00ef-4517-afd0-9e47b31fa2ac', 3, 'Evita sitios falsos y anuncios engañosos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a3d9cee3-b4cf-44ee-a236-0d221e1e532e', '7dd37e14-7784-452f-a77c-fbd786f7554d', 3, 'El archivo "informe.pdf.exe" es:', '["Un documento de texto","Un programa ejecutable","Un PDF","Una imagen"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a3d9cee3-b4cf-44ee-a236-0d221e1e532e', 1, 'La última extensión indica el tipo real del archivo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3cef4c36-ee0f-42f3-a9af-b059470ed2b8', '7dd37e14-7784-452f-a77c-fbd786f7554d', 4, 'Necesita una herramienta que la empresa no tiene. ¿Qué hace?', '["Usa una versión pirata","Usa su cuenta personal con datos de la empresa","La solicita al área de tecnología","La instala por su cuenta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3cef4c36-ee0f-42f3-a9af-b059470ed2b8', 2, 'Evita riesgos de seguridad y licencias.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('6ce5761d-a493-491b-aa1e-82e075d533ca', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', 2, 'Redes Wi-Fi y conexiones', 'Las redes Wi-Fi públicas o abiertas pueden ser falsas o estar vigiladas. Para trabajar fuera de la oficina, se recomienda usar la red del teléfono o la VPN corporativa, desactivar la conexión automática y proteger la red del hogar con una configuración adecuada.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('58933e5f-877b-43bb-a137-6350345fb6d6', '6ce5761d-a493-491b-aa1e-82e075d533ca', 1, 'Conectarse de forma segura', '## Riesgos de las redes públicas
+
+- **Redes falsas** con nombres creíbles ("Aeropuerto_WiFi_Gratis", "Hotel-Invitados").
+- **Interceptación** del tráfico no cifrado.
+- **Portales de acceso** que piden datos personales o credenciales.
+- Dispositivos de otros usuarios en la misma red que intentan acceder al suyo.
+
+## Buenas prácticas fuera de la oficina
+
+1. Prefiera la **conexión de datos de su teléfono** (punto de acceso personal con contraseña) antes que una Wi-Fi pública.
+2. Si usa una red pública, active la **VPN corporativa** antes de acceder a sistemas de la empresa, si su empresa la provee.
+3. **Verifique el nombre exacto** de la red con el personal del lugar.
+4. Desactive la **conexión automática** a redes conocidas y la opción de compartir archivos.
+5. Evite operaciones sensibles (banca, sistemas críticos) en redes públicas.
+6. **Olvide la red** al terminar.
+
+## La red de su hogar
+
+- Cambie la **contraseña de administración** del router que vino de fábrica.
+- Use cifrado **WPA2 o WPA3** con una contraseña robusta.
+- Mantenga el router **actualizado**.
+- Cree una **red de invitados** para visitas y dispositivos inteligentes (televisores, cámaras, asistentes de voz).
+
+## En la oficina
+
+- Conecte los equipos laborales solo a la red corporativa indicada.
+- No conecte routers, repetidores ni puntos de acceso propios a la red de la empresa.
+- La red de invitados es para visitas, no para equipos de trabajo.', 'Una gerente de ventas que viaja con frecuencia configuró su teléfono como punto de acceso con contraseña y lo usa en aeropuertos y hoteles. Para conectarse a los sistemas de la empresa siempre activa la VPN corporativa.', 'En un café aparecen dos redes: "Cafe_Central" y "Cafe_Central_Free", ambas abiertas. Un auditor necesita enviar un informe confidencial urgente. ¿Qué riesgos existen y qué alternativas seguras tiene?', 'Revise la configuración de su router doméstico: verifique el tipo de cifrado, si cambió la contraseña de administración y si existe una red de invitados.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a6e90ab8-15fd-442b-a7db-3aa4aef43ed8', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', '6ce5761d-a493-491b-aa1e-82e075d533ca', 'module', 'Evaluación: Redes Wi-Fi y conexiones');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bb7c9b62-a4a9-499f-ac5a-10b7dbcffb5a', 'a6e90ab8-15fd-442b-a7db-3aa4aef43ed8', 1, '¿Cuál es la alternativa más segura a una Wi-Fi pública?', '["Otra Wi-Fi pública","Una red sin nombre","La conexión de datos del propio teléfono con contraseña","La red del vecino"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bb7c9b62-a4a9-499f-ac5a-10b7dbcffb5a', 2, 'Reduce el riesgo de redes falsas e interceptación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9f2478c6-e976-466c-a686-657091565318', 'a6e90ab8-15fd-442b-a7db-3aa4aef43ed8', 2, '¿Para qué sirve la VPN corporativa?', '["Para cifrar la conexión con los sistemas de la empresa","Para descargar películas","Para acelerar Internet","Para evitar actualizaciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9f2478c6-e976-466c-a686-657091565318', 0, 'Protege el tráfico en redes no confiables.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c91733d1-5aaa-45bc-a81b-4b28fb01e407', 'a6e90ab8-15fd-442b-a7db-3aa4aef43ed8', 3, '¿Qué conviene configurar en el router del hogar?', '["Red abierta para comodidad","Cifrado WPA2/WPA3, contraseña robusta y red de invitados","Dejar la contraseña de fábrica","Desactivar las actualizaciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c91733d1-5aaa-45bc-a81b-4b28fb01e407', 1, 'Son medidas básicas de protección de la red doméstica.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('54d3dab1-ca8c-470c-a9bf-9dbc7b9ba905', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', 3, 'Dispositivos personales y trabajo remoto', 'Usar dispositivos personales para el trabajo exige cumplir las reglas de la empresa: protección del equipo, separación de información, aplicaciones aprobadas y reporte de pérdidas. El trabajo remoto requiere además cuidar el entorno físico, las videollamadas y la información impresa.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b941fc2c-e03e-4506-a994-1ca3bc49f435', '54d3dab1-ca8c-470c-a9bf-9dbc7b9ba905', 1, 'Dispositivos personales (BYOD)', '## Qué significa BYOD
+
+*Bring Your Own Device* ("traiga su propio dispositivo") es el uso de teléfonos, tabletas o computadoras personales para acceder a correo, chats o sistemas de la empresa.
+
+## Requisitos mínimos habituales
+
+- **Bloqueo** con PIN robusto, patrón complejo o biometría.
+- **Sistema operativo y aplicaciones actualizados.**
+- **Cifrado** del dispositivo activado (en la mayoría de los teléfonos actuales viene activado con el bloqueo).
+- Aplicaciones **solo de tiendas oficiales**.
+- Acceso a la información de la empresa **solo mediante aplicaciones aprobadas** (no descargar documentos a la galería o a almacenamiento personal).
+- Aceptar, cuando la empresa lo requiera, una **herramienta de gestión** que permita borrar la información corporativa en caso de pérdida.
+
+## Separación de lo personal y lo laboral
+
+- No reenvíe información de la empresa a sus cuentas o chats personales.
+- No use la galería o la nube personal para fotos de documentos de trabajo.
+- Cuidado con familiares que usan el mismo dispositivo.
+
+## Al dejar la empresa o cambiar de dispositivo
+
+Elimine la información y las cuentas corporativas, siguiendo el procedimiento de la empresa.', 'Una supervisora perdió su teléfono personal en un taxi. Como tenía el correo corporativo configurado en la aplicación aprobada, el área de tecnología eliminó a distancia solo la información de la empresa, sin afectar sus fotos personales.', null, 'Revise su teléfono: ¿tiene bloqueo, está actualizado y guarda archivos de trabajo fuera de las aplicaciones aprobadas?', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3388cb21-a6d1-4209-a706-bc16e24d6597', '54d3dab1-ca8c-470c-a9bf-9dbc7b9ba905', 2, 'Trabajo remoto seguro', '## El entorno físico
+
+- Ubíquese donde **otras personas no vean la pantalla** ni escuchen llamadas confidenciales.
+- **Bloquee** el equipo al alejarse, también en casa.
+- No deje documentos impresos a la vista; destrúyalos adecuadamente.
+- Evite trabajar con información confidencial en espacios públicos.
+
+## Videollamadas
+
+- Use la plataforma **aprobada** por la empresa.
+- Revise qué se ve detrás de usted o use fondos.
+- Al **compartir pantalla**, comparta solo la ventana necesaria y cierre notificaciones.
+- No publique enlaces de reuniones en lugares públicos; use salas de espera o contraseñas para reuniones sensibles.
+- Avise y solicite autorización antes de **grabar**.
+
+## Herramientas colaborativas
+
+- Publique en el canal o grupo **correcto**; revise los miembros, especialmente si hay externos.
+- Use permisos adecuados al compartir documentos.
+- No use chats personales para coordinar temas confidenciales.
+
+## Equipos de la empresa en casa
+
+- Úselos solo para trabajo y solo usted.
+- No instale juegos ni programas personales.
+- Transpórtelos con cuidado y nunca los deje a la vista en un vehículo.', null, 'Durante una videollamada con un cliente, un analista compartió su pantalla completa. En ese momento apareció una notificación de chat con comentarios internos sobre el precio que la empresa estaba dispuesta a aceptar. ¿Qué prácticas habrían evitado la situación?', 'Prepare su espacio de trabajo remoto con una lista de verificación: privacidad visual y auditiva, bloqueo de pantalla, manejo de impresiones y configuración de videollamadas.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('adc877cc-32db-4b48-aa1c-9db63a0e21da', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', '54d3dab1-ca8c-470c-a9bf-9dbc7b9ba905', 'module', 'Evaluación: Dispositivos personales y trabajo remoto');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('09796dcb-0b46-41a5-a048-98dbb1ae6178', 'adc877cc-32db-4b48-aa1c-9db63a0e21da', 1, '¿Qué significa BYOD?', '["Un tipo de contraseña","Una red Wi-Fi","Un antivirus","Usar dispositivos personales para tareas laborales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('09796dcb-0b46-41a5-a048-98dbb1ae6178', 3, 'Bring Your Own Device: traiga su propio dispositivo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f20bb91e-0f3c-4c68-ad27-d10bd234aa21', 'adc877cc-32db-4b48-aa1c-9db63a0e21da', 2, 'Al compartir pantalla en una videollamada, conviene:', '["Mostrar el correo","Compartir la pantalla completa con todo abierto","Compartir solo la ventana necesaria y silenciar notificaciones","Compartir el escritorio con archivos visibles"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f20bb91e-0f3c-4c68-ad27-d10bd234aa21', 2, 'Evita exponer información no deseada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04455a8f-a9b8-4138-a252-a531570abcdb', 'adc877cc-32db-4b48-aa1c-9db63a0e21da', 3, '¿Dónde guardar fotos de documentos de trabajo tomadas con un teléfono personal?', '["En la aplicación o almacenamiento corporativo aprobado","En una red social privada","En el chat familiar","En la galería personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04455a8f-a9b8-4138-a252-a531570abcdb', 0, 'La información de la empresa debe quedar bajo sus controles.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50627707-f6ee-4f02-a2b1-d9707e81306d', 'adc877cc-32db-4b48-aa1c-9db63a0e21da', 4, '¿Un equipo de la empresa puede usarlo un familiar en casa?', '["Solo para juegos","No, debe usarse solo para trabajo y por el funcionario","Solo los fines de semana","Sí, sin restricciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50627707-f6ee-4f02-a2b1-d9707e81306d', 1, 'El uso compartido aumenta los riesgos de seguridad.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4ba872f2-3df0-4461-a066-37abb7617179', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', 4, 'Buenas prácticas digitales', 'La higiene digital consiste en hábitos simples y constantes: actualizar, respaldar, ordenar cuentas y accesos, cuidar la huella digital en redes sociales y desconfiar por defecto de lo inesperado. Pequeñas acciones diarias evitan la mayoría de los incidentes.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d102764d-5571-42d0-a170-66dfbefc1f3e', '4ba872f2-3df0-4461-a066-37abb7617179', 1, 'Hábitos que protegen', '## Diez hábitos de higiene digital
+
+1. **Actualice** sistemas y aplicaciones cuando se solicite.
+2. **Bloquee** la sesión siempre que se aleje.
+3. Use **contraseñas únicas** y un gestor aprobado, con **autenticación multifactor**.
+4. Guarde la información en **ubicaciones corporativas con respaldo**.
+5. **Verifique** antes de hacer clic, descargar o compartir.
+6. **Revise permisos** de aplicaciones y extensiones periódicamente.
+7. **Cierre cuentas** y elimine aplicaciones que ya no usa.
+8. **Separe** lo personal de lo laboral.
+9. **Cuide su huella digital:** lo que publica puede usarse para engañarlo a usted o a su empresa.
+10. **Reporte** cualquier situación extraña.
+
+## Redes sociales y la empresa
+
+- Siga la **política de comunicación** de la empresa antes de publicar sobre ella.
+- No publique fotos que muestren pantallas, documentos, credenciales de acceso, planos o áreas restringidas.
+- Revise la **configuración de privacidad** de sus perfiles.
+- Recuerde que sus opiniones pueden asociarse con la empresa si figura como su empleador.
+
+## Correo electrónico
+
+- Use el correo corporativo solo para fines laborales.
+- No se suscriba a servicios personales con el correo de la empresa.
+- Revise destinatarios antes de enviar.', 'En una empresa constructora, un empleado publicó una foto celebrando el inicio de una obra. En el fondo se veía una pizarra con contraseñas del sistema de control de accesos. El área de seguridad la detectó, pidió retirar la publicación y cambió las contraseñas.', null, 'Evalúese con los diez hábitos de higiene digital: marque los que ya cumple y elija dos para incorporar esta semana.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('458f2b43-35c3-48e3-ae19-2f9f35565d8d', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', '4ba872f2-3df0-4461-a066-37abb7617179', 'module', 'Evaluación: Buenas prácticas digitales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('825be8bd-88b2-4bc0-a1fb-2a1d6017b632', '458f2b43-35c3-48e3-ae19-2f9f35565d8d', 1, '¿Cuál es un hábito de higiene digital?', '["Revisar periódicamente permisos de aplicaciones y extensiones","Posponer actualizaciones indefinidamente","Usar la misma contraseña en todo","Compartir el equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('825be8bd-88b2-4bc0-a1fb-2a1d6017b632', 0, 'Reduce accesos innecesarios a su información.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ef4eee8c-d7f1-43ac-a46d-2341e98716f3', '458f2b43-35c3-48e3-ae19-2f9f35565d8d', 2, '¿Qué evitar al publicar fotos del lugar de trabajo?', '["Publicar en horario laboral","Mostrar el logo público","Sonreír","Mostrar pantallas, documentos o credenciales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ef4eee8c-d7f1-43ac-a46d-2341e98716f3', 3, 'Pueden revelar información útil para atacantes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9974baa4-b8ab-4af8-aa79-a5d5ba8e09b3', '458f2b43-35c3-48e3-ae19-2f9f35565d8d', 3, '¿Para qué usar el correo corporativo?', '["Para compras personales","Solo para fines laborales","Para suscribirse a servicios personales","Para redes sociales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9974baa4-b8ab-4af8-aa79-a5d5ba8e09b3', 1, 'Reduce el correo no deseado y los riesgos de phishing.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('48812204-8885-4b49-aac1-4bd019e41ff7', 'f1cb932a-e91e-4c6c-a178-e0889029cfa0', 'final', 'Evaluación final: Uso seguro de Internet y herramientas digitales', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6c814de8-4434-4e4d-a76f-de36c4adc0c6', '48812204-8885-4b49-aac1-4bd019e41ff7', 1, '¿Por qué mantener actualizado el navegador?', '["Porque las actualizaciones corrigen vulnerabilidades","Por estética","Para tener más pestañas","No es necesario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6c814de8-4434-4e4d-a76f-de36c4adc0c6', 0, 'Algunas vulnerabilidades se explotan con solo visitar un sitio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fec3eef3-e5a9-4633-a037-926cde72f6e3', '48812204-8885-4b49-aac1-4bd019e41ff7', 2, 'Un sitio pide permitir notificaciones para "continuar". Lo recomendable es:', '["Permitirlas y luego olvidarlas","Compartir el sitio","Rechazarlas","Permitirlas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fec3eef3-e5a9-4633-a037-926cde72f6e3', 2, 'Suelen usarse para enviar publicidad engañosa o enlaces maliciosos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f825e473-6719-4989-a8c1-1c1ac0fd3a8e', '48812204-8885-4b49-aac1-4bd019e41ff7', 3, '¿Desde dónde instalar aplicaciones en el teléfono?', '["Desde las tiendas oficiales","Desde enlaces recibidos por mensajería","Desde cualquier sitio web","Desde memorias USB"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f825e473-6719-4989-a8c1-1c1ac0fd3a8e', 0, 'Reducen el riesgo de aplicaciones maliciosas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fc3ead32-2c70-438a-a9f3-bc8bdb891770', '48812204-8885-4b49-aac1-4bd019e41ff7', 4, '¿Qué es la TI en la sombra?', '["Trabajo nocturno","Uso de aplicaciones o servicios no aprobados por la empresa","Equipos apagados","Un antivirus"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fc3ead32-2c70-438a-a9f3-bc8bdb891770', 1, 'Puede sacar información fuera de los controles corporativos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2906a644-762f-4ca5-ad9e-30ef660baa07', '48812204-8885-4b49-aac1-4bd019e41ff7', 5, 'En un aeropuerto aparece la red "WiFi_Gratis". ¿Qué hace?', '["Se conecta y accede a los sistemas","Ingresa su contraseña en el portal","Usa los datos de su teléfono o la VPN corporativa","Comparte archivos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2906a644-762f-4ca5-ad9e-30ef660baa07', 2, 'Las redes abiertas pueden ser falsas o estar vigiladas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3819dde4-7e85-4d6f-a2d7-9a1a2f73c162', '48812204-8885-4b49-aac1-4bd019e41ff7', 6, '¿Para qué sirve una red de invitados en el hogar?', '["Para navegar más rápido","No sirve","Para separar visitas y dispositivos inteligentes de los equipos de trabajo","Para ver televisión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3819dde4-7e85-4d6f-a2d7-9a1a2f73c162', 2, 'Limita el alcance si un dispositivo está comprometido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('53b3bbc1-68ad-4511-a507-a7630ad57e80', '48812204-8885-4b49-aac1-4bd019e41ff7', 7, '¿Qué requisito mínimo tiene un teléfono personal usado para trabajar?', '["Bloqueo, actualizaciones y aplicaciones aprobadas","Funda de la empresa","Batería nueva","Fondo de pantalla corporativo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('53b3bbc1-68ad-4511-a507-a7630ad57e80', 0, 'Son las medidas básicas de protección.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cde4439a-fbcd-4046-a328-4551f154f3f5', '48812204-8885-4b49-aac1-4bd019e41ff7', 8, 'Antes de grabar una videollamada, debe:', '["Grabar sin avisar","Compartir la grabación públicamente","Silenciar a todos","Avisar y solicitar autorización"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cde4439a-fbcd-4046-a328-4551f154f3f5', 3, 'Grabar sin consentimiento puede vulnerar derechos y políticas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('275f0133-cfb4-4642-a2e1-522597889a01', '48812204-8885-4b49-aac1-4bd019e41ff7', 9, '¿Qué hacer con un equipo de la empresa en un vehículo?', '["No dejarlo a la vista o, mejor, llevarlo consigo","Dejarlo encendido","Prestarlo","Dejarlo visible en el asiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('275f0133-cfb4-4642-a2e1-522597889a01', 0, 'Reduce el riesgo de robo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f39458ee-af09-4b42-ad5f-a8cf224091f0', '48812204-8885-4b49-aac1-4bd019e41ff7', 10, 'Al dejar la empresa, ¿qué hace con la información corporativa en su teléfono personal?', '["La conserva","La sube a su nube personal","La elimina siguiendo el procedimiento de la empresa","La comparte"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f39458ee-af09-4b42-ad5f-a8cf224091f0', 2, 'La información pertenece a la empresa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('070ed901-eb89-4ccd-a68a-28e6ebde15b1', '48812204-8885-4b49-aac1-4bd019e41ff7', 11, '¿Qué indica una extensión de navegador desconocida?', '["Nada","Un riesgo: puede leer lo que usted ve y escribe","Mayor velocidad","Una actualización"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('070ed901-eb89-4ccd-a68a-28e6ebde15b1', 1, 'Debe revisarse con el área de tecnología.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('29decb43-a205-4ce2-a0db-0fddcaf82687', '48812204-8885-4b49-aac1-4bd019e41ff7', 12, '¿Cuál es la mejor forma de ingresar a sitios sensibles?', '["Desde publicidad","Desde favoritos guardados con la dirección oficial","Buscarlos cada vez","Desde enlaces de correo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('29decb43-a205-4ce2-a0db-0fddcaf82687', 1, 'Evita sitios falsos.');
 
 -- CS-005 · Prevención de fraudes digitales empresariales (v1.0.0)
 delete from public.courses where id = '5f1d9236-ba64-4506-af83-29e9bc0f1e0d';
@@ -1019,390 +1794,5 @@ insert into public.questions (id, assessment_id, position, prompt, options) valu
 insert into public.question_keys (question_id, correct_option, explanation) values ('9775aee4-6aba-4852-a5af-d0c227a8c38f', 3, 'Las alucinaciones también afectan a las fuentes.');
 insert into public.questions (id, assessment_id, position, prompt, options) values ('bd9af285-707c-45cb-a1a8-1281258610a9', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 12, '¿Por qué conviene una política de uso de IA incluso en empresas pequeñas?', '["Para que todos usen IA con reglas claras, protegiendo la información","No conviene","Porque lo exige el proveedor","Para prohibir la tecnología"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('bd9af285-707c-45cb-a1a8-1281258610a9', 0, 'Da seguridad a quienes usan IA y protege a la organización.');
-
--- CA-001 · Metodología 5S (v1.0.0)
-delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
-insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
-insert into public.course_modules (id, course_id, position, title, summary) values ('7ec5e567-911b-4319-a73b-d4956ce27b6f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 1, 'Fundamentos de la metodología 5S', 'Las 5S son cinco prácticas de origen japonés —clasificar, ordenar, limpiar, estandarizar y disciplina— que crean un lugar de trabajo seguro, eficiente y visualmente controlado. Son la base de otras herramientas de mejora y requieren participación de todos, apoyo de la dirección y medición periódica.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1532f745-07b3-4d4c-a936-a0e20b23a588', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 1, '¿Qué son las 5S y por qué importan?', '## Origen y significado
-
-La metodología 5S se desarrolló en la industria japonesa durante la segunda mitad del siglo XX y se difundió ampliamente como parte de los sistemas de producción orientados a la calidad. Su nombre proviene de cinco palabras japonesas que comienzan con **S**:
-
-1. **Seiri** — Clasificar: separar lo necesario de lo innecesario y eliminar lo que no se usa.
-2. **Seiton** — Ordenar: un lugar para cada cosa y cada cosa en su lugar.
-3. **Seiso** — Limpiar: eliminar la suciedad e inspeccionar mientras se limpia.
-4. **Seiketsu** — Estandarizar: fijar reglas visuales y rutinas para mantener las tres primeras S.
-5. **Shitsuke** — Disciplina: convertir las prácticas en hábitos y mejorarlas continuamente.
-
-## ¿Por qué una empresa aplica 5S?
-
-Un puesto de trabajo desordenado genera pérdidas que rara vez aparecen en los informes financieros, pero que se pagan todos los días:
-
-- **Tiempo de búsqueda:** herramientas, documentos o repuestos que no se encuentran.
-- **Accidentes:** cajas en pasillos, cables sueltos, derrames no detectados.
-- **Errores de calidad:** uso de materiales equivocados o vencidos.
-- **Espacio desperdiciado:** estanterías ocupadas con objetos que nadie usa.
-- **Compras duplicadas:** se compra lo que ya existe porque no se sabe dónde está.
-- **Imagen ante clientes y auditores:** el orden comunica control.
-
-## Lo que las 5S no son
-
-- **No son una campaña de limpieza** de un fin de semana. Sin estandarización y disciplina, el desorden vuelve en pocas semanas.
-- **No son tarea exclusiva del personal de limpieza.** Cada persona es responsable de su área.
-- **No son un fin en sí mismo.** Son la base para trabajar con calidad, seguridad y productividad, y facilitan otras herramientas como Kaizen o Lean.', 'Una distribuidora de repuestos midió durante una semana el tiempo que sus vendedores de mostrador demoraban en encontrar piezas: en promedio 4 minutos por pedido. Con 120 pedidos diarios, eso representaba 8 horas de trabajo perdidas por día, el equivalente a una persona a tiempo completo dedicada solamente a buscar.', null, 'Durante una jornada, anote cada vez que busca algo (un archivo, una herramienta, un insumo) y cuánto tiempo le lleva. Al final del día sume el total y compárelo con su jornada laboral.', 20);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('47a390e7-8aca-4770-a893-e5608a6f80f5', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 2, 'Roles, beneficios y factores de éxito', '## Roles en un programa 5S
-
-- **Dirección:** aprueba el programa, asigna tiempo y recursos, participa en recorridos y reconoce los avances.
-- **Coordinador 5S:** planifica, capacita, organiza auditorías y consolida indicadores.
-- **Líderes de área:** conducen la implementación en su sector y resuelven obstáculos.
-- **Todos los funcionarios:** aplican las prácticas en su puesto, proponen mejoras y respetan los estándares.
-
-## Beneficios esperados
-
-| Dimensión | Beneficio típico |
-|---|---|
-| Seguridad | Menos tropiezos, golpes y derrames no detectados |
-| Productividad | Menos tiempo de búsqueda y traslados |
-| Calidad | Menos errores por confusión de materiales |
-| Costos | Liberación de espacio, menos compras duplicadas |
-| Clima laboral | Ambiente más agradable y sentido de pertenencia |
-
-## Factores de éxito
-
-1. **Compromiso visible de la dirección.** Si los jefes no respetan los estándares, nadie lo hará.
-2. **Empezar por un área piloto** con alto impacto y un equipo motivado.
-3. **Medir desde el inicio:** fotografía "antes", auditoría base y metas.
-4. **Asignar tiempo dentro de la jornada** para actividades 5S.
-5. **Comunicar resultados** con fotografías "antes y después" y puntajes.
-
-## Errores frecuentes
-
-- Comprar etiquetas y estanterías antes de clasificar.
-- Hacer las 5S "para la auditoría" y abandonarlas después.
-- Imponer cambios sin consultar a quienes usan el puesto.
-- No eliminar las causas de la suciedad y limpiar siempre lo mismo.', null, 'Una empresa de servicios contables lanzó un "Día 5S" en todas sus oficinas sin preparación previa. Se descartaron carpetas que luego resultaron necesarias para una inspección tributaria y, tres meses después, los escritorios estaban igual que antes. ¿Qué factores de éxito se omitieron? Proponga cómo debería haberse planificado.', 'Identifique en su empresa un área candidata a piloto. Justifique su elección con tres criterios: impacto, visibilidad y disposición del equipo.', 20);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 'cf32a381-c92d-4f23-a47f-6243b1459603', '7ec5e567-911b-4319-a73b-d4956ce27b6f', 'module', 'Evaluación: Fundamentos de la metodología 5S');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('2c8c2da4-0ca9-438e-a8a7-fc7c4ee64f07', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 1, '¿Cuál es el orden correcto de las 5S?', '["Ordenar, clasificar, estandarizar, limpiar, disciplina","Estandarizar, clasificar, ordenar, limpiar, disciplina","Limpiar, ordenar, clasificar, disciplina, estandarizar","Clasificar, ordenar, limpiar, estandarizar, disciplina"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('2c8c2da4-0ca9-438e-a8a7-fc7c4ee64f07', 3, 'La secuencia es Seiri (clasificar), Seiton (ordenar), Seiso (limpiar), Seiketsu (estandarizar) y Shitsuke (disciplina). Cada etapa se apoya en la anterior.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('e8a5857d-fadb-48f7-adfd-06d1819bbbbe', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 2, '¿Por qué una jornada de limpieza aislada no equivale a implementar 5S?', '["Porque sin estandarización y disciplina el desorden reaparece","Porque la limpieza no forma parte de las 5S","Porque las 5S solo se aplican en fábricas","Porque requiere certificación externa"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('e8a5857d-fadb-48f7-adfd-06d1819bbbbe', 0, 'Las 5S buscan sostener las mejoras en el tiempo. Sin estándares y hábitos, las condiciones vuelven a deteriorarse.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('142fa60c-9412-439b-a148-d5ebd3d5acc4', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 3, '¿Quién es responsable de aplicar las 5S en un puesto de trabajo?', '["Cada persona en su propia área, con apoyo de su líder","Un auditor externo","Solo el coordinador 5S","Solo el personal de limpieza"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('142fa60c-9412-439b-a148-d5ebd3d5acc4', 0, 'Cada funcionario es responsable de su área; los líderes y el coordinador facilitan, capacitan y verifican.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('1fe12bde-2168-4a59-a192-3f5de11ed252', '408ea8f2-00b5-4b1a-a6a7-fe240a75bdc1', 4, '¿Cuál es un error frecuente al iniciar un programa 5S?', '["Tomar fotografías del estado inicial","Medir con una auditoría base","Comprar estanterías y etiquetas antes de clasificar","Elegir un área piloto"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('1fe12bde-2168-4a59-a192-3f5de11ed252', 2, 'Primero se elimina lo innecesario. Comprar mobiliario antes de clasificar suele llevar a ordenar objetos que deberían descartarse.');
-insert into public.course_modules (id, course_id, position, title, summary) values ('71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 'cf32a381-c92d-4f23-a47f-6243b1459603', 2, 'Seiri — Clasificar', 'Clasificar consiste en separar lo necesario de lo innecesario y decidir qué hacer con cada elemento. La técnica de tarjeta roja, un área de cuarentena y criterios claros de frecuencia de uso permiten liberar espacio sin descartar elementos valiosos ni documentos con obligación de conservación.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('da2de080-fb93-4a44-a50e-41b765254e34', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 1, 'Criterios para distinguir lo necesario', '## La pregunta central
-
-Para cada elemento del área se pregunta: **¿es necesario para el trabajo que se realiza aquí, en la cantidad que hay y con la frecuencia con que se usa?**
-
-## Criterio de frecuencia de uso
-
-| Frecuencia de uso | Decisión habitual |
-|---|---|
-| Varias veces por hora o por día | Mantener al alcance del puesto |
-| Semanal | Mantener en el área, en ubicación cercana |
-| Mensual | Almacenar en el sector, en zona menos accesible |
-| Ocasional (una vez al año o menos) | Archivo o depósito general |
-| Nunca o se desconoce | Tarjeta roja: evaluar descarte, reubicación o venta |
-
-## Categorías de elementos innecesarios
-
-- **Obsoletos:** equipos fuera de uso, formularios de versiones anteriores, repuestos de máquinas que ya no existen.
-- **Defectuosos:** herramientas rotas, sillas dañadas, productos no conformes sin disposición.
-- **Excedentes:** cantidades superiores a las que el proceso necesita.
-- **Personales o ajenos al proceso:** objetos que no corresponden al puesto.
-
-## Precauciones antes de descartar
-
-- **Documentos:** verificar los plazos legales y contractuales de conservación con el área responsable (administración, legal, calidad) antes de eliminar cualquier registro.
-- **Información confidencial:** destruirla de forma segura (trituradora, borrado seguro), nunca en la basura común.
-- **Residuos especiales:** químicos, baterías, aparatos electrónicos o aceites requieren disposición según la normativa ambiental local.
-- **Activos fijos:** su baja requiere autorización y registro contable.', 'En el depósito de una industria plástica se encontraron 37 moldes de productos discontinuados hacía más de cinco años. Tras evaluarlos con producción y comercial, se vendieron 30 como chatarra y se liberaron 60 m² de estanterías.', null, 'Recorra su puesto de trabajo y haga una lista de 10 elementos. Clasifique cada uno según la tabla de frecuencia de uso e indique la decisión que tomaría.', 20);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('da46e5df-9ceb-47b8-a53a-a68c46f851e9', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 2, 'La técnica de tarjeta roja', '## ¿Qué es?
-
-La **tarjeta roja** es una etiqueta visible que se coloca sobre elementos cuya necesidad está en duda. Permite tomar decisiones de manera ordenada y participativa, en lugar de descartar impulsivamente.
-
-## Datos mínimos de la tarjeta
-
-- Número correlativo.
-- Fecha de colocación.
-- Descripción del elemento y cantidad.
-- Categoría (obsoleto, defectuoso, excedente, desconocido).
-- Área y responsable que la colocó.
-- Acción propuesta (descartar, reubicar, vender, donar, reparar).
-- Fecha límite de decisión.
-
-## Procedimiento paso a paso
-
-1. **Definir criterios** con el equipo: qué se considera innecesario y el plazo de cuarentena (por ejemplo, 30 días).
-2. **Preparar un área de cuarentena** señalizada para elementos con tarjeta roja.
-3. **Recorrer el área** y etiquetar los elementos dudosos. Fotografiar el estado inicial.
-4. **Registrar** cada tarjeta en una planilla de control.
-5. **Comunicar**: durante la cuarentena, cualquier sector puede reclamar un elemento justificando su uso.
-6. **Decidir** al vencer el plazo, con autorización del responsable designado.
-7. **Ejecutar** la disposición final y actualizar la planilla.
-
-## Indicadores de la etapa
-
-- Número de tarjetas colocadas y resueltas.
-- Metros cuadrados o metros lineales de estantería liberados.
-- Valor recuperado por venta de excedentes.', null, 'En una oficina administrativa se colocaron 85 tarjetas rojas. A los 30 días se habían resuelto 40 y las demás seguían en el área de cuarentena, que se convirtió en un nuevo depósito desordenado. Identifique qué falló en el procedimiento y proponga tres medidas correctivas.', 'Diseñe una tarjeta roja para su empresa con los datos mínimos indicados y defina quién autoriza la disposición final de cada categoría.', 25);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('957e45d7-1337-4379-ab44-78f5e22bb490', 'cf32a381-c92d-4f23-a47f-6243b1459603', '71fb6f9e-5b02-46e2-abb4-7aedc7df83e9', 'module', 'Evaluación: Seiri — Clasificar');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('a188bb0a-78bb-47c9-a580-d6b5113613fe', '957e45d7-1337-4379-ab44-78f5e22bb490', 1, 'Un elemento se usa aproximadamente una vez al mes. ¿Dónde conviene ubicarlo?', '["En el sector, en una zona menos accesible","En el área de cuarentena","Descartarlo inmediatamente","Sobre el escritorio"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('a188bb0a-78bb-47c9-a580-d6b5113613fe', 0, 'Los elementos de uso mensual permanecen en el sector, pero no ocupan el espacio de acceso inmediato reservado a los de uso diario.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('34c65a07-06ff-47f1-a79f-28b9b5a42aa1', '957e45d7-1337-4379-ab44-78f5e22bb490', 2, '¿Para qué sirve el área de cuarentena?', '["Para guardar objetos personales","Para guardar productos terminados","Para almacenar definitivamente lo innecesario","Para dar un plazo en que otros sectores puedan reclamar elementos antes de decidir su destino"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('34c65a07-06ff-47f1-a79f-28b9b5a42aa1', 3, 'La cuarentena evita descartes impulsivos y permite que alguien justifique el uso de un elemento antes de la decisión final.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('17ec5814-911d-4d67-a6c3-c1c9843cb387', '957e45d7-1337-4379-ab44-78f5e22bb490', 3, 'Antes de descartar archivos antiguos, ¿qué debe verificarse?', '["Nada, si están en papel","Que ocupen mucho espacio","Los plazos legales y contractuales de conservación con el área responsable","Que tengan más de un año"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('17ec5814-911d-4d67-a6c3-c1c9843cb387', 2, 'Muchos documentos tienen plazos obligatorios de conservación. Su eliminación sin verificar puede generar incumplimientos.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('aa679553-ea26-421e-a497-49611c212107', '957e45d7-1337-4379-ab44-78f5e22bb490', 4, '¿Cuál es un indicador adecuado para la etapa de clasificación?', '["Cantidad de horas extra","Número de clientes nuevos","Metros de estantería liberados","Temperatura del depósito"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('aa679553-ea26-421e-a497-49611c212107', 2, 'El espacio liberado y las tarjetas resueltas reflejan directamente el resultado de clasificar.');
-insert into public.course_modules (id, course_id, position, title, summary) values ('d7fbbb56-a7ff-4486-a719-c9ade4a36eee', 'cf32a381-c92d-4f23-a47f-6243b1459603', 3, 'Seiton — Ordenar', 'Ordenar es asignar un lugar definido, identificado y lógico a cada elemento necesario, según su frecuencia de uso y la secuencia del trabajo. Los controles visuales —demarcaciones, siluetas, etiquetas y códigos de color— permiten detectar de un vistazo lo que falta o está fuera de lugar.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9e13a1ec-d629-4338-ac32-0ad4716d7192', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 1, 'Principios para ubicar los elementos', '## Un lugar para cada cosa y cada cosa en su lugar
-
-Ordenar no es acomodar para que se vea prolijo: es **diseñar la ubicación** para que encontrar, usar y devolver cualquier elemento lleve el menor tiempo y esfuerzo posible.
-
-## Principios de ubicación
-
-1. **Frecuencia de uso:** lo que se usa más, más cerca del punto de uso.
-2. **Secuencia del proceso:** ubicar los elementos en el orden en que se utilizan.
-3. **Ergonomía:** lo pesado entre la altura de la cintura y del hombro; evitar estirarse o agacharse con carga.
-4. **Seguridad:** productos químicos separados y señalizados; pasillos y salidas libres.
-5. **FIFO (primero en entrar, primero en salir):** organizar insumos y productos con vencimiento para que se use primero lo más antiguo.
-6. **Cantidades definidas:** establecer mínimos y máximos para evitar excedentes y faltantes.
-
-## La regla de los 30 segundos
-
-Una meta práctica habitual es que cualquier persona del área —no solo quien lo guardó— pueda encontrar un elemento en **30 segundos o menos**. Es una referencia útil para evaluar el orden, no una norma.
-
-## Nomenclatura de ubicaciones
-
-Usar un código simple y consistente, por ejemplo **Estante–Nivel–Posición** (E2-N3-P05). La codificación debe estar escrita en el lugar y en el listado o sistema de inventario.', 'En un taller de mantenimiento se pintaron siluetas de cada herramienta en un tablero junto a la línea. El supervisor detecta en segundos qué herramienta falta al final del turno y se redujeron las pérdidas de herramientas.', null, 'Dibuje un croquis de su puesto o estantería y proponga una nueva ubicación aplicando al menos tres de los principios vistos.', 20);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('42472ba4-b2bc-4d3e-a7af-33ab6fe6e100', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 2, 'Controles visuales', '## Gestión visual
-
-Un **control visual** permite saber, sin preguntar ni buscar, si una situación es normal o anormal.
-
-## Herramientas habituales
-
-- **Demarcación de pisos:** líneas que delimitan pasillos, áreas de trabajo, zonas de almacenamiento y de producto no conforme. Definir en el manual interno un código de colores y respetarlo en todas las áreas.
-- **Siluetas o sombras:** contornos de herramientas en tableros o cajones.
-- **Etiquetas e identificación:** en estantes, cajas, carpetas y archivos digitales.
-- **Indicadores de nivel mínimo y máximo:** marcas en estanterías o recipientes.
-- **Tarjetas kanban** o señales de reposición.
-- **Tableros de gestión:** estado de las 5S, indicadores y responsables por área.
-
-## Orden en entornos administrativos y digitales
-
-Las 5S aplican también a la información:
-
-- Estructura de carpetas compartidas con nombres estandarizados (por ejemplo, `AAAA-MM-DD_Cliente_TipoDocumento_v01`).
-- Eliminación de duplicados y versiones obsoletas, respetando las políticas de conservación.
-- Escritorio de computadora sin archivos sueltos.
-- Bandeja de correo organizada con reglas y carpetas.
-
-> El objetivo es el mismo: encontrar rápido, evitar errores y reducir el riesgo de usar información desactualizada.', null, 'En el depósito de una distribuidora de alimentos se demarcaron áreas con cinta amarilla, pero no se definió qué significaba cada color. A los dos meses había cajas en zonas de tránsito y productos vencidos mezclados con los vigentes. Proponga un código de colores y una regla FIFO aplicable a ese depósito.', 'Proponga una estructura de carpetas para la información digital de su área con una convención de nombres de archivos.', 20);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'd7fbbb56-a7ff-4486-a719-c9ade4a36eee', 'module', 'Evaluación: Seiton — Ordenar');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('6611a610-fcc4-4ee8-af06-6ad9580ed5db', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 1, '¿Qué principio indica ubicar más cerca lo que se usa con mayor frecuencia?', '["Demarcación","Frecuencia de uso","FIFO","Tarjeta roja"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('6611a610-fcc4-4ee8-af06-6ad9580ed5db', 1, 'La frecuencia de uso determina la distancia al punto de trabajo.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('6cfc6291-04f5-4f66-ac9e-c0a79d73af5e', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 2, '¿Qué significa FIFO aplicado al almacenamiento?', '["Lo último que ingresa se usa primero","Lo primero que ingresa se usa primero","Se almacena por tamaño","Se almacena por color"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('6cfc6291-04f5-4f66-ac9e-c0a79d73af5e', 1, 'FIFO (first in, first out) asegura que se utilicen primero los productos más antiguos y reduce vencimientos.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('c9993151-bd7b-4bd3-af2d-c7520eed4375', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 3, '¿Cuál es la función principal de un control visual?', '["Decorar el área","Reemplazar la capacitación","Registrar asistencia","Mostrar de inmediato si una situación es normal o anormal"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('c9993151-bd7b-4bd3-af2d-c7520eed4375', 3, 'La gestión visual permite detectar anomalías sin buscar ni preguntar.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('61d2d8d6-6229-4df9-a3dd-b466f53c5a07', '7e3be35e-6685-42ad-a0f6-bb5c6598dccd', 4, '¿Las 5S se pueden aplicar a la información digital?', '["Sí, por ejemplo con estructuras de carpetas y nombres estandarizados","Solo si hay un sistema ERP","Solo en empresas tecnológicas","No, solo a objetos físicos"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('61d2d8d6-6229-4df9-a3dd-b466f53c5a07', 0, 'Clasificar, ordenar y estandarizar archivos digitales reduce tiempos de búsqueda y errores por versiones desactualizadas.');
-insert into public.course_modules (id, course_id, position, title, summary) values ('c33e96eb-1352-44fa-afee-831018eb0c33', 'cf32a381-c92d-4f23-a47f-6243b1459603', 4, 'Seiso — Limpiar', 'Limpiar en el sentido de las 5S es también inspeccionar: al limpiar se detectan fugas, desgastes y anomalías. Se asignan responsables y frecuencias, y se atacan las fuentes de suciedad para que la limpieza sea cada vez más simple.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7c125d3d-6e0f-4561-a9a3-9185261b70e9', 'c33e96eb-1352-44fa-afee-831018eb0c33', 1, 'Limpiar es inspeccionar', '## Más allá de la apariencia
-
-En Seiso, la limpieza es una **actividad de inspección**. Al limpiar una máquina, un vehículo o un puesto de trabajo, el operador observa y detecta:
-
-- Fugas de aceite, aire o agua.
-- Tornillos flojos, piezas desgastadas o vibraciones anormales.
-- Cables pelados o conexiones dañadas.
-- Plagas o indicios de ellas.
-- Daños en pisos y estructuras que pueden causar accidentes.
-
-## Plan de limpieza
-
-Para cada área se define:
-
-| Elemento | Qué limpiar | Método y materiales | Frecuencia | Responsable | Tiempo estimado |
-|---|---|---|---|---|---|
-
-La limpieza diaria del propio puesto suele requerir pocos minutos al inicio o al final del turno. Las tareas más complejas se programan con frecuencia semanal o mensual.
-
-## Seguridad durante la limpieza
-
-- Usar los elementos de protección personal indicados.
-- No limpiar equipos en movimiento ni energizados: aplicar los procedimientos de bloqueo definidos por la empresa.
-- Utilizar productos de limpieza según su ficha técnica y no mezclarlos.', 'En una planta de envasado, los operadores comenzaron a limpiar sus máquinas cinco minutos antes del cierre de turno con una lista de verificación. En el primer mes detectaron dos rodamientos con ruido anormal que fueron reemplazados antes de que provocaran una parada.', null, 'Elabore el plan de limpieza de su puesto con la tabla propuesta e incluya al menos dos puntos de inspección.', 20);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c8136e50-50c1-4b2c-af39-008117a90221', 'c33e96eb-1352-44fa-afee-831018eb0c33', 2, 'Eliminar las fuentes de suciedad', '## Limpiar menos, ensuciando menos
-
-Si siempre se limpia lo mismo, el problema no está resuelto. El siguiente nivel de Seiso es **identificar y eliminar las fuentes de suciedad**.
-
-## Pasos
-
-1. **Registrar** dónde aparece la suciedad, de qué tipo es y con qué frecuencia.
-2. **Rastrear el origen:** goteo, polvo del proceso, embalajes, tránsito de personas o vehículos.
-3. **Analizar la causa** con herramientas simples como los cinco porqués.
-4. **Implementar contramedidas:** reparar fugas, instalar protecciones o colectores, cambiar el embalaje, modificar el recorrido.
-5. **Verificar** si la frecuencia o el tiempo de limpieza disminuyeron.
-
-## Lugares de difícil acceso
-
-Si un lugar es difícil de limpiar, suele ser también difícil de inspeccionar. Proponer mejoras: tapas transparentes, accesos desmontables, mobiliario elevado del piso.', null, 'En un centro de distribución se barría el mismo pasillo tres veces por turno por restos de film plástico. Al analizar la causa se encontró que el corte del film se hacía en el pasillo por falta de una mesa de embalaje. ¿Qué contramedida propondría y cómo mediría su efecto?', 'Identifique una fuente de suciedad recurrente en su área y aplique los cinco porqués para encontrar su causa.', 15);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('566909de-0d4c-46dd-a4a1-33f75ad12fdc', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'c33e96eb-1352-44fa-afee-831018eb0c33', 'module', 'Evaluación: Seiso — Limpiar');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('fd660735-05c2-4a2c-a334-5d7a5cb101d2', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 1, 'En las 5S, ¿por qué se dice que limpiar es inspeccionar?', '["Porque la limpieza la hace un inspector","Porque se debe limpiar antes de cada auditoría","Porque al limpiar se detectan anomalías como fugas o desgastes","Porque reemplaza el mantenimiento"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('fd660735-05c2-4a2c-a334-5d7a5cb101d2', 2, 'El contacto cercano con el equipo durante la limpieza permite detectar problemas antes de que causen fallas o accidentes.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('e574e1d3-708d-423e-ae8d-1b8a0c1e4afc', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 2, '¿Qué indica que hay que atacar la fuente de suciedad?', '["Que se limpia repetidamente el mismo lugar por la misma causa","Que el área está limpia","Que el personal es nuevo","Que hay pocos productos de limpieza"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('e574e1d3-708d-423e-ae8d-1b8a0c1e4afc', 0, 'La suciedad recurrente señala una causa que, si se elimina, reduce el esfuerzo de limpieza.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('4594463d-b2ac-4b3a-a441-e8b9c2272bac', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 3, '¿Qué precaución de seguridad corresponde al limpiar una máquina?', '["Aplicar los procedimientos de bloqueo y no limpiar equipos energizados","Limpiarla en funcionamiento para ahorrar tiempo","Mezclar productos para mayor eficacia","No usar protección personal"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('4594463d-b2ac-4b3a-a441-e8b9c2272bac', 0, 'Limpiar equipos en movimiento o energizados es una causa frecuente de accidentes graves.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('16f5c169-c4b5-4a90-a3cb-7a62400ee2d4', '566909de-0d4c-46dd-a4a1-33f75ad12fdc', 4, '¿Qué elementos debe incluir un plan de limpieza?', '["Solo el nombre del área","Solo el horario","Solo la lista de productos","Qué limpiar, método, frecuencia, responsable y tiempo"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('16f5c169-c4b5-4a90-a3cb-7a62400ee2d4', 3, 'Un plan completo define qué, cómo, cuándo y quién, lo que permite verificar su cumplimiento.');
-insert into public.course_modules (id, course_id, position, title, summary) values ('c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 5, 'Seiketsu y Shitsuke — Estandarizar y sostener', 'Estandarizar fija por escrito y de forma visual cómo deben mantenerse las condiciones logradas. La disciplina convierte esos estándares en hábitos mediante el ejemplo de los líderes, la capacitación, las rutinas breves, las auditorías y el reconocimiento.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('15b620c6-7e46-4fe2-ad66-cfb654c97032', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 1, 'Estandarizar: hacer fácil lo correcto', '## ¿Qué se estandariza?
-
-Las condiciones logradas con las tres primeras S: qué elementos deben estar en el área, dónde, en qué cantidad, cómo se limpian y con qué frecuencia.
-
-## Herramientas de estandarización
-
-- **Estándar visual del área:** fotografía del estado correcto, exhibida en el lugar, con los elementos identificados.
-- **Lista de verificación 5S** del puesto, breve (no más de 10 puntos).
-- **Procedimiento de una página (one point lesson):** explica una práctica concreta con imágenes y pocas palabras.
-- **Asignación de responsabilidades** en un tablero por zona.
-- **Código de colores** uniforme para toda la empresa.
-
-## Características de un buen estándar
-
-1. Es **visual** y se entiende sin leer un manual.
-2. Lo elaboran **quienes trabajan en el área**, con apoyo del líder.
-3. Es **verificable**: cualquiera puede comprobar si se cumple.
-4. Se **revisa y mejora** cuando cambia el proceso o se encuentra una forma mejor.
-
-## Prevención
-
-El nivel más alto de estandarización busca **evitar** que el desorden ocurra: eliminar lugares donde se acumulan objetos, limitar el espacio de almacenamiento, diseñar formularios que solo permitan completar lo necesario.', 'Una cadena de farmacias creó un estándar fotográfico para la trastienda de todas sus sucursales. Los supervisores zonales verifican en cada visita comparando con la foto, y las sucursales nuevas se habilitan ya ordenadas desde el primer día.', null, 'Tome una fotografía de su puesto ordenado y conviértala en un estándar visual: señale con flechas o números los elementos y su ubicación.', 20);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('cfdcfb8d-9f79-4887-aabf-34b41cfd136c', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 2, 'Disciplina: del cumplimiento al hábito', '## La S más difícil
-
-Shitsuke es lograr que las personas **mantengan los estándares sin necesidad de control** y que busquen mejorarlos. No se impone: se construye.
-
-## Prácticas que generan disciplina
-
-- **Ejemplo de los líderes:** los jefes respetan los estándares y participan en las rutinas.
-- **Rutinas cortas y diarias:** cinco minutos de 5S al inicio o cierre de turno.
-- **Capacitación de nuevos ingresos:** las 5S forman parte de la inducción.
-- **Auditorías periódicas** con retroalimentación constructiva, no punitiva.
-- **Reconocimiento:** destacar áreas con mejor puntaje o mayor mejora.
-- **Participación:** buzón o tablero de propuestas de mejora.
-
-## Señales de que la disciplina se debilita
-
-- Los estándares visuales están desactualizados o deteriorados.
-- Aparecen objetos sin identificación o fuera de su lugar.
-- Las auditorías se postergan.
-- Los puntajes bajan durante dos o más períodos consecutivos.
-
-Ante estas señales, el líder debe actuar rápido: conversar con el equipo, identificar causas y renovar compromisos.', null, 'Una planta logró 90% de cumplimiento 5S en la primera auditoría. Seis meses después el puntaje bajó a 62%. En entrevistas, los operarios señalaron que los supervisores dejaron de participar y que las auditorías se hacían solo antes de visitas de clientes. Elabore un plan de acción de tres meses para recuperar la disciplina.', 'Defina una rutina 5S diaria de cinco minutos para su equipo: qué se hace, quién la lidera y cómo se registra.', 20);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('5e6c87ed-2d12-42c9-a223-53d35473f1c1', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'c991d75d-4d06-4f51-a86e-4efb2aa3a91f', 'module', 'Evaluación: Seiketsu y Shitsuke — Estandarizar y sostener');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('40abb3b7-bd9d-4342-a50f-74925fa1c9d3', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 1, '¿Cuál es una característica de un buen estándar 5S?', '["Lo elabora solo la gerencia","Es extenso y detallado","No se modifica nunca","Es visual y verificable por cualquier persona"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('40abb3b7-bd9d-4342-a50f-74925fa1c9d3', 3, 'Un estándar visual y verificable facilita su cumplimiento y control por todo el equipo.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('a2744634-2ced-40cb-aa4b-1c43fb25b122', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 2, '¿Qué práctica contribuye más a la disciplina?', '["Hacer auditorías solo antes de visitas de clientes","Sancionar cada desvío","Delegar todo al coordinador","El ejemplo de los líderes y las rutinas diarias breves"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('a2744634-2ced-40cb-aa4b-1c43fb25b122', 3, 'La disciplina se construye con ejemplo, hábitos y reconocimiento, no solo con control.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('9a0dd7f6-1b28-44f0-a213-586b8e0536b3', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 3, '¿Qué es una lección de un punto (one point lesson)?', '["Una auditoría de un solo punto","Una sanción","Un indicador financiero","Un documento breve y visual que explica una práctica concreta"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('9a0dd7f6-1b28-44f0-a213-586b8e0536b3', 3, 'Es una herramienta de capacitación rápida, con imágenes y pocas palabras.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('ef09d81e-cde3-4d69-af26-46852be20f23', '5e6c87ed-2d12-42c9-a223-53d35473f1c1', 4, '¿Cuál es una señal de que la disciplina se está debilitando?', '["Los nuevos ingresos reciben capacitación 5S","Aumentan las propuestas de mejora","Los estándares se actualizan","Los puntajes de auditoría bajan durante varios períodos"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('ef09d81e-cde3-4d69-af26-46852be20f23', 3, 'Una tendencia descendente en las auditorías indica que los hábitos no se están sosteniendo.');
-insert into public.course_modules (id, course_id, position, title, summary) values ('776325b2-cf46-47a8-a36c-12db9f524b6f', 'cf32a381-c92d-4f23-a47f-6243b1459603', 6, 'Implementación, auditorías e indicadores', 'Una implementación 5S exitosa se planifica por etapas, comienza por un área piloto y se mide con auditorías periódicas de puntaje estandarizado. Los indicadores de cumplimiento y los casos administrativos, industriales y logísticos muestran cómo adaptar la metodología a cada realidad.');
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('930910d7-c4e8-4d5d-ab27-69366fbd68e9', '776325b2-cf46-47a8-a36c-12db9f524b6f', 1, 'Plan de implementación y auditorías 5S', '## Etapas de implementación
-
-1. **Preparación:** compromiso de la dirección, designación de coordinador, capacitación básica, selección del área piloto.
-2. **Diagnóstico:** fotografías del estado inicial y auditoría base.
-3. **Ejecución piloto:** aplicar Seiri, Seiton y Seiso con el equipo del área en jornadas programadas.
-4. **Estandarización:** estándares visuales, listas de verificación y responsables.
-5. **Evaluación:** auditoría posterior y comparación con la base.
-6. **Extensión:** replicar en otras áreas con las lecciones aprendidas.
-7. **Sostenimiento:** auditorías periódicas, reconocimiento y mejora de estándares.
-
-## Auditoría 5S
-
-Una auditoría 5S compara el estado real del área con criterios definidos. Recomendaciones:
-
-- Usar una **lista de verificación con criterios por cada S** (por ejemplo, cuatro o cinco ítems por S).
-- Calificar cada ítem con una escala definida, por ejemplo **0 a 4**:
-  - 0 = no se aplica; 1 = aplicación mínima; 2 = parcial; 3 = mayormente cumplido; 4 = totalmente cumplido.
-- Auditar con **frecuencia fija** (por ejemplo, mensual) y en **equipos rotativos**: personas de otra área aportan una mirada objetiva.
-- Registrar **evidencias fotográficas** de hallazgos.
-- Entregar **retroalimentación el mismo día** y acordar acciones con responsables y fechas.
-
-## Ejemplo de ítems
-
-- Seiri: "No hay elementos innecesarios en el área ni en los cajones."
-- Seiton: "Cada elemento tiene una ubicación identificada y se encuentra en ella."
-- Seiso: "Pisos, equipos y mobiliario están limpios; no hay fugas sin reportar."
-- Seiketsu: "El estándar visual está exhibido, vigente y coincide con el estado real."
-- Shitsuke: "La rutina 5S se cumplió según el registro del período."', 'Una empresa metalúrgica audita mensualmente 12 áreas con equipos rotativos de dos personas. Los resultados se publican en un tablero en el comedor y el área con mayor mejora recibe un reconocimiento simbólico.', null, 'Construya una lista de verificación de 15 ítems (tres por cada S) para un área de su empresa usando la escala de 0 a 4.', 25);
-insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('26bc1182-0004-451b-a1b7-acc3695839b9', '776325b2-cf46-47a8-a36c-12db9f524b6f', 2, 'Indicadores de cumplimiento y casos por tipo de organización', '## Indicadores
-
-- **Porcentaje de cumplimiento 5S** = (puntaje obtenido ÷ puntaje máximo posible) × 100.
-  - Ejemplo: 15 ítems con escala 0–4 → máximo 60 puntos. Si el área obtiene 45, el cumplimiento es 45 ÷ 60 × 100 = **75%**.
-- **Cumplimiento por S:** permite identificar cuál etapa es la más débil.
-- **Acciones cerradas en plazo** = acciones cerradas a tiempo ÷ acciones vencidas en el período × 100.
-- **Tendencia:** evolución del puntaje mes a mes.
-- **Indicadores de resultado:** tiempo de búsqueda, espacio liberado, incidentes por tropiezos o golpes, errores de despacho.
-
-Fijar **metas progresivas**, por ejemplo: 60% a los tres meses, 75% a los seis y 85% al año, y revisarlas con la dirección.
-
-## Caso administrativo
-
-Un estudio jurídico implementó 5S en su área de expedientes. Clasificó carpetas según plazos de conservación definidos por la dirección legal, digitalizó copias de consulta frecuente y estableció una nomenclatura de carpetas digitales. El tiempo promedio de búsqueda de un expediente bajó de 12 a 2 minutos.
-
-## Caso industrial
-
-Una planta de alimentos balanceados aplicó 5S en el área de mantenimiento: tableros con siluetas, carros de herramientas por tipo de intervención y demarcación de repuestos con mínimos y máximos. Las paradas por espera de herramientas o repuestos se redujeron de forma notable en el semestre siguiente.
-
-## Caso logístico
-
-Un centro de distribución demarcó zonas de recepción, almacenamiento, picking y despacho; implementó ubicaciones codificadas y FIFO con etiquetas de color por mes de ingreso. Disminuyeron los errores de picking y los productos vencidos en góndola.
-
-> Los resultados de cada caso son ilustrativos: cada organización debe medir su propia línea base y sus avances.', null, 'Un área obtuvo en su auditoría: Seiri 14/16, Seiton 10/16, Seiso 12/16, Seiketsu 6/16 y Shitsuke 8/16. Calcule el porcentaje de cumplimiento total y por S, identifique las dos etapas más débiles y proponga dos acciones para cada una.', 'Defina tres indicadores para el programa 5S de su área, con fórmula, frecuencia de medición, responsable y meta.', 25);
-insert into public.assessments (id, course_id, module_id, kind, title) values ('2a562799-2f36-48b6-a297-9f0e24e92c1b', 'cf32a381-c92d-4f23-a47f-6243b1459603', '776325b2-cf46-47a8-a36c-12db9f524b6f', 'module', 'Evaluación: Implementación, auditorías e indicadores');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('0122c0e6-c4d3-443f-aab8-36f5a424de7e', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 1, 'Un área obtiene 48 puntos sobre un máximo de 60. ¿Cuál es su porcentaje de cumplimiento?', '["80%","60%","75%","48%"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('0122c0e6-c4d3-443f-aab8-36f5a424de7e', 0, '48 ÷ 60 × 100 = 80%.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('52b1b114-8a32-484f-aee6-34f665774fbd', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 2, '¿Por qué se recomiendan auditores rotativos de otras áreas?', '["Para reducir costos","Para sancionar a otras áreas","Para aportar una mirada más objetiva","Porque el área no puede autoevaluarse nunca"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('52b1b114-8a32-484f-aee6-34f665774fbd', 2, 'Quien no trabaja a diario en el área detecta con más facilidad lo que el equipo ya naturalizó.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('3f752d14-4a99-4f32-a477-50ffd88ca912', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 3, '¿Qué etapa va inmediatamente después del diagnóstico inicial?', '["Reconocimiento","Extensión a toda la empresa","Compra de mobiliario","Ejecución en el área piloto"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('3f752d14-4a99-4f32-a477-50ffd88ca912', 3, 'Con la línea base registrada, se ejecuta el piloto para aprender antes de extender.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('5b2a3e95-3c02-42aa-a920-52bb3d0b95fc', '2a562799-2f36-48b6-a297-9f0e24e92c1b', 4, '¿Para qué sirve medir el cumplimiento por cada S?', '["Para identificar la etapa más débil y enfocar acciones","No tiene utilidad","Para premiar a individuos","Para reemplazar el puntaje total"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('5b2a3e95-3c02-42aa-a920-52bb3d0b95fc', 0, 'El detalle por S permite priorizar acciones donde más se necesitan.');
-insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('0393d54d-1539-4036-af23-93d5f7d64aed', 'cf32a381-c92d-4f23-a47f-6243b1459603', 'final', 'Evaluación final: Metodología 5S', 10, 3);
-insert into public.questions (id, assessment_id, position, prompt, options) values ('9ddae2fb-bc09-4745-abf0-397db6f104ca', '0393d54d-1539-4036-af23-93d5f7d64aed', 1, '¿Qué significa Seiri?', '["Limpiar","Ordenar","Clasificar","Estandarizar"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('9ddae2fb-bc09-4745-abf0-397db6f104ca', 2, 'Seiri es clasificar: separar lo necesario de lo innecesario.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('60dbbc0d-c3db-4b07-aed0-8224c422b1d9', '0393d54d-1539-4036-af23-93d5f7d64aed', 2, '¿Qué significa Seiton?', '["Disciplina","Clasificar","Limpiar","Ordenar"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('60dbbc0d-c3db-4b07-aed0-8224c422b1d9', 3, 'Seiton es ordenar: un lugar para cada cosa y cada cosa en su lugar.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('b58b75db-23de-46e2-aa3b-a31a188e8bed', '0393d54d-1539-4036-af23-93d5f7d64aed', 3, '¿Qué significa Seiso?', '["Disciplina","Limpiar","Estandarizar","Ordenar"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('b58b75db-23de-46e2-aa3b-a31a188e8bed', 1, 'Seiso es limpiar, entendido también como inspeccionar.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('c45e74d3-30e0-407f-acee-7d1a6c86bfb6', '0393d54d-1539-4036-af23-93d5f7d64aed', 4, '¿Qué significa Seiketsu?', '["Ordenar","Clasificar","Estandarizar","Limpiar"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('c45e74d3-30e0-407f-acee-7d1a6c86bfb6', 2, 'Seiketsu es estandarizar para mantener las tres primeras S.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('b11814a3-3aca-4e27-adaf-88d6c786ec42', '0393d54d-1539-4036-af23-93d5f7d64aed', 5, '¿Qué significa Shitsuke?', '["Limpiar","Disciplina","Ordenar","Clasificar"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('b11814a3-3aca-4e27-adaf-88d6c786ec42', 1, 'Shitsuke es disciplina: convertir las prácticas en hábitos.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('db1d6b35-8f3a-4c80-a747-4c07867ad000', '0393d54d-1539-4036-af23-93d5f7d64aed', 6, '¿Qué herramienta se utiliza para identificar elementos cuya necesidad está en duda?', '["Kanban","Diagrama de Pareto","Siluetas","Tarjeta roja"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('db1d6b35-8f3a-4c80-a747-4c07867ad000', 3, 'La tarjeta roja identifica elementos a evaluar durante la clasificación.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('b0a9c666-f4c6-4ecc-a2f5-c5c51df8c22a', '0393d54d-1539-4036-af23-93d5f7d64aed', 7, 'Un elemento que nunca se usa y cuyo responsable se desconoce debe:', '["Guardarse en el escritorio del jefe","Recibir tarjeta roja y pasar a cuarentena para decidir su destino","Descartarse sin registro","Quedarse en el puesto"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('b0a9c666-f4c6-4ecc-a2f5-c5c51df8c22a', 1, 'Se etiqueta y evalúa ordenadamente antes de su disposición final.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('1fbb5461-4efc-42b2-a226-71f6e386129a', '0393d54d-1539-4036-af23-93d5f7d64aed', 8, '¿Cuál es el propósito de las siluetas en un tablero de herramientas?', '["Decorar","Señalar herramientas defectuosas","Mostrar de inmediato qué herramienta falta","Reemplazar el inventario"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('1fbb5461-4efc-42b2-a226-71f6e386129a', 2, 'Es un control visual que hace evidente la ausencia de una herramienta.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('c31f0d37-07af-4462-a3de-36f40216dea4', '0393d54d-1539-4036-af23-93d5f7d64aed', 9, 'Si se limpia el mismo lugar varias veces por turno, lo recomendable es:', '["Identificar y eliminar la fuente de suciedad","Cambiar el producto de limpieza","Aumentar la frecuencia de limpieza","Ignorarlo"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('c31f0d37-07af-4462-a3de-36f40216dea4', 0, 'Eliminar la causa reduce el esfuerzo de limpieza de forma permanente.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('393d9e32-67bb-4103-a1ec-a2477e90c0ab', '0393d54d-1539-4036-af23-93d5f7d64aed', 10, '¿Qué caracteriza a un buen estándar 5S?', '["Es visual, verificable y elaborado con quienes trabajan en el área","Es largo y técnico","Lo define un consultor externo sin consultar","Se mantiene sin cambios por años"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('393d9e32-67bb-4103-a1ec-a2477e90c0ab', 0, 'La participación y la claridad visual facilitan su cumplimiento.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('dc0399ed-ad1b-41ff-ab02-ae2235b7157b', '0393d54d-1539-4036-af23-93d5f7d64aed', 11, '¿Qué práctica fortalece la disciplina 5S?', '["Auditar solo cuando hay visitas","Sanciones sin retroalimentación","Rutinas diarias breves y ejemplo de los líderes","Eliminar el reconocimiento"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('dc0399ed-ad1b-41ff-ab02-ae2235b7157b', 2, 'Los hábitos se construyen con constancia, ejemplo y reconocimiento.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('1af58df6-8121-462d-a6c7-b3ce8ccfadf0', '0393d54d-1539-4036-af23-93d5f7d64aed', 12, 'En una auditoría con 20 ítems calificados de 0 a 4, el área obtiene 60 puntos. Su cumplimiento es:', '["60%","75%","80%","65%"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('1af58df6-8121-462d-a6c7-b3ce8ccfadf0', 1, 'Máximo: 20 × 4 = 80. Cumplimiento: 60 ÷ 80 × 100 = 75%.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('bda6cb45-6474-4251-a712-f6969d8a9bfe', '0393d54d-1539-4036-af23-93d5f7d64aed', 13, '¿Qué debe verificarse antes de eliminar documentos durante Seiri?', '["Su tamaño","Los plazos legales y contractuales de conservación","Su color","Nada"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('bda6cb45-6474-4251-a712-f6969d8a9bfe', 1, 'Algunos documentos deben conservarse por obligación legal o contractual.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('47dcf24c-e2bd-4567-adc7-c828a3a9131b', '0393d54d-1539-4036-af23-93d5f7d64aed', 14, '¿Por qué conviene comenzar con un área piloto?', '["Para evitar involucrar a la dirección","Para no medir","Para aprender y demostrar resultados antes de extender","Porque las 5S solo funcionan en un área"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('47dcf24c-e2bd-4567-adc7-c828a3a9131b', 2, 'El piloto permite ajustar el método y generar evidencia que motive a otras áreas.');
-insert into public.questions (id, assessment_id, position, prompt, options) values ('21840fa2-7f54-4883-a147-83e92c3127f6', '0393d54d-1539-4036-af23-93d5f7d64aed', 15, '¿Cuál de estas afirmaciones sobre las 5S en oficinas es correcta?', '["Solo aplican al depósito de la oficina","Solo las aplica el personal de limpieza","Aplican a documentos físicos y digitales, escritorios y archivos","No aplican en oficinas"]'::jsonb);
-insert into public.question_keys (question_id, correct_option, explanation) values ('21840fa2-7f54-4883-a147-83e92c3127f6', 2, 'Las 5S se adaptan a cualquier entorno, incluidos los administrativos y digitales.');
 
 commit;

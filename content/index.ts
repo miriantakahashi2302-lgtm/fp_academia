@@ -6,6 +6,8 @@ import cs005 from "./courses/CS-005-fraudes-digitales-empresariales";
 import ia001 from "./courses/IA-001-introduccion-ia-empresas";
 import ia004 from "./courses/IA-004-ia-responsable-confidencialidad";
 import ca001 from "./courses/CA-001-metodologia-5s";
+import cs003 from "./courses/CS-003-proteccion-datos-confidencialidad";
+import cs004 from "./courses/CS-004-uso-seguro-internet";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [cs001, cs002, cs005, ia001, ia004, ca001].map(withShuffledOptions);
+export const COURSES: Course[] = [ca001, cs001, cs002, cs003, cs004, cs005, ia001, ia004].map(withShuffledOptions);
