@@ -3173,6 +3173,267 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('0a18a8d3-5b66-456f-ad6b-e1e27dd28799', '57bde7ea-d14c-4e51-a608-27ba7032f604', 12, 'Un reclamo bien resuelto puede:', '["Aumentar los costos sin beneficio","Generar más lealtad que una compra sin problemas","Perder siempre al cliente","No tener efecto"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('0a18a8d3-5b66-456f-ad6b-e1e27dd28799', 1, 'Demuestra compromiso de la empresa.');
 
+-- HB-002 · Liderazgo para jefes y supervisores (v1.0.0)
+delete from public.courses where id = 'b5621300-695f-4944-ae56-2577dec841aa';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('b5621300-695f-4944-ae56-2577dec841aa', null, 'HB-002', 'Liderazgo para jefes y supervisores', (select id from public.course_categories where code = 'HB'), 'Curso práctico para quienes conducen equipos: el rol del líder, la adaptación del estilo a cada colaborador, la delegación con seguimiento, la retroalimentación que mejora el desempeño y la motivación y el desarrollo de las personas.', 'Jefes, supervisores, coordinadores, encargados de turno y funcionarios que asumirán la conducción de un equipo.', 'intermedio', 200, array['Describir las responsabilidades del líder y la transición de colaborador a jefe.','Adaptar el estilo de liderazgo al nivel de competencia y compromiso de cada colaborador.','Delegar tareas con claridad y realizar seguimiento sin microgestionar.','Dar retroalimentación de reconocimiento y de mejora con un modelo estructurado.','Aplicar prácticas que favorecen la motivación y el desarrollo del equipo.','Conducir reuniones de seguimiento orientadas a resultados.']::text[], array['Recomendado: HB-003 Inteligencia emocional en el trabajo y HB-004 Comunicación interna eficiente.']::text[], array['Liderazgo de equipos','Delegación','Retroalimentación','Desarrollo de personas','Orientación a resultados']::text[], 75, null, false, null, '{"references":[{"title":"Management of Organizational Behavior: Utilizing Human Resources","publisher":"Paul Hersey y Kenneth H. Blanchard. Prentice Hall","year":1969},{"title":"Leadership That Gets Results","publisher":"Daniel Goleman. Harvard Business Review","year":2000},{"title":"One More Time: How Do You Motivate Employees?","publisher":"Frederick Herzberg. Harvard Business Review","year":1968},{"title":"Drive: The Surprising Truth About What Motivates Us","publisher":"Daniel H. Pink. Riverhead Books","year":2009},{"title":"Situation-Behavior-Impact (SBI) feedback model","publisher":"Center for Creative Leadership","url":"https://www.ccl.org/"}],"resources":[{"title":"Guía de diagnóstico situacional","description":"Preguntas para definir el estilo por colaborador y tarea."},{"title":"Plantilla de conversación de delegación","description":"Resultado, plazo, recursos, autonomía, puntos de control y confirmación."},{"title":"Tarjeta del modelo SCI","description":"Ejemplos de reconocimiento y de mejora."},{"title":"Plan de desarrollo individual","description":"Formato editable con seguimiento mensual."},{"title":"Agenda de reunión individual mensual","description":"Preguntas guía de 30 minutos."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('98f39ad0-30e2-4335-a0cb-7dbf5e3db562', 'b5621300-695f-4944-ae56-2577dec841aa', 1, 'El rol del líder', 'Liderar es lograr resultados a través de otras personas, creando las condiciones para que el equipo haga bien su trabajo. Implica pasar de hacer a lograr que se haga, dar dirección, desarrollar personas, cuidar el clima y ser ejemplo de los valores de la organización.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('a3bbe353-f1bb-49ca-a759-0d44e710ac66', '98f39ad0-30e2-4335-a0cb-7dbf5e3db562', 1, 'De colaborador a líder', '## ¿Qué es liderar?
+
+Liderar es **influir en un grupo de personas para alcanzar objetivos compartidos**. El jefe tiene autoridad formal; el líder, además, logra que las personas **quieran** comprometerse.
+
+## Responsabilidades del líder
+
+| Responsabilidad | Ejemplos de acciones |
+|---|---|
+| Dar dirección | Explicar objetivos, prioridades y el porqué |
+| Organizar el trabajo | Asignar tareas, recursos y plazos |
+| Desarrollar personas | Enseñar, dar retroalimentación, delegar para que crezcan |
+| Hacer seguimiento | Medir avances, remover obstáculos, corregir el rumbo |
+| Cuidar el clima | Respeto, confianza, manejo de conflictos |
+| Ser ejemplo | Cumplir lo que pide a otros |
+| Comunicar | Llevar información hacia arriba y hacia abajo |
+
+## La transición más difícil
+
+Muchos líderes llegan al puesto por ser **excelentes técnicos**. El desafío es:
+- Pasar de **hacer** a **lograr que el equipo haga**.
+- Dejar de ser "uno más" del grupo sin perder la cercanía.
+- Tomar decisiones que no siempre serán populares.
+- Medir su éxito por los **resultados del equipo**, no por los propios.
+
+## Errores frecuentes de los nuevos líderes
+
+- Seguir haciendo todo ellos mismos ("es más rápido").
+- Evitar conversaciones difíciles.
+- Tratar a todos por igual cuando necesitan cosas distintas.
+- Comunicar solo cuando algo sale mal.
+- No pedir ayuda ni capacitarse.
+
+## Autoridad y credibilidad
+
+La autoridad viene del cargo; la **credibilidad** se construye con **coherencia**, **competencia**, **justicia** y **cumplimiento de la palabra**.', 'María era la mejor vendedora de la sucursal y fue promovida a supervisora. Los primeros meses seguía cerrando ella las ventas difíciles y el equipo dejó de esforzarse. Cuando empezó a acompañar a cada vendedor en sus visitas y a enseñarles sus técnicas, las ventas del equipo superaron las de su mejor año individual.', null, 'Haga una lista de cómo distribuye su tiempo en una semana típica. Clasifique las actividades en "hago yo" y "logro a través del equipo", y proponga dos tareas que podría delegar.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('04fa7924-fc8b-452d-a3d9-db7b95e33151', 'b5621300-695f-4944-ae56-2577dec841aa', '98f39ad0-30e2-4335-a0cb-7dbf5e3db562', 'module', 'Evaluación: El rol del líder');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a1a3f8a5-63a5-4608-adb1-28983932859c', '04fa7924-fc8b-452d-a3d9-db7b95e33151', 1, '¿Qué distingue al líder del jefe?', '["Que trabaja más horas","Que no toma decisiones","Solo el cargo","Que logra que las personas quieran comprometerse con los objetivos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a1a3f8a5-63a5-4608-adb1-28983932859c', 3, 'La autoridad formal no garantiza compromiso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1ae011d3-027d-4727-af85-010279ae330b', '04fa7924-fc8b-452d-a3d9-db7b95e33151', 2, '¿Cuál es un error frecuente del nuevo líder?', '["Dar retroalimentación","Delegar con claridad","Seguir haciendo todo él mismo","Pedir ayuda"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1ae011d3-027d-4727-af85-010279ae330b', 2, 'Limita el desarrollo del equipo y sobrecarga al líder.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e25c7d66-1836-4fcd-a5de-13fbfea2950b', '04fa7924-fc8b-452d-a3d9-db7b95e33151', 3, 'La credibilidad del líder se construye con:', '["Coherencia, competencia, justicia y cumplimiento de la palabra","Distancia con el equipo","Gritos","El tamaño de la oficina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e25c7d66-1836-4fcd-a5de-13fbfea2950b', 0, 'Es la base de la confianza.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('855368a0-a693-432c-aa49-7c98e5d922a4', 'b5621300-695f-4944-ae56-2577dec841aa', 2, 'Estilos de liderazgo', 'No existe un único estilo correcto. El liderazgo situacional propone adaptar el grado de dirección y de apoyo según la competencia y el compromiso de cada colaborador para cada tarea. Un buen líder dispone de varios estilos y elige el adecuado.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('371c2fc6-204a-4219-a564-f533f3e15327', '855368a0-a693-432c-aa49-7c98e5d922a4', 1, 'Liderazgo situacional', '## Dos dimensiones del comportamiento del líder
+
+- **Dirección:** decir qué, cómo y cuándo; supervisar de cerca.
+- **Apoyo:** escuchar, alentar, involucrar en decisiones.
+
+## El modelo situacional
+
+Desarrollado por **Paul Hersey y Ken Blanchard**, propone ajustar la combinación de dirección y apoyo al **nivel de desarrollo** del colaborador **para una tarea específica**:
+
+| Situación del colaborador | Estilo recomendado | Qué hace el líder |
+|---|---|---|
+| Nuevo en la tarea, entusiasta pero sin experiencia | **Dirigir** | Instrucciones claras, demostración, seguimiento cercano |
+| Algo de experiencia, pero se desanima o comete errores | **Entrenar** | Dirección y mucho apoyo: explica, escucha, alienta |
+| Competente, pero inseguro o poco motivado | **Apoyar** | Menos dirección, más escucha y participación en decisiones |
+| Competente y comprometido | **Delegar** | Confía, da autonomía, acuerda resultados y controles |
+
+**Importante:** una misma persona puede necesitar "delegar" en una tarea y "dirigir" en otra nueva.
+
+## Otros estilos frecuentes
+
+Daniel Goleman describió estilos que los líderes eficaces combinan según la situación: **visionario** (da sentido y dirección), **coach** (desarrolla), **afiliativo** (cuida vínculos), **democrático** (consulta), **ejemplar** (marca el ritmo) y **autoritario/coercitivo** (útil solo en crisis). Los dos últimos, usados en exceso, deterioran el clima.
+
+## Diagnóstico
+
+Antes de elegir el estilo, pregúntese:
+1. ¿Qué **tarea** concreta?
+2. ¿Qué tan **competente** es la persona en esa tarea?
+3. ¿Qué tan **comprometida** o segura se siente?', 'En un depósito, el supervisor usaba el mismo estilo con todos: instrucciones detalladas y control permanente. Los operarios antiguos se sentían desvalorizados y los nuevos, en cambio, agradecían la guía. Al adaptar el estilo, delegando el control de inventario en los más experimentados, mejoró el clima y liberó tiempo para entrenar a los nuevos.', 'Analice tres colaboradores: (a) Carlos, 10 años en el área, experto, pero desmotivado desde que no lo promovieron; (b) Lucía, recién ingresada, muy entusiasta; (c) Pedro, competente en ventas, ahora debe aprender el nuevo sistema de pedidos y se frustra. Indique qué estilo aplicaría con cada uno y qué acciones concretas tomaría.', 'Elija dos personas de su equipo y una tarea importante para cada una. Diagnostique su nivel de competencia y compromiso y defina el estilo que aplicará.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e23da1f2-8e62-4bca-a57f-86904b9d597b', 'b5621300-695f-4944-ae56-2577dec841aa', '855368a0-a693-432c-aa49-7c98e5d922a4', 'module', 'Evaluación: Estilos de liderazgo');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('991a6be7-6102-4ce9-a608-4dbbd60569b7', 'e23da1f2-8e62-4bca-a57f-86904b9d597b', 1, 'En el liderazgo situacional, el estilo depende de:', '["El día de la semana","La antigüedad del líder","La competencia y el compromiso del colaborador en una tarea","El humor del líder"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('991a6be7-6102-4ce9-a608-4dbbd60569b7', 2, 'Se adapta a cada persona y tarea.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1fd3e6b0-46e5-4baf-ae58-3041cd6291f6', 'e23da1f2-8e62-4bca-a57f-86904b9d597b', 2, 'Para un colaborador nuevo y entusiasta, el estilo recomendado es:', '["Apoyar","Dirigir","Ignorar","Delegar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1fd3e6b0-46e5-4baf-ae58-3041cd6291f6', 1, 'Necesita instrucciones claras y seguimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('489795d1-d06c-4ff1-a0d5-e6768432d2ba', 'e23da1f2-8e62-4bca-a57f-86904b9d597b', 3, 'Para alguien competente y comprometido, conviene:', '["No asignarle tareas","Delegar con autonomía y resultados acordados","Dirigir de cerca","Controlar cada paso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('489795d1-d06c-4ff1-a0d5-e6768432d2ba', 1, 'Valora su capacidad y la desarrolla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('41e80d63-c381-4f2f-ae39-3816f24704b3', 'e23da1f2-8e62-4bca-a57f-86904b9d597b', 4, '¿Qué estilo es útil sobre todo en crisis y perjudica el clima si se abusa?', '["Democrático","Coach","Autoritario o coercitivo","Afiliativo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('41e80d63-c381-4f2f-ae39-3816f24704b3', 2, 'Funciona en emergencias, no como estilo permanente.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d8c474a9-6a8c-4d4b-aecf-3ab44247d023', 'b5621300-695f-4944-ae56-2577dec841aa', 3, 'Delegación y seguimiento', 'Delegar es confiar a otra persona una tarea con la autoridad necesaria, manteniendo la responsabilidad final. Una delegación eficaz define resultado, plazo, recursos, límites y puntos de control; el seguimiento acompaña sin microgestionar.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9b40f001-2d93-4e8b-a7ea-3787d93ac3e0', 'd8c474a9-6a8c-4d4b-aecf-3ab44247d023', 1, 'Delegar bien', '## Por qué delegar
+
+- Libera tiempo del líder para tareas que solo él puede hacer.
+- **Desarrolla** a los colaboradores.
+- Aumenta el compromiso y la autonomía.
+- Prepara reemplazos.
+
+## Qué delegar y qué no
+
+| Delegar | No delegar |
+|---|---|
+| Tareas operativas recurrentes | Evaluación de desempeño y decisiones sobre personas |
+| Proyectos que desarrollan habilidades | Temas confidenciales |
+| Tareas en las que otro tiene más conocimiento | Responsabilidades que la empresa asigna personalmente al líder |
+| Representación en reuniones de rutina | Situaciones de crisis que requieren su autoridad |
+
+## Conversación de delegación (5 elementos)
+
+1. **Resultado esperado:** qué se debe lograr y cómo se verá "bien hecho".
+2. **Plazo** y prioridades.
+3. **Recursos y autoridad:** qué puede decidir solo y qué debe consultar.
+4. **Puntos de control:** cuándo revisarán el avance.
+5. **Confirmación:** pida a la persona que explique con sus palabras lo acordado.
+
+## Niveles de autonomía
+
+1. "Investigue y tráigame información."
+2. "Propóngame opciones y una recomendación."
+3. "Decida y avíseme antes de ejecutar."
+4. "Decida, ejecute y luego infórmeme."
+5. "Decida y ejecute; no necesita informarme."
+
+Elija el nivel según el estilo situacional de la persona para esa tarea.
+
+## Seguimiento sin microgestión
+
+- Revise en los **puntos de control acordados**, no en todo momento.
+- Pregunte por **resultados y obstáculos**, no por cada paso.
+- Ofrezca ayuda; no "rescate" la tarea a la primera dificultad.
+- Reconozca los logros.
+
+## Reunión breve de seguimiento semanal (15 minutos por persona o equipo)
+
+- Avances desde la última reunión.
+- Indicadores y desvíos.
+- Obstáculos y ayuda necesaria.
+- Compromisos para la próxima semana (quién, qué, cuándo).', 'Un jefe de administración delegó por primera vez el cierre mensual de proveedores en una analista. Acordaron el resultado (conciliación sin diferencias), el plazo (día 5), el nivel de autonomía (decide ajustes menores a ₲ 500.000, consulta los mayores) y dos puntos de control. El primer cierre tuvo dos consultas; el tercero, ninguna.', 'Un supervisor delega un informe diciendo: "Haz el informe de ventas para el viernes". El viernes recibe algo muy distinto a lo que esperaba y lo rehace él mismo durante el fin de semana, concluyendo que "no se puede delegar". Analice qué falló y reescriba la conversación de delegación con los cinco elementos.', 'Elija una tarea que delegará este mes. Prepare la conversación con los cinco elementos y defina el nivel de autonomía y los puntos de control.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ca838df0-d718-4d97-a947-432e7dd0fadf', 'b5621300-695f-4944-ae56-2577dec841aa', 'd8c474a9-6a8c-4d4b-aecf-3ab44247d023', 'module', 'Evaluación: Delegación y seguimiento');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a9dbb810-da17-440e-a9ce-998704ec625b', 'ca838df0-d718-4d97-a947-432e7dd0fadf', 1, 'Al delegar, la responsabilidad final:', '["Desaparece","Pasa completamente al colaborador","Pasa a RRHH","Sigue siendo del líder"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a9dbb810-da17-440e-a9ce-998704ec625b', 3, 'Se delega la tarea y la autoridad, no la responsabilidad final.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('26f376c4-8dda-4926-ab98-17e98fc18f66', 'ca838df0-d718-4d97-a947-432e7dd0fadf', 2, '¿Cuál NO debería delegarse habitualmente?', '["Proyectos que desarrollan habilidades","La evaluación de desempeño de los colaboradores","Tareas operativas recurrentes","Reuniones de rutina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('26f376c4-8dda-4926-ab98-17e98fc18f66', 1, 'Las decisiones sobre personas corresponden al líder.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('14a7204b-b9ea-4c3b-ad95-43c94ff5fa47', 'ca838df0-d718-4d97-a947-432e7dd0fadf', 3, '¿Para qué pedir al colaborador que explique lo acordado?', '["Por formalidad","Para alargar la reunión","Para confirmar que entendió el resultado, plazo y límites","Para controlarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('14a7204b-b9ea-4c3b-ad95-43c94ff5fa47', 2, 'Evita malentendidos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5017ba48-867e-47d8-a5ed-be02dba08cdc', 'ca838df0-d718-4d97-a947-432e7dd0fadf', 4, 'Seguimiento sin microgestión significa:', '["Revisar en puntos acordados y enfocarse en resultados y obstáculos","Rehacer la tarea","No revisar nunca","Revisar cada paso todo el día"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5017ba48-867e-47d8-a5ed-be02dba08cdc', 0, 'Equilibra control y autonomía.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('db40d27a-96cd-4e39-ab2b-ccc3f0cd5e1f', 'b5621300-695f-4944-ae56-2577dec841aa', 4, 'Retroalimentación', 'La retroalimentación es información sobre el desempeño que ayuda a repetir lo que funciona y corregir lo que no. Debe ser oportuna, específica, basada en hechos y orientada al futuro. El modelo Situación-Comportamiento-Impacto ayuda a estructurarla.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ceebd676-5b5d-4f9d-a714-2bdbf4e58260', 'db40d27a-96cd-4e39-ab2b-ccc3f0cd5e1f', 1, 'Reconocer y corregir con respeto', '## Dos tipos de retroalimentación
+
+- **De reconocimiento:** refuerza comportamientos positivos para que se repitan.
+- **De mejora:** señala lo que debe cambiar y acuerda cómo.
+
+Ambas son necesarias. Muchos líderes solo hablan cuando algo sale mal: el reconocimiento **específico** es una de las herramientas más poderosas y menos usadas.
+
+## Características de una buena retroalimentación
+
+- **Oportuna:** cerca del hecho.
+- **Específica:** sobre conductas observables, no sobre la personalidad.
+- **Basada en hechos:** "llegó 20 minutos tarde tres veces esta semana", no "siempre llega tarde".
+- **Privada** cuando es de mejora; el reconocimiento puede ser público.
+- **Orientada al futuro:** qué hacer distinto.
+- **Bidireccional:** escuchar la versión del colaborador.
+
+## Modelo SCI: Situación – Comportamiento – Impacto
+
+Basado en el modelo *Situation-Behavior-Impact* difundido por el Center for Creative Leadership:
+
+1. **Situación:** cuándo y dónde. "En la reunión con el cliente del martes…"
+2. **Comportamiento:** qué hizo, de forma observable. "…presentaste los números sin haberlos revisado y había dos errores…"
+3. **Impacto:** qué efecto tuvo. "…el cliente dudó de toda la propuesta y tuvimos que pedir otra reunión."
+4. **Pregunta y acuerdo:** "¿Qué pasó? ¿Cómo podemos evitar que se repita?"
+
+**Reconocimiento con SCI:** "En el cierre de ayer (S), te quedaste a ayudar a Juan con la conciliación pendiente (C), y gracias a eso entregamos el informe a tiempo a gerencia (I). ¡Gracias!"
+
+## Errores frecuentes
+
+- Generalizar ("siempre", "nunca").
+- Juzgar la personalidad ("eres descuidado").
+- El "sándwich" artificial (elogio-crítica-elogio) que diluye el mensaje.
+- Dar retroalimentación de mejora en público.
+- Esperar a la evaluación anual para decir algo importante.
+
+## Recibir retroalimentación
+
+El líder también debe **pedirla**: "¿Qué debería empezar, dejar o seguir haciendo para apoyarte mejor?"', 'Una supervisora de atención al cliente dedica los viernes 10 minutos a reconocer, con ejemplos concretos, una buena atención de la semana. En la conversación individual mensual, usa el modelo SCI para los aspectos a mejorar. Las encuestas de clima mostraron que el equipo se siente valorado y sabe qué se espera de él.', 'Un jefe de taller dice frente a todo el equipo: "Roberto, siempre haces todo mal, eres un desastre con las órdenes de trabajo". Identifique los errores y reescriba la retroalimentación con el modelo SCI, indicando dónde y cuándo debería darse.', 'Prepare una retroalimentación de reconocimiento y una de mejora para miembros de su equipo usando el modelo SCI. Si es posible, entréguelas esta semana.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ce3b870f-c94d-4c1f-a054-4da8fe9f6904', 'b5621300-695f-4944-ae56-2577dec841aa', 'db40d27a-96cd-4e39-ab2b-ccc3f0cd5e1f', 'module', 'Evaluación: Retroalimentación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5408e7aa-96cf-42fb-a952-85bf61610b4f', 'ce3b870f-c94d-4c1f-a054-4da8fe9f6904', 1, '¿Qué significa SCI?', '["Situación, Comportamiento, Impacto","Supervisión, Control, Informe","Sistema de Control Interno","Saludo, Crítica, Incentivo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5408e7aa-96cf-42fb-a952-85bf61610b4f', 0, 'Estructura la retroalimentación en hechos y efectos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a4205e46-749f-4275-ae76-9a1cb677870e', 'ce3b870f-c94d-4c1f-a054-4da8fe9f6904', 2, 'La retroalimentación de mejora conviene darla:', '["Por mensaje a todo el grupo","En público","Solo en la evaluación anual","En privado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a4205e46-749f-4275-ae76-9a1cb677870e', 3, 'Protege la dignidad de la persona.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a01a43f0-5fdf-48d0-aa52-6589c05953b5', 'ce3b870f-c94d-4c1f-a054-4da8fe9f6904', 3, '¿Cuál es una retroalimentación específica?', '["\"Eres irresponsable\"","\"Mejora\"","\"Siempre llegas tarde\"","\"Llegaste 20 minutos tarde el lunes y el miércoles; el turno empezó sin cobertura en caja\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a01a43f0-5fdf-48d0-aa52-6589c05953b5', 3, 'Describe hechos y su impacto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7e5d97c3-30e7-4079-a7f5-4a0099c0d438', 'ce3b870f-c94d-4c1f-a054-4da8fe9f6904', 4, '¿Por qué es importante el reconocimiento específico?', '["Porque ablanda antes de criticar","Porque refuerza conductas positivas para que se repitan","No es importante","Porque es obligatorio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7e5d97c3-30e7-4079-a7f5-4a0099c0d438', 1, 'Es una herramienta poderosa y poco usada.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('7825302a-ae79-41e8-a977-8ef9a3f7f51e', 'b5621300-695f-4944-ae56-2577dec841aa', 5, 'Motivación y desarrollo del equipo', 'La motivación sostenida surge de un trabajo con sentido, autonomía, posibilidades de crecer, reconocimiento y un clima de respeto. El líder la favorece con objetivos claros, conversaciones individuales, planes de desarrollo y un trato justo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('80c4003c-7b43-47b4-ad29-e7d9123a9443', '7825302a-ae79-41e8-a977-8ef9a3f7f51e', 1, 'Crear condiciones para la motivación', '## Qué motiva en el trabajo
+
+Distintas investigaciones coinciden en algunos puntos:
+
+- **Frederick Herzberg** distinguió entre **factores de higiene** (salario, condiciones, políticas, relación con el jefe), cuya ausencia genera insatisfacción, y **factores motivadores** (logro, reconocimiento, responsabilidad, crecimiento, el trabajo en sí), que generan satisfacción y compromiso.
+- **Daniel Pink** destacó tres impulsores de la motivación en tareas complejas: **autonomía**, **maestría** (mejorar en algo que importa) y **propósito** (sentido del trabajo).
+
+El líder no controla todos los factores (por ejemplo, el salario), pero **sí influye** en muchos: claridad, reconocimiento, autonomía, aprendizaje, trato.
+
+## Prácticas concretas
+
+1. **Objetivos claros** y su conexión con el propósito del área.
+2. **Reuniones individuales** periódicas (por ejemplo, 30 minutos al mes) para conversar sobre avances, dificultades y aspiraciones.
+3. **Reconocimiento** frecuente y específico.
+4. **Autonomía** creciente según la competencia.
+5. **Oportunidades de aprendizaje**: cursos, rotación de tareas, proyectos.
+6. **Trato justo** y coherente.
+7. **Cuidado del clima**: respeto, manejo oportuno de conflictos.
+
+## Plan de desarrollo individual
+
+Para cada colaborador:
+
+| Elemento | Ejemplo |
+|---|---|
+| Fortalezas | Excelente trato con clientes |
+| Áreas de mejora | Manejo del sistema de facturación |
+| Objetivo de desarrollo | Resolver de forma autónoma el 90% de las consultas de facturación |
+| Acciones | Curso interno, acompañamiento de un compañero, práctica guiada |
+| Plazo y seguimiento | 3 meses, revisión mensual |
+
+Regla práctica: **70% del aprendizaje** suele venir de la experiencia en el trabajo, 20% de otras personas (mentoría, retroalimentación) y 10% de cursos formales. Es una referencia, no una medida exacta.
+
+## Señales de desmotivación
+
+Ausencias o llegadas tarde nuevas, menor calidad, aislamiento, comentarios negativos. Ante ellas: **conversar en privado**, escuchar y buscar causas antes de juzgar.', 'Un jefe de mantenimiento implementó reuniones individuales mensuales. Descubrió que un técnico quería aprender electrónica; lo incluyó en reparaciones de tableros junto a un especialista. Seis meses después ese técnico resolvía averías que antes requerían un proveedor externo.', 'Una cajera con buen desempeño empieza a cometer errores y a llegar tarde. Su supervisor piensa aplicarle una sanción. Proponga cómo debería abordar la situación y qué preguntas haría en una conversación individual.', 'Elabore un plan de desarrollo individual para un miembro de su equipo con los cinco elementos de la tabla y agéndele una reunión individual.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('4009f31a-a675-4ec8-a9a5-01bc9d80fed5', 'b5621300-695f-4944-ae56-2577dec841aa', '7825302a-ae79-41e8-a977-8ef9a3f7f51e', 'module', 'Evaluación: Motivación y desarrollo del equipo');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2b7a0fc7-ef0c-4c6b-ae9b-2689a2ae3ec5', '4009f31a-a675-4ec8-a9a5-01bc9d80fed5', 1, 'Según Herzberg, el reconocimiento y el crecimiento son factores:', '["Motivadores","Financieros","De higiene","Irrelevantes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2b7a0fc7-ef0c-4c6b-ae9b-2689a2ae3ec5', 0, 'Generan satisfacción y compromiso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('89c6d716-c6fe-47c3-a631-fdb77d1ff40c', '4009f31a-a675-4ec8-a9a5-01bc9d80fed5', 2, 'Daniel Pink destacó como impulsores de la motivación:', '["Horarios fijos","Solo el salario","Autonomía, maestría y propósito","Premios y castigos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('89c6d716-c6fe-47c3-a631-fdb77d1ff40c', 2, 'Son clave en tareas complejas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('119120f3-d808-4ac2-a88a-f26a69b62a3f', '4009f31a-a675-4ec8-a9a5-01bc9d80fed5', 3, 'Ante señales de desmotivación, lo primero es:', '["Sancionar","Conversar en privado y escuchar para encontrar causas","Cambiarlo de área sin avisar","Ignorarlas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('119120f3-d808-4ac2-a88a-f26a69b62a3f', 1, 'Hay que entender antes de actuar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('829a2bd6-7147-458a-a046-77de897f7c22', '4009f31a-a675-4ec8-a9a5-01bc9d80fed5', 4, '¿Qué incluye un plan de desarrollo individual?', '["Solo las sanciones","Solo un curso","El salario","Fortalezas, áreas de mejora, objetivo, acciones, plazo y seguimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('829a2bd6-7147-458a-a046-77de897f7c22', 3, 'Ordena el crecimiento del colaborador.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 'b5621300-695f-4944-ae56-2577dec841aa', 'final', 'Evaluación final: Liderazgo para jefes y supervisores', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d98f5926-64ab-4f13-a6f4-082950ae4228', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 1, 'Liderar es principalmente:', '["Evitar decisiones","Lograr resultados a través de otras personas","Dar órdenes","Hacer todo uno mismo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d98f5926-64ab-4f13-a6f4-082950ae4228', 1, 'El éxito del líder es el del equipo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('68ca8435-e668-4ea8-a5a7-1e49d6766e34', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 2, 'Un experto con mucha antigüedad, pero desmotivado, necesita un estilo de:', '["Ignorarlo","Sancionar","Apoyar: escuchar e involucrarlo","Dirigir con instrucciones detalladas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('68ca8435-e668-4ea8-a5a7-1e49d6766e34', 2, 'Es competente; necesita apoyo y participación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fe6a6cd4-b053-41c6-ae34-37331fa9aca9', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 3, '¿Qué elemento NO forma parte de la conversación de delegación?', '["Resultado esperado","Puntos de control","Plazo","Opinión sobre la vida personal del colaborador"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fe6a6cd4-b053-41c6-ae34-37331fa9aca9', 3, 'La delegación se centra en la tarea.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('85c369ba-404b-4d64-a16c-7d3317bd6dd2', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 4, '"Propóngame opciones y una recomendación" es un nivel de:', '["Sin autonomía","Autonomía intermedia","Autonomía total","Sanción"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('85c369ba-404b-4d64-a16c-7d3317bd6dd2', 1, 'El colaborador analiza; el líder decide.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04dd4e75-2a79-4a79-a91a-b2702502d9fc', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 5, 'Microgestionar significa:', '["Controlar cada paso y no dejar autonomía","Delegar con confianza","Hacer reuniones breves","Dar reconocimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04dd4e75-2a79-4a79-a91a-b2702502d9fc', 0, 'Desmotiva y no desarrolla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('38561f75-5b6b-4fe6-aa7b-21bd8c5107a8', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 6, 'En el modelo SCI, "el cliente dudó de toda la propuesta" corresponde a:', '["Situación","Acuerdo","Impacto","Comportamiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('38561f75-5b6b-4fe6-aa7b-21bd8c5107a8', 2, 'Es el efecto del comportamiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fd781445-166a-4c53-a99a-47a7aa37e52a', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 7, '¿Cuál es una retroalimentación adecuada?', '["\"En el despacho de hoy faltaron tres controles de cantidad y dos pedidos salieron incompletos; ¿qué pasó?\"","\"Mejora o te vas\"","\"Eres un desastre\"","\"Siempre fallas\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fd781445-166a-4c53-a99a-47a7aa37e52a', 0, 'Es específica, basada en hechos y abre diálogo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('69918921-ea48-47bb-a842-028f6c17ce73', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 8, 'El reconocimiento conviene que sea:', '["Genérico","Específico y oportuno","Nunca público","Solo anual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('69918921-ea48-47bb-a842-028f6c17ce73', 1, 'Así refuerza la conducta concreta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('24d7eda1-daea-43d4-aa77-83bd9ce357df', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 9, '¿Qué factor de motivación depende en gran medida del líder?', '["El tipo de cambio","La claridad de objetivos y el reconocimiento","La inflación","El clima del país"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('24d7eda1-daea-43d4-aa77-83bd9ce357df', 1, 'El líder influye directamente en ellos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2d9b432b-83f5-4b48-adbb-57c6dbc756a3', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 10, 'Las reuniones individuales periódicas sirven para:', '["Conversar sobre avances, dificultades y aspiraciones","Sancionar","Controlar asistencia","Reemplazar el trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2d9b432b-83f5-4b48-adbb-57c6dbc756a3', 0, 'Fortalecen la relación y el desarrollo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('82375821-b9fc-44f7-ae9e-e7d747308b62', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 11, 'El nuevo líder que sigue haciendo las tareas difíciles él mismo:', '["Ahorra tiempo a largo plazo","Desarrolla a su equipo","Es el líder ideal","Limita el desarrollo del equipo y se sobrecarga"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('82375821-b9fc-44f7-ae9e-e7d747308b62', 3, 'Debe enseñar y delegar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9bebd637-95f3-4923-afbd-1392d7ff0c4a', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 12, 'Una misma persona puede necesitar estilos distintos:', '["Solo si cambia de jefe","Nunca","Solo los lunes","Según la tarea y su nivel de desarrollo en ella"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9bebd637-95f3-4923-afbd-1392d7ff0c4a', 3, 'El diagnóstico es por tarea.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
