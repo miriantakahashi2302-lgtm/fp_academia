@@ -3434,6 +3434,290 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('9bebd637-95f3-4923-afbd-1392d7ff0c4a', 'fd0a71d9-35e0-4d88-ac41-3eb35922c6ea', 12, 'Una misma persona puede necesitar estilos distintos:', '["Solo si cambia de jefe","Nunca","Solo los lunes","Según la tarea y su nivel de desarrollo en ella"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('9bebd637-95f3-4923-afbd-1392d7ff0c4a', 3, 'El diagnóstico es por tarea.');
 
+-- HB-003 · Inteligencia emocional en el trabajo (v1.0.0)
+delete from public.courses where id = '1baa0a67-dfdd-4b4e-a23f-4ee172141341';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('1baa0a67-dfdd-4b4e-a23f-4ee172141341', null, 'HB-003', 'Inteligencia emocional en el trabajo', (select id from public.course_categories where code = 'HB'), 'Curso práctico para reconocer y gestionar las propias emociones, comprender las de los demás y relacionarse mejor en el trabajo. Aborda autoconocimiento, autorregulación, motivación, empatía, habilidades sociales y manejo saludable del estrés.', 'Todos los funcionarios, en especial quienes trabajan en equipo, atienden clientes o conducen personas.', 'basico', 180, array['Explicar qué es la inteligencia emocional y por qué influye en el desempeño y la convivencia laboral.','Identificar las propias emociones, sus desencadenantes y su efecto en la conducta.','Aplicar técnicas para regular reacciones impulsivas en situaciones de tensión.','Sostener la motivación ante dificultades y frustraciones.','Practicar la empatía y la escucha para comprender a compañeros y clientes.','Utilizar habilidades sociales para colaborar, dar opiniones y resolver desacuerdos.','Reconocer señales de estrés y aplicar estrategias de cuidado.']::text[], array['Ninguno.']::text[], array['Autoconocimiento','Autocontrol','Empatía','Relaciones interpersonales','Manejo del estrés']::text[], 70, null, false, 'Este curso tiene fines formativos y no reemplaza la atención de profesionales de la salud mental. Si usted atraviesa una situación de malestar persistente, consulte con un profesional o con los servicios de apoyo disponibles en su empresa o comunidad.', '{"references":[{"title":"Emotional Intelligence","publisher":"Peter Salovey y John D. Mayer. Imagination, Cognition and Personality, 9(3)","year":1990},{"title":"Emotional Intelligence: Why It Can Matter More Than IQ","publisher":"Daniel Goleman. Bantam Books","year":1995},{"title":"Working with Emotional Intelligence","publisher":"Daniel Goleman. Bantam Books","year":1998},{"title":"WHO guidelines on mental health at work","publisher":"Organización Mundial de la Salud (OMS)","year":2022,"url":"https://www.who.int/publications/i/item/9789240053052"}],"resources":[{"title":"Registro emocional de 5 días","description":"Situación, emoción, conducta y resultado."},{"title":"Tarjeta de la técnica PARAR y respiración 4-2-6","description":"Para tener a mano en situaciones tensas."},{"title":"Guía de frases asertivas","description":"Para decir que no, pedir cambios y recibir críticas."},{"title":"Lista de señales de estrés y plan de cuidado personal","description":"Autoevaluación y estrategias."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('a313b15e-5daf-453f-a10d-71c95043fb0d', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 1, 'Autoconocimiento', 'La inteligencia emocional es la capacidad de reconocer, comprender y gestionar las emociones propias y ajenas. Comienza por el autoconocimiento: identificar qué sentimos, por qué y cómo influye en lo que hacemos y decimos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('abdb4633-1411-49e4-ac7f-4077abf3647c', 'a313b15e-5daf-453f-a10d-71c95043fb0d', 1, 'Reconocer lo que siento', '## ¿Qué es la inteligencia emocional?
+
+El concepto fue planteado en la investigación académica por **Peter Salovey y John Mayer** (1990) y popularizado por **Daniel Goleman** (1995). Se suele describir en cinco componentes:
+
+| Componente | Pregunta clave |
+|---|---|
+| Autoconocimiento | ¿Qué estoy sintiendo y por qué? |
+| Autorregulación | ¿Cómo manejo lo que siento? |
+| Motivación | ¿Qué me impulsa a seguir? |
+| Empatía | ¿Qué siente y necesita el otro? |
+| Habilidades sociales | ¿Cómo me relaciono y colaboro? |
+
+## Las emociones no son buenas ni malas
+
+Todas cumplen una función: el **miedo** protege, el **enojo** señala un límite o una injusticia, la **tristeza** ayuda a procesar pérdidas, la **alegría** refuerza lo que valoramos. El problema no es sentir, sino **cómo actuamos** a partir de lo que sentimos.
+
+## Ampliar el vocabulario emocional
+
+Decir "estoy mal" es impreciso. Nombrar con más exactitud ayuda a gestionar:
+- En lugar de "enojado": frustrado, molesto, irritado, indignado.
+- En lugar de "mal": cansado, preocupado, desanimado, ansioso.
+
+## Desencadenantes
+
+Situaciones que suelen provocarnos reacciones intensas: críticas en público, interrupciones, sentir que no nos escuchan, plazos imposibles. **Conocerlos permite anticiparse.**
+
+## Señales del cuerpo
+
+Tensión en hombros, calor en la cara, respiración rápida, nudo en el estómago: el cuerpo avisa antes de que actuemos. Aprender a notarlo da unos segundos para elegir la respuesta.
+
+## Práctica diaria: registro emocional
+
+Al final del día, anote brevemente: **situación → emoción (con nombre preciso) → qué hice → qué resultado tuvo**.', 'Un analista notó, gracias a un registro emocional de dos semanas, que se irritaba especialmente cuando le pedían tareas urgentes al final del día. Habló con su jefa y acordaron un horario de corte para pedidos urgentes. Bajaron los roces y su trabajo mejoró.', null, 'Durante cinco días, complete el registro emocional (situación, emoción, conducta, resultado). Al final, identifique dos desencadenantes frecuentes.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c2fd4283-5ae6-4759-a08c-002b4e630c79', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 'a313b15e-5daf-453f-a10d-71c95043fb0d', 'module', 'Evaluación: Autoconocimiento');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b638e58c-9fd0-455b-af96-a5fdddc1d2d2', 'c2fd4283-5ae6-4759-a08c-002b4e630c79', 1, '¿Quién popularizó el concepto de inteligencia emocional en 1995?', '["Daniel Goleman","Frederick Taylor","Peter Drucker","W. Edwards Deming"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b638e58c-9fd0-455b-af96-a5fdddc1d2d2', 0, 'A partir de investigaciones de Salovey y Mayer.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4dc4450c-6a69-42f4-aa0a-20577a773196', 'c2fd4283-5ae6-4759-a08c-002b4e630c79', 2, 'Según el curso, las emociones:', '["Deben reprimirse en el trabajo","No influyen en el desempeño","Son buenas o malas","Cumplen funciones; lo importante es cómo actuamos a partir de ellas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4dc4450c-6a69-42f4-aa0a-20577a773196', 3, 'Todas tienen una función.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e879d3c3-1bdd-49ed-a49a-6daf9a884520', 'c2fd4283-5ae6-4759-a08c-002b4e630c79', 3, '¿Para qué sirve ampliar el vocabulario emocional?', '["Para hablar más","No sirve","Para identificar con precisión lo que se siente y gestionarlo mejor","Para impresionar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e879d3c3-1bdd-49ed-a49a-6daf9a884520', 2, 'Nombrar con precisión facilita la gestión.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4b187eaa-c1dc-432a-a488-34f67fb9c793', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 2, 'Autorregulación', 'Autorregularse es manejar las propias emociones para responder de forma adecuada en lugar de reaccionar impulsivamente. Técnicas simples —pausa, respiración, reformular pensamientos, posponer respuestas— permiten mantener la calma y el profesionalismo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d1aac372-8f02-4000-adef-e466bf2d1960', '4b187eaa-c1dc-432a-a488-34f67fb9c793', 1, 'Responder en lugar de reaccionar', '## Reacción y respuesta
+
+- **Reacción:** automática, impulsiva, guiada por la emoción del momento.
+- **Respuesta:** elegida, considerando las consecuencias.
+
+Entre el estímulo y la respuesta hay un pequeño espacio: la autorregulación consiste en **ampliar ese espacio**.
+
+## Técnica PARAR
+
+1. **P**ausa: deténgase antes de hablar o escribir.
+2. **A**tención a la respiración: respire lento unas veces.
+3. **R**econozca la emoción: "estoy muy molesto".
+4. **A**nalice opciones: ¿qué quiero lograr? ¿qué consecuencias tendría cada respuesta?
+5. **R**esponda de la forma que elija.
+
+## Respiración para bajar la tensión
+
+Inhale por la nariz contando hasta 4, sostenga 2, exhale lentamente contando hasta 6. Repita 4 o 5 veces. Una exhalación más larga que la inhalación ayuda a calmar el cuerpo.
+
+## Reformular pensamientos
+
+| Pensamiento automático | Reformulación |
+|---|---|
+| "Lo hace a propósito para molestarme." | "Puede que no se dé cuenta del efecto; voy a hablarlo." |
+| "Siempre me toca lo peor." | "Esta semana tuve mucha carga; voy a plantearlo." |
+| "Soy un inútil, me equivoqué." | "Cometí un error; ¿qué aprendo y cómo lo corrijo?" |
+
+## Reglas prácticas en el trabajo
+
+- **No responda correos o mensajes en caliente**: escriba un borrador y revíselo después.
+- Si una conversación se vuelve tensa, proponga **retomarla más tarde**.
+- Evite decisiones importantes cuando está muy enojado o angustiado.
+- Separe **la persona del problema**.', 'Una supervisora recibió un correo de otra área culpando a su equipo por un error. Su primer impulso fue responder con copia a la gerencia. Escribió un borrador, lo guardó y lo releyó una hora después. Envió una respuesta breve con los datos y una propuesta de reunión. El problema se resolvió en 20 minutos de conversación.', 'En una reunión, un compañero critica en tono sarcástico el informe que usted preparó, frente a todo el equipo. Siente calor en la cara y ganas de contestar duramente. Aplique la técnica PARAR y describa una respuesta adecuada en el momento y qué haría después de la reunión.', 'Practique la respiración 4-2-6 dos veces al día durante una semana y aplique la técnica PARAR en al menos una situación tensa. Registre qué ocurrió.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('2c357222-e016-4dcb-a309-53804dc9a2c4', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', '4b187eaa-c1dc-432a-a488-34f67fb9c793', 'module', 'Evaluación: Autorregulación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d58587e0-e2d7-443c-a6f7-64aa8533ad6f', '2c357222-e016-4dcb-a309-53804dc9a2c4', 1, '¿Qué diferencia una respuesta de una reacción?', '["La respuesta es elegida considerando consecuencias","No hay diferencia","La reacción siempre es mejor","La velocidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d58587e0-e2d7-443c-a6f7-64aa8533ad6f', 0, 'La autorregulación permite elegir.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b454fe92-360b-4eed-a7ee-81fdaba273ad', '2c357222-e016-4dcb-a309-53804dc9a2c4', 2, '¿Qué hacer con un correo que lo enojó?', '["Escribir un borrador y revisarlo más tarde antes de enviar","Ignorarlo para siempre","Responder de inmediato con copia a todos","Reenviarlo a sus amigos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b454fe92-360b-4eed-a7ee-81fdaba273ad', 0, 'Evita respuestas impulsivas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('66e6232c-f686-4990-a042-5b2e91344e00', '2c357222-e016-4dcb-a309-53804dc9a2c4', 3, '"Cometí un error; ¿qué aprendo?" es un ejemplo de:', '["Negación","Pensamiento automático","Reformulación de pensamiento","Reacción impulsiva"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('66e6232c-f686-4990-a042-5b2e91344e00', 2, 'Cambia la interpretación por una más útil.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('69f6306a-9f7e-4313-a761-4338ae5be3fa', '2c357222-e016-4dcb-a309-53804dc9a2c4', 4, 'En la respiración propuesta, la exhalación es:', '["Se omite","Igual","Más corta que la inhalación","Más larga que la inhalación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('69f6306a-9f7e-4313-a761-4338ae5be3fa', 3, 'Una exhalación prolongada ayuda a calmar el cuerpo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('2129af05-70e7-469c-ac25-2538eaa91a82', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 3, 'Motivación', 'La motivación interna permite sostener el esfuerzo ante dificultades. Se fortalece conectando el trabajo con un propósito, fijando metas alcanzables, reconociendo los propios avances y manejando la frustración con una mentalidad de aprendizaje.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6e56ecb3-e04e-4c08-a54f-26b55a43d4d7', '2129af05-70e7-469c-ac25-2538eaa91a82', 1, 'Sostener el impulso', '## Motivación externa e interna
+
+- **Externa:** premios, reconocimiento de otros, evitar sanciones.
+- **Interna:** interés, sentido, satisfacción por hacer bien las cosas y por aprender.
+
+La motivación interna suele ser más **duradera**. Ambas son legítimas y pueden convivir.
+
+## Encontrar sentido
+
+Pregúntese: **¿a quién ayuda mi trabajo?** El operario que controla la calidad protege a familias que consumen el producto; la administrativa que paga a tiempo sostiene a proveedores; el técnico que repara un equipo permite que otros trabajen.
+
+## Metas que impulsan
+
+- **Concretas** y alcanzables a corto plazo.
+- Divididas en **pequeños pasos**.
+- Con forma de **medir el avance**.
+- Revisadas y celebradas al cumplirse.
+
+## Mentalidad de aprendizaje
+
+Frente a un error o un desafío:
+- "Todavía no lo sé hacer" en lugar de "no sirvo para esto".
+- Pedir ayuda y retroalimentación.
+- Ver los obstáculos como parte del proceso.
+
+## Manejo de la frustración
+
+1. Reconozca la emoción sin juzgarse.
+2. Tome distancia (una pausa, una caminata breve).
+3. Separe lo que depende de usted de lo que no.
+4. Defina el **próximo paso posible**, aunque sea pequeño.
+
+## Optimismo realista
+
+No es negar los problemas, sino confiar en que **se pueden enfrentar** con acciones concretas.', 'Un vendedor que llevaba semanas sin cerrar ventas dejó de medirse solo por las ventas cerradas y se fijó metas diarias de actividad: diez llamadas y dos visitas. Recuperó la sensación de avance y, en un mes, las ventas volvieron a subir.', null, 'Escriba en una frase el propósito de su trabajo (a quién ayuda y cómo) y defina una meta concreta para el próximo mes dividida en cuatro pasos semanales.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('9931b7ed-393b-4fbb-a275-467bd42c163c', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', '2129af05-70e7-469c-ac25-2538eaa91a82', 'module', 'Evaluación: Motivación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f8f4b0cd-68d4-4687-a53c-d9f9615ad7eb', '9931b7ed-393b-4fbb-a275-467bd42c163c', 1, '¿Qué tipo de motivación suele ser más duradera?', '["La externa","La que depende solo de premios","Ninguna","La interna"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f8f4b0cd-68d4-4687-a53c-d9f9615ad7eb', 3, 'Surge del sentido y la satisfacción propia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cacd1f32-9ccb-483a-a74c-3ea7b6e6bbd5', '9931b7ed-393b-4fbb-a275-467bd42c163c', 2, '"Todavía no lo sé hacer" refleja:', '["Desinterés","Negación","Mentalidad de aprendizaje","Pesimismo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cacd1f32-9ccb-483a-a74c-3ea7b6e6bbd5', 2, 'Abre la posibilidad de mejorar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('18f5032f-93c1-4da5-af57-1bbbfabf5bfc', '9931b7ed-393b-4fbb-a275-467bd42c163c', 3, 'Ante la frustración, un paso útil es:', '["Separar lo que depende de usted y definir el próximo paso posible","Ignorar la emoción","Culpar a otros","Abandonar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('18f5032f-93c1-4da5-af57-1bbbfabf5bfc', 0, 'Recupera la sensación de control.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('69955bd0-0102-40e9-ab26-d84018d19268', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 4, 'Empatía', 'La empatía es la capacidad de comprender lo que otra persona siente y necesita. Se practica con atención genuina, escucha activa, preguntas abiertas y validación de emociones, sin necesidad de estar de acuerdo con todo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('8fb9e02f-e39a-415c-ab1e-55582bf44e63', '69955bd0-0102-40e9-ab26-d84018d19268', 1, 'Ponerse en el lugar del otro', '## Qué es y qué no es
+
+- **Es:** comprender la perspectiva y las emociones del otro, y demostrarlo.
+- **No es:** estar de acuerdo en todo, ceder siempre ni hacerse cargo de los problemas ajenos.
+
+## Prácticas de empatía
+
+1. **Atención plena:** dejar el teléfono, mirar a la persona.
+2. **Escucha activa:** no interrumpir, preguntar, parafrasear.
+3. **Observar** lo no verbal: tono, gestos, silencios.
+4. **Validar** la emoción: "Entiendo que te preocupe", "Tiene sentido que estés cansado después de esta semana".
+5. **Preguntar** antes de aconsejar: "¿Quieres que te ayude a buscar una solución o prefieres solo contarlo?"
+
+## Frases que bloquean la empatía
+
+| Evitar | Por qué |
+|---|---|
+| "No es para tanto." | Minimiza lo que siente el otro |
+| "A mí me pasó algo peor." | Desplaza la atención hacia uno |
+| "Tendrías que haber…" | Juzga en lugar de comprender |
+| "Cálmate." | Suele aumentar la tensión |
+
+## Empatía en distintos contextos laborales
+
+- **Con clientes:** reconocer su situación antes de explicar soluciones (ver HB-001).
+- **Con compañeros:** considerar su carga de trabajo y su contexto antes de juzgar.
+- **Como líder:** conocer a las personas del equipo, sus fortalezas y circunstancias.
+
+## Diversidad
+
+Las personas difieren en edad, cultura, experiencia, forma de comunicarse. La empatía implica **no suponer** que los demás piensan o sienten como uno.', 'Una encargada notó que un operario, habitualmente puntual, llegaba tarde y distraído. En lugar de llamarle la atención de inmediato, le preguntó en privado cómo estaba. Él contó que su madre estaba internada. Ajustaron temporalmente su turno y él recuperó su rendimiento habitual.', 'Una compañera le cuenta, angustiada, que no llega a terminar su trabajo porque le asignaron tareas de otra persona que renunció. Usted responde: "No es para tanto, a mí me pasó lo mismo el año pasado y sobreviví". Analice el efecto de esa respuesta y reescríbala con empatía.', 'En una conversación de esta semana, practique validar la emoción de la otra persona antes de dar su opinión. Anote cómo reaccionó.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('07ae27de-92b9-45fe-ac75-f18af3371cb2', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', '69955bd0-0102-40e9-ab26-d84018d19268', 'module', 'Evaluación: Empatía');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1ef2d852-aa26-40cb-a284-a3b10858819b', '07ae27de-92b9-45fe-ac75-f18af3371cb2', 1, 'La empatía implica:', '["Estar de acuerdo con todo","Dar consejos de inmediato","Resolver los problemas de todos","Comprender la perspectiva y emociones del otro y demostrarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1ef2d852-aa26-40cb-a284-a3b10858819b', 3, 'Comprender no es ceder siempre.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dd3d4dff-5f4a-449a-ae27-ee8cf8e25097', '07ae27de-92b9-45fe-ac75-f18af3371cb2', 2, '¿Qué frase bloquea la empatía?', '["\"Entiendo que te preocupe\"","\"Cuéntame qué pasó\"","\"No es para tanto\"","\"¿Cómo puedo ayudarte?\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dd3d4dff-5f4a-449a-ae27-ee8cf8e25097', 2, 'Minimiza lo que siente la otra persona.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6891f4a2-9618-4278-a26b-0ad2c6cd8212', '07ae27de-92b9-45fe-ac75-f18af3371cb2', 3, 'Validar una emoción significa:', '["Decir que está equivocado","Cambiar de tema","Ignorarla","Reconocer que lo que siente la persona tiene sentido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6891f4a2-9618-4278-a26b-0ad2c6cd8212', 3, 'Hace que la persona se sienta comprendida.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04148624-6328-4b93-a0b9-687cd13a308e', '07ae27de-92b9-45fe-ac75-f18af3371cb2', 4, 'Antes de aconsejar, conviene:', '["Juzgar","Dar la solución de inmediato","Contar su propia historia","Preguntar si la persona quiere ayuda o solo ser escuchada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04148624-6328-4b93-a0b9-687cd13a308e', 3, 'Respeta lo que la persona necesita.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('275f1ff0-eae8-4543-a16d-bf2c8dee8197', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 5, 'Habilidades sociales', 'Las habilidades sociales permiten relacionarse de forma efectiva: comunicarse con asertividad, colaborar, dar y recibir críticas, manejar desacuerdos y construir confianza. La asertividad es el equilibrio entre la pasividad y la agresividad.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1ae0559f-938e-4974-ab55-6271e3f5fd1b', '275f1ff0-eae8-4543-a16d-bf2c8dee8197', 1, 'Asertividad y colaboración', '## Tres estilos de comunicación
+
+| Estilo | Características | Efecto |
+|---|---|---|
+| Pasivo | No expresa opiniones ni necesidades; evita el conflicto | Acumula malestar, otros deciden por él |
+| Agresivo | Impone, descalifica, levanta la voz | Daña relaciones, genera miedo o rechazo |
+| **Asertivo** | Expresa con claridad y respeto lo que piensa y necesita | Resuelve, mantiene la relación |
+
+## Fórmula para comunicar con asertividad
+
+**Hecho + sentimiento o efecto + pedido concreto.**
+
+"Cuando las órdenes llegan después de las 16 horas (hecho), no alcanzamos a despacharlas en el día y los clientes reclaman (efecto). ¿Podemos acordar que se carguen hasta las 15:30? (pedido)."
+
+## Decir que no
+
+"Me gustaría ayudarte, pero hoy tengo que terminar el cierre. Puedo verlo mañana a primera hora, ¿te sirve?" Un "no" con alternativa preserva la relación.
+
+## Recibir críticas
+
+1. Escuchar sin interrumpir.
+2. Agradecer.
+3. Preguntar para entender ("¿Puedes darme un ejemplo?").
+4. Evaluar con calma qué hay de cierto.
+5. Responder: acordar lo que corresponde o explicar su punto con respeto.
+
+## Manejar desacuerdos
+
+- Enfocarse en el **problema**, no en la persona.
+- Buscar **intereses comunes**.
+- Proponer **opciones**.
+- Si no hay acuerdo, **escalar** con respeto al nivel que corresponda.
+
+## Construir confianza
+
+Cumplir lo que promete, reconocer errores, compartir información, dar crédito a otros y mantener la confidencialidad.', 'Un técnico siempre aceptaba tareas extra y terminaba trabajando fines de semana. Aprendió a responder con asertividad, ofreciendo alternativas y fechas realistas. Su jefe valoró la claridad y redistribuyó tareas en el equipo.', 'Una compañera usa siempre su escritorio y sus materiales cuando usted no está, y a veces no los devuelve. Hasta ahora no dijo nada, pero está cada vez más molesto. Redacte lo que le diría usando la fórmula asertiva (hecho, efecto, pedido) y anticipe cómo respondería si ella reacciona a la defensiva.', 'Identifique una situación pendiente en su trabajo que no se animó a plantear. Prepare un mensaje asertivo con la fórmula y elija el momento para comunicarlo.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('11dd7ca6-c11e-4e26-aac4-4c9d95821180', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', '275f1ff0-eae8-4543-a16d-bf2c8dee8197', 'module', 'Evaluación: Habilidades sociales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a24bd48e-9061-420c-a6a5-c485dc841c97', '11dd7ca6-c11e-4e26-aac4-4c9d95821180', 1, 'La comunicación asertiva es:', '["Hablar fuerte","Expresar con claridad y respeto lo que se piensa y necesita","Callar para evitar conflictos","Imponer la propia opinión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a24bd48e-9061-420c-a6a5-c485dc841c97', 1, 'Equilibra firmeza y respeto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e3e007c9-5557-46e5-a1c0-3dc98dc14b86', '11dd7ca6-c11e-4e26-aac4-4c9d95821180', 2, 'La fórmula asertiva incluye:', '["Queja y silencio","Hecho, efecto y pedido concreto","Solo el pedido","Insulto, amenaza y orden"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e3e007c9-5557-46e5-a1c0-3dc98dc14b86', 1, 'Ordena el mensaje de forma clara.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d69d4e42-a289-4ba9-aa7b-0bd309b06ce1', '11dd7ca6-c11e-4e26-aac4-4c9d95821180', 3, 'Un "no" que preserva la relación:', '["No se explica","Se evita siempre","Incluye una alternativa","Se dice gritando"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d69d4e42-a289-4ba9-aa7b-0bd309b06ce1', 2, 'Ofrece opciones al otro.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('03f63195-387d-4018-a92a-11a26c821c44', '11dd7ca6-c11e-4e26-aac4-4c9d95821180', 4, 'Ante una crítica, lo primero es:', '["Escuchar sin interrumpir","Defenderse de inmediato","Contraatacar","Ignorarla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('03f63195-387d-4018-a92a-11a26c821c44', 0, 'Permite comprender antes de responder.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('3a715219-dbf6-46e5-aadb-271f3be587ac', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 6, 'Manejo del estrés', 'El estrés es una respuesta natural ante demandas; en exceso y sostenido afecta la salud y el desempeño. Reconocer sus señales, cuidar hábitos básicos, organizar el trabajo, pedir apoyo y desconectarse ayudan a prevenirlo. Las organizaciones también tienen responsabilidad en las condiciones de trabajo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7f3cdb85-56e0-471c-a606-9e742b63c7de', '3a715219-dbf6-46e5-aadb-271f3be587ac', 1, 'Reconocer y cuidar', '## Estrés positivo y negativo
+
+Un nivel moderado de exigencia puede **activar** y ayudar a rendir. El problema aparece cuando la presión es **intensa y prolongada**, sin recuperación.
+
+## Señales de alerta
+
+| Área | Señales |
+|---|---|
+| Física | Cansancio persistente, dolores de cabeza o espalda, problemas de sueño |
+| Emocional | Irritabilidad, ansiedad, desánimo, sensación de agobio |
+| Conductual | Aislamiento, errores frecuentes, postergación, cambios en la alimentación |
+| Mental | Dificultad para concentrarse, pensamientos repetitivos sobre el trabajo |
+
+El **agotamiento laboral** (*burnout*) se asocia a estrés crónico en el trabajo que no fue bien gestionado; se caracteriza por agotamiento, distanciamiento o cinismo respecto al trabajo y sensación de menor eficacia.
+
+## Estrategias personales
+
+- **Hábitos base:** dormir lo suficiente, moverse, comer en horarios razonables, hidratarse.
+- **Pausas breves** durante la jornada (estirarse, caminar, respirar).
+- **Organizar el trabajo:** priorizar, dividir tareas, decir que no con alternativas (ver HB-006).
+- **Desconectar** fuera del horario cuando sea posible.
+- **Apoyo social:** conversar con personas de confianza.
+- **Actividades que recargan:** deporte, hobbies, tiempo en familia.
+
+## Pedir ayuda a tiempo
+
+Hable con su jefe o con RRHH si la carga es excesiva. Si el malestar es persistente o intenso, **consulte con un profesional de la salud**. Pedir ayuda es una muestra de responsabilidad, no de debilidad.
+
+## La organización también cuenta
+
+Las condiciones de trabajo influyen en el estrés: carga, claridad de roles, autonomía, apoyo, trato respetuoso. Organismos internacionales como la Organización Mundial de la Salud han publicado orientaciones sobre salud mental en el trabajo dirigidas a empleadores. Los líderes pueden contribuir distribuyendo la carga, aclarando prioridades y estando atentos a las señales en su equipo.', 'En una oficina contable, durante el cierre anual, la jefa organizó turnos para que nadie trabajara más de dos fines de semana seguidos, aclaró prioridades cada lunes y habilitó pausas breves. El equipo terminó el cierre con menos errores que el año anterior y sin licencias por agotamiento.', 'Un compañero lleva semanas quedándose hasta tarde, está irritable, olvida tareas y dice que "no puede más". Usted no es su jefe. ¿Qué podría hacer para apoyarlo de forma respetuosa? ¿A quién y cuándo convendría involucrar?', 'Revise las señales de alerta de la tabla y marque las que identifica en usted. Elija dos estrategias personales para aplicar durante el próximo mes.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('f3925a72-dd20-4dde-aaca-03e577afcdff', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', '3a715219-dbf6-46e5-aadb-271f3be587ac', 'module', 'Evaluación: Manejo del estrés');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3de6e63b-a162-4f7e-a25d-ce4c789d8894', 'f3925a72-dd20-4dde-aaca-03e577afcdff', 1, '¿Cuándo el estrés se vuelve un problema?', '["Nunca","Siempre","Solo los lunes","Cuando la presión es intensa y prolongada sin recuperación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3de6e63b-a162-4f7e-a25d-ce4c789d8894', 3, 'Un nivel moderado puede ser activador.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5d9175a7-db66-4376-afbe-2adcceb80ccd', 'f3925a72-dd20-4dde-aaca-03e577afcdff', 2, '¿Cuál es una señal conductual de estrés?', '["Buen humor","Mayor concentración","Aislamiento y errores frecuentes","Dormir bien"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5d9175a7-db66-4376-afbe-2adcceb80ccd', 2, 'Cambios de conducta son señales de alerta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c9cc80b8-97a1-4f2e-aded-8e61149b5445', 'f3925a72-dd20-4dde-aaca-03e577afcdff', 3, 'Pedir ayuda ante la sobrecarga es:', '["Una muestra de responsabilidad","Inadecuado","Motivo de sanción","Una debilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c9cc80b8-97a1-4f2e-aded-8e61149b5445', 0, 'Permite actuar a tiempo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('23fe7e70-d845-4cf5-a6bd-b04c88e3e0f7', 'f3925a72-dd20-4dde-aaca-03e577afcdff', 4, '¿Qué puede hacer un líder para reducir el estrés del equipo?', '["Distribuir la carga y aclarar prioridades","Aumentar la carga sin explicar","Prohibir pausas","Ignorar señales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('23fe7e70-d845-4cf5-a6bd-b04c88e3e0f7', 0, 'Las condiciones de trabajo influyen en el estrés.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('e750f574-6c5c-4846-a29b-732c19ffe672', '1baa0a67-dfdd-4b4e-a23f-4ee172141341', 'final', 'Evaluación final: Inteligencia emocional en el trabajo', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9386fc2b-99cd-490e-a74a-69955f3b1756', 'e750f574-6c5c-4846-a29b-732c19ffe672', 1, '¿Cuál NO es un componente de la inteligencia emocional?', '["Coeficiente de cálculo matemático","Habilidades sociales","Autoconocimiento","Empatía"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9386fc2b-99cd-490e-a74a-69955f3b1756', 0, 'Los componentes son autoconocimiento, autorregulación, motivación, empatía y habilidades sociales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('52a3070c-855d-4ad4-aac4-c6669eb0cc42', 'e750f574-6c5c-4846-a29b-732c19ffe672', 2, 'El registro emocional ayuda a:', '["Aumentar la carga de trabajo","Calificar a otros","Evitar a los compañeros","Identificar desencadenantes y patrones de conducta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('52a3070c-855d-4ad4-aac4-c6669eb0cc42', 3, 'Desarrolla el autoconocimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('16a903e3-5fc0-4bb0-adf9-e7608e55d1e3', 'e750f574-6c5c-4846-a29b-732c19ffe672', 3, 'La técnica PARAR comienza con:', '["Buscar culpables","Reenviar el mensaje","Responder rápido","Una pausa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('16a903e3-5fc0-4bb0-adf9-e7608e55d1e3', 3, 'La pausa amplía el espacio para elegir la respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('946b7092-6c8a-471d-ab08-4a8785e850a8', 'e750f574-6c5c-4846-a29b-732c19ffe672', 4, 'Una conversación se vuelve muy tensa. Una opción adecuada es:', '["Insultar","Retirarse sin decir nada para siempre","Gritar más fuerte","Proponer retomarla más tarde"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('946b7092-6c8a-471d-ab08-4a8785e850a8', 3, 'Permite que baje la intensidad emocional.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e690ed97-75f7-406b-a78a-6a2edb7aa3de', 'e750f574-6c5c-4846-a29b-732c19ffe672', 5, 'Conectar el trabajo con un propósito fortalece:', '["El enojo","El estrés","La motivación interna","La pasividad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e690ed97-75f7-406b-a78a-6a2edb7aa3de', 2, 'El sentido sostiene el esfuerzo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('37fc0e54-f8f7-47f5-aa9a-469421d18e6c', 'e750f574-6c5c-4846-a29b-732c19ffe672', 6, '¿Cuál es una respuesta empática?', '["\"No es para tanto\"","\"Tiene sentido que estés preocupado; ¿cómo puedo ayudarte?\"","\"Cálmate\"","\"A mí me pasó algo peor\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('37fc0e54-f8f7-47f5-aa9a-469421d18e6c', 1, 'Valida y ofrece apoyo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('18fac458-d4cc-4085-a58e-d292e8d70fe9', 'e750f574-6c5c-4846-a29b-732c19ffe672', 7, 'El estilo de comunicación que impone y descalifica es:', '["Empático","Agresivo","Asertivo","Pasivo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('18fac458-d4cc-4085-a58e-d292e8d70fe9', 1, 'Daña las relaciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9517ace4-8cea-47c0-a344-2c611cbb8603', 'e750f574-6c5c-4846-a29b-732c19ffe672', 8, '"Cuando llegas tarde a la reunión, empezamos sin la información de ventas; ¿puedes llegar 5 minutos antes?" aplica:', '["Un estilo agresivo","Un estilo pasivo","La fórmula asertiva","Una crítica personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9517ace4-8cea-47c0-a344-2c611cbb8603', 2, 'Hecho, efecto y pedido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10148d77-0154-4f78-a06e-e2a43ffd93f4', 'e750f574-6c5c-4846-a29b-732c19ffe672', 9, '¿Qué caracteriza al agotamiento laboral?', '["Mejor concentración","Más energía","Mayor motivación","Agotamiento, distanciamiento del trabajo y menor sensación de eficacia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10148d77-0154-4f78-a06e-e2a43ffd93f4', 3, 'Se asocia a estrés crónico no gestionado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f5e6cabe-a7b8-462c-a2b5-fea39dd9ff67', 'e750f574-6c5c-4846-a29b-732c19ffe672', 10, 'Ante un malestar emocional persistente, lo recomendable es:', '["Ocultarlo","Trabajar más horas","Esperar a que pase solo","Consultar con un profesional de la salud"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f5e6cabe-a7b8-462c-a2b5-fea39dd9ff67', 3, 'Este curso no reemplaza la atención profesional.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7a105df5-5f2a-44f2-afa3-f9a4c490656b', 'e750f574-6c5c-4846-a29b-732c19ffe672', 11, 'Separar la persona del problema ayuda a:', '["Resolver desacuerdos sin dañar la relación","Culpar a otros","Personalizar los conflictos","Evitar hablar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7a105df5-5f2a-44f2-afa3-f9a4c490656b', 0, 'El foco está en la situación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fd34172f-e59f-4ffc-a94f-2250d7b58003', 'e750f574-6c5c-4846-a29b-732c19ffe672', 12, 'Las emociones en el trabajo:', '["No afectan el desempeño","Son naturales; lo importante es gestionarlas","Deben eliminarse","Solo las tienen los líderes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fd34172f-e59f-4ffc-a94f-2250d7b58003', 1, 'Todas cumplen funciones.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
