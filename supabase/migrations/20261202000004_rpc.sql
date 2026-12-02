@@ -153,6 +153,13 @@ begin
     end if;
   end if;
 
+  -- Mientras queden intentos y no se haya aprobado, solo se informa acierto/error
+  -- (sin revelar la opción correcta ni la explicación).
+  if not v_pass and prev_attempts + 1 < a.max_attempts then
+    select coalesce(jsonb_object_agg(key, jsonb_build_object('correct', value->'correct')), '{}'::jsonb)
+      into feedback from jsonb_each(feedback);
+  end if;
+
   return jsonb_build_object(
     'score', v_score, 'passed', v_pass, 'passing_score', v_threshold,
     'attempt', prev_attempts + 1, 'max_attempts', a.max_attempts,

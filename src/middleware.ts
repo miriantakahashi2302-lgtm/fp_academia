@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
-const PROTECTED = [/^\/empresa\/[^/]+\/(?!acceso)/, /^\/admin/];
+const PROTECTED = [/^\/empresa\/[^/]+(\/(?!acceso)|$)/, /^\/admin/, /^\/mis-empresas/];
 
 /** Refresca la sesión de Supabase y protege rutas privadas. */
 export async function middleware(request: NextRequest) {

@@ -379,3 +379,21 @@ describe("Límites del plan y suscripción", () => {
     await db.query("update tenants set subscription_status='active' where id=$1", [ids["empresa-b"]]);
   });
 });
+
+describe("Retroalimentación de evaluaciones", () => {
+  it("no revela respuestas correctas mientras queden intentos", async () => {
+    const A = ids["empresa-a"];
+    const c = await db.query("insert into courses(code,title,status) values ('TST-002','Otro','published') returning id");
+    const cid = c.rows[0].id;
+    const a = await db.query("insert into assessments(course_id,kind,title,max_attempts) values ($1,'final','F',2) returning id", [cid]);
+    const q = await db.query(`insert into questions(assessment_id,position,prompt,options) values ($1,1,'¿?','["a","b"]') returning id`, [a.rows[0].id]);
+    await db.query("insert into question_keys(question_id,correct_option,explanation) values ($1,0,'Porque a')", [q.rows[0].id]);
+    await db.query("insert into tenant_courses(tenant_id,course_id) values ($1,$2)", [A, cid]);
+    await db.query("insert into enrollments(tenant_id,employee_id,course_id) values ($1,$2,$3)", [A, ids.empA2, cid]);
+    const r1 = await asUser(db, ids.learnerA2, () => db.query("select submit_assessment($1,$2) r", [a.rows[0].id, { [q.rows[0].id]: 1 }]));
+    expect(r1.rows[0].r.feedback[q.rows[0].id]).toEqual({ correct: false });
+    const r2 = await asUser(db, ids.learnerA2, () => db.query("select submit_assessment($1,$2) r", [a.rows[0].id, { [q.rows[0].id]: 1 }]));
+    expect(r2.rows[0].r.feedback[q.rows[0].id]).toMatchObject({ correct_option: 0, explanation: "Porque a" });
+    await expect(asUser(db, ids.learnerA2, () => db.query("select submit_assessment($1,$2) r", [a.rows[0].id, { [q.rows[0].id]: 0 }]))).rejects.toThrow(/inscripción vigente|intentos/);
+  });
+});

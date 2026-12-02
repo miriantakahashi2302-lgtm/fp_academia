@@ -1,103 +1,78 @@
-import Image from "next/image";
+import Link from "next/link";
+import { CATALOG } from "../../content/catalog";
+import { ACADEMIES } from "../../content/types";
+
+const FEATURES = [
+  ["Multiempresa seguro", "Cada organización opera en un entorno privado con aislamiento de datos a nivel de base de datos."],
+  ["Biblioteca profesional", "Cursos de ciberseguridad, IA, calidad y BPM listos para asignar, con evaluaciones y certificados."],
+  ["Inducción automática", "Reglas por cargo y sector asignan capacitaciones al incorporar o mover funcionarios."],
+  ["Certificados verificables", "Certificados PDF con código QR de verificación pública y control de vencimientos."],
+  ["Informes de cumplimiento", "Avance por curso, sector y funcionario para RRHH, supervisores y auditores."],
+  ["IA con control humano", "Generación asistida de evaluaciones, siempre revisada por un instructor antes de publicarse."],
+];
 
 export default function Home() {
+  const byAcademy = Object.entries(ACADEMIES).map(([code, a]) => ({
+    code, name: a.name, courses: CATALOG.filter((c) => c.code.startsWith(code)),
+  }));
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <main>
+      <section className="bg-[var(--brand)] text-white">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:py-24">
+          <p className="text-sm font-semibold tracking-wide text-[var(--brand-2)]">UNA SOLUCIÓN TECNOLÓGICA DE FUSIÓN PROFESIONAL</p>
+          <h1 className="mt-3 text-4xl font-bold sm:text-5xl">FP Academia Corporativa</h1>
+          <p className="mt-4 text-xl sm:text-2xl">Transformamos el conocimiento en resultados.</p>
+          <p className="mt-2 text-white/80">Capacitar. Evaluar. Medir. Mejorar.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/login" className="rounded-md bg-white px-5 py-2.5 font-medium text-[var(--brand)]">Ingresar</Link>
+            <a href="#planes" className="rounded-md border border-white/60 px-5 py-2.5 font-medium">Ver planes</a>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+      <section className="mx-auto grid max-w-6xl gap-4 px-4 py-14 sm:grid-cols-2 lg:grid-cols-3">
+        {FEATURES.map(([t, d]) => (
+          <div key={t} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+            <h2 className="font-semibold">{t}</h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{d}</p>
+          </div>
+        ))}
+      </section>
+      <section className="mx-auto max-w-6xl px-4 pb-14">
+        <h2 className="text-2xl font-bold">Biblioteca global de cursos</h2>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {byAcademy.map((a) => (
+            <div key={a.code}>
+              <h3 className="font-semibold text-[var(--brand)]">{a.name}</h3>
+              <ul className="mt-2 space-y-1 text-sm">
+                {a.courses.map((c) => (
+                  <li key={c.code} className="flex items-center justify-between gap-2">
+                    <span><span className="font-mono text-slate-500">{c.code}</span> {c.title}</span>
+                    <span className={`shrink-0 text-xs ${c.status === "complete" ? "text-emerald-600" : "text-slate-400"}`}>
+                      {c.status === "complete" ? "Disponible" : "Próximamente"}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="planes" className="mx-auto max-w-6xl px-4 pb-20">
+        <h2 className="text-2xl font-bold">Planes</h2>
+        <p className="mt-1 text-sm text-slate-500">Suscripción mensual o anual. Precios de referencia en USD, sujetos a confirmación comercial.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {[["Prueba", "0", "14 días · hasta 25 usuarios"], ["Esencial", "49", "Hasta 50 usuarios"], ["Profesional", "149", "Hasta 250 usuarios · cursos propios"], ["Corporativo", "399", "Hasta 1.000 usuarios · dominio propio"]].map(([n, p, d]) => (
+            <div key={n} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="font-semibold">{n}</h3>
+              <p className="mt-2 text-3xl font-bold">US$ {p}<span className="text-sm font-normal text-slate-500">/mes</span></p>
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{d}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+      <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800">
+        © {new Date().getFullYear()} Fusión Profesional · FP Academia Corporativa
       </footer>
-    </div>
+    </main>
   );
 }
