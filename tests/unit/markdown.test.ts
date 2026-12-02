@@ -27,3 +27,12 @@ describe("tablas", () => {
     expect(html).toContain("<p>fin</p>");
   });
 });
+
+describe("bloques de código", () => {
+  it("preserva líneas y escapa HTML dentro del bloque", () => {
+    const html = renderMarkdown("Antes\n```\n<leccion>\n- no es lista\n</leccion>\n```\nDespués");
+    expect(html).toContain("<pre><code>&lt;leccion&gt;\n- no es lista\n&lt;/leccion&gt;</code></pre>");
+    expect(html).not.toContain("<li>");
+    expect(html).toContain("<p>Después</p>");
+  });
+});

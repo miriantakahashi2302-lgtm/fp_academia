@@ -24,7 +24,7 @@ export const CATALOG: CatalogEntry[] = [
   // ACADEMIA 2 — Inteligencia Artificial y Productividad
   { code: "IA-001", title: "Introducción a la inteligencia artificial en las empresas", status: "complete", topics: ["Conceptos básicos", "Aplicaciones empresariales", "Beneficios", "Limitaciones", "Riesgos", "Uso responsable"] },
   { code: "IA-002", title: "ChatGPT y herramientas de IA para el trabajo", status: "complete", topics: ["Elaboración de instrucciones", "Redacción de documentos", "Análisis de información", "Generación de ideas", "Verificación de resultados"], note: "Mantener enfoque multi-herramienta; las marcas citadas pertenecen a sus titulares." },
-  { code: "IA-003", title: "Ingeniería de prompts para funcionarios", status: "planned", topics: ["Contexto", "Objetivos", "Restricciones", "Formatos de salida", "Ejemplos prácticos", "Evaluación de respuestas"] },
+  { code: "IA-003", title: "Ingeniería de prompts para funcionarios", status: "complete", topics: ["Contexto", "Objetivos", "Restricciones", "Formatos de salida", "Ejemplos prácticos", "Evaluación de respuestas"] },
   { code: "IA-004", title: "Inteligencia artificial responsable y confidencialidad", status: "complete", topics: ["Protección de información", "Alucinaciones", "Sesgos", "Privacidad", "Validación humana", "Políticas empresariales"] },
   { code: "IA-005", title: "Productividad y automatización con IA", status: "planned", topics: ["Identificación de tareas repetitivas", "Automatización de procesos", "Elaboración de informes", "Organización del trabajo", "Medición de resultados"] },
   // ACADEMIA 3 — Calidad y Mejora Continua

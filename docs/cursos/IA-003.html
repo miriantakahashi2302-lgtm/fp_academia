@@ -1,0 +1,151 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-003 · Ingeniería de prompts para funcionarios</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+pre{background:#94a3b826;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}pre code{background:none}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Inteligencia Artificial y Productividad · IA-003 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Ingeniería de prompts para funcionarios</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso de nivel intermedio para diseñar instrucciones (prompts) de forma sistemática: cómo dar contexto, definir objetivos, fijar restricciones, pedir formatos de salida útiles, usar ejemplos y evaluar la calidad de las respuestas. Incluye plantillas reutilizables por área.</p>
+<p class="meta"><b>Público:</b> Funcionarios que ya usan asistentes de IA y desean obtener resultados más precisos, consistentes y reutilizables.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 2.7 h · <b>Aprobación:</b> 75/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Estructurar el contexto que un asistente necesita para resolver una tarea laboral.</li><li>Formular objetivos y criterios de éxito verificables.</li><li>Aplicar restricciones de contenido, extensión, tono y seguridad.</li><li>Solicitar formatos de salida estructurados (tablas, listas, plantillas, JSON simple).</li><li>Usar ejemplos y descomposición de tareas para mejorar la calidad.</li><li>Evaluar respuestas con una rúbrica y mejorar las instrucciones de forma iterativa.</li></ul>
+<p><b>Requisitos previos:</b> IA-002 ChatGPT y herramientas de IA para el trabajo, o experiencia equivalente. IA-004 Inteligencia artificial responsable y confidencialidad.</p>
+<p><b>Competencias:</b> Diseño de instrucciones para IA · Pensamiento estructurado · Evaluación de calidad</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Contexto</a></li><li><a href="#m2">Objetivos y restricciones</a></li><li><a href="#m3">Formatos de salida y ejemplos prácticos</a></li><li><a href="#m4">Evaluación de respuestas</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Contexto</h2>
+<h3>1.1 Dar el contexto justo <span class="meta">(25 min)</span></h3>
+<h3>¿Qué es el contexto?</h3>
+<p>Todo lo que el asistente <strong>no puede adivinar</strong>: la situación, el público, los antecedentes, las reglas de su empresa y el material con el que debe trabajar.</p>
+<h3>Componentes del contexto</h3>
+<table><thead><tr><th>Componente</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Situación</td><td>&quot;Somos una empresa de logística con 3 depósitos; implementaremos un nuevo sistema de inventario&quot;</td></tr><tr><td>Destinatario</td><td>&quot;Operarios de depósito con poca experiencia en sistemas&quot;</td></tr><tr><td>Antecedentes</td><td>&quot;En la implementación anterior hubo resistencia por falta de capacitación&quot;</td></tr><tr><td>Reglas</td><td>&quot;Usamos español neutro, tratamiento de usted, sin tecnicismos&quot;</td></tr><tr><td>Material de referencia</td><td>El procedimiento vigente, una política, un informe (si está permitido compartirlo)</td></tr></tbody></table>
+<h3>Delimitar el material de referencia</h3>
+<p>Cuando pegue textos, sepárelos claramente de la instrucción:</p>
+<pre><code>Usa SOLO la información del procedimiento entre las etiquetas &lt;procedimiento&gt;.
+Si algo no está en el procedimiento, responde &quot;No figura en el procedimiento&quot;.
+&lt;procedimiento&gt;
+...texto...
+&lt;/procedimiento&gt;</code></pre>
+<p>Esto ayuda a que el modelo distinga <strong>instrucciones</strong> de <strong>datos</strong> y reduce invenciones.</p>
+<h3>Ni más ni menos</h3>
+<ul>
+<li><strong>Poco contexto</strong> → respuestas genéricas.</li>
+<li><strong>Contexto excesivo o irrelevante</strong> → el asistente se distrae o mezcla temas.</li>
+<li><strong>Datos confidenciales innecesarios</strong> → riesgo sin beneficio. Anonimice.</li>
+</ul>
+<h3>Rol</h3>
+<p>Asignar un rol (&quot;actúa como instructor de seguridad industrial&quot;) orienta vocabulario y enfoque, pero <strong>no reemplaza</strong> el contexto concreto ni otorga conocimientos que el modelo no tiene.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un instructor pidió &#34;un cuestionario sobre el procedimiento de bloqueo de energía&#34; y obtuvo preguntas genéricas, algunas incorrectas para su planta. Al pegar el procedimiento interno entre etiquetas e indicar &#34;basa las preguntas solo en este texto&#34;, todas las preguntas correspondieron a los pasos reales.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Elija una tarea recurrente de su puesto y escriba el bloque de contexto con los cinco componentes. Revise que no incluya datos confidenciales innecesarios.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>El contexto es la información que el asistente necesita y no tiene: quién es el destinatario, cuál es la situación, qué antecedentes existen y qué material de referencia debe usar. Un contexto suficiente, delimitado y libre de datos innecesarios es la base de una buena respuesta.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Para qué delimitar el material de referencia con etiquetas?</b></p><ul><li class="">A) Por estética</li><li class="">B) Para que el texto sea más largo</li><li class="ok">C) Para separar datos de instrucciones y reducir invenciones ✔</li><li class="">D) No sirve</li></ul><p class="exp">Ayuda al modelo a trabajar solo con la información provista.</p></li><li><p><b>¿Qué ocurre con poco contexto?</b></p><ul><li class="">A) Respuestas más precisas</li><li class="ok">B) Respuestas genéricas ✔</li><li class="">C) No hay respuesta</li><li class="">D) Respuestas en otro idioma</li></ul><p class="exp">El modelo completa con suposiciones generales.</p></li><li><p><b>Asignar un rol al asistente:</b></p><ul><li class="">A) Le otorga conocimientos que no tiene</li><li class="">B) Es obligatorio</li><li class="">C) Elimina errores</li><li class="ok">D) Orienta el enfoque pero no reemplaza el contexto concreto ✔</li></ul><p class="exp">El rol ayuda, pero la información concreta es indispensable.</p></li></ol>
+<h2 id="m2">Módulo 2. Objetivos y restricciones</h2>
+<h3>2.1 Definir el resultado y sus límites <span class="meta">(25 min)</span></h3>
+<h3>Objetivo con criterios de éxito</h3>
+<p>Un objetivo débil describe una actividad; uno fuerte describe un <strong>resultado verificable</strong>.</p>
+<ul>
+<li>❌ &quot;Ayúdame con la capacitación del nuevo sistema.&quot;</li>
+<li>✅ &quot;Necesito un guion de capacitación de 20 minutos para operarios, que al final les permita registrar un ingreso de mercadería sin ayuda. Debe incluir 3 ejercicios prácticos y 5 preguntas de control.&quot;</li>
+</ul>
+<p><strong>Criterios de éxito</strong> útiles: destinatario, extensión o duración, cantidad de elementos, nivel de detalle, qué debe poder hacer el lector después.</p>
+<h3>Tipos de restricciones</h3>
+<table><thead><tr><th>Tipo</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Extensión</td><td>&quot;Máximo 150 palabras&quot;, &quot;una página&quot;</td></tr><tr><td>Tono y registro</td><td>&quot;Formal, trato de usted, sin jerga&quot;</td></tr><tr><td>Contenido</td><td>&quot;No mencionar precios&quot;, &quot;no prometer plazos&quot;</td></tr><tr><td>Fuentes</td><td>&quot;Usa solo el documento provisto&quot;</td></tr><tr><td>Incertidumbre</td><td>&quot;Si falta información, indícalo en lugar de suponer&quot;</td></tr><tr><td>Supuestos</td><td>&quot;Asume que el lector no conoce el sistema anterior&quot;</td></tr><tr><td>Seguridad</td><td>&quot;No incluyas datos personales en los ejemplos&quot;</td></tr></tbody></table>
+<h3>Restricciones positivas</h3>
+<p>Es más eficaz decir <strong>qué hacer</strong> que solo qué no hacer:</p>
+<ul>
+<li>En lugar de &quot;no uses tecnicismos&quot;, diga &quot;usa palabras que entienda alguien sin formación técnica; si un término técnico es indispensable, explícalo entre paréntesis&quot;.</li>
+</ul>
+<h3>Prioridades</h3>
+<p>Si hay requisitos que podrían entrar en conflicto, indique cuál prevalece: <em>&quot;Prioriza la claridad sobre la brevedad&quot;</em>.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un área legal pedía resúmenes de contratos y recibía textos que a veces interpretaban cláusulas. Agregaron la restricción: &#34;No interpretes ni opines; transcribe literalmente las cláusulas relevantes y señala con [REVISAR] las ambiguas&#34;. Los resúmenes se volvieron confiables para la revisión del abogado.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un gerente pide: &#34;Haz una presentación sobre los resultados del año que motive al equipo&#34;. Recibe 25 diapositivas con cifras inventadas. Reescriba la instrucción con objetivo verificable, criterios de éxito y al menos cuatro restricciones.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Tome una instrucción que haya usado y agréguele criterios de éxito y tres restricciones positivas. Compare los resultados antes y después.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Un objetivo claro describe el resultado esperado y cómo se reconocerá que es bueno. Las restricciones delimitan lo que debe y no debe hacerse: extensión, tono, contenido prohibido, supuestos permitidos y tratamiento de la incertidumbre.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Qué caracteriza a un objetivo bien formulado?</b></p><ul><li class="">A) Describe una actividad vaga</li><li class="">B) No menciona al destinatario</li><li class="">C) Es muy breve siempre</li><li class="ok">D) Describe un resultado verificable con criterios de éxito ✔</li></ul><p class="exp">Permite evaluar si la respuesta cumple.</p></li><li><p><b>¿Cuál es una restricción sobre la incertidumbre?</b></p><ul><li class="">A) &#34;Usa tono formal&#34;</li><li class="">B) &#34;Máximo 100 palabras&#34;</li><li class="ok">C) &#34;Si falta información, indícalo en lugar de suponer&#34; ✔</li><li class="">D) &#34;Incluye una tabla&#34;</li></ul><p class="exp">Reduce invenciones cuando el modelo no tiene datos.</p></li><li><p><b>¿Por qué preferir restricciones positivas?</b></p><ul><li class="">A) Porque son más largas</li><li class="">B) No hay diferencia</li><li class="">C) Porque son obligatorias</li><li class="ok">D) Porque indican qué hacer, lo que suele ser más eficaz ✔</li></ul><p class="exp">Orientan mejor el resultado.</p></li><li><p><b>Si dos requisitos pueden entrar en conflicto, conviene:</b></p><ul><li class="">A) No decir nada</li><li class="">B) Repetir la instrucción</li><li class="ok">C) Indicar cuál prevalece ✔</li><li class="">D) Eliminar ambos</li></ul><p class="exp">Evita resultados inconsistentes.</p></li></ol>
+<h2 id="m3">Módulo 3. Formatos de salida y ejemplos prácticos</h2>
+<h3>3.1 Pedir el formato correcto <span class="meta">(20 min)</span></h3>
+<h3>Formatos útiles</h3>
+<table><thead><tr><th>Formato</th><th>Cuándo usarlo</th><th>Cómo pedirlo</th></tr></thead><tbody><tr><td>Tabla</td><td>Comparaciones, inventarios, planes</td><td>&quot;En una tabla con columnas: Acción, Responsable, Fecha, Indicador&quot;</td></tr><tr><td>Lista numerada</td><td>Procedimientos, pasos</td><td>&quot;En pasos numerados, uno por línea, con verbo en infinitivo&quot;</td></tr><tr><td>Secciones</td><td>Informes, minutas</td><td>&quot;Con secciones: Resumen, Hallazgos, Riesgos, Recomendaciones&quot;</td></tr><tr><td>Plantilla</td><td>Documentos repetitivos</td><td>&quot;Usa exactamente esta plantilla: …&quot;</td></tr><tr><td>Datos estructurados</td><td>Para copiar a otra herramienta</td><td>&quot;Responde solo con JSON con las claves: nombre, fecha, monto&quot;</td></tr></tbody></table>
+<h3>Plantillas reutilizables</h3>
+<p>Una plantilla fija la estructura y permite comparar resultados:</p>
+<pre><code>Asunto: [máximo 8 palabras]
+Saludo: [formal]
+Párrafo 1: reconocimiento del problema
+Párrafo 2: acción que tomamos
+Párrafo 3: próximo paso y contacto
+Despedida: [formal]</code></pre>
+<h3>Extensión y nivel de detalle</h3>
+<p>Especifique: &quot;un párrafo&quot;, &quot;5 puntos de máximo 15 palabras cada uno&quot;, &quot;nivel de detalle para alguien que ya conoce el proceso&quot;.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>El área de mantenimiento pidió a la IA convertir notas de los técnicos en órdenes de trabajo con la plantilla de la empresa (equipo, síntoma, causa probable, acción, repuestos, tiempo). Las órdenes quedaron uniformes y se cargaban sin reescritura al sistema.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Diseñe una plantilla de salida para un documento que su área produce con frecuencia y úsela en una instrucción.</p></div><h3>3.2 Ejemplos y descomposición de tareas <span class="meta">(25 min)</span></h3>
+<h3>Aprender de ejemplos (few-shot)</h3>
+<p>Mostrar <strong>uno a tres ejemplos</strong> de entrada y salida esperada mejora mucho la consistencia, especialmente para clasificar o dar formato:</p>
+<pre><code>Clasifica cada reclamo en: Entrega, Facturación, Calidad, Atención u Otro.
+Ejemplo: &quot;Me cobraron dos veces&quot; → Facturación
+Ejemplo: &quot;El producto llegó roto&quot; → Calidad
+Ahora clasifica: &quot;El repartidor fue descortés&quot; →</code></pre>
+<p>Cuidados:</p>
+<ul>
+<li>Use ejemplos <strong>variados y representativos</strong>.</li>
+<li>No incluya datos reales sensibles en los ejemplos.</li>
+<li>Si todos los ejemplos son parecidos, el modelo puede imitarlos de más.</li>
+</ul>
+<h3>Descomponer tareas complejas</h3>
+<p>En lugar de pedir todo en una instrucción, divida:</p>
+<ol>
+<li><strong>Extraer:</strong> &quot;Lista los requisitos del pliego&quot;.</li>
+<li><strong>Analizar:</strong> &quot;Para cada requisito, indica si cumplimos, con la evidencia&quot;.</li>
+<li><strong>Redactar:</strong> &quot;Con el análisis anterior, redacta la sección de cumplimiento técnico&quot;.</li>
+</ol>
+<p>Ventajas: puede revisar cada etapa, detectar errores temprano y reutilizar pasos.</p>
+<h3>Pedir el razonamiento cuando conviene</h3>
+<p>Para análisis o cálculos, pida que <strong>muestre los pasos</strong> o los supuestos utilizados. Facilita detectar errores. Para tareas simples de redacción no es necesario.</p>
+<h3>Ejemplos prácticos por área</h3>
+<ul>
+<li><strong>RRHH:</strong> &quot;Con este perfil de cargo, genera 8 preguntas de entrevista por competencias, con lo que se espera de una buena respuesta.&quot;</li>
+<li><strong>Ventas:</strong> &quot;Lista las 5 objeciones más probables de un cliente de [rubro] ante [producto] y una respuesta breve para cada una.&quot;</li>
+<li><strong>Calidad:</strong> &quot;A partir de esta descripción de un reclamo, propone posibles causas usando las categorías del diagrama de Ishikawa.&quot;</li>
+<li><strong>Administración:</strong> &quot;Convierte estas notas de reunión en una minuta con acuerdos, responsables y fechas.&quot;</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Un analista pide en una sola instrucción: &#34;Lee estos 3 informes, compáralos, saca conclusiones, propone un plan de acción y redacta un correo a la gerencia&#34;. El resultado es superficial y mezcla datos de los informes. Rediseñe el trabajo como una secuencia de instrucciones y explique qué revisaría en cada paso.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Cree una instrucción de clasificación con tres ejemplos para un tipo de texto que reciba su área (consultas, reclamos, solicitudes) y pruébela con cinco casos.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Pedir un formato de salida explícito —tabla, lista, plantilla, estructura de secciones o datos estructurados— hace las respuestas más útiles y fáciles de revisar. Los ejemplos (pocos y representativos) y la descomposición de tareas complejas en pasos mejoran la consistencia.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué formato conviene para comparar proveedores?</b></p><ul><li class="">A) Un poema</li><li class="">B) Una lista sin orden</li><li class="">C) Un párrafo largo</li><li class="ok">D) Una tabla con columnas definidas ✔</li></ul><p class="exp">Facilita la comparación y revisión.</p></li><li><p><b>¿Qué es la técnica few-shot?</b></p><ul><li class="">A) Hacer pocas preguntas</li><li class="">B) Usar pocas palabras</li><li class="ok">C) Dar pocos ejemplos de entrada y salida esperada ✔</li><li class="">D) Pedir respuestas cortas</li></ul><p class="exp">Los ejemplos mejoran la consistencia.</p></li><li><p><b>¿Qué ventaja tiene descomponer una tarea compleja?</b></p><ul><li class="">A) Es más lento sin beneficios</li><li class="">B) Elimina la revisión</li><li class="ok">C) Permite revisar cada etapa y detectar errores temprano ✔</li><li class="">D) Ninguna</li></ul><p class="exp">Cada paso es más simple y verificable.</p></li><li><p><b>¿Cuándo conviene pedir que muestre los pasos o supuestos?</b></p><ul><li class="ok">A) En análisis o cálculos ✔</li><li class="">B) Solo en traducciones</li><li class="">C) Nunca</li><li class="">D) Solo en saludos</li></ul><p class="exp">Facilita detectar errores de razonamiento.</p></li></ol>
+<h2 id="m4">Módulo 4. Evaluación de respuestas</h2>
+<h3>4.1 Rúbrica y mejora iterativa <span class="meta">(25 min)</span></h3>
+<h3>Rúbrica de evaluación (escala 1 a 4)</h3>
+<table><thead><tr><th>Criterio</th><th>Pregunta</th></tr></thead><tbody><tr><td>Exactitud</td><td>¿Los datos y afirmaciones son correctos y verificables?</td></tr><tr><td>Cumplimiento</td><td>¿Respetó formato, extensión y restricciones?</td></tr><tr><td>Completitud</td><td>¿Cubre todo lo pedido?</td></tr><tr><td>Claridad</td><td>¿Es comprensible para el destinatario?</td></tr><tr><td>Tono</td><td>¿Es adecuado a la situación y a la empresa?</td></tr><tr><td>Seguridad</td><td>¿Evita datos sensibles, sesgos o contenido inadecuado?</td></tr></tbody></table>
+<p>Una respuesta útil debería obtener <strong>al menos 3 en todos los criterios</strong>; la exactitud y la seguridad no admiten valores bajos.</p>
+<h3>Ciclo de mejora</h3>
+<ol>
+<li><strong>Ejecutar</strong> la instrucción.</li>
+<li><strong>Evaluar</strong> con la rúbrica.</li>
+<li><strong>Diagnosticar:</strong> ¿el problema fue falta de contexto, objetivo ambiguo, restricción ausente, formato no especificado o falta de ejemplos?</li>
+<li><strong>Ajustar</strong> solo un aspecto a la vez para saber qué funcionó.</li>
+<li><strong>Probar</strong> con varios casos distintos, no con uno solo.</li>
+</ol>
+<h3>Diagnóstico rápido</h3>
+<table><thead><tr><th>Síntoma</th><th>Probable causa</th><th>Ajuste</th></tr></thead><tbody><tr><td>Respuesta genérica</td><td>Falta de contexto</td><td>Agregar situación y destinatario</td></tr><tr><td>Demasiado larga</td><td>Sin restricción de extensión</td><td>Fijar límite</td></tr><tr><td>Datos inventados</td><td>Sin fuente ni regla de incertidumbre</td><td>Delimitar material y pedir que indique faltantes</td></tr><tr><td>Formato variable</td><td>Sin plantilla</td><td>Definir plantilla o ejemplos</td></tr><tr><td>Tono inadecuado</td><td>Sin indicación de registro</td><td>Especificar tono y destinatario</td></tr></tbody></table>
+<h3>Documentar instrucciones que funcionan</h3>
+<p>Registre en una biblioteca del equipo: <strong>nombre, propósito, instrucción, variables a completar, ejemplo de resultado, qué verificar y fecha de última prueba</strong>. Revise periódicamente: los modelos cambian y una instrucción puede dejar de funcionar igual.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un equipo de atención al cliente probó su instrucción de respuesta a reclamos con 10 casos reales anonimizados y la evaluó con la rúbrica. Detectaron que fallaba en el tono con clientes muy molestos; agregaron una restricción específica y repitieron la prueba hasta lograr 3 o más en todos los criterios.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Dos analistas usan instrucciones distintas para el mismo informe semanal y obtienen resultados de calidad muy diferente. La jefatura quiere estandarizar. Proponga cómo evaluar ambas instrucciones, elegir la mejor y documentarla para el equipo.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Evalúe con la rúbrica tres respuestas obtenidas para una misma tarea, identifique la causa de la peor puntuación y ajuste la instrucción.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Evaluar sistemáticamente las respuestas con una rúbrica —exactitud, cumplimiento de la instrucción, completitud, claridad, tono y seguridad— permite mejorar las instrucciones, compararlas y documentar las que funcionan para reutilizarlas en el equipo.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>Una respuesta es genérica. ¿Cuál es la causa más probable?</b></p><ul><li class="">A) El idioma</li><li class="">B) Exceso de ejemplos</li><li class="">C) Exceso de restricciones de tono</li><li class="ok">D) Falta de contexto ✔</li></ul><p class="exp">Sin contexto, el modelo responde en términos generales.</p></li><li><p><b>¿Por qué ajustar un aspecto a la vez?</b></p><ul><li class="">A) Porque el sistema no permite más</li><li class="ok">B) Para saber qué cambio produjo la mejora ✔</li><li class="">C) Para tardar más</li><li class="">D) No es recomendable</li></ul><p class="exp">Permite aprender qué funciona.</p></li><li><p><b>¿Qué criterios de la rúbrica no admiten valores bajos?</b></p><ul><li class="">A) Ninguno</li><li class="ok">B) Exactitud y seguridad ✔</li><li class="">C) Formato y extensión</li><li class="">D) Tono y claridad</li></ul><p class="exp">Un error de exactitud o seguridad puede causar daños.</p></li><li><p><b>¿Por qué revisar periódicamente las instrucciones documentadas?</b></p><ul><li class="">A) No es necesario</li><li class="">B) Para borrarlas</li><li class="ok">C) Porque los modelos cambian y el resultado puede variar ✔</li><li class="">D) Por costumbre</li></ul><p class="exp">Las actualizaciones de los modelos pueden alterar los resultados.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué componente del contexto describe a quién va dirigido el resultado?</b></p><ul><li class="ok">A) Destinatario ✔</li><li class="">B) Antecedentes</li><li class="">C) Reglas</li><li class="">D) Situación</li></ul><p class="exp">El destinatario orienta lenguaje, detalle y tono.</p></li><li><p><b>&#34;Si algo no está en el documento, responde &#39;No figura&#39;&#34; es una restricción de:</b></p><ul><li class="">A) Formato</li><li class="">B) Extensión</li><li class="">C) Tono</li><li class="ok">D) Fuentes e incertidumbre ✔</li></ul><p class="exp">Limita las respuestas al material provisto.</p></li><li><p><b>¿Cuál es un objetivo verificable?</b></p><ul><li class="ok">A) &#34;Un guion de 20 minutos con 3 ejercicios y 5 preguntas de control&#34; ✔</li><li class="">B) &#34;Haz algo motivador&#34;</li><li class="">C) &#34;Mejora la capacitación&#34;</li><li class="">D) &#34;Ayúdame&#34;</li></ul><p class="exp">Define resultado y criterios medibles.</p></li><li><p><b>¿Qué formato conviene para copiar datos a otra herramienta?</b></p><ul><li class="">A) Un poema</li><li class="ok">B) Datos estructurados con claves definidas ✔</li><li class="">C) Un texto libre</li><li class="">D) Una imagen</li></ul><p class="exp">Facilita la transferencia sin reescritura.</p></li><li><p><b>Al usar ejemplos en una instrucción, conviene que sean:</b></p><ul><li class="">A) Muy largos</li><li class="ok">B) Variados, representativos y sin datos sensibles ✔</li><li class="">C) Idénticos entre sí</li><li class="">D) Datos reales de clientes</li></ul><p class="exp">Evita que el modelo imite de más y protege la información.</p></li><li><p><b>Una tarea compleja da resultados superficiales. ¿Qué técnica aplica?</b></p><ul><li class="">A) Quitar el contexto</li><li class="">B) Pedir más rapidez</li><li class="">C) Repetir la misma instrucción</li><li class="ok">D) Descomponerla en pasos ✔</li></ul><p class="exp">Cada paso es más simple y revisable.</p></li><li><p><b>Las respuestas tienen formato distinto cada vez. ¿Qué ajuste corresponde?</b></p><ul><li class="ok">A) Definir una plantilla o ejemplos ✔</li><li class="">B) No hacer nada</li><li class="">C) Cambiar de idioma</li><li class="">D) Agregar más contexto histórico</li></ul><p class="exp">La plantilla fija la estructura.</p></li><li><p><b>¿Qué información conviene registrar al documentar una instrucción?</b></p><ul><li class="">A) Solo la respuesta</li><li class="">B) Solo el título</li><li class="ok">C) Propósito, instrucción, variables, ejemplo, qué verificar y fecha de prueba ✔</li><li class="">D) Datos de clientes usados</li></ul><p class="exp">Permite reutilizarla y mantenerla.</p></li><li><p><b>Asignar el rol &#34;actúa como abogado&#34;:</b></p><ul><li class="">A) Convierte la respuesta en asesoramiento legal válido</li><li class="ok">B) Orienta el enfoque, pero no reemplaza la revisión profesional ✔</li><li class="">C) Es obligatorio</li><li class="">D) Garantiza exactitud</li></ul><p class="exp">El rol no otorga responsabilidad ni conocimiento verificado.</p></li><li><p><b>¿Por qué probar una instrucción con varios casos?</b></p><ul><li class="">A) Porque el sistema lo exige</li><li class="">B) No es necesario</li><li class="ok">C) Porque un solo caso puede no representar la variedad real ✔</li><li class="">D) Para gastar más</li></ul><p class="exp">Asegura que funcione de forma consistente.</p></li><li><p><b>Una respuesta contiene datos inventados. ¿Qué ajuste corresponde?</b></p><ul><li class="">A) Pedir más creatividad</li><li class="ok">B) Delimitar el material de referencia y pedir que indique información faltante ✔</li><li class="">C) Cambiar el tono</li><li class="">D) Aumentar la extensión</li></ul><p class="exp">Reduce las invenciones.</p></li><li><p><b>¿Qué es más eficaz?</b></p><ul><li class="">A) &#34;No uses tecnicismos&#34;</li><li class="">B) &#34;Escribe bien&#34;</li><li class="">C) &#34;Sé claro&#34;</li><li class="ok">D) &#34;Usa palabras comprensibles para alguien sin formación técnica y explica entre paréntesis los términos indispensables&#34; ✔</li></ul><p class="exp">Las restricciones positivas y concretas orientan mejor.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla maestra de instrucción:</b> Bloques de contexto, objetivo, restricciones, formato y ejemplos.</li><li><b>Rúbrica de evaluación de respuestas (6 criterios):</b> Formato para puntuar y comparar instrucciones.</li><li><b>Plantilla de biblioteca de instrucciones del equipo:</b> Registro de instrucciones probadas, variables y verificaciones.</li></ul>
+<h2>Referencias</h2><ul><li>Prompt engineering overview (documentación pública). Anthropic. <a href="https://docs.anthropic.com/">https://docs.anthropic.com/</a></li><li>Prompt engineering guide (documentación pública). OpenAI. <a href="https://platform.openai.com/docs/">https://platform.openai.com/docs/</a></li><li>OWASP Top 10 for Large Language Model Applications. OWASP Foundation. <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">https://owasp.org/www-project-top-10-for-large-language-model-applications/</a></li></ul></main></body></html>

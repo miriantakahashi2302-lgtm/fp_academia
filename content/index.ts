@@ -10,6 +10,7 @@ import cs003 from "./courses/CS-003-proteccion-datos-confidencialidad";
 import cs004 from "./courses/CS-004-uso-seguro-internet";
 import cs006 from "./courses/CS-006-gestion-reporte-incidentes";
 import ia002 from "./courses/IA-002-herramientas-ia-trabajo";
+import ia003 from "./courses/IA-003-ingenieria-prompts";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [ca001, cs001, cs002, cs003, cs004, cs005, cs006, ia001, ia002, ia004].map(withShuffledOptions);
+export const COURSES: Course[] = [ca001, cs001, cs002, cs003, cs004, cs005, cs006, ia001, ia002, ia003, ia004].map(withShuffledOptions);

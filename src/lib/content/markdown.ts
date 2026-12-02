@@ -37,9 +37,16 @@ export function renderMarkdown(md: string): string {
     if (list) out.push(`</${list}>`);
     list = null;
   };
+  let code: string[] | null = null;
   for (const rawLine of md.replace(/\r\n/g, "\n").split("\n")) {
     const line = rawLine.trimEnd();
     let m: RegExpMatchArray | null;
+    if (/^\s*```/.test(line)) {
+      if (code) { out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`); code = null; }
+      else { flushPara(); closeList(); flushTable(); code = []; }
+      continue;
+    }
+    if (code) { code.push(rawLine); continue; }
     if (!line.trim()) { flushPara(); closeList(); flushTable(); continue; }
     if (/^\s*\|.*\|\s*$/.test(line)) {
       flushPara(); closeList();
@@ -69,6 +76,7 @@ export function renderMarkdown(md: string): string {
       para.push(line.trim());
     }
   }
+  if (code) out.push(`<pre><code>${esc(code.join("\n"))}</code></pre>`);
   flushPara(); closeList(); flushTable();
   return out.join("\n");
 }

@@ -25,3 +25,5 @@ body { background: var(--background); color: var(--foreground); font-family: ui-
 .prose-lesson th, .prose-lesson td { border: 1px solid rgb(148 163 184 / .4); padding: .4rem .6rem; text-align: left; }
 .prose-lesson th { background: rgb(148 163 184 / .15); }
 .prose-lesson a { color: var(--brand); text-decoration: underline; }
+.prose-lesson pre { background: rgb(148 163 184 / .15); border-radius: .4rem; padding: .7rem .9rem; overflow-x: auto; font-size: .85rem; margin: .8rem 0; }
+.prose-lesson pre code { background: none; padding: 0; white-space: pre; }

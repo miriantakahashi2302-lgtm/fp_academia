@@ -1967,6 +1967,235 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('c64b0ce0-9444-4713-a165-7092f0cb0d6e', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 12, '¿Cuál es un buen uso de IA para RRHH?', '["Proponer un borrador de descripción de cargo que luego se revisa","Evaluar personas sin criterios","Publicar datos de postulantes","Decidir despidos automáticamente"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('c64b0ce0-9444-4713-a165-7092f0cb0d6e', 0, 'Es una tarea de redacción con revisión humana.');
 
+-- IA-003 · Ingeniería de prompts para funcionarios (v1.0.0)
+delete from public.courses where id = '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', null, 'IA-003', 'Ingeniería de prompts para funcionarios', (select id from public.course_categories where code = 'IA'), 'Curso de nivel intermedio para diseñar instrucciones (prompts) de forma sistemática: cómo dar contexto, definir objetivos, fijar restricciones, pedir formatos de salida útiles, usar ejemplos y evaluar la calidad de las respuestas. Incluye plantillas reutilizables por área.', 'Funcionarios que ya usan asistentes de IA y desean obtener resultados más precisos, consistentes y reutilizables.', 'intermedio', 160, array['Estructurar el contexto que un asistente necesita para resolver una tarea laboral.','Formular objetivos y criterios de éxito verificables.','Aplicar restricciones de contenido, extensión, tono y seguridad.','Solicitar formatos de salida estructurados (tablas, listas, plantillas, JSON simple).','Usar ejemplos y descomposición de tareas para mejorar la calidad.','Evaluar respuestas con una rúbrica y mejorar las instrucciones de forma iterativa.']::text[], array['IA-002 ChatGPT y herramientas de IA para el trabajo, o experiencia equivalente.','IA-004 Inteligencia artificial responsable y confidencialidad.']::text[], array['Diseño de instrucciones para IA','Pensamiento estructurado','Evaluación de calidad']::text[], 75, null, false, null, '{"references":[{"title":"Prompt engineering overview (documentación pública)","publisher":"Anthropic","url":"https://docs.anthropic.com/"},{"title":"Prompt engineering guide (documentación pública)","publisher":"OpenAI","url":"https://platform.openai.com/docs/"},{"title":"OWASP Top 10 for Large Language Model Applications","publisher":"OWASP Foundation","url":"https://owasp.org/www-project-top-10-for-large-language-model-applications/"}],"resources":[{"title":"Plantilla maestra de instrucción","description":"Bloques de contexto, objetivo, restricciones, formato y ejemplos."},{"title":"Rúbrica de evaluación de respuestas (6 criterios)","description":"Formato para puntuar y comparar instrucciones."},{"title":"Plantilla de biblioteca de instrucciones del equipo","description":"Registro de instrucciones probadas, variables y verificaciones."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('b8f07417-2da5-4e05-a7a9-b824b49516dd', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 1, 'Contexto', 'El contexto es la información que el asistente necesita y no tiene: quién es el destinatario, cuál es la situación, qué antecedentes existen y qué material de referencia debe usar. Un contexto suficiente, delimitado y libre de datos innecesarios es la base de una buena respuesta.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('f639301c-e3f3-4000-a0b5-d54d4573c50f', 'b8f07417-2da5-4e05-a7a9-b824b49516dd', 1, 'Dar el contexto justo', '## ¿Qué es el contexto?
+
+Todo lo que el asistente **no puede adivinar**: la situación, el público, los antecedentes, las reglas de su empresa y el material con el que debe trabajar.
+
+## Componentes del contexto
+
+| Componente | Ejemplo |
+|---|---|
+| Situación | "Somos una empresa de logística con 3 depósitos; implementaremos un nuevo sistema de inventario" |
+| Destinatario | "Operarios de depósito con poca experiencia en sistemas" |
+| Antecedentes | "En la implementación anterior hubo resistencia por falta de capacitación" |
+| Reglas | "Usamos español neutro, tratamiento de usted, sin tecnicismos" |
+| Material de referencia | El procedimiento vigente, una política, un informe (si está permitido compartirlo) |
+
+## Delimitar el material de referencia
+
+Cuando pegue textos, sepárelos claramente de la instrucción:
+
+```
+Usa SOLO la información del procedimiento entre las etiquetas <procedimiento>.
+Si algo no está en el procedimiento, responde "No figura en el procedimiento".
+<procedimiento>
+...texto...
+</procedimiento>
+```
+
+Esto ayuda a que el modelo distinga **instrucciones** de **datos** y reduce invenciones.
+
+## Ni más ni menos
+
+- **Poco contexto** → respuestas genéricas.
+- **Contexto excesivo o irrelevante** → el asistente se distrae o mezcla temas.
+- **Datos confidenciales innecesarios** → riesgo sin beneficio. Anonimice.
+
+## Rol
+
+Asignar un rol ("actúa como instructor de seguridad industrial") orienta vocabulario y enfoque, pero **no reemplaza** el contexto concreto ni otorga conocimientos que el modelo no tiene.', 'Un instructor pidió "un cuestionario sobre el procedimiento de bloqueo de energía" y obtuvo preguntas genéricas, algunas incorrectas para su planta. Al pegar el procedimiento interno entre etiquetas e indicar "basa las preguntas solo en este texto", todas las preguntas correspondieron a los pasos reales.', null, 'Elija una tarea recurrente de su puesto y escriba el bloque de contexto con los cinco componentes. Revise que no incluya datos confidenciales innecesarios.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ed0ea93d-bf86-4e66-a971-a872284b2c40', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 'b8f07417-2da5-4e05-a7a9-b824b49516dd', 'module', 'Evaluación: Contexto');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10c15c2c-74de-4be7-ab03-d43592e11147', 'ed0ea93d-bf86-4e66-a971-a872284b2c40', 1, '¿Para qué delimitar el material de referencia con etiquetas?', '["Por estética","Para que el texto sea más largo","Para separar datos de instrucciones y reducir invenciones","No sirve"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10c15c2c-74de-4be7-ab03-d43592e11147', 2, 'Ayuda al modelo a trabajar solo con la información provista.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fec1ad4b-6358-4364-aa3b-f23d5dc40d03', 'ed0ea93d-bf86-4e66-a971-a872284b2c40', 2, '¿Qué ocurre con poco contexto?', '["Respuestas más precisas","Respuestas genéricas","No hay respuesta","Respuestas en otro idioma"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fec1ad4b-6358-4364-aa3b-f23d5dc40d03', 1, 'El modelo completa con suposiciones generales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c9f6c304-7115-41e3-a257-9270ca3795bd', 'ed0ea93d-bf86-4e66-a971-a872284b2c40', 3, 'Asignar un rol al asistente:', '["Le otorga conocimientos que no tiene","Es obligatorio","Elimina errores","Orienta el enfoque pero no reemplaza el contexto concreto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c9f6c304-7115-41e3-a257-9270ca3795bd', 3, 'El rol ayuda, pero la información concreta es indispensable.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('324445ee-478b-4d97-a952-4eec72cb1024', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 2, 'Objetivos y restricciones', 'Un objetivo claro describe el resultado esperado y cómo se reconocerá que es bueno. Las restricciones delimitan lo que debe y no debe hacerse: extensión, tono, contenido prohibido, supuestos permitidos y tratamiento de la incertidumbre.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('72c3d1c9-c79d-4509-aabb-50ab791f8870', '324445ee-478b-4d97-a952-4eec72cb1024', 1, 'Definir el resultado y sus límites', '## Objetivo con criterios de éxito
+
+Un objetivo débil describe una actividad; uno fuerte describe un **resultado verificable**.
+
+- ❌ "Ayúdame con la capacitación del nuevo sistema."
+- ✅ "Necesito un guion de capacitación de 20 minutos para operarios, que al final les permita registrar un ingreso de mercadería sin ayuda. Debe incluir 3 ejercicios prácticos y 5 preguntas de control."
+
+**Criterios de éxito** útiles: destinatario, extensión o duración, cantidad de elementos, nivel de detalle, qué debe poder hacer el lector después.
+
+## Tipos de restricciones
+
+| Tipo | Ejemplo |
+|---|---|
+| Extensión | "Máximo 150 palabras", "una página" |
+| Tono y registro | "Formal, trato de usted, sin jerga" |
+| Contenido | "No mencionar precios", "no prometer plazos" |
+| Fuentes | "Usa solo el documento provisto" |
+| Incertidumbre | "Si falta información, indícalo en lugar de suponer" |
+| Supuestos | "Asume que el lector no conoce el sistema anterior" |
+| Seguridad | "No incluyas datos personales en los ejemplos" |
+
+## Restricciones positivas
+
+Es más eficaz decir **qué hacer** que solo qué no hacer:
+- En lugar de "no uses tecnicismos", diga "usa palabras que entienda alguien sin formación técnica; si un término técnico es indispensable, explícalo entre paréntesis".
+
+## Prioridades
+
+Si hay requisitos que podrían entrar en conflicto, indique cuál prevalece: *"Prioriza la claridad sobre la brevedad"*.', 'Un área legal pedía resúmenes de contratos y recibía textos que a veces interpretaban cláusulas. Agregaron la restricción: "No interpretes ni opines; transcribe literalmente las cláusulas relevantes y señala con [REVISAR] las ambiguas". Los resúmenes se volvieron confiables para la revisión del abogado.', 'Un gerente pide: "Haz una presentación sobre los resultados del año que motive al equipo". Recibe 25 diapositivas con cifras inventadas. Reescriba la instrucción con objetivo verificable, criterios de éxito y al menos cuatro restricciones.', 'Tome una instrucción que haya usado y agréguele criterios de éxito y tres restricciones positivas. Compare los resultados antes y después.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('5175825f-6b59-440d-ab6b-c0280274aac7', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', '324445ee-478b-4d97-a952-4eec72cb1024', 'module', 'Evaluación: Objetivos y restricciones');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1de3972a-e18c-4680-ad17-99eeee1e7ddb', '5175825f-6b59-440d-ab6b-c0280274aac7', 1, '¿Qué caracteriza a un objetivo bien formulado?', '["Describe una actividad vaga","No menciona al destinatario","Es muy breve siempre","Describe un resultado verificable con criterios de éxito"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1de3972a-e18c-4680-ad17-99eeee1e7ddb', 3, 'Permite evaluar si la respuesta cumple.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4582ab85-f101-4624-a8f8-e97069bea080', '5175825f-6b59-440d-ab6b-c0280274aac7', 2, '¿Cuál es una restricción sobre la incertidumbre?', '["\"Usa tono formal\"","\"Máximo 100 palabras\"","\"Si falta información, indícalo en lugar de suponer\"","\"Incluye una tabla\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4582ab85-f101-4624-a8f8-e97069bea080', 2, 'Reduce invenciones cuando el modelo no tiene datos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c5cdf13e-2204-4239-a998-3121224ab5c6', '5175825f-6b59-440d-ab6b-c0280274aac7', 3, '¿Por qué preferir restricciones positivas?', '["Porque son más largas","No hay diferencia","Porque son obligatorias","Porque indican qué hacer, lo que suele ser más eficaz"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c5cdf13e-2204-4239-a998-3121224ab5c6', 3, 'Orientan mejor el resultado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dc417599-28f9-4cca-a539-6eae4c979f70', '5175825f-6b59-440d-ab6b-c0280274aac7', 4, 'Si dos requisitos pueden entrar en conflicto, conviene:', '["No decir nada","Repetir la instrucción","Indicar cuál prevalece","Eliminar ambos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dc417599-28f9-4cca-a539-6eae4c979f70', 2, 'Evita resultados inconsistentes.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('0451403f-3c91-4ede-ae7f-b297b48e9675', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 3, 'Formatos de salida y ejemplos prácticos', 'Pedir un formato de salida explícito —tabla, lista, plantilla, estructura de secciones o datos estructurados— hace las respuestas más útiles y fáciles de revisar. Los ejemplos (pocos y representativos) y la descomposición de tareas complejas en pasos mejoran la consistencia.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('e9723bc4-3149-4851-aeca-e788971c76c0', '0451403f-3c91-4ede-ae7f-b297b48e9675', 1, 'Pedir el formato correcto', '## Formatos útiles
+
+| Formato | Cuándo usarlo | Cómo pedirlo |
+|---|---|---|
+| Tabla | Comparaciones, inventarios, planes | "En una tabla con columnas: Acción, Responsable, Fecha, Indicador" |
+| Lista numerada | Procedimientos, pasos | "En pasos numerados, uno por línea, con verbo en infinitivo" |
+| Secciones | Informes, minutas | "Con secciones: Resumen, Hallazgos, Riesgos, Recomendaciones" |
+| Plantilla | Documentos repetitivos | "Usa exactamente esta plantilla: …" |
+| Datos estructurados | Para copiar a otra herramienta | "Responde solo con JSON con las claves: nombre, fecha, monto" |
+
+## Plantillas reutilizables
+
+Una plantilla fija la estructura y permite comparar resultados:
+
+```
+Asunto: [máximo 8 palabras]
+Saludo: [formal]
+Párrafo 1: reconocimiento del problema
+Párrafo 2: acción que tomamos
+Párrafo 3: próximo paso y contacto
+Despedida: [formal]
+```
+
+## Extensión y nivel de detalle
+
+Especifique: "un párrafo", "5 puntos de máximo 15 palabras cada uno", "nivel de detalle para alguien que ya conoce el proceso".', 'El área de mantenimiento pidió a la IA convertir notas de los técnicos en órdenes de trabajo con la plantilla de la empresa (equipo, síntoma, causa probable, acción, repuestos, tiempo). Las órdenes quedaron uniformes y se cargaban sin reescritura al sistema.', null, 'Diseñe una plantilla de salida para un documento que su área produce con frecuencia y úsela en una instrucción.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('20522d79-8f71-442c-a680-6ed4377cf66f', '0451403f-3c91-4ede-ae7f-b297b48e9675', 2, 'Ejemplos y descomposición de tareas', '## Aprender de ejemplos (few-shot)
+
+Mostrar **uno a tres ejemplos** de entrada y salida esperada mejora mucho la consistencia, especialmente para clasificar o dar formato:
+
+```
+Clasifica cada reclamo en: Entrega, Facturación, Calidad, Atención u Otro.
+Ejemplo: "Me cobraron dos veces" → Facturación
+Ejemplo: "El producto llegó roto" → Calidad
+Ahora clasifica: "El repartidor fue descortés" →
+```
+
+Cuidados:
+- Use ejemplos **variados y representativos**.
+- No incluya datos reales sensibles en los ejemplos.
+- Si todos los ejemplos son parecidos, el modelo puede imitarlos de más.
+
+## Descomponer tareas complejas
+
+En lugar de pedir todo en una instrucción, divida:
+
+1. **Extraer:** "Lista los requisitos del pliego".
+2. **Analizar:** "Para cada requisito, indica si cumplimos, con la evidencia".
+3. **Redactar:** "Con el análisis anterior, redacta la sección de cumplimiento técnico".
+
+Ventajas: puede revisar cada etapa, detectar errores temprano y reutilizar pasos.
+
+## Pedir el razonamiento cuando conviene
+
+Para análisis o cálculos, pida que **muestre los pasos** o los supuestos utilizados. Facilita detectar errores. Para tareas simples de redacción no es necesario.
+
+## Ejemplos prácticos por área
+
+- **RRHH:** "Con este perfil de cargo, genera 8 preguntas de entrevista por competencias, con lo que se espera de una buena respuesta."
+- **Ventas:** "Lista las 5 objeciones más probables de un cliente de [rubro] ante [producto] y una respuesta breve para cada una."
+- **Calidad:** "A partir de esta descripción de un reclamo, propone posibles causas usando las categorías del diagrama de Ishikawa."
+- **Administración:** "Convierte estas notas de reunión en una minuta con acuerdos, responsables y fechas."', null, 'Un analista pide en una sola instrucción: "Lee estos 3 informes, compáralos, saca conclusiones, propone un plan de acción y redacta un correo a la gerencia". El resultado es superficial y mezcla datos de los informes. Rediseñe el trabajo como una secuencia de instrucciones y explique qué revisaría en cada paso.', 'Cree una instrucción de clasificación con tres ejemplos para un tipo de texto que reciba su área (consultas, reclamos, solicitudes) y pruébela con cinco casos.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('9fb092c0-c745-4784-acae-10a75b9a2d0b', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', '0451403f-3c91-4ede-ae7f-b297b48e9675', 'module', 'Evaluación: Formatos de salida y ejemplos prácticos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('76529291-8725-4dcc-a448-7f7d7f21437c', '9fb092c0-c745-4784-acae-10a75b9a2d0b', 1, '¿Qué formato conviene para comparar proveedores?', '["Un poema","Una lista sin orden","Un párrafo largo","Una tabla con columnas definidas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('76529291-8725-4dcc-a448-7f7d7f21437c', 3, 'Facilita la comparación y revisión.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e8f59756-210c-4293-a190-b272cac92400', '9fb092c0-c745-4784-acae-10a75b9a2d0b', 2, '¿Qué es la técnica few-shot?', '["Hacer pocas preguntas","Usar pocas palabras","Dar pocos ejemplos de entrada y salida esperada","Pedir respuestas cortas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e8f59756-210c-4293-a190-b272cac92400', 2, 'Los ejemplos mejoran la consistencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bf02a12c-d637-4c88-a5b0-5c67265f47ec', '9fb092c0-c745-4784-acae-10a75b9a2d0b', 3, '¿Qué ventaja tiene descomponer una tarea compleja?', '["Es más lento sin beneficios","Elimina la revisión","Permite revisar cada etapa y detectar errores temprano","Ninguna"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bf02a12c-d637-4c88-a5b0-5c67265f47ec', 2, 'Cada paso es más simple y verificable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e990e1a5-2101-49f5-a0d0-0159b1b1907a', '9fb092c0-c745-4784-acae-10a75b9a2d0b', 4, '¿Cuándo conviene pedir que muestre los pasos o supuestos?', '["En análisis o cálculos","Solo en traducciones","Nunca","Solo en saludos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e990e1a5-2101-49f5-a0d0-0159b1b1907a', 0, 'Facilita detectar errores de razonamiento.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('87da09d1-4ae8-4109-af17-5669df1e4d35', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 4, 'Evaluación de respuestas', 'Evaluar sistemáticamente las respuestas con una rúbrica —exactitud, cumplimiento de la instrucción, completitud, claridad, tono y seguridad— permite mejorar las instrucciones, compararlas y documentar las que funcionan para reutilizarlas en el equipo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('a2f45b75-cee4-4395-a900-53ccd53b6571', '87da09d1-4ae8-4109-af17-5669df1e4d35', 1, 'Rúbrica y mejora iterativa', '## Rúbrica de evaluación (escala 1 a 4)
+
+| Criterio | Pregunta |
+|---|---|
+| Exactitud | ¿Los datos y afirmaciones son correctos y verificables? |
+| Cumplimiento | ¿Respetó formato, extensión y restricciones? |
+| Completitud | ¿Cubre todo lo pedido? |
+| Claridad | ¿Es comprensible para el destinatario? |
+| Tono | ¿Es adecuado a la situación y a la empresa? |
+| Seguridad | ¿Evita datos sensibles, sesgos o contenido inadecuado? |
+
+Una respuesta útil debería obtener **al menos 3 en todos los criterios**; la exactitud y la seguridad no admiten valores bajos.
+
+## Ciclo de mejora
+
+1. **Ejecutar** la instrucción.
+2. **Evaluar** con la rúbrica.
+3. **Diagnosticar:** ¿el problema fue falta de contexto, objetivo ambiguo, restricción ausente, formato no especificado o falta de ejemplos?
+4. **Ajustar** solo un aspecto a la vez para saber qué funcionó.
+5. **Probar** con varios casos distintos, no con uno solo.
+
+## Diagnóstico rápido
+
+| Síntoma | Probable causa | Ajuste |
+|---|---|---|
+| Respuesta genérica | Falta de contexto | Agregar situación y destinatario |
+| Demasiado larga | Sin restricción de extensión | Fijar límite |
+| Datos inventados | Sin fuente ni regla de incertidumbre | Delimitar material y pedir que indique faltantes |
+| Formato variable | Sin plantilla | Definir plantilla o ejemplos |
+| Tono inadecuado | Sin indicación de registro | Especificar tono y destinatario |
+
+## Documentar instrucciones que funcionan
+
+Registre en una biblioteca del equipo: **nombre, propósito, instrucción, variables a completar, ejemplo de resultado, qué verificar y fecha de última prueba**. Revise periódicamente: los modelos cambian y una instrucción puede dejar de funcionar igual.', 'Un equipo de atención al cliente probó su instrucción de respuesta a reclamos con 10 casos reales anonimizados y la evaluó con la rúbrica. Detectaron que fallaba en el tono con clientes muy molestos; agregaron una restricción específica y repitieron la prueba hasta lograr 3 o más en todos los criterios.', 'Dos analistas usan instrucciones distintas para el mismo informe semanal y obtienen resultados de calidad muy diferente. La jefatura quiere estandarizar. Proponga cómo evaluar ambas instrucciones, elegir la mejor y documentarla para el equipo.', 'Evalúe con la rúbrica tres respuestas obtenidas para una misma tarea, identifique la causa de la peor puntuación y ajuste la instrucción.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('eb973ee4-fe61-4f95-a566-5625ef9f4e34', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', '87da09d1-4ae8-4109-af17-5669df1e4d35', 'module', 'Evaluación: Evaluación de respuestas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3170e94f-aebc-4daa-a03e-39888f586faa', 'eb973ee4-fe61-4f95-a566-5625ef9f4e34', 1, 'Una respuesta es genérica. ¿Cuál es la causa más probable?', '["El idioma","Exceso de ejemplos","Exceso de restricciones de tono","Falta de contexto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3170e94f-aebc-4daa-a03e-39888f586faa', 3, 'Sin contexto, el modelo responde en términos generales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('de658c37-9e54-4f34-a70e-69eb5ac2ee0e', 'eb973ee4-fe61-4f95-a566-5625ef9f4e34', 2, '¿Por qué ajustar un aspecto a la vez?', '["Porque el sistema no permite más","Para saber qué cambio produjo la mejora","Para tardar más","No es recomendable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('de658c37-9e54-4f34-a70e-69eb5ac2ee0e', 1, 'Permite aprender qué funciona.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c576cbe2-cf96-44fd-a378-38625762f7c7', 'eb973ee4-fe61-4f95-a566-5625ef9f4e34', 3, '¿Qué criterios de la rúbrica no admiten valores bajos?', '["Ninguno","Exactitud y seguridad","Formato y extensión","Tono y claridad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c576cbe2-cf96-44fd-a378-38625762f7c7', 1, 'Un error de exactitud o seguridad puede causar daños.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9bb3146f-ff67-44af-a8bf-e80b973583f0', 'eb973ee4-fe61-4f95-a566-5625ef9f4e34', 4, '¿Por qué revisar periódicamente las instrucciones documentadas?', '["No es necesario","Para borrarlas","Porque los modelos cambian y el resultado puede variar","Por costumbre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9bb3146f-ff67-44af-a8bf-e80b973583f0', 2, 'Las actualizaciones de los modelos pueden alterar los resultados.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('834737ae-a90d-4958-aa8e-db9e2182d0f6', '08fc2e1e-3b25-4a0a-a27a-2b46e8554b90', 'final', 'Evaluación final: Ingeniería de prompts para funcionarios', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b6ef91fb-2b42-4d55-accc-d0139bb50625', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 1, '¿Qué componente del contexto describe a quién va dirigido el resultado?', '["Destinatario","Antecedentes","Reglas","Situación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b6ef91fb-2b42-4d55-accc-d0139bb50625', 0, 'El destinatario orienta lenguaje, detalle y tono.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('37c1a234-713b-45cc-a465-b37a17d04974', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 2, '"Si algo no está en el documento, responde ''No figura''" es una restricción de:', '["Formato","Extensión","Tono","Fuentes e incertidumbre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('37c1a234-713b-45cc-a465-b37a17d04974', 3, 'Limita las respuestas al material provisto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2f947f09-0436-4660-a36e-a0454a2e9249', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 3, '¿Cuál es un objetivo verificable?', '["\"Un guion de 20 minutos con 3 ejercicios y 5 preguntas de control\"","\"Haz algo motivador\"","\"Mejora la capacitación\"","\"Ayúdame\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2f947f09-0436-4660-a36e-a0454a2e9249', 0, 'Define resultado y criterios medibles.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7fcd3d5f-cc5f-453b-adf9-422b95086db7', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 4, '¿Qué formato conviene para copiar datos a otra herramienta?', '["Un poema","Datos estructurados con claves definidas","Un texto libre","Una imagen"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7fcd3d5f-cc5f-453b-adf9-422b95086db7', 1, 'Facilita la transferencia sin reescritura.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d854aa61-2b47-41b3-a835-4c2564e69a25', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 5, 'Al usar ejemplos en una instrucción, conviene que sean:', '["Muy largos","Variados, representativos y sin datos sensibles","Idénticos entre sí","Datos reales de clientes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d854aa61-2b47-41b3-a835-4c2564e69a25', 1, 'Evita que el modelo imite de más y protege la información.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b9f69bc0-5a0a-44d2-a561-ae3e58c27ff0', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 6, 'Una tarea compleja da resultados superficiales. ¿Qué técnica aplica?', '["Quitar el contexto","Pedir más rapidez","Repetir la misma instrucción","Descomponerla en pasos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b9f69bc0-5a0a-44d2-a561-ae3e58c27ff0', 3, 'Cada paso es más simple y revisable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ec3a54f2-4d51-4f08-a7e1-3d3512c99088', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 7, 'Las respuestas tienen formato distinto cada vez. ¿Qué ajuste corresponde?', '["Definir una plantilla o ejemplos","No hacer nada","Cambiar de idioma","Agregar más contexto histórico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ec3a54f2-4d51-4f08-a7e1-3d3512c99088', 0, 'La plantilla fija la estructura.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f3617cf0-35aa-479b-abbc-e180c5e4e1b5', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 8, '¿Qué información conviene registrar al documentar una instrucción?', '["Solo la respuesta","Solo el título","Propósito, instrucción, variables, ejemplo, qué verificar y fecha de prueba","Datos de clientes usados"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f3617cf0-35aa-479b-abbc-e180c5e4e1b5', 2, 'Permite reutilizarla y mantenerla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('67573f2d-8890-44b8-a57b-4094ddae77aa', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 9, 'Asignar el rol "actúa como abogado":', '["Convierte la respuesta en asesoramiento legal válido","Orienta el enfoque, pero no reemplaza la revisión profesional","Es obligatorio","Garantiza exactitud"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('67573f2d-8890-44b8-a57b-4094ddae77aa', 1, 'El rol no otorga responsabilidad ni conocimiento verificado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('03739a6b-34a0-4620-a305-27f2c67eb6a6', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 10, '¿Por qué probar una instrucción con varios casos?', '["Porque el sistema lo exige","No es necesario","Porque un solo caso puede no representar la variedad real","Para gastar más"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('03739a6b-34a0-4620-a305-27f2c67eb6a6', 2, 'Asegura que funcione de forma consistente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ab5b496b-4ed8-47ce-a00e-1c61bab31556', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 11, 'Una respuesta contiene datos inventados. ¿Qué ajuste corresponde?', '["Pedir más creatividad","Delimitar el material de referencia y pedir que indique información faltante","Cambiar el tono","Aumentar la extensión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ab5b496b-4ed8-47ce-a00e-1c61bab31556', 1, 'Reduce las invenciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('43960efd-39e2-44af-af42-5e26532b0d4e', '834737ae-a90d-4958-aa8e-db9e2182d0f6', 12, '¿Qué es más eficaz?', '["\"No uses tecnicismos\"","\"Escribe bien\"","\"Sé claro\"","\"Usa palabras comprensibles para alguien sin formación técnica y explica entre paréntesis los términos indispensables\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('43960efd-39e2-44af-af42-5e26532b0d4e', 3, 'Las restricciones positivas y concretas orientan mejor.');
+
 -- IA-004 · Inteligencia artificial responsable y confidencialidad (v1.0.0)
 delete from public.courses where id = 'a6c80af0-2508-4027-a646-d89e9e4a2060';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('a6c80af0-2508-4027-a646-d89e9e4a2060', null, 'IA-004', 'Inteligencia artificial responsable y confidencialidad', (select id from public.course_categories where code = 'IA'), 'Curso práctico sobre cómo usar herramientas de inteligencia artificial en el trabajo sin poner en riesgo la información de la empresa, de los clientes ni de las personas. Aborda la protección de información, las alucinaciones, los sesgos, la privacidad, la validación humana y las políticas empresariales.', 'Todos los funcionarios que usan o usarán herramientas de IA, y responsables que deben definir reglas para su equipo.', 'intermedio', 150, array['Clasificar la información antes de usarla con una herramienta de IA y decidir qué puede ingresarse.','Aplicar técnicas para anonimizar o minimizar datos en las instrucciones.','Detectar alucinaciones y verificar resultados con un método sistemático.','Reconocer sesgos y evitar usos discriminatorios.','Definir el nivel de validación humana según el impacto de la tarea.','Interpretar y aplicar una política empresarial de uso de IA.']::text[], array['IA-001 Introducción a la inteligencia artificial en las empresas.','Recomendado: CS-003 Protección de datos y confidencialidad.']::text[], array['Uso responsable de la inteligencia artificial','Protección de la información','Pensamiento crítico y verificación']::text[], 75, 12, false, null, '{"references":[{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"},{"title":"OWASP Top 10 for Large Language Model Applications","publisher":"OWASP Foundation","url":"https://owasp.org/www-project-top-10-for-large-language-model-applications/"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"}],"resources":[{"title":"Tabla de clasificación de información para uso de IA","description":"Guía rápida de qué puede ingresarse en cada tipo de herramienta."},{"title":"Modelo de política de uso de IA (11 secciones)","description":"Estructura base para adaptar con las áreas legal, tecnología y protección de datos."},{"title":"Lista de verificación V-E-R","description":"Formato para documentar la verificación de resultados de nivel alto o crítico."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
