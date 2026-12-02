@@ -1,0 +1,156 @@
+<title>Avance FP Academia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe de avance para la dirección de Fusión Profesional
+   IDEA el tablero de un catálogo de formación: cada curso es una ficha que se enciende al completarse
+   PICTURE grilla de las 25 fichas del catálogo agrupadas por academia, llenas las completas
+   COLOUR blanco, tinta #0f1b33, azul de marca #0B3D91, ámbar #F2A900 como acento, gris azulado para lo pendiente
+   TYPE Archivo 800 display + Inter texto
+   LAYOUT laptop: banda azul con título y cifras, debajo la grilla a todo el ancho; teléfono: título, cifras, grilla en filas por academia */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1222);--ink:light-dark(#0f1b33,#e6ecf7);--mut:light-dark(#55627a,#9aa8c2);--brand:light-dark(#0B3D91,#5b8cff);--band:#0B3D91;--amber:#F2A900;--line:light-dark(#dde3ee,#1f2a40);--panel:light-dark(#f3f6fb,#111b30);--pend:light-dark(#eef1f6,#152038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.5rem)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);font-weight:800;max-width:18ch}
+.hero p{max-width:62ch;color:#dfe7fb;margin:14px 0 0}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:28px}
+.fig{border-top:3px solid var(--amber);padding-top:10px}
+.fig b{display:block;font:800 clamp(30px,3.6vw,44px)/1 Archivo,sans-serif;white-space:nowrap}
+.fig span{font-size:14px;color:#dfe7fb}
+.ac{display:grid;grid-template-columns:200px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--line)}
+.ac h3{font-size:18px}.ac small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.t{position:relative;display:block;border-radius:8px;padding:10px 12px;min-height:96px;text-decoration:none;color:inherit;background:var(--pend);border:1px dashed var(--line)}
+.t.on{background:var(--brand);color:#fff;border:1px solid var(--brand)}
+.t.on:hover,.t.on:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.t code{font:700 14px Archivo,sans-serif}.t p{margin:4px 0 0;font-size:13px;line-height:1.3}
+.t .q{position:absolute;right:10px;top:9px;font-size:13px;opacity:.85;white-space:nowrap}
+.t.reg::after{content:"";position:absolute;right:0;bottom:0;border:9px solid transparent;border-right-color:var(--amber);border-bottom-color:var(--amber);border-radius:0 0 8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:14px;color:var(--mut);margin-top:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--panel);border-radius:10px;padding:16px 18px}
+.card h3{font-size:17px;margin-bottom:6px}.card ul{margin:0;padding-left:18px}.card li{margin:4px 0;font-size:15px}
+.shots{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start}
+.shots figure{margin:0}.shots img{border:1px solid var(--line);border-radius:8px;display:block}
+.shots figcaption{font-size:14px;color:var(--mut);margin-top:6px}
+.ver{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ok li::marker{content:"✓  ";color:#0a8a4f}.no li::marker{content:"–  ";color:var(--amber)}
+.next{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.next li{counter-increment:n;display:grid;grid-template-columns:38px 1fr;gap:10px;align-items:start}
+.next li::before{content:counter(n);font:800 22px/1.2 Archivo,sans-serif;color:var(--brand)}
+a{color:var(--brand)}
+footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.cols{grid-template-columns:1fr 1fr}.shots{grid-template-columns:1fr}}
+@media(max-width:640px){.ac{grid-template-columns:1fr;gap:8px}.cols,.ver{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<header class="band hero">
+  <div class="wrap">
+    <h1>FP Academia Corporativa: plataforma lista y 12 de 25 cursos completos</h1>
+    <p>Estado al 2 de diciembre de 2026. El núcleo SaaS multiempresa funciona y está probado sobre la base de datos; las academias de Ciberseguridad e Inteligencia Artificial están completas y listas para revisión editorial. Falta conectar Supabase y GitHub para probar la aplicación de punta a punta.</p>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Catálogo de la biblioteca global</h2>
+    <p class="lead">Toque una ficha azul para leer el curso completo: lecciones, casos, actividades y evaluaciones con la respuesta correcta marcada (documento interno de revisión).</p>
+    <div id="cat"></div>
+    <div class="legend">
+      <span><i style="background:var(--brand)"></i>Completo, en revisión editorial</span>
+      <span><i style="background:var(--pend);border:1px dashed var(--line)"></i>Temario definido, por redactar</span>
+      <span><i style="background:var(--amber)"></i>Regulatorio: requiere revisión de especialistas</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>La plataforma ya construida</h2>
+    <p class="lead">Aplicación Next.js 15 + Supabase (PostgreSQL) con aislamiento entre empresas aplicado en la propia base de datos.</p>
+    <div class="cols">
+      <div class="card" style="background:var(--bg)"><h3>Multiempresa y seguridad</h3><ul>
+        <li>Cada empresa ve solo sus datos, verificado con pruebas por rol</li>
+        <li>7 roles: superadmin, administrador, RRHH, instructor, supervisor, funcionario, auditor</li>
+        <li>Acceso de soporte de Fusión Profesional justificado, máximo 24 h y auditado</li>
+        <li>Límites por plan y modo solo lectura si la suscripción está suspendida</li></ul></div>
+      <div class="card" style="background:var(--bg)"><h3>Gestión de personas</h3><ul>
+        <li>Alta individual e importación CSV con validación línea por línea</li>
+        <li>Acceso sin correo: documento + código</li>
+        <li>Historial de cambios y de capacitación</li>
+        <li>Asignación automática por sector o cargo (inducción)</li></ul></div>
+      <div class="card" style="background:var(--bg)"><h3>Aprendizaje y resultados</h3><ul>
+        <li>Lecciones, evaluaciones por módulo y final calificadas en el servidor</li>
+        <li>Certificados PDF con QR y verificación pública</li>
+        <li>Informes de cumplimiento, exportación CSV y vista del supervisor</li>
+        <li>Cursos propios con preguntas generadas por IA y revisión humana</li></ul></div>
+    </div>
+    <div class="shots" style="margin-top:22px">
+      <figure><img src="capturas/inicio.png" alt="Portada de FP Academia Corporativa con el catálogo y los planes" loading="lazy"><figcaption>Portada pública con catálogo y planes de referencia.</figcaption></figure>
+      <figure><img src="capturas/leccion-ejemplo.png" alt="Lección La técnica de tarjeta roja del curso CA-001" loading="lazy"><figcaption>Una lección real de CA-001. <a href="capturas/certificado-ejemplo.pdf">Ver certificado de ejemplo (PDF)</a>.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Qué está verificado y qué no</h2>
+    <div class="ver">
+      <div class="card ok"><h3>Verificado</h3><ul>
+        <li>60 pruebas automáticas en verde, 26 de ellas sobre PostgreSQL real (aislamiento, roles, flujo de aprendizaje)</li>
+        <li>Compilación de producción, tipos y estilo de código</li>
+        <li>Los 12 cursos cumplen las reglas editoriales y cargan en la base</li>
+        <li>Portada, acceso y estado del servidor abiertos en navegador</li></ul></div>
+      <div class="card no"><h3>Pendiente de verificar</h3><ul>
+        <li>Recorrido completo con sesión iniciada: requiere un proyecto Supabase</li>
+        <li>Envío real de correos e IA con proveedor real</li>
+        <li>Revisión editorial y técnica de los cursos y de sus enlaces de referencia</li>
+        <li>Prueba de penetración externa antes de comercializar</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="background:var(--panel)">
+  <div class="wrap">
+    <h2>Próximos pasos</h2>
+    <ol class="next">
+      <li><span><b>Respaldar el código en GitHub.</b> Hoy existe solo en la sesión de trabajo (11 commits). Requiere crear el repositorio privado <code>fp-academia-corporativa</code> y reconectar GitHub.</span></li>
+      <li><span><b>Conectar Supabase</b> para probar la aplicación completa con usuarios reales de prueba.</span></li>
+      <li><span><b>Academia de Calidad:</b> CA-002 Kaizen, CA-003 PDCA, CA-004, CA-005 Causa raíz, CA-007 y CA-008 Lean.</span></li>
+      <li><span><b>Cursos regulatorios</b> (CA-006 ISO 9001 y BM-001 a BM-006) con revisión de especialistas. El temario de BM-006 llegó incompleto.</span></li>
+      <li><span><b>Funciones pendientes:</b> pantalla de usuarios y roles, carga de logo y materiales, cobro automático y dominios propios.</span></li>
+    </ol>
+  </div>
+</section>
+
+<footer class="band"><div class="wrap">FP Academia Corporativa · Una solución tecnológica de Fusión Profesional · Transformamos el conocimiento en resultados.</div></footer>
+
+<script>
+{
+const C=[{"c":"CS-001","t":"Ciberseguridad para todos los funcionarios","s":1,"r":0,"mod":5,"les":6,"q":32},{"c":"CS-002","t":"Prevención de phishing e ingeniería social","s":1,"r":0,"mod":4,"les":4,"q":27},{"c":"CS-003","t":"Protección de datos y confidencialidad","s":1,"r":1,"mod":4,"les":4,"q":27},{"c":"CS-004","t":"Uso seguro de Internet y herramientas digitales","s":1,"r":0,"mod":4,"les":6,"q":26},{"c":"CS-005","t":"Prevención de fraudes digitales empresariales","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"CS-006","t":"Gestión y reporte de incidentes de seguridad","s":1,"r":0,"mod":4,"les":4,"q":28},{"c":"IA-001","t":"Introducción a la inteligencia artificial en las empresas","s":1,"r":0,"mod":4,"les":5,"q":26},{"c":"IA-002","t":"ChatGPT y herramientas de IA para el trabajo","s":1,"r":0,"mod":4,"les":5,"q":25},{"c":"IA-003","t":"Ingeniería de prompts para funcionarios","s":1,"r":0,"mod":4,"les":5,"q":27},{"c":"IA-004","t":"Inteligencia artificial responsable y confidencialidad","s":1,"r":0,"mod":4,"les":6,"q":28},{"c":"IA-005","t":"Productividad y automatización con IA","s":1,"r":0,"mod":4,"les":5,"q":28},{"c":"CA-001","t":"Metodología 5S","s":1,"r":0,"mod":6,"les":12,"q":39},{"c":"CA-002","t":"Mejora continua y metodología Kaizen","s":0,"r":0},{"c":"CA-003","t":"Ciclo PDCA","s":0,"r":0},{"c":"CA-004","t":"Introducción a la gestión de calidad","s":0,"r":0},{"c":"CA-005","t":"Resolución de problemas y análisis de causa raíz","s":0,"r":0},{"c":"CA-006","t":"Introducción a ISO 9001","s":0,"r":1},{"c":"CA-007","t":"Auditorías internas y gestión de no conformidades","s":0,"r":0},{"c":"CA-008","t":"Lean Management y eliminación de desperdicios","s":0,"r":0},{"c":"BM-001","t":"Buenas Prácticas de Manufactura — BPM","s":0,"r":1},{"c":"BM-002","t":"Manipulación higiénica de alimentos","s":0,"r":1},{"c":"BM-003","t":"Limpieza y desinfección","s":0,"r":1},{"c":"BM-004","t":"Introducción a HACCP","s":0,"r":1},{"c":"BM-005","t":"Trazabilidad de productos","s":0,"r":1},{"c":"BM-006","t":"Gestión de alérgenos alimentarios","s":0,"r":1}];
+const A=[["CS","Ciberseguridad y Cultura Digital"],["IA","Inteligencia Artificial y Productividad"],["CA","Calidad y Mejora Continua"],["BM","Buenas Prácticas de Manufactura e Inocuidad"]];
+const done=C.filter(x=>x.s);
+const sum=k=>done.reduce((a,x)=>a+x[k],0);
+const figs=[[done.length+" / "+C.length,"cursos completos"],[sum("les"),"lecciones redactadas"],[sum("q"),"preguntas con explicación"],["60","pruebas automáticas en verde"]];
+document.getElementById("figs").innerHTML=figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
+document.getElementById("cat").innerHTML=A.map(([k,n])=>{
+  const xs=C.filter(x=>x.c.startsWith(k)),d=xs.filter(x=>x.s).length;
+  const tiles=xs.map(x=>{
+    const cls="t"+(x.s?" on":"")+(x.r?" reg":"");
+    const inner=`<code>${x.c}</code>${x.s?`<span class="q">${x.mod} mód · ${x.q} p</span>`:""}<p>${x.t}</p>`;
+    return x.s?`<a class="${cls}" href="cursos/${x.c}.html">${inner}</a>`:`<div class="${cls}">${inner}</div>`;
+  }).join("");
+  return `<div class="ac"><div><h3>${n}</h3><small>${d} de ${xs.length} completos</small></div><div class="tiles">${tiles}</div></div>`;
+}).join("");
+}
+</script>
