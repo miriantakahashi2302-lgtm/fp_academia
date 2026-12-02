@@ -3996,6 +3996,253 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('e58b717c-5d91-4c45-a193-154ce98d7ba5', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 12, '¿Qué canal es adecuado para un pedido que necesita seguimiento a otra área?', '["Una red social","Un grupo personal de chat","Un sistema de tickets o canal formal","Un comentario en el pasillo"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('e58b717c-5d91-4c45-a193-154ce98d7ba5', 2, 'Permite registro y seguimiento.');
 
+-- HB-005 · Trabajo en equipo y colaboración (v1.0.0)
+delete from public.courses where id = '8eccb524-5a55-48a3-ab67-6923d5e5fe8b';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('8eccb524-5a55-48a3-ab67-6923d5e5fe8b', null, 'HB-005', 'Trabajo en equipo y colaboración', (select id from public.course_categories where code = 'HB'), 'Curso práctico para formar parte de equipos que logran resultados: qué distingue a un equipo de un grupo, cómo se desarrolla, qué roles y acuerdos necesita, cómo se construye la confianza y cómo colaborar con otras áreas y con herramientas digitales.', 'Todos los funcionarios, líderes de equipo y personas que participan en proyectos entre áreas.', 'basico', 170, array['Distinguir un grupo de un equipo y describir las características de los equipos de alto desempeño.','Reconocer las etapas de desarrollo de un equipo y qué necesita en cada una.','Definir roles, responsabilidades y acuerdos de funcionamiento del equipo.','Contribuir a la confianza y la seguridad psicológica del equipo.','Colaborar eficazmente con otras áreas y mediante herramientas digitales.']::text[], array['Recomendado: HB-004 Comunicación interna eficiente.']::text[], array['Trabajo en equipo','Colaboración','Compromiso','Comunicación']::text[], 70, null, false, null, '{"references":[{"title":"Developmental Sequence in Small Groups","publisher":"Bruce W. Tuckman. Psychological Bulletin, 63(6)","year":1965},{"title":"The Five Dysfunctions of a Team","publisher":"Patrick Lencioni. Jossey-Bass","year":2002},{"title":"Psychological Safety and Learning Behavior in Work Teams","publisher":"Amy C. Edmondson. Administrative Science Quarterly, 44(2)","year":1999},{"title":"Management Teams: Why They Succeed or Fail","publisher":"R. Meredith Belbin. Heinemann","year":1981}],"resources":[{"title":"Autoevaluación de equipo de alto desempeño","description":"Ocho características con escala de 1 a 5."},{"title":"Plantilla de matriz RACI","description":"Tareas, integrantes y roles R, A, C, I."},{"title":"Modelo de acuerdos de funcionamiento del equipo","description":"Comunicación, decisiones, desacuerdos, ausencias y reconocimiento."},{"title":"Guía de reunión de lecciones aprendidas","description":"Tres preguntas y registro."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('1b2f67bd-863d-492f-a8ce-4cb2addb12bc', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 1, 'Equipos de alto desempeño', 'Un equipo es un grupo de personas con un objetivo común, roles complementarios y responsabilidad compartida por el resultado. Los equipos de alto desempeño combinan objetivos claros, confianza, comunicación abierta, compromiso y foco en los resultados colectivos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9d187e4b-7349-44ac-a7b2-5637a930ac7e', '1b2f67bd-863d-492f-a8ce-4cb2addb12bc', 1, 'De grupo a equipo', '## Grupo y equipo
+
+| Grupo | Equipo |
+|---|---|
+| Comparten espacio o área | Comparten un **objetivo común** |
+| Cada uno responde por su tarea | **Responsabilidad compartida** por el resultado |
+| Coordinación mínima | Roles **complementarios** e interdependientes |
+| Éxito individual | Éxito **colectivo** |
+
+## Características de los equipos de alto desempeño
+
+1. **Propósito y objetivos claros**, conocidos por todos.
+2. **Roles definidos** y complementarios.
+3. **Confianza** y respeto entre sus miembros.
+4. **Comunicación abierta**: se dicen las cosas a tiempo.
+5. **Conflicto constructivo** sobre ideas, no sobre personas.
+6. **Compromiso** con las decisiones, aunque no todos hayan estado de acuerdo inicialmente.
+7. **Rendición de cuentas** mutua.
+8. **Foco en resultados** del equipo, por encima de los individuales.
+
+## Las cinco disfunciones
+
+Patrick Lencioni describió cinco problemas que se encadenan y bloquean a los equipos:
+
+1. **Falta de confianza** → las personas no muestran dudas ni errores.
+2. **Temor al conflicto** → se evitan las discusiones necesarias.
+3. **Falta de compromiso** → las decisiones no se asumen de verdad.
+4. **Evitar rendir cuentas** → nadie señala incumplimientos.
+5. **Falta de atención a los resultados** → priman los intereses individuales.
+
+## Su aporte individual
+
+- Cumplir lo que promete.
+- Pedir y ofrecer ayuda.
+- Compartir información útil.
+- Reconocer los aportes de otros.
+- Opinar con respeto y aceptar decisiones del equipo.', 'En una planta de envasado, cada operario cuidaba solo su máquina. Cuando se definió un objetivo común de la línea (unidades conformes por turno) y se rotaron tareas, los operarios empezaron a ayudarse en los cambios de formato y la productividad de la línea mejoró más que la de cualquier máquina individual.', null, 'Evalúe a su equipo con las ocho características de alto desempeño (escala de 1 a 5). Identifique las dos más débiles y una acción que usted podría impulsar para cada una.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('29b82cbb-bf0a-417d-ad4b-a060ab2c8e13', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', '1b2f67bd-863d-492f-a8ce-4cb2addb12bc', 'module', 'Evaluación: Equipos de alto desempeño');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4c3c27c9-aae4-478d-a8df-0c7bd69d68bb', '29b82cbb-bf0a-417d-ad4b-a060ab2c8e13', 1, '¿Qué distingue a un equipo de un grupo?', '["Un objetivo común y responsabilidad compartida por el resultado","Usar el mismo uniforme","Trabajar en el mismo lugar","Tener el mismo jefe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4c3c27c9-aae4-478d-a8df-0c7bd69d68bb', 0, 'El equipo comparte objetivo y resultado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4115866f-2fb3-4e7a-a7e5-55258a629d60', '29b82cbb-bf0a-417d-ad4b-a060ab2c8e13', 2, 'Según Lencioni, la base de las disfunciones es:', '["La tecnología","La falta de confianza","El exceso de reuniones","La falta de presupuesto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4115866f-2fb3-4e7a-a7e5-55258a629d60', 1, 'Sin confianza, no hay conflicto sano ni compromiso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('099eb1e9-db83-4d3d-af7a-e19670896f50', '29b82cbb-bf0a-417d-ad4b-a060ab2c8e13', 3, 'En un equipo de alto desempeño, el conflicto:', '["Se evita siempre","Es constructivo y se centra en ideas","Es personal","No existe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('099eb1e9-db83-4d3d-af7a-e19670896f50', 1, 'Debatir ideas mejora las decisiones.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('5461bb0f-0bbd-4154-a444-83e7ab3f210b', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 2, 'Desarrollo del equipo', 'Los equipos atraviesan etapas: formación, conflicto, normalización, desempeño y cierre. Reconocer la etapa ayuda a entender lo que ocurre y a dar al equipo lo que necesita para avanzar, en especial claridad al inicio y acuerdos durante el conflicto.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('e32add3d-d4b6-4c59-abd4-8dcdddc03a7f', '5461bb0f-0bbd-4154-a444-83e7ab3f210b', 1, 'Etapas de un equipo', '## El modelo de Tuckman
+
+Bruce Tuckman (1965) describió etapas por las que suelen pasar los equipos; en 1977 agregó la de cierre:
+
+| Etapa | Qué ocurre | Qué necesita el equipo |
+|---|---|---|
+| **Formación** | Expectativa, cortesía, dudas sobre el rol | Claridad de objetivos, roles y reglas |
+| **Conflicto** (*storming*) | Desacuerdos, choques de estilos, competencia | Escucha, acuerdos de funcionamiento, manejo de conflictos |
+| **Normalización** | Se establecen normas y confianza | Consolidar acuerdos, reconocer avances |
+| **Desempeño** | Autonomía, colaboración fluida, resultados | Desafíos, autonomía, apoyo para mejorar |
+| **Cierre** | Fin del proyecto o cambio de integrantes | Reconocer logros, registrar aprendizajes |
+
+## Aspectos clave
+
+- La etapa de **conflicto es normal** y necesaria; evitarla solo la posterga.
+- Cuando cambian integrantes u objetivos, el equipo puede **volver a etapas anteriores**.
+- No todos los equipos llegan a la etapa de desempeño: requiere trabajo deliberado.
+
+## Incorporar a un nuevo integrante
+
+- Presentarlo al equipo y explicar su rol.
+- Asignarle una persona de referencia.
+- Compartir los acuerdos y la forma de trabajo.
+- Incluirlo en reuniones y conversaciones informales.
+- Revisar al mes cómo se siente y qué necesita.
+
+## Cierre y aprendizaje
+
+Al terminar un proyecto, una reunión breve de **lecciones aprendidas**: ¿qué funcionó?, ¿qué haríamos distinto?, ¿qué aplicamos en el próximo?', 'Un equipo de implementación de un nuevo sistema de ventas vivió fuertes discusiones en las primeras semanas entre el área comercial y tecnología. El coordinador reconoció la etapa de conflicto, organizó una reunión para acordar reglas de trabajo y prioridades, y en un mes el equipo empezó a entregar avances semanales sin roces.', 'Un equipo que funcionaba muy bien incorpora a tres personas nuevas y cambia de jefe. Aparecen tensiones, reuniones largas y quejas. El gerente piensa que "el equipo se rompió". Explique lo que ocurre según el modelo de Tuckman y proponga acciones para las próximas semanas.', 'Identifique en qué etapa está su equipo actual y qué necesita para avanzar. Proponga una acción concreta.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d9793ad6-dcde-4b79-a8a4-aacb8aca1fd8', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', '5461bb0f-0bbd-4154-a444-83e7ab3f210b', 'module', 'Evaluación: Desarrollo del equipo');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2add6b04-2480-4289-a55a-9438c349f1ab', 'd9793ad6-dcde-4b79-a8a4-aacb8aca1fd8', 1, '¿Qué ocurre en la etapa de conflicto?', '["El equipo se disuelve","Todo funciona sin problemas","Se celebran los logros","Aparecen desacuerdos y choques de estilos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2add6b04-2480-4289-a55a-9438c349f1ab', 3, 'Es una etapa normal del desarrollo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dee78cab-a346-4482-a685-fc398d58d0a3', 'd9793ad6-dcde-4b79-a8a4-aacb8aca1fd8', 2, 'En la etapa de formación, el equipo necesita sobre todo:', '["Cierre","Desafíos complejos","Claridad de objetivos, roles y reglas","Menos información"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dee78cab-a346-4482-a685-fc398d58d0a3', 2, 'Reduce la incertidumbre inicial.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7c946d10-f0a2-469b-add6-379b7d63d0dd', 'd9793ad6-dcde-4b79-a8a4-aacb8aca1fd8', 3, 'Si cambian integrantes, el equipo puede:', '["Mantenerse siempre igual","Saltear etapas","Volver a etapas anteriores","Desaparecer"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7c946d10-f0a2-469b-add6-379b7d63d0dd', 2, 'El desarrollo no es lineal.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1ddf3f09-cfbb-4817-ae9c-5e25639e0ea3', 'd9793ad6-dcde-4b79-a8a4-aacb8aca1fd8', 4, '¿Para qué sirve una reunión de lecciones aprendidas?', '["Para evaluar salarios","Para registrar qué funcionó y qué mejorar en el próximo proyecto","Para buscar culpables","Para cerrar sin hablar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1ddf3f09-cfbb-4817-ae9c-5e25639e0ea3', 1, 'Capitaliza la experiencia.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4ec8a7d0-5c95-4df3-a81b-889c2de86fe1', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 3, 'Roles, responsabilidades y acuerdos', 'Los equipos funcionan mejor cuando cada persona sabe qué se espera de ella, quién decide qué y cómo se trabajará en conjunto. La matriz de responsabilidades y los acuerdos de funcionamiento evitan duplicaciones, vacíos y conflictos innecesarios.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('12ddbeea-1a28-40f5-aaa6-da690b450e68', '4ec8a7d0-5c95-4df3-a81b-889c2de86fe1', 1, 'Quién hace qué y cómo trabajamos', '## Roles en el equipo
+
+Además del puesto formal, las personas cumplen **roles de equipo**. Meredith Belbin, a partir de sus investigaciones, describió roles como el **coordinador**, el **creativo**, el **analista**, el **implementador**, el **finalizador** (cuida los detalles), el **cohesionador** (cuida el clima) y el **especialista**. Un equipo equilibrado aprovecha esas diferencias.
+
+## Matriz RACI
+
+Aclara la participación de cada persona en cada tarea:
+
+- **R — Responsable:** realiza la tarea.
+- **A — Aprobador:** responde por el resultado y aprueba (uno solo por tarea).
+- **C — Consultado:** aporta información antes de decidir.
+- **I — Informado:** se le comunica el resultado.
+
+| Tarea | Ana | Luis | Marta | Jefe |
+|---|---|---|---|---|
+| Preparar el inventario mensual | R | C | | A |
+| Cargar ajustes en el sistema | | R | I | A |
+| Informar diferencias a contabilidad | I | | R | A |
+
+## Acuerdos de funcionamiento
+
+Normas que el equipo define en conjunto, por ejemplo:
+- Horarios y canales de comunicación (ver HB-004).
+- Cómo se toman decisiones (consenso, mayoría, decide el responsable tras consultar).
+- Cómo se manejan los desacuerdos.
+- Cómo se cubren ausencias.
+- Puntualidad y preparación de reuniones.
+- Cómo se reconocen los logros.
+
+**Escribirlos**, publicarlos y revisarlos cada cierto tiempo.
+
+## Responsabilidad compartida
+
+Cuando algo sale mal, el equipo se pregunta **qué falló en el proceso** y cómo mejorarlo, en lugar de buscar un culpable. Cada integrante señala con respeto los incumplimientos de los acuerdos: no es "acusar", es cuidar el resultado común.', 'En un área de administración había errores porque dos personas cargaban los mismos ajustes y otras tareas quedaban sin dueño. Con una matriz RACI de 15 tareas, descubrieron cuatro tareas duplicadas y tres sin responsable. En un mes desaparecieron los errores de doble carga.', 'En un proyecto de mudanza de depósito, "todos" eran responsables de coordinar con el transportista. El día de la mudanza no llegó ningún camión porque nadie confirmó la reserva. Elabore una matriz RACI para las cinco tareas principales de la mudanza y redacte tres acuerdos de funcionamiento para el equipo.', 'Elabore con su equipo una matriz RACI de las principales tareas del área e identifique duplicaciones o vacíos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('424950ec-5238-4a93-afa6-758378ba4535', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', '4ec8a7d0-5c95-4df3-a81b-889c2de86fe1', 'module', 'Evaluación: Roles, responsabilidades y acuerdos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c62f14e1-3acc-4282-a761-65c94ac488f0', '424950ec-5238-4a93-afa6-758378ba4535', 1, 'En la matriz RACI, ¿cuántos aprobadores (A) debe tener cada tarea?', '["Dos como mínimo","Todos los del equipo","Uno solo","Ninguno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c62f14e1-3acc-4282-a761-65c94ac488f0', 2, 'Un único responsable final evita ambigüedades.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('49b22715-4005-4444-a9c1-35c92f103993', '424950ec-5238-4a93-afa6-758378ba4535', 2, 'La letra C en RACI significa:', '["Consultado","Coordinador","Controlador","Cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('49b22715-4005-4444-a9c1-35c92f103993', 0, 'Aporta información antes de decidir.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0b92e75c-bf17-49a6-a408-c5f16eadea2f', '424950ec-5238-4a93-afa6-758378ba4535', 3, 'Los acuerdos de funcionamiento del equipo deben:', '["Definirse en conjunto, escribirse y revisarse","Cambiarse a diario","Imponerse sin consultar","Mantenerse en secreto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0b92e75c-bf17-49a6-a408-c5f16eadea2f', 0, 'Generan compromiso cuando se construyen juntos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cffc6303-f5f6-4928-a91e-310cad6d1631', '424950ec-5238-4a93-afa6-758378ba4535', 4, '¿Qué problema evita la definición clara de roles?', '["La comunicación","Tareas duplicadas o sin dueño","La creatividad","El crecimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cffc6303-f5f6-4928-a91e-310cad6d1631', 1, 'Cada tarea tiene un responsable.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('82384c29-830a-449e-aa7e-62923ce4eb6b', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 4, 'Confianza y seguridad psicológica', 'La seguridad psicológica es la creencia compartida de que en el equipo se puede opinar, preguntar, admitir errores o proponer ideas sin temor a ser ridiculizado o castigado. Es una condición para el aprendizaje y la mejora, y se construye con conductas cotidianas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('0b5cb35a-31d5-466a-a7d2-e5a8239ea68f', '82384c29-830a-449e-aa7e-62923ce4eb6b', 1, 'Equipos donde se puede hablar', '## Seguridad psicológica
+
+La investigadora **Amy Edmondson** definió la seguridad psicológica como la creencia compartida de que el equipo es un lugar seguro para **asumir riesgos interpersonales**: preguntar, pedir ayuda, admitir errores, discrepar o proponer ideas.
+
+Sus investigaciones mostraron que los equipos con mayor seguridad psicológica **reportan más errores** —no porque cometan más, sino porque los informan— y por eso **aprenden y mejoran** más.
+
+## Seguridad psicológica no es
+
+- Ser complaciente o evitar exigencias.
+- Que todo esté permitido.
+- Que nunca haya desacuerdos.
+
+Es combinar **altos estándares** con **respeto** y apertura.
+
+## Conductas que la construyen
+
+| Quién | Conductas |
+|---|---|
+| Todos | Escuchar sin interrumpir, agradecer las preguntas, criticar ideas y no personas, cumplir compromisos |
+| Líderes | Admitir sus propios errores, pedir opiniones ("¿qué estoy pasando por alto?"), responder bien a las malas noticias, no castigar errores de buena fe |
+
+## Conductas que la destruyen
+
+- Burlas o sarcasmo ante una pregunta.
+- Culpar públicamente.
+- "Matar al mensajero" que trae un problema.
+- Chismes y comentarios a espaldas.
+- Ignorar sistemáticamente las ideas de algunas personas.
+
+## Confianza
+
+Se construye con el tiempo a partir de **coherencia** (hacer lo que se dice), **competencia**, **transparencia** y **cuidado** por los demás. Se pierde rápidamente con una falta de lealtad o una promesa incumplida.', 'En un laboratorio, un técnico nuevo dudaba de un procedimiento pero no se animaba a preguntar por temor a parecer inexperto. Cuando la jefa empezó cada reunión semanal preguntando "¿qué no está claro?" y agradeciendo las dudas, el técnico planteó la pregunta y se detectó un error en el instructivo que afectaba a todos.', 'En una reunión, una analista advierte que el plan de lanzamiento tiene un riesgo. El gerente responde con ironía: "Siempre la pesimista del grupo". En las reuniones siguientes, nadie plantea problemas. Analice el efecto en la seguridad psicológica del equipo y proponga qué debería hacer el gerente.', 'Durante una semana, practique dos conductas que construyen seguridad psicológica (por ejemplo, agradecer una pregunta o admitir un error propio) y observe la reacción del equipo.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('f4db43a1-44a0-4792-a12e-d06fc0cea90a', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', '82384c29-830a-449e-aa7e-62923ce4eb6b', 'module', 'Evaluación: Confianza y seguridad psicológica');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0b42c961-83ef-40fd-ad23-1b38b1621eec', 'f4db43a1-44a0-4792-a12e-d06fc0cea90a', 1, '¿Qué es la seguridad psicológica?', '["Un sistema de alarmas","Un seguro de salud","La creencia de que se puede opinar, preguntar o admitir errores sin temor","Ausencia de exigencias"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0b42c961-83ef-40fd-ad23-1b38b1621eec', 2, 'Concepto desarrollado por Amy Edmondson.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('25d85d94-8982-4d97-ad9b-17411bd2c31d', 'f4db43a1-44a0-4792-a12e-d06fc0cea90a', 2, 'Los equipos con mayor seguridad psicológica:', '["Trabajan menos","Nunca discrepan","Reportan más errores y aprenden más","Ocultan más errores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('25d85d94-8982-4d97-ad9b-17411bd2c31d', 2, 'Informar errores permite aprender.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cafeec29-a429-45c8-a409-ad2e79084c39', 'f4db43a1-44a0-4792-a12e-d06fc0cea90a', 3, '¿Qué conducta destruye la seguridad psicológica?', '["Burlarse de quien plantea un problema","Pedir opiniones","Admitir errores","Agradecer preguntas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cafeec29-a429-45c8-a409-ad2e79084c39', 0, 'Desalienta que otros hablen.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5f5fec3b-abcd-4b1b-a5ef-e35fabeaf754', 'f4db43a1-44a0-4792-a12e-d06fc0cea90a', 4, 'La seguridad psicológica implica:', '["Altos estándares con respeto y apertura","Bajar los estándares","Que todo esté permitido","Evitar conflictos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5f5fec3b-abcd-4b1b-a5ef-e35fabeaf754', 0, 'No es complacencia.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('8283f6a9-0b90-49ac-a67a-e0be5be42bc8', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 5, 'Colaboración entre áreas y herramientas colaborativas', 'La colaboración se extiende más allá del propio equipo: proyectos entre áreas, trabajo híbrido y herramientas digitales compartidas. Objetivos comunes, información visible, reglas de uso de herramientas y respeto por los tiempos de los demás hacen que la colaboración sea eficiente.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c34ee32f-5cdc-42c5-a239-f172dcbc1bee', '8283f6a9-0b90-49ac-a67a-e0be5be42bc8', 1, 'Colaborar más allá del propio equipo', '## Proyectos entre áreas
+
+- Definir un **objetivo común** y un responsable del proyecto.
+- Incluir a representantes con **capacidad de decisión** de cada área.
+- Acordar cómo se reportan avances y se escalan problemas.
+- Reconocer el aporte de cada área.
+
+## Herramientas colaborativas
+
+| Herramienta | Uso | Buenas prácticas |
+|---|---|---|
+| Documentos compartidos en la nube | Trabajar sobre una sola versión | Nombres claros, permisos adecuados, comentarios en lugar de reescribir el trabajo ajeno |
+| Tableros de tareas | Visualizar pendientes, en curso y terminadas | Cada tarjeta con responsable y fecha; actualizar el estado |
+| Chat de equipo | Coordinación rápida | Hilos por tema, canales oficiales, respetar horarios |
+| Videollamadas | Reuniones remotas | Agenda, cámaras cuando sea posible, minuta |
+| Calendarios compartidos | Disponibilidad y ausencias | Mantenerlos actualizados |
+
+## Tablero visual simple
+
+**Por hacer → En curso → En revisión → Terminado.** Limitar la cantidad de tareas "en curso" por persona ayuda a terminar antes de empezar otras.
+
+## Trabajo híbrido o remoto
+
+- Hacer visible el trabajo (estado de tareas, documentos compartidos).
+- Acordar horarios de disponibilidad.
+- Incluir a quienes están a distancia en las conversaciones y decisiones.
+- Mantener espacios de encuentro (presenciales o virtuales) para el vínculo.
+
+## Cuidar el tiempo de los demás
+
+- Llegar preparado a las reuniones.
+- No interrumpir con urgencias que no lo son.
+- Responder en los plazos acordados.
+- Avisar con anticipación si no podrá cumplir.
+
+## Seguridad de la información
+
+Comparta documentos solo con quienes los necesitan y con los permisos adecuados (ver CS-003).', 'Un equipo de lanzamiento de producto con integrantes de Marketing, Producción y Ventas usó un tablero compartido con responsables y fechas, y una reunión semanal de 20 minutos. Por primera vez en la empresa, un lanzamiento se completó en la fecha prevista y sin correos cruzados de reclamo entre áreas.', 'Un equipo trabaja con una planilla de seguimiento que cada persona descarga, modifica y reenvía por correo. Hay cinco versiones distintas y nadie sabe cuál es la vigente. Proponga cómo organizar el trabajo con herramientas colaborativas y qué reglas de uso acordaría.', 'Arme un tablero simple (por hacer, en curso, en revisión, terminado) con las tareas de su equipo para la próxima semana, cada una con responsable y fecha.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('8280a97d-2798-46d0-a6d8-8777f6504b60', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', '8283f6a9-0b90-49ac-a67a-e0be5be42bc8', 'module', 'Evaluación: Colaboración entre áreas y herramientas colaborativas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('485066d4-ee8f-440f-a46d-41a40fc27a19', '8280a97d-2798-46d0-a6d8-8777f6504b60', 1, '¿Qué ventaja tiene trabajar sobre un documento compartido?', '["Que nadie puede editarlo","Ninguna","Que todos trabajan sobre una sola versión vigente","Que hay muchas versiones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('485066d4-ee8f-440f-a46d-41a40fc27a19', 2, 'Evita confusiones de versiones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('62436fde-c2f3-4a53-a07f-2612374ca095', '8280a97d-2798-46d0-a6d8-8777f6504b60', 2, 'En un tablero de tareas, cada tarjeta debería tener:', '["Responsable y fecha","El sueldo de la persona","Nada","Solo un color"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('62436fde-c2f3-4a53-a07f-2612374ca095', 0, 'Asegura seguimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ef94a0eb-e42d-4505-afb8-dd60050ffe7d', '8280a97d-2798-46d0-a6d8-8777f6504b60', 3, 'En el trabajo híbrido, conviene:', '["Eliminar reuniones","No usar herramientas","Excluir a quienes trabajan a distancia","Hacer visible el trabajo e incluir a todos en las decisiones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ef94a0eb-e42d-4505-afb8-dd60050ffe7d', 3, 'Mantiene la colaboración y el vínculo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fbf80590-67c4-4dc1-a90e-a2757a680f93', '8280a97d-2798-46d0-a6d8-8777f6504b60', 4, 'Limitar las tareas "en curso" por persona ayuda a:', '["Empezar más tareas","Trabajar menos","Ocultar el trabajo","Terminar antes de comenzar otras"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fbf80590-67c4-4dc1-a90e-a2757a680f93', 3, 'Reduce la dispersión.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', '8eccb524-5a55-48a3-ab67-6923d5e5fe8b', 'final', 'Evaluación final: Trabajo en equipo y colaboración', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5fa8a004-9541-4473-afd0-e11d2a3c4ed0', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 1, 'Un equipo se caracteriza por:', '["Compartir el espacio físico","Tener el mismo horario","Usar el mismo sistema","Un objetivo común y responsabilidad compartida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5fa8a004-9541-4473-afd0-e11d2a3c4ed0', 3, 'Es la diferencia con un grupo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edf3f809-7eb7-4a82-a41b-4f925ff38e1f', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 2, '¿Cuál es una característica de los equipos de alto desempeño?', '["Conflicto constructivo sobre ideas","Evitar todo conflicto","Objetivos individuales por encima del equipo","Roles confusos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edf3f809-7eb7-4a82-a41b-4f925ff38e1f', 0, 'Debatir ideas mejora decisiones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('20919fd4-e643-45eb-ad67-1f5dc44c0019', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 3, 'La etapa en que se establecen normas y confianza es:', '["Formación","Normalización","Cierre","Conflicto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('20919fd4-e643-45eb-ad67-1f5dc44c0019', 1, 'Sigue a la etapa de conflicto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8dd8f99d-eeb1-4622-a81d-d3838a05b91c', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 4, '¿Qué hacer al incorporar a un nuevo integrante?', '["Dejarlo solo para que aprenda","Esperar que pregunte","No explicar su rol","Presentarlo, asignarle una referencia y compartir los acuerdos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8dd8f99d-eeb1-4622-a81d-d3838a05b91c', 3, 'Facilita su integración.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e01a4af1-b877-4096-a434-22f70f55ca02', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 5, 'En RACI, quien realiza la tarea es:', '["R","C","A","I"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e01a4af1-b877-4096-a434-22f70f55ca02', 0, 'R: responsable de ejecutar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bd7837c8-a758-40d6-aa17-33ad355e8e4f', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 6, 'Una tarea asignada a "todos" sin responsable claro:', '["Es la mejor práctica","Tiene alto riesgo de no realizarse","No tiene riesgo","Siempre se cumple"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bd7837c8-a758-40d6-aa17-33ad355e8e4f', 1, 'Cuando todos son responsables, nadie lo es.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0a7239f9-7ecf-4c97-a56f-a0352e4940c8', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 7, '¿Quién definió el concepto de seguridad psicológica en equipos?', '["Henry Ford","Taiichi Ohno","Kaoru Ishikawa","Amy Edmondson"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0a7239f9-7ecf-4c97-a56f-a0352e4940c8', 3, 'A partir de sus investigaciones en equipos de trabajo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7df8f0e2-84e9-4095-a5b2-7f634a059c69', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 8, 'Un líder que responde mal a las malas noticias provoca:', '["Más confianza","Más reportes de problemas","Que el equipo deje de informar problemas","Mejores decisiones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7df8f0e2-84e9-4095-a5b2-7f634a059c69', 2, '"Matar al mensajero" silencia al equipo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('39c5e679-62c4-46f9-a9ef-1c3eb0d8d300', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 9, 'La confianza en un equipo se construye con:', '["Silencio","Secretos","Coherencia, competencia, transparencia y cuidado","Competencia interna"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('39c5e679-62c4-46f9-a9ef-1c3eb0d8d300', 2, 'Son sus pilares.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1b34ec90-860c-40de-a9c6-6ddcf85f6ccf', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 10, 'Varias versiones de una planilla enviadas por correo provocan:', '["Confusión sobre la versión vigente","Mayor control","Mejor colaboración","Más seguridad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1b34ec90-860c-40de-a9c6-6ddcf85f6ccf', 0, 'Conviene un documento compartido único.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('22d41673-7bde-46ca-ab16-ba800e071172', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 11, 'En un proyecto entre áreas, conviene:', '["Evitar incluir decisores","Definir un objetivo común y un responsable del proyecto","No reportar avances","Que cada área persiga su propio objetivo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('22d41673-7bde-46ca-ab16-ba800e071172', 1, 'Alinea esfuerzos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('71221777-515b-49ca-a8f0-748a2a469760', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 12, 'Cuando algo sale mal, un equipo maduro se pregunta:', '["¿Cómo ocultarlo?","¿Qué falló en el proceso y cómo mejorarlo?","¿Quién tiene la culpa?","¿A quién sancionar?"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('71221777-515b-49ca-a8f0-748a2a469760', 1, 'La responsabilidad es compartida.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
