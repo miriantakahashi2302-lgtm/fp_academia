@@ -1,0 +1,163 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-005 · Productividad y automatización con IA</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+pre{background:#94a3b826;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}pre code{background:none}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Inteligencia Artificial y Productividad · IA-005 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Productividad y automatización con IA</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso orientado a resultados: cómo identificar tareas repetitivas que pueden simplificarse o automatizarse con inteligencia artificial, diseñar flujos de trabajo con control humano, elaborar informes más rápido, organizar mejor el trabajo y medir el impacto real de estas mejoras.</p>
+<p class="meta"><b>Público:</b> Funcionarios, analistas, jefaturas y responsables de procesos que desean mejorar la productividad de su área con IA.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 2.7 h · <b>Aprobación:</b> 75/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Identificar y priorizar tareas repetitivas candidatas a simplificación o automatización.</li><li>Diseñar un flujo de trabajo con IA que mantenga puntos de control humano.</li><li>Elaborar informes y reportes periódicos con apoyo de IA de forma confiable.</li><li>Organizar el trabajo personal y del equipo con herramientas asistidas.</li><li>Medir resultados con una línea base e indicadores de tiempo, calidad y adopción.</li></ul>
+<p><b>Requisitos previos:</b> IA-002 ChatGPT y herramientas de IA para el trabajo. IA-004 Inteligencia artificial responsable y confidencialidad.</p>
+<p><b>Competencias:</b> Mejora de procesos con IA · Gestión del tiempo · Medición de resultados</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Identificación de tareas repetitivas</a></li><li><a href="#m2">Automatización de procesos con control humano</a></li><li><a href="#m3">Elaboración de informes y organización del trabajo</a></li><li><a href="#m4">Medición de resultados</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Identificación de tareas repetitivas</h2>
+<h3>1.1 Inventario y priorización de tareas <span class="meta">(25 min)</span></h3>
+<h3>¿Qué tareas son buenas candidatas?</h3>
+<table><thead><tr><th>Característica</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Frecuentes</td><td>Respuestas a consultas similares, reportes semanales</td></tr><tr><td>Basadas en texto</td><td>Redactar, resumir, clasificar, traducir</td></tr><tr><td>Con reglas claras</td><td>Verificar que un formulario esté completo</td></tr><tr><td>Que consumen tiempo pero aportan poco valor</td><td>Copiar datos entre sistemas, dar formato</td></tr><tr><td>Con resultado verificable</td><td>Una minuta, una clasificación, un borrador</td></tr></tbody></table>
+<p><strong>Malas candidatas</strong> (al menos al comienzo): decisiones de alto impacto sobre personas, tareas que requieren juicio experto sin posibilidad de verificación, procesos con datos restringidos sin herramienta aprobada.</p>
+<h3>Inventario de tareas</h3>
+<p>Durante una o dos semanas, registre:</p>
+<table><thead><tr><th>Tarea</th><th>Frecuencia</th><th>Tiempo por vez</th><th>Tiempo mensual</th><th>Tipo</th><th>Riesgo</th><th>Valor percibido</th></tr></thead><tbody></tbody></table>
+<p><strong>Tiempo mensual</strong> = frecuencia mensual × tiempo por vez.</p>
+<h3>Matriz de priorización</h3>
+<p>Ubique cada tarea según <strong>impacto</strong> (tiempo ahorrable, mejora de calidad) y <strong>facilidad</strong> (herramientas disponibles, datos permitidos, complejidad):</p>
+<ul>
+<li><strong>Alto impacto / alta facilidad:</strong> comenzar aquí (victorias rápidas).</li>
+<li><strong>Alto impacto / baja facilidad:</strong> planificar como proyecto.</li>
+<li><strong>Bajo impacto / alta facilidad:</strong> hacer si sobra tiempo.</li>
+<li><strong>Bajo impacto / baja facilidad:</strong> descartar.</li>
+</ul>
+<h3>Primero simplificar, después automatizar</h3>
+<p>Antes de aplicar IA, pregunte: <strong>¿esta tarea es necesaria? ¿Se puede eliminar o simplificar?</strong> Automatizar un proceso innecesario solo produce desperdicio más rápido.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un equipo de cuentas por cobrar registró sus tareas durante dos semanas. Descubrió que redactar recordatorios de pago personalizados le llevaba 18 horas al mes. Con plantillas e IA para borradores que luego revisaban, bajó a 5 horas, y la tasa de respuesta de los clientes no cambió.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Registre durante cinco días hábiles sus tareas repetitivas con frecuencia y tiempo. Calcule el tiempo mensual y ubique las cinco principales en la matriz de priorización.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las mejores oportunidades están en tareas frecuentes, basadas en reglas o en texto, que consumen tiempo y tienen un resultado verificable. Un inventario de tareas con frecuencia, tiempo, riesgo y valor permite priorizar dónde aplicar IA primero.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Cuál es una buena tarea candidata para IA?</b></p><ul><li class="">A) Aprobar pagos sin control</li><li class="">B) Decidir despidos</li><li class="">C) Firmar contratos</li><li class="ok">D) Redactar borradores de respuestas frecuentes ✔</li></ul><p class="exp">Es frecuente, basada en texto y verificable.</p></li><li><p><b>Una tarea toma 15 minutos y se hace 40 veces al mes. ¿Cuál es su tiempo mensual?</b></p><ul><li class="">A) 40 horas</li><li class="">B) 6 horas</li><li class="ok">C) 10 horas ✔</li><li class="">D) 4 horas</li></ul><p class="exp">15 × 40 = 600 minutos = 10 horas.</p></li><li><p><b>¿Por dónde conviene comenzar según la matriz?</b></p><ul><li class="">A) Bajo impacto y baja facilidad</li><li class="">B) Las tareas de mayor riesgo</li><li class="ok">C) Alto impacto y alta facilidad ✔</li><li class="">D) Cualquier tarea</li></ul><p class="exp">Generan resultados rápidos y aprendizaje.</p></li><li><p><b>¿Qué preguntar antes de automatizar una tarea?</b></p><ul><li class="">A) Nada</li><li class="ok">B) Si se puede eliminar o simplificar ✔</li><li class="">C) Cuánto cuesta la computadora</li><li class="">D) Quién la inventó</li></ul><p class="exp">Automatizar lo innecesario es desperdicio.</p></li></ol>
+<h2 id="m2">Módulo 2. Automatización de procesos con control humano</h2>
+<h3>2.1 Diseñar flujos de trabajo con IA <span class="meta">(25 min)</span></h3>
+<h3>Niveles de automatización</h3>
+<table><thead><tr><th>Nivel</th><th>Descripción</th><th>Ejemplo</th></tr></thead><tbody><tr><td>1. Asistencia</td><td>La persona usa la IA como ayuda puntual</td><td>Pedir un borrador de correo</td></tr><tr><td>2. Semiautomatización</td><td>Un flujo prepara el resultado; la persona revisa y aprueba</td><td>Clasificación automática de reclamos con validación del analista</td></tr><tr><td>3. Automatización supervisada</td><td>El sistema ejecuta; las personas controlan por muestreo y excepciones</td><td>Etiquetado de documentos internos de bajo riesgo</td></tr></tbody></table>
+<p>Cuanto mayor el <strong>riesgo</strong> (clientes, dinero, personas, seguridad, cumplimiento), <strong>más control humano</strong> se requiere.</p>
+<h3>Herramientas habituales</h3>
+<ul>
+<li>Funciones de IA integradas en el correo, la suite de oficina, el CRM o la mesa de ayuda.</li>
+<li>Plataformas de automatización de flujos (conectan aplicaciones con reglas &quot;si ocurre esto, haz aquello&quot;).</li>
+<li>Asistentes corporativos con acceso controlado a documentos internos.</li>
+</ul>
+<p>Use solo las aprobadas por la empresa y con el área de tecnología involucrada.</p>
+<h3>Diseño de un flujo en 6 pasos</h3>
+<ol>
+<li><strong>Describir el proceso actual</strong> (entradas, pasos, salidas, responsables, tiempos).</li>
+<li><strong>Marcar</strong> qué pasos son candidatos para IA.</li>
+<li><strong>Definir el punto de control humano</strong>: quién revisa, qué revisa y con qué criterio.</li>
+<li><strong>Definir excepciones</strong>: qué casos van siempre a una persona (montos altos, clientes clave, baja confianza).</li>
+<li><strong>Probar</strong> con casos reales anonimizados y medir.</li>
+<li><strong>Documentar</strong> el flujo, responsables y cómo detenerlo si falla.</li>
+</ol>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Automatizar sin dueño del proceso.</li>
+<li>No prever qué pasa cuando la IA se equivoca.</li>
+<li>Eliminar la revisión humana porque &quot;funcionó bien la primera semana&quot;.</li>
+<li>Conectar herramientas a datos sensibles sin evaluación de seguridad.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>La mesa de ayuda interna de una empresa clasifica los pedidos con IA y propone una respuesta para consultas frecuentes (nivel 2). Los pedidos sobre accesos, bajas de usuarios o seguridad se derivan siempre a un técnico. Mensualmente se revisa una muestra de clasificaciones.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un área de compras quiere que la IA lea las facturas de proveedores, las cargue al sistema y las apruebe automáticamente si el monto coincide con la orden de compra. Identifique los riesgos (incluidos los de fraude, ver CS-005), proponga el nivel de automatización adecuado y los puntos de control.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Dibuje el flujo de una tarea priorizada en el módulo anterior aplicando los seis pasos, y marque claramente el punto de control humano y las excepciones.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La automatización con IA combina tres niveles: asistencia (la IA sugiere, la persona hace), semiautomatización (la IA prepara, la persona aprueba) y automatización supervisada (el sistema actúa con controles y revisión por muestreo). El nivel depende del riesgo de la tarea.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>En la semiautomatización:</b></p><ul><li class="">A) El cliente aprueba</li><li class="">B) La IA decide sola sin revisión</li><li class="ok">C) La IA prepara y una persona revisa y aprueba ✔</li><li class="">D) No se usa IA</li></ul><p class="exp">Combina eficiencia con control humano.</p></li><li><p><b>¿Qué determina el nivel de control humano necesario?</b></p><ul><li class="">A) La hora del día</li><li class="">B) El color de la herramienta</li><li class="ok">C) El riesgo de la tarea ✔</li><li class="">D) El tamaño del archivo</li></ul><p class="exp">A mayor riesgo, más control.</p></li><li><p><b>¿Qué son las excepciones en un flujo automatizado?</b></p><ul><li class="">A) Días feriados</li><li class="">B) Errores sin importancia</li><li class="">C) Casos que se ignoran</li><li class="ok">D) Casos que siempre deben ir a una persona ✔</li></ul><p class="exp">Por ejemplo, montos altos o clientes clave.</p></li><li><p><b>¿Cuál es un error frecuente al automatizar?</b></p><ul><li class="ok">A) Eliminar la revisión humana tras una semana sin errores ✔</li><li class="">B) Definir un dueño del proceso</li><li class="">C) Probar con casos reales anonimizados</li><li class="">D) Documentar el flujo</li></ul><p class="exp">El buen desempeño inicial no garantiza ausencia de errores.</p></li></ol>
+<h2 id="m3">Módulo 3. Elaboración de informes y organización del trabajo</h2>
+<h3>3.1 Informes confiables en menos tiempo <span class="meta">(20 min)</span></h3>
+<h3>Flujo recomendado para informes periódicos</h3>
+<ol>
+<li><strong>Datos de fuentes oficiales</strong> (sistema, planilla controlada). La IA no inventa ni completa datos faltantes.</li>
+<li><strong>Cálculos</strong> en la herramienta de datos (planilla, sistema de reportes), no &quot;a ojo&quot; de la IA.</li>
+<li><strong>Estructura fija</strong> del informe: resumen, indicadores, variaciones, causas, acciones.</li>
+<li><strong>IA para redactar</strong>: a partir de la tabla de indicadores y las notas del responsable, redacta el texto con la estructura definida.</li>
+<li><strong>Validación</strong> del responsable: cifras, interpretación y conclusiones.</li>
+</ol>
+<h3>Instrucción modelo</h3>
+<p><em>&quot;Con la tabla de indicadores del mes (entre etiquetas) y mis notas sobre causas, redacta el informe mensual con las secciones: Resumen (3 líneas), Indicadores destacados, Desvíos y causas, Acciones propuestas. No calcules nuevos valores ni agregues causas que no estén en mis notas; si falta información, márcala con [COMPLETAR].&quot;</em></p>
+<h3>Qué no delegar</h3>
+<ul>
+<li>La <strong>interpretación final</strong> y las recomendaciones a la dirección.</li>
+<li>La <strong>validación</strong> de cifras.</li>
+<li>La decisión sobre qué <strong>comunicar</strong> y a quién.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>El jefe de producción de una planta de envases preparaba su informe semanal en dos horas. Con la estructura fija, la tabla exportada del sistema y la IA para redactar, lo hace en 40 minutos, dedicando ese tiempo a revisar las causas con su equipo.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Defina la estructura fija de un informe periódico de su área y redacte la instrucción modelo correspondiente.</p></div><h3>3.2 Organizar el trabajo <span class="meta">(20 min)</span></h3>
+<h3>Usos para la organización personal y del equipo</h3>
+<ul>
+<li><strong>Planificar la semana:</strong> a partir de una lista de pendientes con fechas, pedir una propuesta de agenda por bloques.</li>
+<li><strong>Priorizar:</strong> clasificar tareas por urgencia e importancia (matriz de Eisenhower), revisando usted el resultado.</li>
+<li><strong>Preparar reuniones:</strong> agenda con objetivos y tiempos; preguntas clave; materiales previos.</li>
+<li><strong>Después de las reuniones:</strong> minutas con acuerdos, responsables y fechas a partir de sus notas o de una transcripción autorizada.</li>
+<li><strong>Dividir proyectos</strong> en tareas y estimar esfuerzos como punto de partida.</li>
+<li><strong>Correo:</strong> resumir hilos largos, proponer respuestas, identificar pendientes.</li>
+</ul>
+<h3>Cuidados</h3>
+<ul>
+<li>Las herramientas de <strong>transcripción y resumen de reuniones</strong> requieren informar y, cuando corresponda, obtener el consentimiento de los participantes; respete la política de la empresa.</li>
+<li>La IA <strong>no conoce sus prioridades</strong> estratégicas: valide siempre la priorización.</li>
+<li>No convierta la organización en otra tarea: use plantillas simples y constantes.</li>
+</ul>
+<h3>Hábitos de productividad que la IA potencia (pero no reemplaza)</h3>
+<ul>
+<li>Bloques de concentración sin interrupciones.</li>
+<li>Revisión semanal de pendientes.</li>
+<li>Acuerdos claros al cierre de cada reunión.</li>
+<li>Decir &quot;no&quot; o renegociar plazos cuando la carga excede la capacidad.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Una coordinadora usa una herramienta para transcribir y resumir automáticamente todas las reuniones del equipo, incluidas las conversaciones individuales de desempeño, sin avisar a los participantes. ¿Qué problemas identifica? ¿Cómo debería usar la herramienta?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Pida a la herramienta aprobada que organice su lista de pendientes de la próxima semana en una agenda por bloques. Ajuste la propuesta según sus prioridades reales.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La IA acelera los informes periódicos cuando los datos provienen de fuentes confiables, la estructura está estandarizada y las conclusiones las valida una persona. También ayuda a planificar, priorizar y preparar reuniones, siempre que se mantenga el criterio propio sobre prioridades.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>En un informe asistido por IA, ¿dónde deben hacerse los cálculos?</b></p><ul><li class="">A) Se inventan si faltan</li><li class="">B) No hacen falta</li><li class="ok">C) En la herramienta de datos (planilla o sistema) ✔</li><li class="">D) Los estima la IA</li></ul><p class="exp">Asegura exactitud y trazabilidad.</p></li><li><p><b>¿Qué no se debe delegar a la IA en un informe?</b></p><ul><li class="">A) Dar formato</li><li class="">B) Organizar secciones</li><li class="">C) Corregir ortografía</li><li class="ok">D) La validación de cifras y las conclusiones finales ✔</li></ul><p class="exp">La responsabilidad analítica es del responsable.</p></li><li><p><b>Antes de transcribir una reunión con IA, conviene:</b></p><ul><li class="">A) Hacerlo en secreto</li><li class="ok">B) Informar a los participantes y respetar la política ✔</li><li class="">C) Publicar la transcripción</li><li class="">D) Grabar solo a algunos</li></ul><p class="exp">Protege la privacidad y la confianza.</p></li><li><p><b>¿Qué marca [COMPLETAR] en la instrucción modelo?</b></p><ul><li class="ok">A) Información faltante que el responsable debe agregar ✔</li><li class="">B) Un error de la IA</li><li class="">C) Datos inventados</li><li class="">D) El título</li></ul><p class="exp">Evita que la IA complete con suposiciones.</p></li></ol>
+<h2 id="m4">Módulo 4. Medición de resultados</h2>
+<h3>4.1 Indicadores y retorno <span class="meta">(25 min)</span></h3>
+<h3>Línea base</h3>
+<p>Antes de cambiar el proceso, mida durante un período representativo:</p>
+<ul>
+<li><strong>Tiempo</strong> por tarea o por ciclo.</li>
+<li><strong>Volumen</strong> procesado.</li>
+<li><strong>Calidad:</strong> errores, retrabajos, reclamos.</li>
+<li><strong>Satisfacción</strong> de clientes internos o externos (si aplica).</li>
+</ul>
+<h3>Indicadores después del cambio</h3>
+<table><thead><tr><th>Dimensión</th><th>Indicador</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Tiempo</td><td>Minutos por tarea (incluida la revisión)</td><td>De 15 a 6 minutos por respuesta</td></tr><tr><td>Calidad</td><td>Tasa de errores o correcciones</td><td>Correcciones del revisor por cada 100 documentos</td></tr><tr><td>Volumen</td><td>Tareas procesadas por persona</td><td>Consultas resueltas por día</td></tr><tr><td>Adopción</td><td>% del equipo que usa el flujo</td><td>8 de 10 analistas</td></tr><tr><td>Satisfacción</td><td>Encuesta breve</td><td>Satisfacción del cliente interno</td></tr><tr><td>Costo</td><td>Licencias, consumo, horas de configuración</td><td>USD por mes</td></tr></tbody></table>
+<blockquote>Incluya siempre el <strong>tiempo de revisión</strong>: un borrador que se genera en 10 segundos pero requiere 20 minutos de corrección quizás no ahorre tiempo.</blockquote>
+<h3>Cálculo simple del ahorro</h3>
+<p><strong>Horas ahorradas al mes</strong> = (tiempo antes − tiempo después) × cantidad mensual de tareas.</p>
+<p>Ejemplo: (15 − 6) minutos × 400 respuestas = 3.600 minutos = <strong>60 horas al mes</strong>.</p>
+<p>Compare con los <strong>costos</strong> (licencias, consumo, configuración, capacitación) para estimar el retorno.</p>
+<h3>Decidir con datos</h3>
+<ul>
+<li><strong>Escalar</strong> si mejora tiempo y calidad con riesgos controlados.</li>
+<li><strong>Ajustar</strong> si el tiempo mejora pero la calidad empeora (más revisión, mejores instrucciones).</li>
+<li><strong>Abandonar</strong> si no hay beneficio neto o los riesgos superan el ahorro.</li>
+</ul>
+<h3>Comunicar resultados</h3>
+<p>Informe a la jefatura con datos: línea base, resultados, costos, riesgos y próximos pasos. Reconozca al equipo y comparta lo aprendido con otras áreas.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>El área de RRHH de una empresa de servicios midió durante un mes el tiempo de redacción de descripciones de cargo (promedio 90 minutos). Con IA y revisión bajó a 35 minutos, sin aumento de correcciones de la gerencia. Con 12 descripciones mensuales, ahorró 11 horas al mes y decidió extender la práctica a los avisos de empleo.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un equipo informa que &#34;la IA nos ahorra muchísimo tiempo&#34;, pero no tiene mediciones. La gerencia debe decidir si contratar licencias para 50 personas. Diseñe un piloto de un mes con línea base, indicadores y criterio de decisión.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Para la tarea que diseñó en el módulo 2, defina la línea base, tres indicadores y el criterio para decidir si escalarla.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Sin medición no hay mejora demostrable. Se establece una línea base antes del cambio y se miden tiempo, calidad, adopción y satisfacción. Los resultados se comparan con honestidad, incluidos los costos y el tiempo de revisión, para decidir si escalar, ajustar o abandonar la iniciativa.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué es la línea base?</b></p><ul><li class="">A) Un tipo de gráfico</li><li class="">B) La primera línea de un informe</li><li class="ok">C) La medición del proceso antes del cambio ✔</li><li class="">D) La meta final</li></ul><p class="exp">Permite comparar el antes y el después.</p></li><li><p><b>Una tarea pasa de 20 a 8 minutos y se hace 300 veces al mes. ¿Cuántas horas se ahorran?</b></p><ul><li class="">A) 36 horas</li><li class="">B) 100 horas</li><li class="">C) 24 horas</li><li class="ok">D) 60 horas ✔</li></ul><p class="exp">(20 − 8) × 300 = 3.600 minutos = 60 horas.</p></li><li><p><b>¿Por qué incluir el tiempo de revisión?</b></p><ul><li class="">A) No es necesario</li><li class="">B) Por formalidad</li><li class="ok">C) Porque puede reducir o anular el ahorro aparente ✔</li><li class="">D) Para aumentar el ahorro</li></ul><p class="exp">El tiempo total incluye generar y revisar.</p></li><li><p><b>Si el tiempo mejora pero aumentan los errores, conviene:</b></p><ul><li class="">A) Eliminar la revisión</li><li class="">B) Escalar de inmediato</li><li class="">C) Ignorar los errores</li><li class="ok">D) Ajustar instrucciones y revisión antes de escalar ✔</li></ul><p class="exp">La calidad no debe sacrificarse.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué característica hace que una tarea sea buena candidata para IA?</b></p><ul><li class="">A) Ser poco frecuente y de alto riesgo</li><li class="">B) Requerir juicio experto sin verificación</li><li class="ok">C) Ser frecuente, basada en texto y verificable ✔</li><li class="">D) Involucrar datos restringidos sin herramienta aprobada</li></ul><p class="exp">Permite beneficios con riesgo controlado.</p></li><li><p><b>¿Qué indica &#34;primero simplificar, después automatizar&#34;?</b></p><ul><li class="ok">A) Eliminar o simplificar pasos innecesarios antes de aplicar IA ✔</li><li class="">B) Comprar herramientas simples</li><li class="">C) Que no hay que automatizar</li><li class="">D) Automatizar todo rápido</li></ul><p class="exp">Evita automatizar desperdicios.</p></li><li><p><b>Un flujo clasifica reclamos y un analista valida. ¿Qué nivel es?</b></p><ul><li class="">A) Automatización total sin control</li><li class="ok">B) Semiautomatización ✔</li><li class="">C) Asistencia</li><li class="">D) Ninguno</li></ul><p class="exp">La IA prepara y la persona aprueba.</p></li><li><p><b>¿Qué casos deberían ir siempre a una persona en un flujo de pagos?</b></p><ul><li class="ok">A) Montos altos, cambios de datos bancarios y excepciones ✔</li><li class="">B) Solo los pagos pequeños</li><li class="">C) Ninguno</li><li class="">D) Solo los lunes</li></ul><p class="exp">Son casos de alto riesgo y fraude.</p></li><li><p><b>En un informe mensual asistido por IA, ¿quién valida las conclusiones?</b></p><ul><li class="ok">A) El responsable del informe ✔</li><li class="">B) Nadie</li><li class="">C) El proveedor</li><li class="">D) La IA</li></ul><p class="exp">La responsabilidad analítica es humana.</p></li><li><p><b>¿Qué cuidado exige la transcripción automática de reuniones?</b></p><ul><li class="">A) Publicarla siempre</li><li class="ok">B) Informar a los participantes y respetar la política de la empresa ✔</li><li class="">C) Ninguno</li><li class="">D) Hacerla solo en secreto</li></ul><p class="exp">Protege privacidad y confianza.</p></li><li><p><b>¿Qué dimensión mide el porcentaje del equipo que usa el nuevo flujo?</b></p><ul><li class="">A) Volumen</li><li class="">B) Costo</li><li class="ok">C) Adopción ✔</li><li class="">D) Calidad</li></ul><p class="exp">Una mejora que nadie usa no genera resultados.</p></li><li><p><b>Una tarea de 12 minutos baja a 4 y se hace 150 veces al mes. Horas ahorradas:</b></p><ul><li class="">A) 30 horas</li><li class="">B) 8 horas</li><li class="ok">C) 20 horas ✔</li><li class="">D) 12 horas</li></ul><p class="exp">(12 − 4) × 150 = 1.200 minutos = 20 horas.</p></li><li><p><b>¿Qué hacer si una iniciativa no muestra beneficio neto?</b></p><ul><li class="">A) Escalarla igual</li><li class="">B) Aumentar las licencias</li><li class="">C) Ocultar los datos</li><li class="ok">D) Abandonarla o replantearla ✔</li></ul><p class="exp">Las decisiones deben basarse en datos.</p></li><li><p><b>¿Qué herramientas de automatización deben usarse?</b></p><ul><li class="ok">A) Las aprobadas por la empresa, con tecnología involucrada ✔</li><li class="">B) Las de uso personal</li><li class="">C) Extensiones desconocidas</li><li class="">D) Cualquiera gratuita</li></ul><p class="exp">Garantiza seguridad y soporte.</p></li><li><p><b>¿Qué error es frecuente al automatizar?</b></p><ul><li class="">A) Probar con casos reales</li><li class="">B) Documentar el flujo</li><li class="">C) Definir un dueño</li><li class="ok">D) No prever qué pasa cuando la IA se equivoca ✔</li></ul><p class="exp">Todo flujo necesita manejo de errores.</p></li><li><p><b>¿Qué debe incluir la comunicación de resultados a la jefatura?</b></p><ul><li class="">A) Solo el nombre de la herramienta</li><li class="ok">B) Línea base, resultados, costos, riesgos y próximos pasos ✔</li><li class="">C) Nada</li><li class="">D) Solo opiniones</li></ul><p class="exp">Permite decidir con información completa.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla de inventario de tareas:</b> Registro de frecuencia, tiempo, tipo, riesgo y valor, con cálculo de tiempo mensual.</li><li><b>Matriz de priorización impacto/facilidad:</b> Herramienta para elegir las primeras iniciativas.</li><li><b>Plantilla de diseño de flujo con IA (6 pasos):</b> Incluye punto de control humano y excepciones.</li><li><b>Tablero de medición de piloto:</b> Línea base, indicadores, costos y criterio de decisión.</li></ul>
+<h2>Referencias</h2><ul><li>Artificial Intelligence Risk Management Framework (AI RMF 1.0). National Institute of Standards and Technology (NIST, EE. UU.), 2023. <a href="https://www.nist.gov/itl/ai-risk-management-framework">https://www.nist.gov/itl/ai-risk-management-framework</a></li><li>OECD AI Principles. Organización para la Cooperación y el Desarrollo Económicos (OCDE). <a href="https://oecd.ai/en/ai-principles">https://oecd.ai/en/ai-principles</a></li><li>The 7 Habits of Highly Effective People (matriz urgente/importante). Stephen R. Covey. Free Press, 1989</li></ul></main></body></html>
