@@ -4718,6 +4718,260 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('98348e2d-3d7a-495f-afa3-4fa2e9a93403', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 12, 'La frase "Ayúdame a entender cómo lo ves" sirve para:', '["Cerrar la conversación","Abrir la escucha de la otra versión","Imponer la propia idea","Terminar la relación"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('98348e2d-3d7a-495f-afa3-4fa2e9a93403', 1, 'Invita al diálogo.');
 
+-- HB-008 · Ética, valores y conducta profesional (v1.0.0)
+delete from public.courses where id = 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', null, 'HB-008', 'Ética, valores y conducta profesional', (select id from public.course_categories where code = 'HB'), 'Curso para comprender y aplicar la ética en el trabajo diario: tomar decisiones correctas ante dilemas, conocer y cumplir el código de conducta, identificar y declarar conflictos de interés, prevenir la discriminación y el acoso, y utilizar los canales de denuncia de forma responsable.', 'Todos los funcionarios, en especial quienes se relacionan con clientes, proveedores, autoridades o manejan recursos de la empresa.', 'basico', 150, array['Explicar la importancia de la ética y los valores en el trabajo.','Aplicar un método simple para resolver dilemas éticos.','Reconocer los temas habituales de un código de conducta y cómo aplicarlos.','Identificar, declarar y gestionar conflictos de interés, regalos e invitaciones.','Promover un ambiente de respeto, sin discriminación ni acoso.','Usar los canales de denuncia y conocer las garantías para quien denuncia de buena fe.']::text[], array['Ninguno.']::text[], array['Integridad','Responsabilidad','Respeto','Juicio ético']::text[], 75, 24, false, 'Este curso presenta principios generales de ética y conducta profesional. Cada organización debe complementarlo con su propio código de conducta y políticas, y las obligaciones legales (por ejemplo, sobre acoso laboral, discriminación o anticorrupción) dependen de la normativa de cada país. Ante dudas, consulte al área legal o de cumplimiento.', '{"references":[{"title":"Convenio sobre la violencia y el acoso, 2019 (núm. 190)","publisher":"Organización Internacional del Trabajo (OIT)","year":2019,"url":"https://www.ilo.org/es/temas/violencia-y-acoso"},{"title":"Líneas Directrices de la OCDE para Empresas Multinacionales sobre Conducta Empresarial Responsable","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","year":2023},{"title":"Los Diez Principios del Pacto Mundial","publisher":"Pacto Mundial de las Naciones Unidas","url":"https://www.unglobalcompact.org/what-is-gc/mission/principles"},{"title":"ISO 37002 — Sistemas de gestión de la denuncia de irregularidades: directrices (referencia general)","publisher":"International Organization for Standardization (ISO)","year":2021},{"title":"ISO 37001 — Sistemas de gestión antisoborno (referencia general)","publisher":"International Organization for Standardization (ISO)"}],"resources":[{"title":"Método de 7 pasos para dilemas éticos","description":"Con las pruebas de transparencia, familia y reciprocidad."},{"title":"Formulario de declaración de conflicto de interés","description":"Modelo para adaptar por la empresa."},{"title":"Modelo de política de regalos e invitaciones","description":"Criterios, montos de referencia y registro."},{"title":"Guía de actuación ante acoso","description":"Qué hacer si lo sufre, lo observa o lidera."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('02e7e956-826c-4f17-a58c-1930da73dc72', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 1, 'Ética en el trabajo', 'La ética orienta qué es correcto hacer, más allá de lo que está permitido o conviene en el corto plazo. En el trabajo, la integridad protege a las personas, a los clientes y a la reputación de la empresa. Un método simple ayuda a resolver dilemas cuando la respuesta no es evidente.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('936c1f07-9c28-42de-ad65-52c67c9bf65f', '02e7e956-826c-4f17-a58c-1930da73dc72', 1, 'Hacer lo correcto', '## Ética, valores y normas
+
+- **Ética:** reflexión sobre lo que está bien o mal y cómo actuar.
+- **Valores:** principios que la organización y las personas consideran importantes (honestidad, respeto, responsabilidad, transparencia).
+- **Normas:** leyes, reglamentos y políticas internas.
+
+No todo lo **legal** es necesariamente **ético**, y no todo lo que "todos hacen" es correcto.
+
+## Por qué importa
+
+- **Confianza** de clientes, proveedores y colegas.
+- **Reputación**: se construye en años y se pierde en un día.
+- **Prevención** de sanciones legales y pérdidas económicas.
+- **Clima laboral**: las personas prefieren trabajar donde se actúa con integridad.
+
+## Racionalizaciones frecuentes
+
+Frases que suelen anticipar una mala decisión:
+- "Todos lo hacen."
+- "Es solo esta vez."
+- "Nadie se va a enterar."
+- "No perjudica a nadie."
+- "El jefe me lo pidió."
+- "La empresa me lo debe."
+
+## Método para dilemas éticos
+
+1. **Identificar** el problema: ¿qué está en juego?
+2. **Normas:** ¿es legal? ¿cumple el código de conducta y las políticas?
+3. **Afectados:** ¿a quién beneficia o perjudica?
+4. **Opciones:** ¿qué alternativas existen?
+5. **Pruebas rápidas:**
+   - **Transparencia:** ¿me sentiría cómodo si se publicara?
+   - **Familia:** ¿lo explicaría tranquilo a mi familia?
+   - **Reciprocidad:** ¿me parecería bien si otro lo hiciera conmigo?
+6. **Consultar** ante la duda (jefe, cumplimiento, RRHH).
+7. **Decidir y actuar**, asumiendo la responsabilidad.', 'Un vendedor podía cerrar una venta importante si prometía un plazo de entrega que sabía imposible. Aplicó la prueba de transparencia, informó el plazo real y ofreció una entrega parcial. El cliente aceptó y, meses después, le adjudicó un contrato anual destacando su honestidad.', null, 'Piense en una situación de su trabajo en la que haya escuchado alguna de las racionalizaciones de la lista. Analícela con el método de siete pasos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('b365c43e-18c0-4b18-ae10-c1f2d978ab04', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', '02e7e956-826c-4f17-a58c-1930da73dc72', 'module', 'Evaluación: Ética en el trabajo');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('445a37a6-8eda-41d3-afa6-86b6fcfa3076', 'b365c43e-18c0-4b18-ae10-c1f2d978ab04', 1, 'Lo legal y lo ético:', '["Son siempre lo mismo","No tienen relación","Solo importa lo legal","No siempre coinciden"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('445a37a6-8eda-41d3-afa6-86b6fcfa3076', 3, 'Algo puede ser legal y aun así no ser correcto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a22138c3-cf3b-43b1-a826-faa74ebb93d1', 'b365c43e-18c0-4b18-ae10-c1f2d978ab04', 2, '"Nadie se va a enterar" es:', '["Un valor","Un buen argumento","Una racionalización que anticipa una mala decisión","Una norma"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a22138c3-cf3b-43b1-a826-faa74ebb93d1', 2, 'Es una señal de alerta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1c001e12-4e8a-42a6-a73f-704e18534248', 'b365c43e-18c0-4b18-ae10-c1f2d978ab04', 3, 'La prueba de transparencia pregunta:', '["¿Lo hacen otros?","¿Es rápido?","¿Me sentiría cómodo si se publicara?","¿Cuánto gano?"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1c001e12-4e8a-42a6-a73f-704e18534248', 2, 'Ayuda a evaluar la decisión.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('436ff616-6d7e-4b25-aa74-87185759788e', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 2, 'Código de conducta', 'El código de conducta traduce los valores de la organización en reglas concretas de comportamiento. Aplica a todos, en todos los niveles, y abarca la relación con colegas, clientes, proveedores, autoridades, la información y los bienes de la empresa.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('f5058dbb-3dbc-4afd-a1a8-878adce425f0', '436ff616-6d7e-4b25-aa74-87185759788e', 1, 'Temas habituales del código', '## Qué es
+
+Documento aprobado por la dirección que establece los **comportamientos esperados** y los **no aceptados**. Aplica a todas las personas de la organización, incluidos directivos, y muchas veces también a proveedores y contratistas.
+
+## Temas frecuentes
+
+| Tema | Conducta esperada |
+|---|---|
+| Respeto y no discriminación | Trato digno; cero tolerancia al acoso y la discriminación |
+| Conflictos de interés | Declararlos y abstenerse de decidir |
+| Regalos e invitaciones | Aceptar solo los permitidos por la política; registrar |
+| Anticorrupción | No ofrecer ni aceptar sobornos ni pagos indebidos |
+| Información confidencial | Protegerla y usarla solo para fines laborales (ver CS-003) |
+| Bienes de la empresa | Usarlos con cuidado y para fines laborales |
+| Registros y reportes | Exactos y veraces; nunca falsear datos |
+| Seguridad y salud | Cumplir normas y reportar riesgos |
+| Relación con clientes y proveedores | Honestidad, trato justo, selección por criterios objetivos |
+| Competencia leal | No acordar precios con competidores, no difamar |
+| Redes sociales | No divulgar información interna ni hablar en nombre de la empresa sin autorización |
+| Medio ambiente y comunidad | Cumplir normas y actuar con responsabilidad |
+
+## Corrupción y soborno
+
+Un **soborno** es ofrecer, prometer, dar, aceptar o solicitar algo de valor para influir indebidamente en una decisión. Puede ser dinero, regalos, viajes, empleo para un familiar o favores. Las consecuencias pueden incluir **sanciones penales** para las personas y la empresa, según la ley de cada país.
+
+**Pagos de facilitación** ("para agilizar un trámite"): muchas empresas los prohíben expresamente.
+
+## Registros veraces
+
+Alterar registros de calidad, de horas, de gastos, de inventario o de ventas es una falta grave, aunque "no se gane nada". Los registros son evidencia para clientes, auditores y autoridades.
+
+## Consecuencias del incumplimiento
+
+El código suele prever **medidas disciplinarias** proporcionales, que pueden llegar al despido, además de las consecuencias legales.', 'Un inspector municipal sugirió a un encargado de obra que podía "acelerar" la habilitación a cambio de un pago. El encargado no aceptó, informó a su jefe y al área de cumplimiento, y siguió el trámite regular. La empresa reforzó su política y capacitó a los encargados sobre cómo responder ante estos pedidos.', 'Para cumplir con el indicador mensual, un supervisor de calidad pide a un operario que registre controles de temperatura que no se realizaron "porque seguro estaban bien". Analice la situación con el código de conducta: qué normas se vulneran, qué riesgos implica y qué debería hacer el operario.', 'Lea el código de conducta de su empresa (o, si no existe, la tabla de temas) e identifique los tres temas más relevantes para su puesto. Anote una situación concreta de cada uno.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e02e6105-77f0-4df5-a77c-cb55d4ca8b44', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', '436ff616-6d7e-4b25-aa74-87185759788e', 'module', 'Evaluación: Código de conducta');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dcb1d2a2-23dc-492f-a6db-38d2fe982eda', 'e02e6105-77f0-4df5-a77c-cb55d4ca8b44', 1, '¿A quién aplica el código de conducta?', '["A todas las personas de la organización, incluidos directivos","Solo a los operarios","Solo a nuevos ingresos","Solo a ventas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dcb1d2a2-23dc-492f-a6db-38d2fe982eda', 0, 'Aplica en todos los niveles.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bb9211d4-f35d-42fe-a8bd-52fbfc088124', 'e02e6105-77f0-4df5-a77c-cb55d4ca8b44', 2, 'Un soborno puede ser:', '["Un descuento comercial transparente","Dinero, regalos, viajes, empleo para familiares o favores para influir indebidamente","Solo dinero en efectivo","Un salario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bb9211d4-f35d-42fe-a8bd-52fbfc088124', 1, 'Cualquier cosa de valor con fin indebido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b28cd7a6-2222-4165-ad84-3c7551853f5f', 'e02e6105-77f0-4df5-a77c-cb55d4ca8b44', 3, 'Registrar controles que no se realizaron es:', '["Aceptable si todo estaba bien","Una falsificación de registros y una falta grave","Una mejora de eficiencia","Un error menor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b28cd7a6-2222-4165-ad84-3c7551853f5f', 1, 'Los registros deben ser veraces.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('45991a2a-189f-42f9-a7e9-e9abfec1238c', 'e02e6105-77f0-4df5-a77c-cb55d4ca8b44', 4, 'Acordar precios con un competidor vulnera:', '["La seguridad","La competencia leal","Las redes sociales","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('45991a2a-189f-42f9-a7e9-e9abfec1238c', 1, 'Es una práctica prohibida en muchos países.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ffa557bb-ac7d-4942-a21a-c948faca46cf', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 3, 'Conflictos de interés', 'Existe conflicto de interés cuando un interés personal puede influir, o parecer que influye, en una decisión de trabajo. No siempre es una falta: lo que corresponde es declararlo a tiempo y abstenerse de decidir. Regalos e invitaciones deben respetar la política de la empresa.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('cd31d9ba-2931-463d-a6ae-01fe02889001', 'ffa557bb-ac7d-4942-a21a-c948faca46cf', 1, 'Declarar y abstenerse', '## Definición
+
+Un **conflicto de interés** aparece cuando un interés personal (económico, familiar, afectivo) puede **influir —o parecer que influye—** en el juicio o las decisiones que se toman en nombre de la empresa.
+
+**Tener** un conflicto de interés no es una falta. **Ocultarlo** o decidir a pesar de él, sí.
+
+## Situaciones frecuentes
+
+- Un familiar es dueño o trabaja en un proveedor, cliente o competidor.
+- Participación en la selección o evaluación de un familiar o pareja.
+- Trabajos o negocios paralelos relacionados con la actividad de la empresa.
+- Inversiones en proveedores o competidores.
+- Uso de información interna para beneficio propio.
+- Relación sentimental con alguien que se supervisa directamente.
+
+## Qué hacer
+
+1. **Declarar** el conflicto por escrito al jefe o al área designada, **antes** de participar en la decisión.
+2. **Abstenerse** de intervenir en la decisión.
+3. **Seguir** las indicaciones de la empresa (por ejemplo, transferir la tarea a otra persona).
+4. **Actualizar** la declaración si cambian las circunstancias.
+
+## Regalos e invitaciones
+
+Criterios habituales en las políticas:
+- **Valor moderado** y ocasional (muchas empresas fijan un monto máximo).
+- **Nunca** dinero en efectivo o equivalentes (tarjetas de regalo).
+- **Nunca** durante una licitación, negociación o decisión en curso con quien lo ofrece.
+- **Registrar** y, si corresponde, informar.
+- Ante la duda: **consultar** o rechazar con cortesía.
+
+Frase útil: "Le agradezco mucho, pero la política de la empresa no me permite aceptarlo".', 'Una analista de compras descubrió que su cuñado era el nuevo gerente comercial de uno de los proveedores que participaban en una licitación. Lo declaró por escrito a su jefe, que asignó la evaluación de ofertas a otro analista. El proceso se completó sin cuestionamientos.', 'Un proveedor de servicios de limpieza invita al jefe de administración y a su familia a pasar un fin de semana en un hotel, justo cuando se está por renovar el contrato. Analice la situación aplicando los criterios sobre regalos e invitaciones y redacte la respuesta que debería dar el jefe.', 'Revise si tiene situaciones que podrían constituir un conflicto de interés en su trabajo. Si existe alguna, averigüe cómo declararla según el procedimiento de su empresa.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('b834c3f4-2ecb-4f28-abf3-b566fae42846', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 'ffa557bb-ac7d-4942-a21a-c948faca46cf', 'module', 'Evaluación: Conflictos de interés');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fa70f45d-a8b9-4f56-ad21-55d6ee381fbc', 'b834c3f4-2ecb-4f28-abf3-b566fae42846', 1, 'Tener un conflicto de interés:', '["No importa","No es una falta; ocultarlo o decidir a pesar de él sí lo es","Es obligatorio","Siempre es una falta grave"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fa70f45d-a8b9-4f56-ad21-55d6ee381fbc', 1, 'Lo correcto es declararlo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('724798b1-d487-4b70-a7ea-e05daf698cb5', 'b834c3f4-2ecb-4f28-abf3-b566fae42846', 2, 'Ante un conflicto de interés, corresponde:', '["Decidir rápido para que no se note","Pedir un regalo","Ocultarlo","Declararlo y abstenerse de decidir"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('724798b1-d487-4b70-a7ea-e05daf698cb5', 3, 'Protege la transparencia de la decisión.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0bb076e8-7b9a-4f80-aef7-56147c12199a', 'b834c3f4-2ecb-4f28-abf3-b566fae42846', 3, '¿Qué regalo no se debería aceptar nunca?', '["Una lapicera institucional","Dinero en efectivo o tarjetas de regalo","Un calendario","Una taza con logo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0bb076e8-7b9a-4f80-aef7-56147c12199a', 1, 'Son equivalentes a dinero.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('940de592-88c0-42be-a6fe-91d651bae6cb', 'b834c3f4-2ecb-4f28-abf3-b566fae42846', 4, 'Una invitación de un proveedor durante una licitación en curso:', '["Se rechaza con cortesía según la política","Se acepta","Se negocia","Se acepta en secreto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('940de592-88c0-42be-a6fe-91d651bae6cb', 0, 'Podría influir o parecer que influye en la decisión.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('fd5a3042-dd44-43a1-ac7d-a675aa702bc2', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 4, 'Respeto, no discriminación y prevención del acoso', 'Todas las personas tienen derecho a trabajar en un ambiente de respeto, libre de discriminación, acoso y violencia. Reconocer estas conductas, no tolerarlas, apoyar a quien las sufre y reportarlas son responsabilidades de todos, en especial de quienes conducen equipos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('597a84a2-b660-4548-a4ce-bda140a58e6e', 'fd5a3042-dd44-43a1-ac7d-a675aa702bc2', 1, 'Un ambiente de respeto', '## Discriminación
+
+Trato desfavorable a una persona por motivos como sexo, edad, origen, discapacidad, religión, opinión, orientación sexual, estado civil, embarazo u otras condiciones protegidas, en la selección, el salario, la promoción, la asignación de tareas o el trato diario.
+
+## Acoso laboral
+
+Conductas **reiteradas** que humillan, intimidan, aíslan o desvalorizan a una persona: gritos, insultos, burlas, críticas públicas constantes, exclusión deliberada, asignación de tareas sin sentido, difundir rumores.
+
+## Acoso sexual
+
+Conductas de naturaleza sexual **no deseadas**: comentarios, chistes, insinuaciones, mensajes o imágenes, contacto físico, propuestas a cambio de beneficios laborales. Basta **una** situación grave para configurarlo, y lo que importa es que **no es deseado** por quien lo recibe.
+
+## Marco internacional
+
+El **Convenio 190 de la Organización Internacional del Trabajo** (2019) reconoce el derecho a un mundo del trabajo libre de violencia y acoso. Cada país establece sus propias leyes; consulte la normativa aplicable y la política de su empresa.
+
+## Lo que no es acoso
+
+Una **exigencia razonable** de desempeño, una retroalimentación de mejora dada con respeto o un desacuerdo profesional no son acoso. La diferencia está en el **respeto** y la **finalidad**.
+
+## Qué hacer
+
+| Si usted lo sufre | Si usted lo observa | Si usted lidera |
+|---|---|---|
+| Si es seguro, decir con claridad que la conducta no es aceptada | No reírse ni sumarse | Dar el ejemplo |
+| Registrar fechas, hechos y testigos | Apoyar a la persona afectada | Intervenir de inmediato ante conductas inadecuadas |
+| Reportar por los canales de la empresa | Reportar lo observado | Canalizar los reportes y proteger a quien denuncia |
+| Buscar apoyo | | No minimizar ("es una broma") |
+
+## Inclusión
+
+Más allá de prevenir, se trata de **valorar la diversidad**: escuchar distintas opiniones, adaptar lo necesario para personas con discapacidad, usar un lenguaje respetuoso y garantizar igualdad de oportunidades.', 'En un depósito era habitual hacer bromas sobre el aspecto físico de una compañera. Un día, un operario dejó de reírse y dijo: "Esto no está bien". El supervisor intervino, habló con el equipo sobre el respeto y la conducta se detuvo. La compañera agradeció que alguien hubiera hablado.', 'Una nueva analista recibe de un jefe de otra área mensajes personales fuera del horario laboral, con comentarios sobre su apariencia. Ella le pidió que no lo hiciera, pero continúan. Teme que denunciar afecte su período de prueba. ¿Qué opciones tiene? ¿Qué responsabilidades tienen su supervisor y RRHH si se enteran?', 'Averigüe cuál es la política de prevención del acoso de su empresa y a quién se reportan estas situaciones.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('cb9d3d82-1296-436a-aee0-a081a59a66b8', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 'fd5a3042-dd44-43a1-ac7d-a675aa702bc2', 'module', 'Evaluación: Respeto, no discriminación y prevención del acoso');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('83a1a26a-e6ff-4d3d-a902-04053151cc91', 'cb9d3d82-1296-436a-aee0-a081a59a66b8', 1, '¿Qué caracteriza al acoso sexual?', '["Que sea deseado por ambas partes","Solo cuando hay testigos","Solo el contacto físico","Conductas de naturaleza sexual no deseadas por quien las recibe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('83a1a26a-e6ff-4d3d-a902-04053151cc91', 3, 'Lo determinante es que no es deseado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('efd487a4-ac5f-4cf7-ad4b-f979642ab054', 'cb9d3d82-1296-436a-aee0-a081a59a66b8', 2, 'Una retroalimentación de mejora dada con respeto:', '["Es acoso","No es acoso","Es discriminación","Está prohibida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('efd487a4-ac5f-4cf7-ad4b-f979642ab054', 1, 'Es parte de la gestión del desempeño.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a2c6e054-f6de-4777-a85b-0e07c60b399a', 'cb9d3d82-1296-436a-aee0-a081a59a66b8', 3, 'Si observa que se burlan reiteradamente de un compañero, debe:', '["No sumarse, apoyar a la persona y reportar","Difundirlo","Ignorarlo","Reírse para no quedar mal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a2c6e054-f6de-4777-a85b-0e07c60b399a', 0, 'Todos tienen responsabilidad en el clima de respeto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dabb819d-e376-4fed-ac59-3605197443ee', 'cb9d3d82-1296-436a-aee0-a081a59a66b8', 4, 'El Convenio 190 de la OIT trata sobre:', '["Violencia y acoso en el mundo del trabajo","Vacaciones","Jornada laboral","Salario mínimo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dabb819d-e376-4fed-ac59-3605197443ee', 0, 'Fue adoptado en 2019.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('64b2939c-1f33-419d-adca-9e6da6741972', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 5, 'Canales de denuncia', 'Los canales de denuncia permiten informar posibles faltas éticas o legales de forma segura, con confidencialidad y, cuando se prevé, anonimato. La organización debe proteger a quien denuncia de buena fe contra represalias e investigar con objetividad.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('aeb62620-f1c0-4dca-a8ad-d196cee4c9b8', '64b2939c-1f33-419d-adca-9e6da6741972', 1, 'Reportar con seguridad', '## Qué se puede reportar
+
+- Fraudes, sobornos o corrupción.
+- Acoso, discriminación o violencia.
+- Falsificación de registros.
+- Conflictos de interés no declarados.
+- Incumplimientos graves de seguridad, calidad o medio ambiente.
+- Uso indebido de bienes o información de la empresa.
+- Represalias contra quien reportó.
+
+## Canales habituales
+
+- Jefe directo (si no está involucrado).
+- RRHH o área de cumplimiento.
+- Línea ética: teléfono, correo o formulario web, a veces gestionada por un tercero independiente.
+- Buzón físico.
+
+## Garantías
+
+| Garantía | Significado |
+|---|---|
+| Confidencialidad | La identidad y la información se protegen |
+| Anonimato (si el canal lo permite) | Se puede reportar sin identificarse |
+| No represalias | No se puede sancionar, despedir ni perjudicar a quien reporta de buena fe |
+| Objetividad | La investigación es imparcial y respeta el derecho a defensa del denunciado |
+
+**Buena fe:** quien reporta cree razonablemente que lo informado es cierto, aunque luego no se confirme. Las denuncias **falsas y malintencionadas**, en cambio, pueden ser sancionadas.
+
+## Cómo hacer un buen reporte
+
+- Qué ocurrió, cuándo y dónde.
+- Quiénes participaron o presenciaron.
+- Evidencias disponibles (documentos, mensajes), **sin** obtenerlas de forma indebida.
+- No investigar por su cuenta ni difundir el caso.
+
+## Qué ocurre después
+
+La organización evalúa el reporte, investiga si corresponde, adopta medidas y, cuando es posible, informa a quien reportó que el caso fue atendido. Las normas internacionales de referencia sobre sistemas de gestión de denuncias (por ejemplo, ISO 37002) promueven confianza, imparcialidad y protección.
+
+## Hablar a tiempo
+
+La mayoría de los fraudes y abusos se descubren gracias a **reportes de personas**. Hablar a tiempo protege a las víctimas, a los compañeros y a la organización.', 'Un auxiliar contable notó que se pagaban facturas de un proveedor que no figuraba en ninguna orden de compra. Reportó la situación por la línea ética. La investigación confirmó un fraude interno. El auxiliar fue protegido durante todo el proceso y la empresa reforzó sus controles de pago.', 'Un operario observa que un supervisor retira materiales del depósito sin registrarlos y los carga en su vehículo particular. Teme represalias porque el supervisor tiene influencia en su evaluación. ¿Qué canales podría usar? ¿Qué información debería incluir? ¿Qué garantías debería ofrecerle la empresa?', 'Identifique los canales de denuncia disponibles en su empresa y anote cómo acceder a ellos. Si no existen, anote una propuesta para presentar a la dirección.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('0242aa47-7d67-47a6-a57b-08df5ea94ee3', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', '64b2939c-1f33-419d-adca-9e6da6741972', 'module', 'Evaluación: Canales de denuncia');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('867666a7-1729-4cd7-af2d-2462ecf99b1b', '0242aa47-7d67-47a6-a57b-08df5ea94ee3', 1, '¿Qué significa reportar de buena fe?', '["Tener pruebas absolutas","Reportar solo con testigos","Creer razonablemente que lo informado es cierto","Reportar anónimamente siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('867666a7-1729-4cd7-af2d-2462ecf99b1b', 2, 'Está protegido aunque luego no se confirme.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6551c53d-693d-4616-a28d-99569a5e7792', '0242aa47-7d67-47a6-a57b-08df5ea94ee3', 2, 'La garantía de no represalias implica:', '["Que no se puede perjudicar a quien reporta de buena fe","Que la denuncia es pública","Que no hay investigación","Que el denunciado no será investigado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6551c53d-693d-4616-a28d-99569a5e7792', 0, 'Protege a quien habla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('00a2ea60-4f4e-4025-ad9b-b0ec4392ba8e', '0242aa47-7d67-47a6-a57b-08df5ea94ee3', 3, 'Al reportar, lo recomendable es:', '["Investigar por su cuenta y difundir el caso","Describir hechos, fechas y evidencias disponibles sin obtenerlas indebidamente","Inventar datos para reforzar la denuncia","Esperar a tener todo probado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('00a2ea60-4f4e-4025-ad9b-b0ec4392ba8e', 1, 'La investigación corresponde a la organización.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8a049df6-a981-4875-a6c4-0f2ab4ba7778', '0242aa47-7d67-47a6-a57b-08df5ea94ee3', 4, 'Una denuncia falsa y malintencionada:', '["Es obligatoria","Puede ser sancionada","Está protegida","Es buena fe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8a049df6-a981-4875-a6c4-0f2ab4ba7778', 1, 'La protección es para la buena fe.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('c0803b92-6b60-4a12-ae92-48893726a637', 'e5bdc9f3-9d65-41e1-aaea-149622e0c7f0', 'final', 'Evaluación final: Ética, valores y conducta profesional', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('32a1c141-2ce5-417e-a8ec-bb6a7e1b10d4', 'c0803b92-6b60-4a12-ae92-48893726a637', 1, '"Todos lo hacen" es:', '["Una norma","Un valor","Una racionalización frecuente antes de una mala decisión","Una justificación válida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('32a1c141-2ce5-417e-a8ec-bb6a7e1b10d4', 2, 'Lo habitual no siempre es correcto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8b8f84bc-3657-4e90-ae6b-44142cbe8207', 'c0803b92-6b60-4a12-ae92-48893726a637', 2, 'Ante un dilema ético con dudas, conviene:', '["Preguntar en redes","No hacer nada","Consultar al jefe, cumplimiento o RRHH","Decidir solo y rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8b8f84bc-3657-4e90-ae6b-44142cbe8207', 2, 'Consultar es parte del método.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a46f7c8d-c6b9-48b0-a916-92ba6202d6c5', 'c0803b92-6b60-4a12-ae92-48893726a637', 3, 'Un pago "para agilizar un trámite" a un funcionario público:', '["Siempre está permitido","Es un regalo aceptable","Muchas empresas lo prohíben y puede ser ilegal","Es una buena práctica"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a46f7c8d-c6b9-48b0-a916-92ba6202d6c5', 2, 'Puede constituir soborno según la ley.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1892a661-3e8f-4404-ad89-805764a9aa86', 'c0803b92-6b60-4a12-ae92-48893726a637', 4, 'Los registros de calidad deben ser:', '["Completados aunque no se hagan los controles","Ajustados para cumplir indicadores","Exactos y veraces","Opcionales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1892a661-3e8f-4404-ad89-805764a9aa86', 2, 'Son evidencia ante clientes y autoridades.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('31d01ed7-ba7c-4bee-a30d-1f5dfe8397d8', 'c0803b92-6b60-4a12-ae92-48893726a637', 5, 'Si un familiar suyo participa en una licitación que usted evalúa:', '["Lo declara y se abstiene de evaluar","Lo evalúa igual","Lo favorece","Lo descalifica sin decir nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('31d01ed7-ba7c-4bee-a30d-1f5dfe8397d8', 0, 'Es un conflicto de interés.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7c2f030a-cbc4-406e-af92-9ce25ac303db', 'c0803b92-6b60-4a12-ae92-48893726a637', 6, 'Rechazar un regalo con cortesía puede expresarse así:', '["\"Se lo agradezco, pero la política de la empresa no me permite aceptarlo\"","\"Mejor en efectivo\"","\"Démelo después\"","\"No me alcanza\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7c2f030a-cbc4-406e-af92-9ce25ac303db', 0, 'Cuida la relación y cumple la política.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9a381a24-04e1-411b-a055-5cf5d9c3e4e9', 'c0803b92-6b60-4a12-ae92-48893726a637', 7, 'Las burlas reiteradas que humillan a una persona son:', '["Retroalimentación","Cultura del equipo","Bromas aceptables","Una forma de acoso laboral"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9a381a24-04e1-411b-a055-5cf5d9c3e4e9', 3, 'No deben tolerarse.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6bffae7e-3021-4017-a480-72aca2277b55', 'c0803b92-6b60-4a12-ae92-48893726a637', 8, 'Un líder que recibe un reporte de acoso debe:', '["Esperar a que se repita","Canalizarlo por los procedimientos y proteger a quien denuncia","Minimizarlo","Comentarlo con el equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6bffae7e-3021-4017-a480-72aca2277b55', 1, 'Tiene responsabilidad especial.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5c38d068-cd48-4cf2-ad47-16d0eaf65e83', 'c0803b92-6b60-4a12-ae92-48893726a637', 9, 'La confidencialidad en los canales de denuncia significa:', '["Que la identidad y la información se protegen","Que no se investiga","Que la denuncia se publica","Que todos conocerán la denuncia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5c38d068-cd48-4cf2-ad47-16d0eaf65e83', 0, 'Genera confianza para reportar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('df7fad90-6c29-412f-a220-903556bcea1e', 'c0803b92-6b60-4a12-ae92-48893726a637', 10, '¿Qué no debe hacer quien reporta?', '["Usar el canal oficial","Indicar testigos","Describir los hechos","Investigar por su cuenta y difundir el caso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('df7fad90-6c29-412f-a220-903556bcea1e', 3, 'Puede perjudicar la investigación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('64689995-2433-40f8-a5f3-294d8688e53f', 'c0803b92-6b60-4a12-ae92-48893726a637', 11, 'Usar información interna para comprar acciones de un proveedor es:', '["Un conflicto de interés y uso indebido de información","Un beneficio laboral","Una buena inversión","Permitido siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('64689995-2433-40f8-a5f3-294d8688e53f', 0, 'Se usa información para beneficio propio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d6183316-83e3-490a-ab94-c57c89a77c44', 'c0803b92-6b60-4a12-ae92-48893726a637', 12, 'La inclusión implica:', '["Tratar a todos exactamente igual sin considerar necesidades","Solo cumplir la ley","Evitar a quienes piensan distinto","Valorar la diversidad y garantizar igualdad de oportunidades"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d6183316-83e3-490a-ab94-c57c89a77c44', 3, 'Va más allá de prevenir la discriminación.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
