@@ -29,6 +29,8 @@ type Row = {
 export async function GET(req: Request) {
   if (!authorized(req)) return new Response("No autorizado", { status: 401 });
   const db = createAdminClient();
+  // 1) Vigencia de suscripciones: vencidas → pago pendiente → suspendidas tras la gracia del plan.
+  const { data: subs } = await db.rpc("refresh_subscription_states");
   const today = new Date();
   const horizon = new Date(today.getTime() + 30 * 864e5).toISOString().slice(0, 10);
   const { data, error } = await db.from("enrollments")
@@ -60,5 +62,5 @@ export async function GET(req: Request) {
       } catch { /* se reintenta en la próxima ejecución */ }
     }
   }
-  return Response.json({ ok: true, notified, emailed });
+  return Response.json({ ok: true, subscriptions: subs, notified, emailed });
 }

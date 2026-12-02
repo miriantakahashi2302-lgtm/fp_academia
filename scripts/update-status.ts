@@ -15,7 +15,7 @@ const m = Object.fromEntries(COURSES.map((c) => [c.code, {
 const data = CATALOG.map((c) => ({ c: c.code, t: c.title, s: c.status === "complete" ? 1 : 0, r: c.regulatory ? 1 : 0, ...(m[c.code] ?? {}) }));
 const p = join(__dirname, "..", "docs", "estado", "index.html");
 let s = readFileSync(p, "utf8");
-s = s.replace(/const C=\[.*?\];/s, `const C=${JSON.stringify(data)};`);
+s = s.replace(/const C=\[[\s\S]*?\];/, `const C=${JSON.stringify(data)};`);
 const tests = process.argv[2];
 if (tests) s = s.replace(/\["\d+","pruebas automáticas en verde"\]/, `["${tests}","pruebas automáticas en verde"]`).replace(/\d+ pruebas automáticas en verde, 26/, `${tests} pruebas automáticas en verde, 26`);
 const done = data.filter((x) => x.s).length;

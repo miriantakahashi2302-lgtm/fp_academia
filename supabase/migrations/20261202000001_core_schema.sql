@@ -42,8 +42,9 @@ create table public.plans (
   code                 text not null unique,
   name                 text not null,
   description          text,
-  price_monthly_usd    numeric(10,2) not null default 0,
-  price_yearly_usd     numeric(10,2) not null default 0,
+  currency             char(3) not null default 'PYG',        -- ISO 4217 (PYG = guaraníes)
+  price_monthly        numeric(14,2) not null default 0 check (price_monthly >= 0),
+  price_yearly         numeric(14,2) not null default 0 check (price_yearly >= 0),
   max_users            integer not null check (max_users > 0),
   max_storage_mb       integer not null check (max_storage_mb > 0),
   max_ai_tokens_month  integer not null default 0 check (max_ai_tokens_month >= 0),

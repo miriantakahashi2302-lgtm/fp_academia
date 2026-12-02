@@ -6,6 +6,7 @@ import { ROLE_LABELS } from "@/lib/auth/permissions";
 const NAV: { href: string; label: string; cap?: Capability }[] = [
   { href: "", label: "Panel" },
   { href: "/mis-cursos", label: "Mis cursos", cap: "learning.self" },
+  { href: "/solicitudes", label: "Solicitudes de cursos" },
   { href: "/funcionarios", label: "Funcionarios", cap: "employees.read" },
   { href: "/equipo", label: "Mi equipo", cap: "team.read" },
   { href: "/cursos", label: "Catálogo", cap: "courses.author" },

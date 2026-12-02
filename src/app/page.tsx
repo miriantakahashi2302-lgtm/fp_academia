@@ -1,4 +1,21 @@
 import Link from "next/link";
+import { createClient } from "@supabase/supabase-js";
+import { publicEnv } from "@/lib/env";
+import { fmtMoney } from "@/lib/utils";
+
+export const revalidate = 300; // los precios se administran en /admin/planes
+
+type PublicPlan = { code: string; name: string; description: string | null; currency: string; price_monthly: number; price_yearly: number; max_users: number; allows_custom_courses: boolean; allows_custom_subdomain: boolean };
+
+async function getPlans(): Promise<PublicPlan[]> {
+  try {
+    const sb = createClient(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
+    const { data, error } = await sb.rpc("public_plans");
+    return error ? [] : ((data ?? []) as PublicPlan[]);
+  } catch {
+    return [];
+  }
+}
 import { CATALOG } from "../../content/catalog";
 import { ACADEMIES } from "../../content/types";
 
@@ -11,7 +28,8 @@ const FEATURES = [
   ["IA con control humano", "Generación asistida de evaluaciones, siempre revisada por un instructor antes de publicarse."],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const plans = await getPlans();
   const byAcademy = Object.entries(ACADEMIES).map(([code, a]) => ({
     code, name: a.name, courses: CATALOG.filter((c) => c.code.startsWith(code)),
   }));
@@ -59,16 +77,26 @@ export default function Home() {
       </section>
       <section id="planes" className="mx-auto max-w-6xl px-4 pb-20">
         <h2 className="text-2xl font-bold">Planes</h2>
-        <p className="mt-1 text-sm text-slate-500">Suscripción mensual o anual. Precios de referencia en USD, sujetos a confirmación comercial.</p>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[["Prueba", "0", "14 días · hasta 25 usuarios"], ["Esencial", "49", "Hasta 50 usuarios"], ["Profesional", "149", "Hasta 250 usuarios · cursos propios"], ["Corporativo", "399", "Hasta 1.000 usuarios · dominio propio"]].map(([n, p, d]) => (
-            <div key={n} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="font-semibold">{n}</h3>
-              <p className="mt-2 text-3xl font-bold">US$ {p}<span className="text-sm font-normal text-slate-500">/mes</span></p>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{d}</p>
-            </div>
-          ))}
-        </div>
+        <p className="mt-1 text-sm text-slate-500">Suscripción mensual o anual. Precios finales con IVA incluido salvo indicación contraria.</p>
+        {plans.length === 0 ? (
+          <p className="mt-6 text-slate-600">Consulte nuestros planes con el equipo comercial de Fusión Profesional.</p>
+        ) : (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {plans.map((p) => (
+              <div key={p.code} className="rounded-lg border border-slate-200 bg-white p-5 dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="font-semibold">{p.name}</h3>
+                <p className="mt-2 text-2xl font-bold">{Number(p.price_monthly) === 0 ? "Gratis" : fmtMoney(p.price_monthly, p.currency)}{Number(p.price_monthly) > 0 && <span className="text-sm font-normal text-slate-500">/mes</span>}</p>
+                {Number(p.price_yearly) > 0 && <p className="text-xs text-slate-500">o {fmtMoney(p.price_yearly, p.currency)} por año</p>}
+                <ul className="mt-3 space-y-1 text-sm text-slate-600 dark:text-slate-400">
+                  <li>Hasta {p.max_users.toLocaleString("es-PY")} usuarios</li>
+                  {p.description && <li>{p.description}</li>}
+                  {p.allows_custom_courses && <li>Cursos propios</li>}
+                  {p.allows_custom_subdomain && <li>Dominio propio</li>}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
       <footer className="border-t border-slate-200 py-6 text-center text-sm text-slate-500 dark:border-slate-800">
         © {new Date().getFullYear()} Fusión Profesional · FP Academia Corporativa

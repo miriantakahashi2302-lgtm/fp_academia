@@ -290,9 +290,10 @@ begin
     'tenants_total', (select count(*) from tenants),
     'tenants_by_status', (select coalesce(jsonb_object_agg(subscription_status, n), '{}') from
                            (select subscription_status, count(*) n from tenants group by 1) s),
-    'mrr_usd', (select coalesce(sum(case when t.billing_cycle = 'monthly' then p.price_monthly_usd
-                                         else p.price_yearly_usd / 12 end), 0)
+    'mrr', (select coalesce(sum(case when t.billing_cycle = 'monthly' then p.price_monthly
+                                         else round(p.price_yearly / 12) end), 0)
                   from tenants t join plans p on p.id = t.plan_id where t.subscription_status in ('active','past_due')),
+    'currency', (select coalesce(min(currency), 'PYG') from plans),
     'active_employees', (select count(*) from employees where status = 'active'),
     'certificates_issued', (select count(*) from certificates),
     'ai_tokens_month', (select coalesce(sum(input_tokens + output_tokens), 0) from ai_usage

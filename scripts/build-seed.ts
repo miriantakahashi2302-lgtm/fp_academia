@@ -31,11 +31,12 @@ const out: string[] = [
   "begin;",
   "",
   "-- Planes comerciales iniciales (precios de referencia, editables por el superadministrador)",
-  `insert into public.plans (code, name, description, price_monthly_usd, price_yearly_usd, max_users, max_storage_mb, max_ai_tokens_month, allows_custom_subdomain, features) values
-  ('trial', 'Prueba gratuita', 'Prueba de 14 días con biblioteca global', 0, 0, 25, 500, 50000, false, '{"trial_days":14}'),
-  ('esencial', 'Esencial', 'Pymes que inician su programa de capacitación', 49, 490, 50, 2048, 200000, false, '{}'),
-  ('profesional', 'Profesional', 'Empresas en crecimiento con contenidos propios', 149, 1490, 250, 10240, 1000000, false, '{"advanced_reports":true}'),
-  ('corporativo', 'Corporativo', 'Organizaciones con varias sucursales', 399, 3990, 1000, 51200, 5000000, true, '{"advanced_reports":true,"custom_domain":true,"priority_support":true}')
+  "-- PRECIOS DE EJEMPLO en guaraníes: el superadministrador los ajusta en /admin/planes.",
+  `insert into public.plans (code, name, description, currency, price_monthly, price_yearly, max_users, max_storage_mb, max_ai_tokens_month, allows_custom_subdomain, features) values
+  ('trial', 'Prueba gratuita', 'Prueba de 14 días con biblioteca global', 'PYG', 0, 0, 25, 500, 50000, false, '{"trial_days":14}'),
+  ('esencial', 'Esencial', 'Pymes que inician su programa de capacitación', 'PYG', 350000, 3500000, 50, 2048, 200000, false, '{}'),
+  ('profesional', 'Profesional', 'Empresas en crecimiento con contenidos propios', 'PYG', 1050000, 10500000, 250, 10240, 1000000, false, '{"advanced_reports":true}'),
+  ('corporativo', 'Corporativo', 'Organizaciones con varias sucursales', 'PYG', 2800000, 28000000, 1000, 51200, 5000000, true, '{"advanced_reports":true,"custom_domain":true,"priority_support":true}')
 on conflict (code) do nothing;`,
   "",
   "-- Academias",
