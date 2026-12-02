@@ -13,6 +13,7 @@ import ia002 from "./courses/IA-002-herramientas-ia-trabajo";
 import ia003 from "./courses/IA-003-ingenieria-prompts";
 import ia005 from "./courses/IA-005-productividad-automatizacion-ia";
 import ca002 from "./courses/CA-002-kaizen-mejora-continua";
+import ca003 from "./courses/CA-003-ciclo-pdca";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [ca001, ca002, cs001, cs002, cs003, cs004, cs005, cs006, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
+export const COURSES: Course[] = [ca001, ca002, ca003, cs001, cs002, cs003, cs004, cs005, cs006, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);

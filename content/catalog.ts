@@ -30,7 +30,7 @@ export const CATALOG: CatalogEntry[] = [
   // ACADEMIA 3 — Calidad y Mejora Continua
   { code: "CA-001", title: "Metodología 5S", status: "complete", topics: ["Seiri", "Seiton", "Seiso", "Seiketsu", "Shitsuke", "Implementación práctica", "Auditorías 5S", "Indicadores", "Casos administrativos, industriales y logísticos"] },
   { code: "CA-002", title: "Mejora continua y metodología Kaizen", status: "complete", topics: ["Filosofía Kaizen", "Identificación de oportunidades", "Participación de funcionarios", "Mejoras incrementales", "Seguimiento de resultados"] },
-  { code: "CA-003", title: "Ciclo PDCA", status: "planned", topics: ["Planificar", "Hacer", "Verificar", "Actuar", "Aplicación empresarial"] },
+  { code: "CA-003", title: "Ciclo PDCA", status: "complete", topics: ["Planificar", "Hacer", "Verificar", "Actuar", "Aplicación empresarial"] },
   { code: "CA-004", title: "Introducción a la gestión de calidad", status: "planned", topics: ["Calidad de productos y servicios", "Satisfacción del cliente", "Enfoque basado en procesos", "Indicadores", "Mejora continua"] },
   { code: "CA-005", title: "Resolución de problemas y análisis de causa raíz", status: "planned", topics: ["Cinco porqués", "Diagrama de Ishikawa", "Pareto", "Identificación de causas", "Acciones correctivas"] },
   { code: "CA-006", title: "Introducción a ISO 9001", status: "planned", regulatory: true, topics: ["Principios de gestión de calidad", "Enfoque a procesos", "Información documentada", "Riesgos y oportunidades", "Mejora continua"], note: "No es una certificación oficial ISO. No reproducir texto normativo protegido por derechos de autor." },

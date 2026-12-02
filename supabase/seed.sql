@@ -663,6 +663,243 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('4c955a8a-6d7e-403f-ad40-be3c8f336704', 'ab7fd269-9704-445f-ac76-58cc0de04882', 13, '¿Qué relación tiene Kaizen con la innovación?', '["Son complementarias: Kaizen sostiene y amplía los beneficios de la innovación","No tienen relación","Kaizen reemplaza la innovación","Son incompatibles"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('4c955a8a-6d7e-403f-ad40-be3c8f336704', 0, 'Ambas son necesarias.');
 
+-- CA-003 · Ciclo PDCA (v1.0.0)
+delete from public.courses where id = 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', null, 'CA-003', 'Ciclo PDCA', (select id from public.course_categories where code = 'CA'), 'Curso práctico sobre el ciclo PDCA —Planificar, Hacer, Verificar, Actuar—, el método base de la mejora continua y de los sistemas de gestión. Recorre cada fase con herramientas concretas y un caso que se desarrolla de principio a fin en contextos administrativos, industriales y de servicios.', 'Funcionarios, supervisores, líderes de proyectos de mejora y responsables de procesos de cualquier área.', 'basico', 180, array['Explicar el propósito y la lógica del ciclo PDCA y su relación con la mejora continua.','Planificar una mejora: definir el problema, la meta, analizar causas y elaborar un plan de acción.','Ejecutar el plan de forma controlada, a pequeña escala y registrando datos.','Verificar resultados comparando con la línea base y la meta.','Actuar: estandarizar lo que funcionó o ajustar y reiniciar el ciclo.','Aplicar el PDCA a problemas reales de la empresa y a la gestión diaria.']::text[], array['Ninguno. Recomendado: CA-002 Mejora continua y metodología Kaizen.']::text[], array['Resolución de problemas','Planificación','Gestión basada en datos','Mejora continua']::text[], 70, null, false, null, '{"references":[{"title":"Out of the Crisis","publisher":"W. Edwards Deming. MIT Press","year":1986},{"title":"The New Economics for Industry, Government, Education","publisher":"W. Edwards Deming. MIT Press","year":1993},{"title":"Statistical Method from the Viewpoint of Quality Control","publisher":"Walter A. Shewhart. Graduate School of the Department of Agriculture (Washington)","year":1939},{"title":"Kaizen: The Key to Japan''s Competitive Success","publisher":"Masaaki Imai. McGraw-Hill","year":1986}],"resources":[{"title":"Plantilla de ciclo PDCA en una página","description":"Secciones para cada fase con espacio para datos y gráficos."},{"title":"Plan de acción 5W2H","description":"Tabla editable con seguimiento de estado."},{"title":"Tablero de seguimiento de acciones","description":"Pendiente, en curso, terminada, atrasada."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('2f8781b7-8b27-4d53-ac89-377ea5214219', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 1, 'Planificar (Plan)', 'Planificar es la fase más importante del ciclo: se define el problema con datos, se establece la meta, se analizan las causas y se diseña un plan de acción con responsables y fechas. Un buen plan también define cómo se medirá el resultado.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('aa885fb3-0f24-4d8a-ab41-7d472b516ed2', '2f8781b7-8b27-4d53-ac89-377ea5214219', 1, 'Qué es el PDCA y cómo se planifica', '## Origen y lógica
+
+El ciclo PDCA se asocia a **Walter Shewhart** y fue difundido por **W. Edwards Deming**, que más adelante prefirió llamarlo **PDSA** (Plan-Do-Study-Act, con "estudiar" en lugar de "verificar") para destacar el aprendizaje. Es un método **científico aplicado a la gestión**: plantear una hipótesis de mejora, probarla, analizar el resultado y decidir.
+
+| Fase | Pregunta clave |
+|---|---|
+| **P**lanificar | ¿Qué queremos lograr, por qué ocurre el problema y qué haremos? |
+| **H**acer (Do) | ¿Ejecutamos lo planificado de forma controlada? |
+| **V**erificar (Check/Study) | ¿Funcionó? ¿Qué aprendimos? |
+| **A**ctuar (Act) | ¿Estandarizamos o ajustamos? |
+
+El ciclo **gira continuamente**: cada vuelta eleva el nivel de desempeño, y el estándar alcanzado se convierte en el punto de partida de la siguiente.
+
+## Pasos de la fase Planificar
+
+1. **Seleccionar y definir el problema**: qué, dónde, cuándo, cuánto, impacto.
+2. **Medir la línea base**: datos de la situación actual.
+3. **Fijar la meta**: concreta, medible y con plazo. Ejemplo: "Reducir los errores de facturación del 4% al 1,5% en tres meses".
+4. **Analizar las causas**: cinco porqués, Ishikawa, Pareto (ver CA-005). Verificar las causas con datos.
+5. **Elaborar el plan de acción**.
+6. **Definir cómo se medirá**: indicador, frecuencia y responsable.
+
+## Plan de acción 5W2H
+
+| Pregunta | Contenido |
+|---|---|
+| ¿Qué? (What) | Acción concreta |
+| ¿Por qué? (Why) | Causa que ataca |
+| ¿Dónde? (Where) | Lugar o proceso |
+| ¿Cuándo? (When) | Fecha de inicio y fin |
+| ¿Quién? (Who) | Responsable |
+| ¿Cómo? (How) | Forma de hacerlo |
+| ¿Cuánto? (How much) | Costo o recursos |
+
+## Error frecuente
+
+Saltar de "Planificar" a "Hacer" sin analizar causas. Se ejecutan soluciones que atacan síntomas y el problema vuelve.', 'Una empresa de servicios tenía un 4% de facturas emitidas con errores. Antes de actuar, el equipo midió durante un mes y clasificó los errores: el 65% se debía a datos de clientes desactualizados. El plan se enfocó en esa causa en lugar de "capacitar más al personal de facturación", que era la primera idea.', null, 'Elija un problema de su área y complete los pasos 1 a 3 de la fase Planificar: definición, línea base (aunque sea estimada) y meta medible con plazo.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('28f9d366-1551-42b6-a30a-aeba39653509', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', '2f8781b7-8b27-4d53-ac89-377ea5214219', 'module', 'Evaluación: Planificar (Plan)');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f264c9ac-ea23-4a5a-af47-4c52bd601d28', '28f9d366-1551-42b6-a30a-aeba39653509', 1, '¿Qué significan las siglas PDCA?', '["Planificar, Diseñar, Calcular, Auditar","Planificar, Hacer, Verificar, Actuar","Pensar, Decidir, Corregir, Aprobar","Producir, Distribuir, Controlar, Ajustar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f264c9ac-ea23-4a5a-af47-4c52bd601d28', 1, 'Plan, Do, Check, Act.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4420df51-2ed9-4750-a6bb-7db0e644f040', '28f9d366-1551-42b6-a30a-aeba39653509', 2, '¿Cuál es una meta bien formulada?', '["\"Reducir los reclamos del 5% al 2% en seis meses\"","\"Trabajar más\"","\"Ser los mejores\"","\"Mejorar la calidad\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4420df51-2ed9-4750-a6bb-7db0e644f040', 0, 'Es concreta, medible y tiene plazo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('320f65f5-3d63-4104-a06f-96e0bab34d66', '28f9d366-1551-42b6-a30a-aeba39653509', 3, '¿Qué herramienta organiza el plan con qué, por qué, dónde, cuándo, quién, cómo y cuánto?', '["Kanban","Pareto","5W2H","Histograma"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('320f65f5-3d63-4104-a06f-96e0bab34d66', 2, 'Asegura que cada acción esté completamente definida.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c2f2028f-cde0-443f-ab38-d38ed3aeefc2', '28f9d366-1551-42b6-a30a-aeba39653509', 4, '¿Qué error es frecuente en la fase Planificar?', '["Asignar responsables","Pasar a ejecutar soluciones sin analizar causas","Fijar una meta","Medir la línea base"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c2f2028f-cde0-443f-ab38-d38ed3aeefc2', 1, 'Atacar síntomas hace que el problema vuelva.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('6a9e3d6b-f862-452e-ab6b-a193106fa980', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 2, 'Hacer (Do)', 'Hacer es ejecutar el plan de forma controlada: comunicar y capacitar a los involucrados, implementar preferentemente a pequeña escala, registrar lo que ocurre y recoger los datos definidos en la planificación, incluidos los problemas inesperados.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ec2aef3b-0de8-4c63-afe1-15651d29f203', '6a9e3d6b-f862-452e-ab6b-a193106fa980', 1, 'Ejecutar de forma controlada', '## Preparar la ejecución
+
+- **Comunicar** el objetivo y las acciones a todas las personas involucradas.
+- **Capacitar** en los nuevos pasos, formularios o herramientas.
+- **Asegurar recursos**: materiales, tiempo, autorizaciones.
+
+## Empezar en pequeño
+
+Siempre que sea posible, pruebe primero:
+- En **un turno**, una línea, una sucursal o un tipo de cliente.
+- Durante un **período acotado** (una o dos semanas).
+
+Ventajas: menor riesgo, aprendizaje rápido, facilidad para corregir, evidencia para convencer.
+
+## Registrar todo
+
+Durante la ejecución:
+- Recoja los **datos del indicador** definido, con la frecuencia establecida.
+- Anote **qué se hizo realmente** (puede diferir del plan).
+- Registre **problemas, imprevistos y observaciones** de las personas.
+- Mantenga constantes las demás condiciones para poder atribuir el resultado a la acción.
+
+## Seguimiento del plan
+
+Un tablero simple con cada acción del plan y su estado (pendiente, en curso, terminada, atrasada) permite detectar desvíos a tiempo.
+
+| Acción | Responsable | Fecha | Estado | Observaciones |
+|---|---|---|---|---|
+
+## Errores frecuentes
+
+- Implementar en toda la empresa sin prueba previa.
+- No registrar datos durante la prueba.
+- Cambiar varias cosas a la vez sin saber cuál produjo el efecto.
+- No informar a los involucrados, que luego resisten el cambio.', 'Para reducir errores de facturación, la empresa probó durante dos semanas, solo con clientes corporativos, una validación de datos al momento de tomar el pedido. El equipo registró cada factura, los errores detectados y las demoras que generaba la validación.', 'Una gerencia quiere implementar de inmediato en sus 20 sucursales un nuevo procedimiento de cierre de caja propuesto por un analista, sin prueba piloto, "porque es urgente". ¿Qué riesgos tiene esta decisión? Proponga cómo ejecutar la fase Hacer de forma controlada sin perder demasiado tiempo.', 'Para el problema elegido en el módulo anterior, defina dónde y durante cuánto tiempo haría la prueba piloto, y qué datos registraría.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e594b56c-d134-4029-afbb-ab4515323d1f', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', '6a9e3d6b-f862-452e-ab6b-a193106fa980', 'module', 'Evaluación: Hacer (Do)');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8135897e-9463-403b-af12-92e741282c0f', 'e594b56c-d134-4029-afbb-ab4515323d1f', 1, '¿Por qué conviene probar a pequeña escala?', '["Porque es obligatorio","Para demorar el proyecto","Para no medir","Para reducir riesgos y aprender rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8135897e-9463-403b-af12-92e741282c0f', 3, 'Permite corregir antes de extender.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3ea878fb-e725-4867-aadf-858eada6641e', 'e594b56c-d134-4029-afbb-ab4515323d1f', 2, 'Durante la fase Hacer, ¿qué se debe registrar?', '["Datos del indicador, lo que realmente se hizo e imprevistos","Nada","Solo las opiniones","Solo los éxitos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3ea878fb-e725-4867-aadf-858eada6641e', 0, 'Sin registros no se puede verificar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('27e9c6ae-08ea-4859-a928-05f46046049d', 'e594b56c-d134-4029-afbb-ab4515323d1f', 3, '¿Qué problema genera cambiar muchas cosas a la vez?', '["No se sabe qué cambio produjo el efecto","Se ahorra tiempo siempre","Ninguno","Mejora la medición"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('27e9c6ae-08ea-4859-a928-05f46046049d', 0, 'Dificulta aprender del resultado.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c521a95c-f1eb-48a0-a280-45fa4e2c4f0b', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 3, 'Verificar (Check)', 'Verificar es comparar los resultados con la línea base y la meta, usando datos y gráficos de tendencia; confirmar si las acciones se ejecutaron como se planificaron, analizar efectos no deseados y extraer aprendizajes, tanto si se logró la meta como si no.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('59b0e839-e0e8-4100-ae2e-f77e9a63a476', 'c521a95c-f1eb-48a0-a280-45fa4e2c4f0b', 1, '¿Funcionó? Datos y aprendizajes', '## Preguntas de verificación
+
+1. ¿Se ejecutaron las acciones **como se planificaron**?
+2. ¿Cuál es el **resultado** del indicador comparado con la **línea base** y la **meta**?
+3. ¿El resultado se mantiene **en el tiempo** o fue puntual?
+4. ¿Hubo **efectos no deseados** (más demoras, más costos, otros errores)?
+5. ¿Qué **aprendimos** sobre las causas del problema?
+
+## Herramientas
+
+- **Gráfico de tendencia** o de control: muestra la evolución antes, durante y después.
+- **Comparación antes/después** con el mismo método de medición.
+- **Pareto antes/después**: ¿bajó la causa que se atacó?
+- **Opinión de los involucrados** y clientes.
+
+## Interpretar con cuidado
+
+- Una sola medición favorable **no prueba** la mejora: busque varias mediciones consecutivas.
+- Considere factores externos (estacionalidad, cambios de demanda, otros proyectos).
+- Si no se alcanzó la meta, **no es un fracaso**: es información. Pregunte si la causa era la correcta, si la acción fue suficiente o si se ejecutó bien.
+
+## Resultados posibles
+
+| Resultado | Interpretación | Siguiente paso |
+|---|---|---|
+| Meta alcanzada y sostenida | La hipótesis era correcta | Estandarizar (Actuar) |
+| Mejora parcial | La causa era correcta, la acción insuficiente | Ajustar la acción |
+| Sin mejora | Causa equivocada o mala ejecución | Volver a Planificar |
+| Empeoramiento | Efecto no previsto | Revertir y analizar |', 'Tras la prueba de dos semanas, los errores de facturación de clientes corporativos bajaron del 4,1% al 1,2%. Pero la toma de pedidos se alargó un minuto promedio. El equipo lo registró como efecto no deseado para resolverlo en el siguiente paso.', 'Un equipo aplicó una mejora para reducir accidentes leves y, en el primer mes, los accidentes bajaron de 6 a 2. El gerente quiere declarar el éxito y cerrar el proyecto. En los dos años anteriores, el mismo mes del año registró entre 1 y 3 accidentes. ¿Es suficiente la evidencia? ¿Qué haría para verificar correctamente?', 'Defina, para su caso, cómo verificaría el resultado: qué gráfico usaría, cuántas mediciones consideraría suficientes y qué efectos no deseados vigilaría.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7c607680-a736-4737-ad39-695999d69e1e', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 'c521a95c-f1eb-48a0-a280-45fa4e2c4f0b', 'module', 'Evaluación: Verificar (Check)');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ffcb0cca-b88d-4edc-a107-b7848a1e5692', '7c607680-a736-4737-ad39-695999d69e1e', 1, '¿Una sola medición favorable prueba que la mejora funciona?', '["Solo si es muy buena","Sí","No, se requieren varias mediciones que muestren tendencia sostenida","Solo en producción"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ffcb0cca-b88d-4edc-a107-b7848a1e5692', 2, 'Puede ser variación casual.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cd64b0f3-7694-4131-a84d-78f8b98641d6', '7c607680-a736-4737-ad39-695999d69e1e', 2, 'Si la causa era correcta pero la mejora fue parcial, conviene:', '["Cambiar de problema","Ajustar o reforzar la acción","Estandarizar igual","Abandonar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cd64b0f3-7694-4131-a84d-78f8b98641d6', 1, 'La hipótesis era buena; la acción, insuficiente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('eda3d927-a8cb-44e1-ae80-7bafe58b055c', '7c607680-a736-4737-ad39-695999d69e1e', 3, '¿Por qué Deming prefirió "Study" (estudiar) en lugar de "Check"?', '["No hay diferencia de sentido","Para destacar el análisis y el aprendizaje, no solo el control","Porque es más corto","Por una moda"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('eda3d927-a8cb-44e1-ae80-7bafe58b055c', 1, 'Verificar es también aprender.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e5436526-9cc8-4af2-a9df-2f2caf10317e', '7c607680-a736-4737-ad39-695999d69e1e', 4, '¿Qué debe considerarse al interpretar resultados?', '["Solo la opinión del jefe","Factores externos como estacionalidad","El color del gráfico","Nada más que el último dato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e5436526-9cc8-4af2-a9df-2f2caf10317e', 1, 'Evita conclusiones equivocadas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('f01d1ba8-8ad4-4a1a-ab3f-95fa9eff08d9', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 4, 'Actuar (Act)', 'Actuar consiste en decidir con base en la verificación: si funcionó, estandarizar, capacitar y difundir; si no, ajustar y reiniciar el ciclo. Cada vuelta termina con un nuevo estándar y con la selección del siguiente problema a mejorar.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('a3b09959-02f8-450c-ab87-6f8c1fe5ecab', 'f01d1ba8-8ad4-4a1a-ab3f-95fa9eff08d9', 1, 'Estandarizar o ajustar', '## Si funcionó: estandarizar
+
+1. **Documentar** el nuevo método: procedimiento, instructivo visual, lista de verificación, cambios en el sistema.
+2. **Capacitar** a todas las personas involucradas, incluidos turnos y reemplazos.
+3. **Extender** gradualmente al resto de las áreas o sucursales aplicables.
+4. **Incorporar controles** para que el estándar se cumpla (verificaciones, indicadores en el tablero).
+5. **Resolver los efectos no deseados** detectados.
+
+## Si no funcionó: ajustar
+
+- Revisar el análisis de causas.
+- Modificar la acción o probar otra.
+- **Iniciar un nuevo ciclo** con lo aprendido.
+
+## Cerrar el ciclo
+
+- **Comunicar** resultados y aprendizajes.
+- **Reconocer** al equipo.
+- **Registrar** la experiencia (por ejemplo, en una hoja A3).
+- **Seleccionar** el próximo problema: siempre hay una siguiente vuelta.
+
+## El estándar como escalón
+
+Una imagen habitual es la de una **rueda que sube por una rampa**: el PDCA hace subir el desempeño y el **estándar actúa como cuña** que impide que la rueda retroceda. Sin estandarización, lo ganado se pierde.
+
+## SDCA: mantener antes de mejorar
+
+En la gestión diaria se usa también el ciclo **SDCA** (Estandarizar, Hacer, Verificar, Actuar) para **mantener** el estándar vigente. Cuando el proceso es estable con SDCA, se aplica PDCA para **mejorarlo**.', 'Con los resultados de la prueba, la empresa incorporó la validación de datos al sistema de pedidos para todos los clientes, agregó un campo con autocompletado que eliminó el minuto extra y capacitó a todos los vendedores. Tres meses después, los errores se mantenían en 1,3%.', 'Un taller de mantenimiento mejoró el tiempo de reparación con un nuevo orden de herramientas, pero el cambio solo lo conocen los técnicos del turno mañana. El turno tarde sigue trabajando como antes. ¿Qué paso del Actuar se omitió? Elabore un plan de estandarización.', 'Para su caso, describa qué documentaría, a quién capacitaría y qué control establecería si la mejora funcionara.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('22fa19a4-371c-452c-a802-6aecab3c6ec4', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 'f01d1ba8-8ad4-4a1a-ab3f-95fa9eff08d9', 'module', 'Evaluación: Actuar (Act)');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5b0c3d1f-71f9-44a7-a0f9-ee93bbb9c1ae', '22fa19a4-371c-452c-a802-6aecab3c6ec4', 1, 'Si la mejora funcionó, ¿qué se hace en la fase Actuar?', '["Se olvida","Se cambia el indicador","Se estandariza, se capacita y se extiende","Se vuelve a la situación anterior"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5b0c3d1f-71f9-44a7-a0f9-ee93bbb9c1ae', 2, 'Así se sostiene la mejora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1e28c931-2918-4c7f-a1da-a6ef7d59a803', '22fa19a4-371c-452c-a802-6aecab3c6ec4', 2, '¿Qué representa la cuña en la imagen de la rueda en la rampa?', '["El estándar que impide retroceder","El gerente","El presupuesto","El cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1e28c931-2918-4c7f-a1da-a6ef7d59a803', 0, 'Sin estándar, el desempeño vuelve atrás.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bc7641fc-a259-4e69-ae59-468635149f55', '22fa19a4-371c-452c-a802-6aecab3c6ec4', 3, '¿Para qué sirve el ciclo SDCA?', '["Para mantener el estándar vigente","Para auditar finanzas","Para despedir personal","Para innovar radicalmente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bc7641fc-a259-4e69-ae59-468635149f55', 0, 'Estabiliza antes de mejorar.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('f8378bf0-ea5d-4863-a6d2-d3042b5403ca', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 5, 'Aplicación empresarial', 'El PDCA se aplica en proyectos de mejora, en la gestión diaria, en la planificación anual y en los sistemas de gestión. Su potencia está en usarlo de forma disciplinada y repetida, con datos, en problemas reales y con la participación de quienes hacen el trabajo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('5b07fcb4-a6c4-4ef6-af7b-fd58fabdefe3', 'f8378bf0-ea5d-4863-a6d2-d3042b5403ca', 1, 'PDCA en la práctica', '## Niveles de aplicación
+
+| Nivel | Ejemplo | Duración típica de un ciclo |
+|---|---|---|
+| Gestión diaria | Ajuste de un problema en la línea o en el mostrador | Horas o días |
+| Proyecto de mejora | Reducir errores de despacho | Semanas o meses |
+| Gestión del área | Plan anual con metas e indicadores | Un año, revisado mensualmente |
+| Sistema de gestión | Normas de gestión de calidad, ambiente o seguridad estructuradas en PDCA | Continuo |
+
+## Ejemplos por tipo de organización
+
+**Administración:** reducción del tiempo de cierre contable mensual de 10 a 6 días. P: mapeo del cierre y causas de demora; H: prueba de conciliaciones semanales; V: medición de dos cierres; A: nuevo calendario estándar.
+
+**Industria:** reducción de mermas en una línea de envasado. P: Pareto de causas de merma; H: ajuste de parámetros en un turno; V: comparación de mermas; A: nueva hoja de parámetros y capacitación.
+
+**Servicios:** reducción de reclamos en un call center. P: clasificación de reclamos; H: guion mejorado para el motivo principal; V: reclamos y satisfacción; A: actualización del guion y capacitación.
+
+**Salud y seguridad:** reducción de incidentes por manipulación de cargas. P: análisis de incidentes; H: ayudas mecánicas en un sector; V: incidentes y opinión de los operarios; A: extensión y procedimiento.
+
+## Consejos para que funcione
+
+- Comience con **problemas acotados** y visibles.
+- Use **datos simples** pero reales.
+- Haga **ciclos cortos**: es mejor dar varias vueltas rápidas que una sola muy larga.
+- **Documente** en una hoja (A3 o equivalente).
+- Involucre a **quienes hacen el trabajo**.
+- Revise el avance en **reuniones periódicas breves**.
+
+## Señales de un PDCA mal aplicado
+
+- Planes sin metas medibles.
+- Acciones sin responsables ni fechas.
+- Nadie mide después de implementar.
+- Las mejoras no se estandarizan.
+- El ciclo "termina" y no se elige el siguiente problema.', 'Un hotel aplicó ciclos PDCA mensuales sobre los comentarios de huéspedes. En el primer ciclo atacó las demoras del check-in; en el segundo, el ruido en ciertas habitaciones; en el tercero, la variedad del desayuno. Cada mes tenía una meta, un responsable y un indicador visible en la sala del personal.', 'Desarrolle un ciclo PDCA completo para este problema: en una distribuidora, el 9% de los pedidos se entrega fuera del horario acordado con el cliente. Indique para cada fase qué haría, con qué herramienta y qué resultado esperaría (puede suponer datos razonables).', 'Presente a su supervisor o equipo un ciclo PDCA completo para el problema que trabajó en este curso, usando una sola página.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('4d708695-6089-440e-adba-2bcb854ae02e', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 'f8378bf0-ea5d-4863-a6d2-d3042b5403ca', 'module', 'Evaluación: Aplicación empresarial');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aef4f745-5ec6-471d-a1b5-bc44b3ac8e50', '4d708695-6089-440e-adba-2bcb854ae02e', 1, '¿Por qué conviene hacer ciclos cortos?', '["Para evitar medir","Porque generan aprendizaje más rápido y menos riesgo","Porque son obligatorios","No conviene"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aef4f745-5ec6-471d-a1b5-bc44b3ac8e50', 1, 'Varias vueltas rápidas suelen superar a una sola muy larga.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('94c3db58-6e4d-45f1-a172-4ebd88197a17', '4d708695-6089-440e-adba-2bcb854ae02e', 2, '¿Cuál es una señal de un PDCA mal aplicado?', '["Metas medibles","Estandarización","Acciones sin responsables ni fechas","Datos reales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('94c3db58-6e4d-45f1-a172-4ebd88197a17', 2, 'Sin responsables, las acciones no se ejecutan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('28575d38-6ecb-45cc-a2d9-c6ed2798a182', '4d708695-6089-440e-adba-2bcb854ae02e', 3, 'Muchos sistemas de gestión normalizados se estructuran según:', '["Un sorteo","El ciclo PDCA","El presupuesto","El organigrama"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('28575d38-6ecb-45cc-a2d9-c6ed2798a182', 1, 'El PDCA es su lógica de base.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('350ddd35-e8d1-408f-aae5-8777fb8a7740', 'bdeacc24-6307-4e80-a8f4-ef4e1cc6ce30', 'final', 'Evaluación final: Ciclo PDCA', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('753dd0f6-0a76-4e56-aaef-cb34cc64d04f', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 1, '¿En qué fase se analizan las causas del problema?', '["Hacer","Actuar","Verificar","Planificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('753dd0f6-0a76-4e56-aaef-cb34cc64d04f', 3, 'El análisis de causas forma parte de la planificación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d872f323-4591-4d3b-a0ac-b51da7202d55', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 2, '¿Quién difundió ampliamente el ciclo PDCA?', '["Frederick Taylor","Henry Ford","W. Edwards Deming","Peter Drucker"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d872f323-4591-4d3b-a0ac-b51da7202d55', 2, 'Deming lo difundió a partir de las ideas de Shewhart.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('29b314a9-1a9b-4da3-ab29-1ec2bed90f1c', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 3, '¿Qué es la línea base?', '["El presupuesto","La meta final","La medición de la situación antes de la mejora","El responsable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('29b314a9-1a9b-4da3-ab29-1ec2bed90f1c', 2, 'Permite comparar resultados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e78f304f-33db-41ea-a571-5782fe9bc7dd', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 4, 'En la fase Hacer, lo recomendable es:', '["Ejecutar a pequeña escala registrando datos","Cambiar la meta","No informar a nadie","Implementar en toda la empresa de inmediato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e78f304f-33db-41ea-a571-5782fe9bc7dd', 0, 'Reduce riesgos y genera evidencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1100fdc7-179f-4d07-af3c-451d3741c2db', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 5, 'Si no se logró la meta, ¿qué significa?', '["Que hay información para revisar causas o acciones","Que se debe ocultar el resultado","Que hay que despedir al responsable","Que el PDCA no sirve"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1100fdc7-179f-4d07-af3c-451d3741c2db', 0, 'Todo resultado genera aprendizaje.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('20b6d280-0d0b-4675-a2ac-dcadaa22b06a', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 6, '¿Qué se hace en Actuar si la mejora funcionó?', '["Nada","Volver al método anterior","Estandarizar, capacitar y extender","Eliminar el indicador"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('20b6d280-0d0b-4675-a2ac-dcadaa22b06a', 2, 'Consolida la mejora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b737f9ed-233c-4949-a612-54b4494f63ad', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 7, 'En el 5W2H, "¿Quién?" corresponde a:', '["El responsable","La fecha","El lugar","El costo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b737f9ed-233c-4949-a612-54b4494f63ad', 0, 'Toda acción necesita un responsable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7bc7af06-1947-4081-a7be-71fdcf8a92b8', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 8, 'Una mejora redujo errores pero aumentó el tiempo de atención. Esto es:', '["Un éxito sin matices","Irrelevante","Una prueba de fracaso total","Un efecto no deseado que debe resolverse"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7bc7af06-1947-4081-a7be-71fdcf8a92b8', 3, 'Se identifica en Verificar y se trata en Actuar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4dd45b3f-63f5-4481-a723-c73245fe2362', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 9, '¿Qué ciclo se usa para mantener un estándar vigente?', '["SDCA","5S","FIFO","ABC"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4dd45b3f-63f5-4481-a723-c73245fe2362', 0, 'Estandarizar, Hacer, Verificar, Actuar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a4297186-a644-46e2-ab24-1b1eb44afb8f', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 10, '¿Cuál es una meta medible?', '["\"Mejorar la atención\"","\"Trabajar mejor\"","\"Ser más eficientes\"","\"Reducir el tiempo de espera de 20 a 10 minutos en dos meses\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a4297186-a644-46e2-ab24-1b1eb44afb8f', 3, 'Tiene indicador, valor y plazo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('628633d6-4acd-4be6-ad88-228eb9e6e7cb', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 11, '¿Qué ocurre si no se estandariza una mejora?', '["Se mantiene sola","Nada","Mejora más","Lo ganado tiende a perderse"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('628633d6-4acd-4be6-ad88-228eb9e6e7cb', 3, 'El estándar sostiene la mejora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('877495f5-78db-4936-a67e-683f4a50a81b', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 12, 'Después de cerrar un ciclo PDCA, corresponde:', '["Cambiar de método","Terminar la mejora continua","Seleccionar el siguiente problema e iniciar otra vuelta","Esperar un año"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('877495f5-78db-4936-a67e-683f4a50a81b', 2, 'El ciclo es continuo.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
