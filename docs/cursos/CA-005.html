@@ -1,0 +1,181 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA-005 · Resolución de problemas y análisis de causa raíz</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+pre{background:#94a3b826;border-radius:6px;padding:10px 12px;overflow-x:auto;font-size:.85rem}pre code{background:none}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Calidad y Mejora Continua · CA-005 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Resolución de problemas y análisis de causa raíz</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico para resolver problemas de forma definitiva: priorizar con el diagrama de Pareto, explorar causas con el diagrama de Ishikawa, profundizar con los cinco porqués, verificar las causas con datos y definir acciones correctivas eficaces que eviten la repetición.</p>
+<p class="meta"><b>Público:</b> Supervisores, analistas, responsables de calidad, mantenimiento, operaciones y atención al cliente, y cualquier funcionario que participe en equipos de mejora.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 3 h · <b>Aprobación:</b> 75/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Distinguir síntomas, causas directas y causas raíz.</li><li>Aplicar los cinco porqués evitando sus errores frecuentes.</li><li>Construir un diagrama de Ishikawa con las categorías adecuadas al proceso.</li><li>Elaborar e interpretar un diagrama de Pareto para priorizar.</li><li>Verificar las causas con datos antes de actuar.</li><li>Definir correcciones, acciones correctivas y preventivas, y verificar su eficacia.</li></ul>
+<p><b>Requisitos previos:</b> Recomendado: CA-003 Ciclo PDCA.</p>
+<p><b>Competencias:</b> Resolución de problemas · Pensamiento analítico · Gestión basada en datos</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Cinco porqués</a></li><li><a href="#m2">Diagrama de Ishikawa</a></li><li><a href="#m3">Diagrama de Pareto</a></li><li><a href="#m4">Identificación y verificación de causas</a></li><li><a href="#m5">Acciones correctivas</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Cinco porqués</h2>
+<h3>1.1 Síntomas, causas y la técnica de los porqués <span class="meta">(25 min)</span></h3>
+<h3>Síntoma, causa directa y causa raíz</h3>
+<ul>
+<li><strong>Síntoma</strong>: lo que se observa (un reclamo, una máquina parada).</li>
+<li><strong>Causa directa</strong>: lo que provocó inmediatamente el problema.</li>
+<li><strong>Causa raíz</strong>: la causa fundamental que, si se elimina, <strong>impide que el problema vuelva a ocurrir</strong>.</li>
+</ul>
+<p>Atacar síntomas genera &quot;apagar incendios&quot; permanentemente.</p>
+<h3>La técnica</h3>
+<p>Popularizada en el Sistema de Producción Toyota, consiste en preguntar &quot;¿por qué?&quot; a partir del problema, apoyando cada respuesta en <strong>hechos verificados</strong>. El número cinco es orientativo: a veces bastan tres, a veces se necesitan más.</p>
+<p><strong>Ejemplo: un pedido se entregó tarde al cliente.</strong></p>
+<ol>
+<li>¿Por qué? → El camión salió dos horas tarde.</li>
+<li>¿Por qué? → El pedido no estaba preparado a la hora de carga.</li>
+<li>¿Por qué? → Faltaba un producto y se esperó la reposición.</li>
+<li>¿Por qué? → El sistema mostraba stock que no existía físicamente.</li>
+<li>¿Por qué? → Las devoluciones de clientes se cargaban al sistema sin verificar su estado, y las dañadas figuraban como disponibles.</li>
+</ol>
+<p><strong>Acción sobre la causa raíz</strong>: inspección y clasificación de devoluciones antes de su carga al sistema.</p>
+<h3>Errores frecuentes</h3>
+<table><thead><tr><th>Error</th><th>Ejemplo</th><th>Cómo evitarlo</th></tr></thead><tbody><tr><td>Responder con suposiciones</td><td>&quot;Seguro el chofer se demoró&quot;</td><td>Ir al lugar y verificar</td></tr><tr><td>Terminar en una persona</td><td>&quot;Porque Juan se equivocó&quot;</td><td>Preguntar por qué el sistema permitió el error</td></tr><tr><td>Saltar pasos</td><td>De &quot;llegó tarde&quot; a &quot;falta personal&quot;</td><td>Avanzar de a un eslabón</td></tr><tr><td>Una sola cadena</td><td>Ignorar otras causas posibles</td><td>Combinar con Ishikawa si hay varias ramas</td></tr><tr><td>Terminar en algo no accionable</td><td>&quot;Porque llovió&quot;</td><td>Preguntar por qué la lluvia afectó: falta de plan de contingencia</td></tr></tbody></table>
+<h3>Cuándo usarla</h3>
+<p>Problemas de complejidad baja o media, con una cadena causal relativamente clara. Para problemas con muchas causas posibles, comience con Ishikawa y use los porqués en cada rama.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un operario se cortó la mano al limpiar una máquina. El primer informe decía &#34;descuido del operario&#34;. Aplicando los porqués: la protección se había retirado para limpiar; no existía un procedimiento de bloqueo para esa tarea; el instructivo de limpieza se escribió antes de que se instalara esa máquina. La acción fue actualizar instructivos y capacitar, no sancionar.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Aplique los cinco porqués a un problema reciente de su área. Verifique que cada respuesta esté respaldada por un hecho y que la última sea accionable.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Los cinco porqués consisten en preguntar sucesivamente por qué ocurre un problema hasta llegar a una causa sobre la que se pueda actuar para que no se repita. Es simple pero exige hechos, no suposiciones, y suele revelar fallas de sistema más que errores individuales.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué es la causa raíz?</b></p><ul><li class="">A) La persona que se equivocó</li><li class="">B) La primera causa que se ocurre</li><li class="">C) El síntoma visible</li><li class="ok">D) La causa que, si se elimina, impide que el problema se repita ✔</li></ul><p class="exp">Actuar sobre ella evita la repetición.</p></li><li><p><b>¿Cuál es un error frecuente en los cinco porqués?</b></p><ul><li class="">A) Avanzar de a un eslabón</li><li class="">B) Usar hechos verificados</li><li class="">C) Llegar a una causa accionable</li><li class="ok">D) Terminar el análisis en la culpa de una persona ✔</li></ul><p class="exp">Hay que preguntar por qué el sistema permitió el error.</p></li><li><p><b>¿Siempre deben hacerse exactamente cinco preguntas?</b></p><ul><li class="ok">A) No, el número es orientativo ✔</li><li class="">B) Siempre diez</li><li class="">C) Sí</li><li class="">D) Solo tres</li></ul><p class="exp">Se pregunta hasta llegar a una causa raíz accionable.</p></li><li><p><b>&#34;Porque llovió&#34; como respuesta final es un problema porque:</b></p><ul><li class="">A) No tiene problema</li><li class="">B) Es muy precisa</li><li class="">C) Es falsa</li><li class="ok">D) No es accionable; hay que preguntar por qué afectó ✔</li></ul><p class="exp">La causa debe permitir una acción.</p></li></ol>
+<h2 id="m2">Módulo 2. Diagrama de Ishikawa</h2>
+<h3>2.1 Explorar causas en equipo <span class="meta">(30 min)</span></h3>
+<h3>Qué es</h3>
+<p>También llamado <strong>diagrama de espina de pescado</strong> o <strong>de causa y efecto</strong>, fue difundido por <strong>Kaoru Ishikawa</strong>. Representa el <strong>efecto</strong> (problema) en la &quot;cabeza&quot; y las <strong>causas posibles</strong> como espinas agrupadas por categorías.</p>
+<h3>Categorías habituales (6M)</h3>
+<table><thead><tr><th>Categoría</th><th>Preguntas guía</th></tr></thead><tbody><tr><td><strong>Métodos</strong></td><td>¿El procedimiento es claro, está actualizado, se cumple?</td></tr><tr><td><strong>Máquinas</strong> (equipos, sistemas)</td><td>¿Funcionan bien, tienen mantenimiento, están calibrados?</td></tr><tr><td><strong>Materiales</strong> (insumos, información)</td><td>¿Cumplen especificaciones, llegan completos y a tiempo?</td></tr><tr><td><strong>Mano de obra</strong> (personas)</td><td>¿Están capacitadas, tienen carga razonable, conocen el estándar?</td></tr><tr><td><strong>Medición</strong></td><td>¿Se mide bien, los instrumentos son confiables, los datos son correctos?</td></tr><tr><td><strong>Medio ambiente</strong> (entorno)</td><td>¿Influyen temperatura, iluminación, ruido, espacio, horarios?</td></tr></tbody></table>
+<p>En servicios y oficinas pueden adaptarse: políticas, procedimientos, personas, sistemas, información, entorno.</p>
+<h3>Cómo construirlo</h3>
+<ol>
+<li><strong>Definir el efecto</strong> de forma concreta y medible.</li>
+<li><strong>Reunir al equipo</strong> que conoce el proceso (4 a 8 personas de distintas funciones).</li>
+<li><strong>Dibujar</strong> la espina con las categorías.</li>
+<li><strong>Generar causas</strong> en cada categoría (lluvia de ideas, sin críticas).</li>
+<li><strong>Profundizar</strong> cada causa con &quot;¿por qué ocurre?&quot; (subcausas).</li>
+<li><strong>Seleccionar</strong> las causas más probables por consenso o votación.</li>
+<li><strong>Verificar con datos</strong> las causas seleccionadas.</li>
+</ol>
+<h3>Ejemplo resumido</h3>
+<p><strong>Efecto</strong>: 7% de pedidos con errores de cantidad.</p>
+<ul>
+<li>Métodos: no hay doble control en pedidos grandes.</li>
+<li>Máquinas: el lector de códigos falla con etiquetas dañadas.</li>
+<li>Materiales: productos similares con envases parecidos.</li>
+<li>Mano de obra: personal temporal sin capacitación en temporada alta.</li>
+<li>Medición: las cantidades se registran a mano.</li>
+<li>Medio ambiente: iluminación deficiente en el pasillo 4.</li>
+</ul>
+<h3>Cuidado</h3>
+<p>El Ishikawa muestra <strong>causas posibles</strong>, no comprobadas. Su valor está en <strong>abrir el análisis</strong> y orientar la recolección de datos.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un restaurante con muchas quejas por demoras en la cocina armó un Ishikawa con cocineros, mozos y el encargado. Surgieron 24 causas posibles. Al verificar con datos, tres explicaban la mayor parte de las demoras: comandas ilegibles, falta de preparación previa de ingredientes y una sola plancha para todos los platos.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>En una oficina de atención, el tiempo promedio para resolver una solicitud aumentó de 2 a 5 días en el último trimestre. Construya un diagrama de Ishikawa con al menos dos causas posibles por categoría y seleccione las tres que verificaría primero, justificando por qué.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Con su equipo, elabore un diagrama de Ishikawa para un problema real del área y marque las causas que necesitan verificación con datos.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>El diagrama de Ishikawa o de causa y efecto organiza las causas posibles de un problema en categorías, como métodos, máquinas, materiales, mano de obra, medición y medio ambiente. Es una herramienta de equipo para explorar ampliamente antes de verificar con datos.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Qué se ubica en la &#34;cabeza&#34; del diagrama de Ishikawa?</b></p><ul><li class="ok">A) El efecto o problema ✔</li><li class="">B) La solución</li><li class="">C) El responsable</li><li class="">D) El presupuesto</li></ul><p class="exp">Las espinas representan las causas posibles.</p></li><li><p><b>¿Cuál de estas es una categoría de las 6M?</b></p><ul><li class="">A) Mercados</li><li class="">B) Monedas</li><li class="ok">C) Medición ✔</li><li class="">D) Marketing</li></ul><p class="exp">Métodos, máquinas, materiales, mano de obra, medición y medio ambiente.</p></li><li><p><b>Las causas en un Ishikawa son:</b></p><ul><li class="">A) Causas comprobadas</li><li class="">B) Soluciones</li><li class="ok">C) Causas posibles que deben verificarse ✔</li><li class="">D) Indicadores</li></ul><p class="exp">El diagrama abre el análisis; los datos confirman.</p></li><li><p><b>¿Quiénes conviene que participen en su construcción?</b></p><ul><li class="">A) Solo el gerente</li><li class="">B) Un consultor externo solo</li><li class="ok">C) Un equipo que conoce el proceso desde distintas funciones ✔</li><li class="">D) Los clientes únicamente</li></ul><p class="exp">Aporta distintas miradas.</p></li></ol>
+<h2 id="m3">Módulo 3. Diagrama de Pareto</h2>
+<h3>3.1 Priorizar lo vital <span class="meta">(25 min)</span></h3>
+<h3>El principio</h3>
+<p><strong>J. M. Juran</strong> aplicó a la calidad la observación de Vilfredo Pareto: con frecuencia, <strong>unas pocas causas explican la mayor parte</strong> de los efectos (los &quot;pocos vitales&quot; frente a los &quot;muchos triviales&quot;). La proporción &quot;80/20&quot; es una <strong>regla práctica</strong>, no una ley exacta.</p>
+<h3>Cómo construirlo</h3>
+<ol>
+<li><strong>Definir</strong> qué se va a clasificar (tipos de reclamo, causas de rechazo) y el período.</li>
+<li><strong>Recolectar datos</strong> con una hoja de registro.</li>
+<li><strong>Ordenar</strong> las categorías de mayor a menor.</li>
+<li><strong>Calcular</strong> el porcentaje de cada una y el <strong>acumulado</strong>.</li>
+<li><strong>Graficar</strong> barras de mayor a menor y la línea del acumulado.</li>
+<li><strong>Identificar</strong> las categorías que suman aproximadamente 70 a 80%.</li>
+</ol>
+<h3>Ejemplo: reclamos de un mes</h3>
+<table><thead><tr><th>Tipo de reclamo</th><th>Cantidad</th><th>%</th><th>% acumulado</th></tr></thead><tbody><tr><td>Entrega fuera de plazo</td><td>64</td><td>40,0%</td><td>40,0%</td></tr><tr><td>Producto equivocado</td><td>38</td><td>23,8%</td><td>63,8%</td></tr><tr><td>Producto dañado</td><td>26</td><td>16,3%</td><td>80,0%</td></tr><tr><td>Error en factura</td><td>14</td><td>8,8%</td><td>88,8%</td></tr><tr><td>Atención telefónica</td><td>10</td><td>6,3%</td><td>95,0%</td></tr><tr><td>Otros</td><td>8</td><td>5,0%</td><td>100%</td></tr><tr><td><strong>Total</strong></td><td><strong>160</strong></td><td></td><td></td></tr></tbody></table>
+<p>Tres tipos explican el <strong>80%</strong> de los reclamos: allí se concentra el esfuerzo.</p>
+<h3>Buenas prácticas</h3>
+<ul>
+<li>Agrupe lo pequeño en &quot;Otros&quot; y ubíquelo al final.</li>
+<li>Considere también el <strong>impacto económico</strong>, no solo la frecuencia: un tipo menos frecuente puede ser el más costoso.</li>
+<li>Haga <strong>Pareto de segundo nivel</strong>: dentro de &quot;Entrega fuera de plazo&quot;, ¿qué causas predominan?</li>
+<li>Compare Pareto <strong>antes y después</strong> de las acciones para verificar la mejora.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un fabricante de muebles registró durante un mes los motivos de rechazo en control final. El Pareto mostró que &#34;rayas en la superficie&#34; y &#34;medidas fuera de tolerancia&#34; sumaban el 72% de los rechazos. Un Pareto de segundo nivel reveló que el 60% de las rayas ocurría en el traslado entre lijado y pintura.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un área de mantenimiento registró las causas de parada de una línea en un mes (en minutos): falta de material 420, falla eléctrica 95, cambio de formato 310, atasco de cinta 680, falta de operario 60, otros 85. Construya la tabla de Pareto con porcentajes y acumulado, e indique en qué causas concentraría el esfuerzo.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Diseñe una hoja de registro para recolectar durante dos semanas los tipos de un problema frecuente de su área, con la que luego pueda construir un Pareto.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>El diagrama de Pareto ordena las causas o tipos de problemas de mayor a menor frecuencia o impacto y muestra el porcentaje acumulado. Ayuda a concentrar el esfuerzo en los pocos factores que explican la mayor parte del problema.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué muestra el diagrama de Pareto?</b></p><ul><li class="">A) Las causas posibles por categoría</li><li class="ok">B) Las causas ordenadas de mayor a menor con el porcentaje acumulado ✔</li><li class="">C) Un organigrama</li><li class="">D) La secuencia de un proceso</li></ul><p class="exp">Permite priorizar.</p></li><li><p><b>Si un tipo de reclamo tiene 30 casos de un total de 120, representa:</b></p><ul><li class="">A) 30%</li><li class="ok">B) 25% ✔</li><li class="">C) 40%</li><li class="">D) 20%</li></ul><p class="exp">30 ÷ 120 × 100 = 25%.</p></li><li><p><b>La proporción 80/20 es:</b></p><ul><li class="">A) Un requisito legal</li><li class="">B) Una norma ISO</li><li class="">C) Una ley exacta</li><li class="ok">D) Una regla práctica orientativa ✔</li></ul><p class="exp">Las proporciones reales varían.</p></li><li><p><b>¿Por qué considerar el impacto económico además de la frecuencia?</b></p><ul><li class="">A) Porque lo exige el banco</li><li class="">B) No es necesario</li><li class="ok">C) Porque un problema menos frecuente puede ser el más costoso ✔</li><li class="">D) Para complicar el análisis</li></ul><p class="exp">Prioriza por impacto real.</p></li></ol>
+<h2 id="m4">Módulo 4. Identificación y verificación de causas</h2>
+<h3>4.1 Pasar de la sospecha a la evidencia <span class="meta">(25 min)</span></h3>
+<h3>Por qué verificar</h3>
+<p>El Ishikawa y los porqués generan <strong>hipótesis</strong>. Actuar sobre causas no verificadas lleva a gastar recursos sin resolver el problema y a perder credibilidad.</p>
+<h3>Formas de verificar</h3>
+<table><thead><tr><th>Método</th><th>Ejemplo</th></tr></thead><tbody><tr><td><strong>Observación directa</strong> en el gemba</td><td>Ver cómo se prepara realmente el pedido</td></tr><tr><td><strong>Estratificación</strong></td><td>Separar los datos por turno, máquina, proveedor, operario, día, producto</td></tr><tr><td><strong>Hoja de registro</strong></td><td>Contar ocurrencias por causa durante un período</td></tr><tr><td><strong>Comparación</strong></td><td>¿El problema aparece donde la causa está presente y no donde está ausente?</td></tr><tr><td><strong>Prueba controlada</strong></td><td>Eliminar temporalmente la causa y ver si el problema baja</td></tr><tr><td><strong>Diagrama de dispersión</strong></td><td>Relación entre dos variables (temperatura y defectos)</td></tr></tbody></table>
+<h3>Estratificación: un ejemplo</h3>
+<p>Errores de despacho por turno en un mes:</p>
+<ul>
+<li>Turno mañana: 12 errores en 2.000 pedidos (0,6%).</li>
+<li>Turno tarde: 15 errores en 2.100 pedidos (0,7%).</li>
+<li>Turno noche: 58 errores en 1.900 pedidos (3,1%).</li>
+</ul>
+<p>La causa probablemente está <strong>asociada al turno noche</strong> (iluminación, personal, supervisión, cansancio). Ahora el análisis se enfoca allí.</p>
+<h3>Preguntas de control</h3>
+<ul>
+<li>¿La causa estaba <strong>presente</strong> cuando ocurrió el problema?</li>
+<li>¿El problema <strong>disminuye</strong> cuando la causa se elimina o controla?</li>
+<li>¿Explica la <strong>magnitud</strong> del problema o solo una parte?</li>
+<li>¿Hay <strong>otra explicación</strong> posible?</li>
+</ul>
+<h3>Cuidado con la correlación</h3>
+<p>Que dos cosas ocurran juntas no prueba que una cause la otra. Busque el <strong>mecanismo</strong>: cómo, concretamente, la causa produce el efecto.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un laboratorio sospechaba que los resultados fuera de rango se debían a un reactivo de un proveedor nuevo. Al estratificar, vio que los desvíos aparecían también con el proveedor anterior, pero solo en un equipo. La causa real era la calibración de ese equipo.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>En una fábrica de envases se sospecha que los defectos de sellado se deben a la humedad ambiente. Un supervisor propone instalar deshumidificadores (costo alto). Diseñe cómo verificaría esta causa antes de invertir: qué datos recogería, cómo los estratificaría y qué resultado confirmaría o descartaría la hipótesis.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Para la causa más probable de su Ishikawa, defina un método de verificación y los datos que necesita.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Antes de actuar hay que confirmar que las causas seleccionadas realmente explican el problema. Se usan datos, observación directa, estratificación, pruebas y comparaciones. Una causa verificada reduce el riesgo de invertir en acciones inútiles.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué es estratificar los datos?</b></p><ul><li class="ok">A) Separarlos por factores como turno, máquina o proveedor ✔</li><li class="">B) Sumarlos</li><li class="">C) Borrarlos</li><li class="">D) Graficarlos en 3D</li></ul><p class="exp">Revela dónde se concentra el problema.</p></li><li><p><b>Si los errores son 3,1% en un turno y 0,6% en los otros, la causa probablemente:</b></p><ul><li class="ok">A) Está asociada a ese turno ✔</li><li class="">B) No existe</li><li class="">C) Es aleatoria</li><li class="">D) Es del cliente</li></ul><p class="exp">La estratificación focaliza el análisis.</p></li><li><p><b>¿Qué indica que una causa es real?</b></p><ul><li class="">A) Que el jefe lo crea</li><li class="ok">B) Que el problema disminuye al eliminarla o controlarla ✔</li><li class="">C) Que es barata de corregir</li><li class="">D) Que es la primera idea</li></ul><p class="exp">Es una prueba de causalidad.</p></li><li><p><b>Que dos variables ocurran juntas:</b></p><ul><li class="ok">A) No prueba por sí solo que una cause la otra ✔</li><li class="">B) Prueba causalidad</li><li class="">C) Indica un error de medición</li><li class="">D) Es irrelevante siempre</li></ul><p class="exp">Hay que identificar el mecanismo.</p></li></ol>
+<h2 id="m5">Módulo 5. Acciones correctivas</h2>
+<h3>5.1 Corregir, eliminar la causa y prevenir <span class="meta">(25 min)</span></h3>
+<h3>Tres tipos de respuesta</h3>
+<table><thead><tr><th>Tipo</th><th>Objetivo</th><th>Ejemplo (pedido con producto equivocado)</th></tr></thead><tbody><tr><td><strong>Corrección</strong></td><td>Resolver el problema inmediato</td><td>Enviar el producto correcto al cliente</td></tr><tr><td><strong>Acción correctiva</strong></td><td>Eliminar la causa para que no se repita</td><td>Separar y señalizar productos de envase similar; lectura de código obligatoria</td></tr><tr><td><strong>Acción preventiva</strong></td><td>Evitar un problema potencial</td><td>Revisar otros productos con riesgo de confusión antes de que fallen</td></tr></tbody></table>
+<p>La corrección es necesaria, pero <strong>no alcanza</strong>: sin acción correctiva, el problema vuelve.</p>
+<h3>Jerarquía de eficacia de las acciones</h3>
+<p>De más a menos eficaces:</p>
+<ol>
+<li><strong>Eliminar</strong> la causa (rediseñar el proceso o el producto).</li>
+<li><strong>Prevenir el error</strong> con dispositivos o diseños a prueba de errores (poka-yoke).</li>
+<li><strong>Detectar</strong> el error automáticamente antes de que llegue al cliente.</li>
+<li><strong>Estandarizar</strong> y señalizar (procedimientos, ayudas visuales).</li>
+<li><strong>Capacitar</strong> y concientizar.</li>
+</ol>
+<p>&quot;Capacitar nuevamente al personal&quot; es necesario a veces, pero <strong>rara vez suficiente</strong> como única acción.</p>
+<h3>Plan de acción</h3>
+<table><thead><tr><th>Acción</th><th>Causa que ataca</th><th>Responsable</th><th>Fecha</th><th>Evidencia de cierre</th></tr></thead><tbody></tbody></table>
+<h3>Verificación de eficacia</h3>
+<p>Después de un plazo razonable, pregunte:</p>
+<ul>
+<li>¿Se implementó la acción?</li>
+<li>¿El problema <strong>volvió a ocurrir</strong>?</li>
+<li>¿El indicador mejoró y se mantiene?</li>
+</ul>
+<p>Si el problema se repite, la causa raíz no era la correcta o la acción fue insuficiente: <strong>reabrir el análisis</strong>.</p>
+<h3>Informe de resolución (8 disciplinas, versión simplificada)</h3>
+<ol>
+<li>Equipo. 2. Descripción del problema. 3. Contención inmediata. 4. Causa raíz verificada. 5. Acciones correctivas. 6. Implementación y verificación. 7. Prevención de recurrencia (estándares, otras áreas). 8. Reconocimiento al equipo.</li>
+</ol>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa de transporte tenía reclamos por facturas con montos erróneos. La primera respuesta fue capacitar al personal, sin resultado. El análisis mostró que el sistema permitía modificar tarifas manualmente. La acción correctiva fue bloquear esa edición y requerir aprobación para excepciones: los errores prácticamente desaparecieron.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un cliente recibió dos veces productos vencidos. La empresa reemplazó los productos y envió un correo a los depositeros recordando revisar fechas. Un mes después ocurrió de nuevo. Clasifique lo que se hizo (corrección, acción correctiva, preventiva), explique por qué falló y proponga acciones según la jerarquía de eficacia.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Para el problema que analizó en este curso, elabore el plan de acción con al menos una acción de los tres primeros niveles de la jerarquía y defina cómo verificará su eficacia.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Ante un problema se distinguen la corrección (resolver el caso), la acción correctiva (eliminar la causa para que no se repita) y la acción preventiva (evitar problemas potenciales). Las acciones eficaces atacan la causa raíz, tienen responsable y plazo, y se verifican.</p></div>
+<h3>Evaluación del módulo 5</h3><ol class="quiz"><li><p><b>Reemplazar el producto defectuoso de un cliente es:</b></p><ul><li class="">A) Una acción preventiva</li><li class="ok">B) Una corrección ✔</li><li class="">C) Una acción correctiva</li><li class="">D) Una auditoría</li></ul><p class="exp">Resuelve el caso inmediato, no la causa.</p></li><li><p><b>¿Cuál es la acción más eficaz según la jerarquía?</b></p><ul><li class="">A) Colocar un cartel</li><li class="">B) Capacitar</li><li class="ok">C) Eliminar la causa rediseñando el proceso ✔</li><li class="">D) Enviar un recordatorio</li></ul><p class="exp">Elimina la posibilidad del problema.</p></li><li><p><b>Si el problema se repite después de la acción correctiva:</b></p><ul><li class="">A) Se sanciona al personal</li><li class="">B) Se cambia el indicador</li><li class="">C) Se cierra igual</li><li class="ok">D) Se reabre el análisis de causa ✔</li></ul><p class="exp">La causa o la acción no eran las correctas.</p></li><li><p><b>¿Qué distingue a una acción preventiva?</b></p><ul><li class="">A) Actúa sobre un problema que ya ocurrió</li><li class="">B) Es siempre más barata</li><li class="">C) No requiere responsable</li><li class="ok">D) Evita un problema potencial antes de que ocurra ✔</li></ul><p class="exp">Se anticipa a fallas posibles.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>Atacar solo los síntomas provoca:</b></p><ul><li class="">A) Mejoras permanentes</li><li class="ok">B) Que el problema se repita ✔</li><li class="">C) Que el problema desaparezca</li><li class="">D) Menos trabajo</li></ul><p class="exp">La causa raíz sigue presente.</p></li><li><p><b>Los cinco porqués deben basarse en:</b></p><ul><li class="ok">A) Hechos verificados ✔</li><li class="">B) Opiniones del jefe</li><li class="">C) Suposiciones</li><li class="">D) Intuición</li></ul><p class="exp">Cada respuesta necesita respaldo.</p></li><li><p><b>En un análisis de porqués, terminar en &#34;el operario se equivocó&#34; indica que:</b></p><ul><li class="ok">A) Falta preguntar por qué el sistema permitió el error ✔</li><li class="">B) El análisis está completo</li><li class="">C) No hay más causas</li><li class="">D) Hay que sancionarlo</li></ul><p class="exp">La causa raíz suele estar en el sistema.</p></li><li><p><b>¿Qué categoría del Ishikawa incluye la calibración de instrumentos?</b></p><ul><li class="ok">A) Medición ✔</li><li class="">B) Medio ambiente</li><li class="">C) Materiales</li><li class="">D) Mano de obra</li></ul><p class="exp">Se refiere a la confiabilidad de las mediciones.</p></li><li><p><b>Las causas del Ishikawa deben:</b></p><ul><li class="">A) Descartarse</li><li class="">B) Implementarse todas de inmediato</li><li class="ok">C) Verificarse con datos antes de actuar ✔</li><li class="">D) Asignarse al gerente</li></ul><p class="exp">Son hipótesis.</p></li><li><p><b>En un Pareto, las categorías se ordenan:</b></p><ul><li class="">A) Por fecha</li><li class="ok">B) De mayor a menor frecuencia o impacto ✔</li><li class="">C) Al azar</li><li class="">D) Alfabéticamente</li></ul><p class="exp">Destaca los pocos vitales.</p></li><li><p><b>De 200 defectos, 90 son de un tipo. ¿Qué porcentaje representa?</b></p><ul><li class="">A) 20%</li><li class="">B) 55%</li><li class="ok">C) 45% ✔</li><li class="">D) 90%</li></ul><p class="exp">90 ÷ 200 × 100 = 45%.</p></li><li><p><b>¿Qué técnica revela si un problema se concentra en un turno, máquina o proveedor?</b></p><ul><li class="">A) 5W2H</li><li class="">B) Organigrama</li><li class="ok">C) Estratificación ✔</li><li class="">D) Lluvia de ideas</li></ul><p class="exp">Separa los datos por factores.</p></li><li><p><b>Una acción correctiva busca:</b></p><ul><li class="ok">A) Eliminar la causa para que no se repita ✔</li><li class="">B) Ocultar el problema</li><li class="">C) Resolver el caso puntual</li><li class="">D) Sancionar</li></ul><p class="exp">Ataca la causa raíz.</p></li><li><p><b>¿Por qué &#34;capacitar nuevamente&#34; rara vez basta como única acción?</b></p><ul><li class="">A) Porque es cara</li><li class="">B) Porque está prohibida</li><li class="ok">C) Porque no elimina causas de sistema ni impide el error ✔</li><li class="">D) Porque la capacitación es inútil</li></ul><p class="exp">Las acciones de diseño y a prueba de errores son más eficaces.</p></li><li><p><b>¿Cómo se verifica la eficacia de una acción correctiva?</b></p><ul><li class="">A) Confirmando que se firmó el plan</li><li class="">B) No se verifica</li><li class="ok">C) Comprobando que el problema no se repite y el indicador mejora ✔</li><li class="">D) Preguntando al responsable</li></ul><p class="exp">La eficacia se demuestra con resultados.</p></li><li><p><b>¿Qué paso del informe de 8 disciplinas protege al cliente mientras se investiga?</b></p><ul><li class="">A) Formación del equipo</li><li class="">B) Prevención de recurrencia</li><li class="">C) Reconocimiento</li><li class="ok">D) Contención inmediata ✔</li></ul><p class="exp">Evita que el problema siga afectando.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla de cinco porqués:</b> Con columna de evidencia para cada respuesta.</li><li><b>Plantilla de diagrama de Ishikawa (6M):</b> Editable, con espacio para subcausas y marcas de verificación.</li><li><b>Calculadora de Pareto:</b> Planilla que ordena, calcula porcentajes y grafica el acumulado.</li><li><b>Formulario de acción correctiva (8D simplificado):</b> Desde la descripción del problema hasta la verificación de eficacia.</li></ul>
+<h2>Referencias</h2><ul><li>Guide to Quality Control. Kaoru Ishikawa. Asian Productivity Organization, 1976</li><li>Toyota Production System: Beyond Large-Scale Production. Taiichi Ohno. Productivity Press, 1988</li><li>The Quality Toolbox (2.ª ed.). Nancy R. Tague. ASQ Quality Press, 2005</li><li>Juran&#39;s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.). Joseph A. De Feo (ed.). McGraw-Hill, 2016</li></ul></main></body></html>

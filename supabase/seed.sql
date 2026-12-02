@@ -1169,6 +1169,265 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('1bc3ab00-ab3d-4e55-a915-35792344a2da', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 12, 'Ante un defecto heredado del paso anterior, lo correcto es:', '["Repararlo en secreto","Detenerlo y reportarlo según el procedimiento","Ocultarlo","Dejarlo pasar por apuro"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('1bc3ab00-ab3d-4e55-a915-35792344a2da', 1, 'No se pasan defectos al siguiente paso.');
 
+-- CA-005 · Resolución de problemas y análisis de causa raíz (v1.0.0)
+delete from public.courses where id = 'ce4737b8-9adb-469a-a750-7ee0efae3d69';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('ce4737b8-9adb-469a-a750-7ee0efae3d69', null, 'CA-005', 'Resolución de problemas y análisis de causa raíz', (select id from public.course_categories where code = 'CA'), 'Curso práctico para resolver problemas de forma definitiva: priorizar con el diagrama de Pareto, explorar causas con el diagrama de Ishikawa, profundizar con los cinco porqués, verificar las causas con datos y definir acciones correctivas eficaces que eviten la repetición.', 'Supervisores, analistas, responsables de calidad, mantenimiento, operaciones y atención al cliente, y cualquier funcionario que participe en equipos de mejora.', 'intermedio', 180, array['Distinguir síntomas, causas directas y causas raíz.','Aplicar los cinco porqués evitando sus errores frecuentes.','Construir un diagrama de Ishikawa con las categorías adecuadas al proceso.','Elaborar e interpretar un diagrama de Pareto para priorizar.','Verificar las causas con datos antes de actuar.','Definir correcciones, acciones correctivas y preventivas, y verificar su eficacia.']::text[], array['Recomendado: CA-003 Ciclo PDCA.']::text[], array['Resolución de problemas','Pensamiento analítico','Gestión basada en datos']::text[], 75, null, false, null, '{"references":[{"title":"Guide to Quality Control","publisher":"Kaoru Ishikawa. Asian Productivity Organization","year":1976},{"title":"Toyota Production System: Beyond Large-Scale Production","publisher":"Taiichi Ohno. Productivity Press","year":1988},{"title":"The Quality Toolbox (2.ª ed.)","publisher":"Nancy R. Tague. ASQ Quality Press","year":2005},{"title":"Juran''s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.)","publisher":"Joseph A. De Feo (ed.). McGraw-Hill","year":2016}],"resources":[{"title":"Plantilla de cinco porqués","description":"Con columna de evidencia para cada respuesta."},{"title":"Plantilla de diagrama de Ishikawa (6M)","description":"Editable, con espacio para subcausas y marcas de verificación."},{"title":"Calculadora de Pareto","description":"Planilla que ordena, calcula porcentajes y grafica el acumulado."},{"title":"Formulario de acción correctiva (8D simplificado)","description":"Desde la descripción del problema hasta la verificación de eficacia."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('3581819f-a471-49f1-ac0b-c45ef5fb5513', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 1, 'Cinco porqués', 'Los cinco porqués consisten en preguntar sucesivamente por qué ocurre un problema hasta llegar a una causa sobre la que se pueda actuar para que no se repita. Es simple pero exige hechos, no suposiciones, y suele revelar fallas de sistema más que errores individuales.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('bc8c4e65-0616-48c8-ac9d-f9fac25b6fdb', '3581819f-a471-49f1-ac0b-c45ef5fb5513', 1, 'Síntomas, causas y la técnica de los porqués', '## Síntoma, causa directa y causa raíz
+
+- **Síntoma**: lo que se observa (un reclamo, una máquina parada).
+- **Causa directa**: lo que provocó inmediatamente el problema.
+- **Causa raíz**: la causa fundamental que, si se elimina, **impide que el problema vuelva a ocurrir**.
+
+Atacar síntomas genera "apagar incendios" permanentemente.
+
+## La técnica
+
+Popularizada en el Sistema de Producción Toyota, consiste en preguntar "¿por qué?" a partir del problema, apoyando cada respuesta en **hechos verificados**. El número cinco es orientativo: a veces bastan tres, a veces se necesitan más.
+
+**Ejemplo: un pedido se entregó tarde al cliente.**
+
+1. ¿Por qué? → El camión salió dos horas tarde.
+2. ¿Por qué? → El pedido no estaba preparado a la hora de carga.
+3. ¿Por qué? → Faltaba un producto y se esperó la reposición.
+4. ¿Por qué? → El sistema mostraba stock que no existía físicamente.
+5. ¿Por qué? → Las devoluciones de clientes se cargaban al sistema sin verificar su estado, y las dañadas figuraban como disponibles.
+
+**Acción sobre la causa raíz**: inspección y clasificación de devoluciones antes de su carga al sistema.
+
+## Errores frecuentes
+
+| Error | Ejemplo | Cómo evitarlo |
+|---|---|---|
+| Responder con suposiciones | "Seguro el chofer se demoró" | Ir al lugar y verificar |
+| Terminar en una persona | "Porque Juan se equivocó" | Preguntar por qué el sistema permitió el error |
+| Saltar pasos | De "llegó tarde" a "falta personal" | Avanzar de a un eslabón |
+| Una sola cadena | Ignorar otras causas posibles | Combinar con Ishikawa si hay varias ramas |
+| Terminar en algo no accionable | "Porque llovió" | Preguntar por qué la lluvia afectó: falta de plan de contingencia |
+
+## Cuándo usarla
+
+Problemas de complejidad baja o media, con una cadena causal relativamente clara. Para problemas con muchas causas posibles, comience con Ishikawa y use los porqués en cada rama.', 'Un operario se cortó la mano al limpiar una máquina. El primer informe decía "descuido del operario". Aplicando los porqués: la protección se había retirado para limpiar; no existía un procedimiento de bloqueo para esa tarea; el instructivo de limpieza se escribió antes de que se instalara esa máquina. La acción fue actualizar instructivos y capacitar, no sancionar.', null, 'Aplique los cinco porqués a un problema reciente de su área. Verifique que cada respuesta esté respaldada por un hecho y que la última sea accionable.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('61f2927a-a866-45a9-af87-0bf3e14dd612', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', '3581819f-a471-49f1-ac0b-c45ef5fb5513', 'module', 'Evaluación: Cinco porqués');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bb15cf20-5ed0-4ee5-a245-19d42bc3c6be', '61f2927a-a866-45a9-af87-0bf3e14dd612', 1, '¿Qué es la causa raíz?', '["La persona que se equivocó","La primera causa que se ocurre","El síntoma visible","La causa que, si se elimina, impide que el problema se repita"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bb15cf20-5ed0-4ee5-a245-19d42bc3c6be', 3, 'Actuar sobre ella evita la repetición.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ea6d750b-3f10-45f6-a256-273f72114c11', '61f2927a-a866-45a9-af87-0bf3e14dd612', 2, '¿Cuál es un error frecuente en los cinco porqués?', '["Avanzar de a un eslabón","Usar hechos verificados","Llegar a una causa accionable","Terminar el análisis en la culpa de una persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ea6d750b-3f10-45f6-a256-273f72114c11', 3, 'Hay que preguntar por qué el sistema permitió el error.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d2963a36-c809-4a2a-ae89-2bdb4dba3e90', '61f2927a-a866-45a9-af87-0bf3e14dd612', 3, '¿Siempre deben hacerse exactamente cinco preguntas?', '["No, el número es orientativo","Siempre diez","Sí","Solo tres"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d2963a36-c809-4a2a-ae89-2bdb4dba3e90', 0, 'Se pregunta hasta llegar a una causa raíz accionable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8371f955-0b8a-4477-a18b-3953ee6abf86', '61f2927a-a866-45a9-af87-0bf3e14dd612', 4, '"Porque llovió" como respuesta final es un problema porque:', '["No tiene problema","Es muy precisa","Es falsa","No es accionable; hay que preguntar por qué afectó"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8371f955-0b8a-4477-a18b-3953ee6abf86', 3, 'La causa debe permitir una acción.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4479b63c-748b-4f91-a06e-6e937d2df019', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 2, 'Diagrama de Ishikawa', 'El diagrama de Ishikawa o de causa y efecto organiza las causas posibles de un problema en categorías, como métodos, máquinas, materiales, mano de obra, medición y medio ambiente. Es una herramienta de equipo para explorar ampliamente antes de verificar con datos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ba250821-2924-4483-a7b7-93aac84ccbc0', '4479b63c-748b-4f91-a06e-6e937d2df019', 1, 'Explorar causas en equipo', '## Qué es
+
+También llamado **diagrama de espina de pescado** o **de causa y efecto**, fue difundido por **Kaoru Ishikawa**. Representa el **efecto** (problema) en la "cabeza" y las **causas posibles** como espinas agrupadas por categorías.
+
+## Categorías habituales (6M)
+
+| Categoría | Preguntas guía |
+|---|---|
+| **Métodos** | ¿El procedimiento es claro, está actualizado, se cumple? |
+| **Máquinas** (equipos, sistemas) | ¿Funcionan bien, tienen mantenimiento, están calibrados? |
+| **Materiales** (insumos, información) | ¿Cumplen especificaciones, llegan completos y a tiempo? |
+| **Mano de obra** (personas) | ¿Están capacitadas, tienen carga razonable, conocen el estándar? |
+| **Medición** | ¿Se mide bien, los instrumentos son confiables, los datos son correctos? |
+| **Medio ambiente** (entorno) | ¿Influyen temperatura, iluminación, ruido, espacio, horarios? |
+
+En servicios y oficinas pueden adaptarse: políticas, procedimientos, personas, sistemas, información, entorno.
+
+## Cómo construirlo
+
+1. **Definir el efecto** de forma concreta y medible.
+2. **Reunir al equipo** que conoce el proceso (4 a 8 personas de distintas funciones).
+3. **Dibujar** la espina con las categorías.
+4. **Generar causas** en cada categoría (lluvia de ideas, sin críticas).
+5. **Profundizar** cada causa con "¿por qué ocurre?" (subcausas).
+6. **Seleccionar** las causas más probables por consenso o votación.
+7. **Verificar con datos** las causas seleccionadas.
+
+## Ejemplo resumido
+
+**Efecto**: 7% de pedidos con errores de cantidad.
+- Métodos: no hay doble control en pedidos grandes.
+- Máquinas: el lector de códigos falla con etiquetas dañadas.
+- Materiales: productos similares con envases parecidos.
+- Mano de obra: personal temporal sin capacitación en temporada alta.
+- Medición: las cantidades se registran a mano.
+- Medio ambiente: iluminación deficiente en el pasillo 4.
+
+## Cuidado
+
+El Ishikawa muestra **causas posibles**, no comprobadas. Su valor está en **abrir el análisis** y orientar la recolección de datos.', 'Un restaurante con muchas quejas por demoras en la cocina armó un Ishikawa con cocineros, mozos y el encargado. Surgieron 24 causas posibles. Al verificar con datos, tres explicaban la mayor parte de las demoras: comandas ilegibles, falta de preparación previa de ingredientes y una sola plancha para todos los platos.', 'En una oficina de atención, el tiempo promedio para resolver una solicitud aumentó de 2 a 5 días en el último trimestre. Construya un diagrama de Ishikawa con al menos dos causas posibles por categoría y seleccione las tres que verificaría primero, justificando por qué.', 'Con su equipo, elabore un diagrama de Ishikawa para un problema real del área y marque las causas que necesitan verificación con datos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('af4eb209-f9e0-4245-a53c-c8fae6cd2f59', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', '4479b63c-748b-4f91-a06e-6e937d2df019', 'module', 'Evaluación: Diagrama de Ishikawa');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('376581a4-951f-4146-a0dc-543cf69c06f9', 'af4eb209-f9e0-4245-a53c-c8fae6cd2f59', 1, '¿Qué se ubica en la "cabeza" del diagrama de Ishikawa?', '["El efecto o problema","La solución","El responsable","El presupuesto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('376581a4-951f-4146-a0dc-543cf69c06f9', 0, 'Las espinas representan las causas posibles.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bbc9f293-9b76-4420-a774-6ea7c07df46b', 'af4eb209-f9e0-4245-a53c-c8fae6cd2f59', 2, '¿Cuál de estas es una categoría de las 6M?', '["Mercados","Monedas","Medición","Marketing"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bbc9f293-9b76-4420-a774-6ea7c07df46b', 2, 'Métodos, máquinas, materiales, mano de obra, medición y medio ambiente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10bb69e5-8592-4879-ac22-760b6a3251bc', 'af4eb209-f9e0-4245-a53c-c8fae6cd2f59', 3, 'Las causas en un Ishikawa son:', '["Causas comprobadas","Soluciones","Causas posibles que deben verificarse","Indicadores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10bb69e5-8592-4879-ac22-760b6a3251bc', 2, 'El diagrama abre el análisis; los datos confirman.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5aceb4d9-e904-4617-ad29-6bc1dd9092dc', 'af4eb209-f9e0-4245-a53c-c8fae6cd2f59', 4, '¿Quiénes conviene que participen en su construcción?', '["Solo el gerente","Un consultor externo solo","Un equipo que conoce el proceso desde distintas funciones","Los clientes únicamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5aceb4d9-e904-4617-ad29-6bc1dd9092dc', 2, 'Aporta distintas miradas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('350850fb-742d-4621-acb2-c7b431f656fd', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 3, 'Diagrama de Pareto', 'El diagrama de Pareto ordena las causas o tipos de problemas de mayor a menor frecuencia o impacto y muestra el porcentaje acumulado. Ayuda a concentrar el esfuerzo en los pocos factores que explican la mayor parte del problema.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3f1a378c-2b22-4ca3-aea8-6d4cb22743f6', '350850fb-742d-4621-acb2-c7b431f656fd', 1, 'Priorizar lo vital', '## El principio
+
+**J. M. Juran** aplicó a la calidad la observación de Vilfredo Pareto: con frecuencia, **unas pocas causas explican la mayor parte** de los efectos (los "pocos vitales" frente a los "muchos triviales"). La proporción "80/20" es una **regla práctica**, no una ley exacta.
+
+## Cómo construirlo
+
+1. **Definir** qué se va a clasificar (tipos de reclamo, causas de rechazo) y el período.
+2. **Recolectar datos** con una hoja de registro.
+3. **Ordenar** las categorías de mayor a menor.
+4. **Calcular** el porcentaje de cada una y el **acumulado**.
+5. **Graficar** barras de mayor a menor y la línea del acumulado.
+6. **Identificar** las categorías que suman aproximadamente 70 a 80%.
+
+## Ejemplo: reclamos de un mes
+
+| Tipo de reclamo | Cantidad | % | % acumulado |
+|---|---|---|---|
+| Entrega fuera de plazo | 64 | 40,0% | 40,0% |
+| Producto equivocado | 38 | 23,8% | 63,8% |
+| Producto dañado | 26 | 16,3% | 80,0% |
+| Error en factura | 14 | 8,8% | 88,8% |
+| Atención telefónica | 10 | 6,3% | 95,0% |
+| Otros | 8 | 5,0% | 100% |
+| **Total** | **160** | | |
+
+Tres tipos explican el **80%** de los reclamos: allí se concentra el esfuerzo.
+
+## Buenas prácticas
+
+- Agrupe lo pequeño en "Otros" y ubíquelo al final.
+- Considere también el **impacto económico**, no solo la frecuencia: un tipo menos frecuente puede ser el más costoso.
+- Haga **Pareto de segundo nivel**: dentro de "Entrega fuera de plazo", ¿qué causas predominan?
+- Compare Pareto **antes y después** de las acciones para verificar la mejora.', 'Un fabricante de muebles registró durante un mes los motivos de rechazo en control final. El Pareto mostró que "rayas en la superficie" y "medidas fuera de tolerancia" sumaban el 72% de los rechazos. Un Pareto de segundo nivel reveló que el 60% de las rayas ocurría en el traslado entre lijado y pintura.', 'Un área de mantenimiento registró las causas de parada de una línea en un mes (en minutos): falta de material 420, falla eléctrica 95, cambio de formato 310, atasco de cinta 680, falta de operario 60, otros 85. Construya la tabla de Pareto con porcentajes y acumulado, e indique en qué causas concentraría el esfuerzo.', 'Diseñe una hoja de registro para recolectar durante dos semanas los tipos de un problema frecuente de su área, con la que luego pueda construir un Pareto.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c85fa914-f6eb-4d2c-a9f6-e3e67b29bcaa', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', '350850fb-742d-4621-acb2-c7b431f656fd', 'module', 'Evaluación: Diagrama de Pareto');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9cb7aee4-8da7-43ff-a9c0-1b61d948f554', 'c85fa914-f6eb-4d2c-a9f6-e3e67b29bcaa', 1, '¿Qué muestra el diagrama de Pareto?', '["Las causas posibles por categoría","Las causas ordenadas de mayor a menor con el porcentaje acumulado","Un organigrama","La secuencia de un proceso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9cb7aee4-8da7-43ff-a9c0-1b61d948f554', 1, 'Permite priorizar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1fd90ed0-4b9e-4057-a897-0bcc6e32ac9f', 'c85fa914-f6eb-4d2c-a9f6-e3e67b29bcaa', 2, 'Si un tipo de reclamo tiene 30 casos de un total de 120, representa:', '["30%","25%","40%","20%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1fd90ed0-4b9e-4057-a897-0bcc6e32ac9f', 1, '30 ÷ 120 × 100 = 25%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4c77ce7e-d1d5-49d9-a674-f92fcb728854', 'c85fa914-f6eb-4d2c-a9f6-e3e67b29bcaa', 3, 'La proporción 80/20 es:', '["Un requisito legal","Una norma ISO","Una ley exacta","Una regla práctica orientativa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4c77ce7e-d1d5-49d9-a674-f92fcb728854', 3, 'Las proporciones reales varían.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50f8895a-66bc-4f60-ada3-0eaebe963eed', 'c85fa914-f6eb-4d2c-a9f6-e3e67b29bcaa', 4, '¿Por qué considerar el impacto económico además de la frecuencia?', '["Porque lo exige el banco","No es necesario","Porque un problema menos frecuente puede ser el más costoso","Para complicar el análisis"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50f8895a-66bc-4f60-ada3-0eaebe963eed', 2, 'Prioriza por impacto real.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('a0e20959-d9ac-4976-a18e-bc78c7dfb9cf', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 4, 'Identificación y verificación de causas', 'Antes de actuar hay que confirmar que las causas seleccionadas realmente explican el problema. Se usan datos, observación directa, estratificación, pruebas y comparaciones. Una causa verificada reduce el riesgo de invertir en acciones inútiles.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6497849c-2f6d-43e2-a4f0-674bd38535d6', 'a0e20959-d9ac-4976-a18e-bc78c7dfb9cf', 1, 'Pasar de la sospecha a la evidencia', '## Por qué verificar
+
+El Ishikawa y los porqués generan **hipótesis**. Actuar sobre causas no verificadas lleva a gastar recursos sin resolver el problema y a perder credibilidad.
+
+## Formas de verificar
+
+| Método | Ejemplo |
+|---|---|
+| **Observación directa** en el gemba | Ver cómo se prepara realmente el pedido |
+| **Estratificación** | Separar los datos por turno, máquina, proveedor, operario, día, producto |
+| **Hoja de registro** | Contar ocurrencias por causa durante un período |
+| **Comparación** | ¿El problema aparece donde la causa está presente y no donde está ausente? |
+| **Prueba controlada** | Eliminar temporalmente la causa y ver si el problema baja |
+| **Diagrama de dispersión** | Relación entre dos variables (temperatura y defectos) |
+
+## Estratificación: un ejemplo
+
+Errores de despacho por turno en un mes:
+- Turno mañana: 12 errores en 2.000 pedidos (0,6%).
+- Turno tarde: 15 errores en 2.100 pedidos (0,7%).
+- Turno noche: 58 errores en 1.900 pedidos (3,1%).
+
+La causa probablemente está **asociada al turno noche** (iluminación, personal, supervisión, cansancio). Ahora el análisis se enfoca allí.
+
+## Preguntas de control
+
+- ¿La causa estaba **presente** cuando ocurrió el problema?
+- ¿El problema **disminuye** cuando la causa se elimina o controla?
+- ¿Explica la **magnitud** del problema o solo una parte?
+- ¿Hay **otra explicación** posible?
+
+## Cuidado con la correlación
+
+Que dos cosas ocurran juntas no prueba que una cause la otra. Busque el **mecanismo**: cómo, concretamente, la causa produce el efecto.', 'Un laboratorio sospechaba que los resultados fuera de rango se debían a un reactivo de un proveedor nuevo. Al estratificar, vio que los desvíos aparecían también con el proveedor anterior, pero solo en un equipo. La causa real era la calibración de ese equipo.', 'En una fábrica de envases se sospecha que los defectos de sellado se deben a la humedad ambiente. Un supervisor propone instalar deshumidificadores (costo alto). Diseñe cómo verificaría esta causa antes de invertir: qué datos recogería, cómo los estratificaría y qué resultado confirmaría o descartaría la hipótesis.', 'Para la causa más probable de su Ishikawa, defina un método de verificación y los datos que necesita.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('cac83ccc-3e2c-4e4f-a30d-acc77bf7e555', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 'a0e20959-d9ac-4976-a18e-bc78c7dfb9cf', 'module', 'Evaluación: Identificación y verificación de causas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e9ffce9b-bb54-44a7-ad10-011c0a57bcb2', 'cac83ccc-3e2c-4e4f-a30d-acc77bf7e555', 1, '¿Qué es estratificar los datos?', '["Separarlos por factores como turno, máquina o proveedor","Sumarlos","Borrarlos","Graficarlos en 3D"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e9ffce9b-bb54-44a7-ad10-011c0a57bcb2', 0, 'Revela dónde se concentra el problema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fb2d39e2-768b-4fc3-a8bf-1c6bd8aa74e2', 'cac83ccc-3e2c-4e4f-a30d-acc77bf7e555', 2, 'Si los errores son 3,1% en un turno y 0,6% en los otros, la causa probablemente:', '["Está asociada a ese turno","No existe","Es aleatoria","Es del cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fb2d39e2-768b-4fc3-a8bf-1c6bd8aa74e2', 0, 'La estratificación focaliza el análisis.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('66e97a4f-f51a-4e4f-abad-708e7b3a9e62', 'cac83ccc-3e2c-4e4f-a30d-acc77bf7e555', 3, '¿Qué indica que una causa es real?', '["Que el jefe lo crea","Que el problema disminuye al eliminarla o controlarla","Que es barata de corregir","Que es la primera idea"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('66e97a4f-f51a-4e4f-abad-708e7b3a9e62', 1, 'Es una prueba de causalidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0561122f-782e-4274-a8ad-b0a60ad167bb', 'cac83ccc-3e2c-4e4f-a30d-acc77bf7e555', 4, 'Que dos variables ocurran juntas:', '["No prueba por sí solo que una cause la otra","Prueba causalidad","Indica un error de medición","Es irrelevante siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0561122f-782e-4274-a8ad-b0a60ad167bb', 0, 'Hay que identificar el mecanismo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('6d14ea1b-20db-4fb1-a4f7-9a8ca2f842da', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 5, 'Acciones correctivas', 'Ante un problema se distinguen la corrección (resolver el caso), la acción correctiva (eliminar la causa para que no se repita) y la acción preventiva (evitar problemas potenciales). Las acciones eficaces atacan la causa raíz, tienen responsable y plazo, y se verifican.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('00fc3309-cd97-4966-a597-c716830f7b01', '6d14ea1b-20db-4fb1-a4f7-9a8ca2f842da', 1, 'Corregir, eliminar la causa y prevenir', '## Tres tipos de respuesta
+
+| Tipo | Objetivo | Ejemplo (pedido con producto equivocado) |
+|---|---|---|
+| **Corrección** | Resolver el problema inmediato | Enviar el producto correcto al cliente |
+| **Acción correctiva** | Eliminar la causa para que no se repita | Separar y señalizar productos de envase similar; lectura de código obligatoria |
+| **Acción preventiva** | Evitar un problema potencial | Revisar otros productos con riesgo de confusión antes de que fallen |
+
+La corrección es necesaria, pero **no alcanza**: sin acción correctiva, el problema vuelve.
+
+## Jerarquía de eficacia de las acciones
+
+De más a menos eficaces:
+1. **Eliminar** la causa (rediseñar el proceso o el producto).
+2. **Prevenir el error** con dispositivos o diseños a prueba de errores (poka-yoke).
+3. **Detectar** el error automáticamente antes de que llegue al cliente.
+4. **Estandarizar** y señalizar (procedimientos, ayudas visuales).
+5. **Capacitar** y concientizar.
+
+"Capacitar nuevamente al personal" es necesario a veces, pero **rara vez suficiente** como única acción.
+
+## Plan de acción
+
+| Acción | Causa que ataca | Responsable | Fecha | Evidencia de cierre |
+|---|---|---|---|---|
+
+## Verificación de eficacia
+
+Después de un plazo razonable, pregunte:
+- ¿Se implementó la acción?
+- ¿El problema **volvió a ocurrir**?
+- ¿El indicador mejoró y se mantiene?
+
+Si el problema se repite, la causa raíz no era la correcta o la acción fue insuficiente: **reabrir el análisis**.
+
+## Informe de resolución (8 disciplinas, versión simplificada)
+
+1. Equipo. 2. Descripción del problema. 3. Contención inmediata. 4. Causa raíz verificada. 5. Acciones correctivas. 6. Implementación y verificación. 7. Prevención de recurrencia (estándares, otras áreas). 8. Reconocimiento al equipo.', 'Una empresa de transporte tenía reclamos por facturas con montos erróneos. La primera respuesta fue capacitar al personal, sin resultado. El análisis mostró que el sistema permitía modificar tarifas manualmente. La acción correctiva fue bloquear esa edición y requerir aprobación para excepciones: los errores prácticamente desaparecieron.', 'Un cliente recibió dos veces productos vencidos. La empresa reemplazó los productos y envió un correo a los depositeros recordando revisar fechas. Un mes después ocurrió de nuevo. Clasifique lo que se hizo (corrección, acción correctiva, preventiva), explique por qué falló y proponga acciones según la jerarquía de eficacia.', 'Para el problema que analizó en este curso, elabore el plan de acción con al menos una acción de los tres primeros niveles de la jerarquía y defina cómo verificará su eficacia.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('679e41a8-1b57-46b3-ae19-e223787df834', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', '6d14ea1b-20db-4fb1-a4f7-9a8ca2f842da', 'module', 'Evaluación: Acciones correctivas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('154a7d4b-1b12-442e-a6dc-961dd7b2220a', '679e41a8-1b57-46b3-ae19-e223787df834', 1, 'Reemplazar el producto defectuoso de un cliente es:', '["Una acción preventiva","Una corrección","Una acción correctiva","Una auditoría"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('154a7d4b-1b12-442e-a6dc-961dd7b2220a', 1, 'Resuelve el caso inmediato, no la causa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0ca35acf-a6ea-4168-a6eb-dad29c60c136', '679e41a8-1b57-46b3-ae19-e223787df834', 2, '¿Cuál es la acción más eficaz según la jerarquía?', '["Colocar un cartel","Capacitar","Eliminar la causa rediseñando el proceso","Enviar un recordatorio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0ca35acf-a6ea-4168-a6eb-dad29c60c136', 2, 'Elimina la posibilidad del problema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('65d43976-6f8c-46a1-a7ab-ea514583caff', '679e41a8-1b57-46b3-ae19-e223787df834', 3, 'Si el problema se repite después de la acción correctiva:', '["Se sanciona al personal","Se cambia el indicador","Se cierra igual","Se reabre el análisis de causa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('65d43976-6f8c-46a1-a7ab-ea514583caff', 3, 'La causa o la acción no eran las correctas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fa595d18-b0d0-40e2-a423-e5c5cec3cbdf', '679e41a8-1b57-46b3-ae19-e223787df834', 4, '¿Qué distingue a una acción preventiva?', '["Actúa sobre un problema que ya ocurrió","Es siempre más barata","No requiere responsable","Evita un problema potencial antes de que ocurra"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fa595d18-b0d0-40e2-a423-e5c5cec3cbdf', 3, 'Se anticipa a fallas posibles.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('652b44f9-0e95-48e2-a255-6e99c1489ada', 'ce4737b8-9adb-469a-a750-7ee0efae3d69', 'final', 'Evaluación final: Resolución de problemas y análisis de causa raíz', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('169eff4a-5972-4b39-a970-99914a4f7159', '652b44f9-0e95-48e2-a255-6e99c1489ada', 1, 'Atacar solo los síntomas provoca:', '["Mejoras permanentes","Que el problema se repita","Que el problema desaparezca","Menos trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('169eff4a-5972-4b39-a970-99914a4f7159', 1, 'La causa raíz sigue presente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('600db639-7041-42b2-aef0-5179812338ee', '652b44f9-0e95-48e2-a255-6e99c1489ada', 2, 'Los cinco porqués deben basarse en:', '["Hechos verificados","Opiniones del jefe","Suposiciones","Intuición"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('600db639-7041-42b2-aef0-5179812338ee', 0, 'Cada respuesta necesita respaldo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ecc5d24e-a75c-4767-a9aa-92c6b99ab4ed', '652b44f9-0e95-48e2-a255-6e99c1489ada', 3, 'En un análisis de porqués, terminar en "el operario se equivocó" indica que:', '["Falta preguntar por qué el sistema permitió el error","El análisis está completo","No hay más causas","Hay que sancionarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ecc5d24e-a75c-4767-a9aa-92c6b99ab4ed', 0, 'La causa raíz suele estar en el sistema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('46396a9b-769f-494d-aaf7-3f3bbce20376', '652b44f9-0e95-48e2-a255-6e99c1489ada', 4, '¿Qué categoría del Ishikawa incluye la calibración de instrumentos?', '["Medición","Medio ambiente","Materiales","Mano de obra"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('46396a9b-769f-494d-aaf7-3f3bbce20376', 0, 'Se refiere a la confiabilidad de las mediciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e54393bd-2a71-4368-a338-931e8a07b965', '652b44f9-0e95-48e2-a255-6e99c1489ada', 5, 'Las causas del Ishikawa deben:', '["Descartarse","Implementarse todas de inmediato","Verificarse con datos antes de actuar","Asignarse al gerente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e54393bd-2a71-4368-a338-931e8a07b965', 2, 'Son hipótesis.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ad2d0da1-ad68-4ffd-aed5-bc20392f6be3', '652b44f9-0e95-48e2-a255-6e99c1489ada', 6, 'En un Pareto, las categorías se ordenan:', '["Por fecha","De mayor a menor frecuencia o impacto","Al azar","Alfabéticamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ad2d0da1-ad68-4ffd-aed5-bc20392f6be3', 1, 'Destaca los pocos vitales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5ff93f2c-391f-4b1d-af0d-960fac68d84f', '652b44f9-0e95-48e2-a255-6e99c1489ada', 7, 'De 200 defectos, 90 son de un tipo. ¿Qué porcentaje representa?', '["20%","55%","45%","90%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5ff93f2c-391f-4b1d-af0d-960fac68d84f', 2, '90 ÷ 200 × 100 = 45%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('909f9686-f628-4e88-a0f2-a71c367d5c9c', '652b44f9-0e95-48e2-a255-6e99c1489ada', 8, '¿Qué técnica revela si un problema se concentra en un turno, máquina o proveedor?', '["5W2H","Organigrama","Estratificación","Lluvia de ideas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('909f9686-f628-4e88-a0f2-a71c367d5c9c', 2, 'Separa los datos por factores.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('65e29c06-010c-408b-ab22-d55ac93c42e7', '652b44f9-0e95-48e2-a255-6e99c1489ada', 9, 'Una acción correctiva busca:', '["Eliminar la causa para que no se repita","Ocultar el problema","Resolver el caso puntual","Sancionar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('65e29c06-010c-408b-ab22-d55ac93c42e7', 0, 'Ataca la causa raíz.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('88f887f4-c708-4eee-a7bc-0201d2979f3c', '652b44f9-0e95-48e2-a255-6e99c1489ada', 10, '¿Por qué "capacitar nuevamente" rara vez basta como única acción?', '["Porque es cara","Porque está prohibida","Porque no elimina causas de sistema ni impide el error","Porque la capacitación es inútil"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('88f887f4-c708-4eee-a7bc-0201d2979f3c', 2, 'Las acciones de diseño y a prueba de errores son más eficaces.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3f8d3b79-5ac7-47f4-a031-c2294c6c26d2', '652b44f9-0e95-48e2-a255-6e99c1489ada', 11, '¿Cómo se verifica la eficacia de una acción correctiva?', '["Confirmando que se firmó el plan","No se verifica","Comprobando que el problema no se repite y el indicador mejora","Preguntando al responsable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3f8d3b79-5ac7-47f4-a031-c2294c6c26d2', 2, 'La eficacia se demuestra con resultados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', '652b44f9-0e95-48e2-a255-6e99c1489ada', 12, '¿Qué paso del informe de 8 disciplinas protege al cliente mientras se investiga?', '["Formación del equipo","Prevención de recurrencia","Reconocimiento","Contención inmediata"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', 3, 'Evita que el problema siga afectando.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
