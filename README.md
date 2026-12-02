@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FP Academia Corporativa
 
-## Getting Started
+**Transformamos el conocimiento en resultados.** · *Capacitar. Evaluar. Medir. Mejorar.*
 
-First, run the development server:
+Plataforma SaaS B2B multiempresa de capacitación corporativa — una solución tecnológica de **Fusión Profesional**.
+
+Permite a cada organización gestionar a sus funcionarios, asignar cursos de una biblioteca profesional o propios, evaluar en línea, emitir certificados verificables por QR y medir el cumplimiento de sus programas de formación, en un entorno privado y aislado del resto de clientes.
+
+## Stack
+
+| Capa | Tecnología |
+|---|---|
+| Frontend y backend | Next.js 15 (App Router, Server Actions) + TypeScript |
+| Estilos / UI | Tailwind CSS 4 + componentes estilo shadcn/ui |
+| Base de datos, autenticación, archivos | Supabase (PostgreSQL 15+, Auth, Storage) |
+| Seguridad de datos | Row Level Security + funciones `SECURITY DEFINER` |
+| Gráficos | Recharts |
+| PDF / QR | pdf-lib + qrcode |
+| IA | Capa de abstracción (Anthropic, OpenAI-compatible, mock) |
+| Correo | Resend (HTTP) |
+| Pruebas | Vitest (unitarias + RLS contra PostgreSQL real) |
+| Despliegue | Vercel (o cualquier host Node.js) + Vercel Cron |
+
+## Inicio rápido
 
 ```bash
+npm ci
+cp .env.example .env.local      # complete las variables
+npm test                         # pruebas unitarias
+npm run test:db                  # pruebas RLS (requiere PostgreSQL, ver TEST_DATABASE_URL)
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Base de datos en Supabase: ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script | Descripción |
+|---|---|
+| `npm run dev` / `build` / `start` | Desarrollo, compilación y producción |
+| `npm run lint` / `typecheck` | Calidad de código |
+| `npm test` | Pruebas unitarias |
+| `npm run test:db` | Aislamiento multiempresa, roles y flujo de aprendizaje sobre PostgreSQL |
+| `npm run seed:build` | Regenera `supabase/seed.sql` desde `/content` (valida reglas editoriales) |
+| `npm run db:local` | Crea una base local con migraciones + semilla (sin Supabase) |
 
-## Learn More
+## Estructura
 
-To learn more about Next.js, take a look at the following resources:
+```
+content/            Cursos de la biblioteca global (fuente en TypeScript) y catálogo
+docs/               Documentación funcional, técnica, seguridad, manuales, roadmap
+scripts/            Generador de semilla y utilidades
+src/app/            Rutas (landing, acceso, /empresa/[slug]/…, /admin, /verificar, API)
+src/lib/            Autorización, Supabase, IA, certificados, importación, correo
+supabase/migrations Esquema, RLS, RPC y Storage
+supabase/seed.sql   Planes, academias y cursos (generado)
+tests/              Unitarias y de base de datos
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentación
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Funcional](docs/FUNCIONAL.md) · [Arquitectura y decisiones](docs/ARQUITECTURA.md) · [Modelo de datos](docs/MODELO_DATOS.md)
+- [Seguridad](docs/SEGURIDAD.md) · [Despliegue](docs/DESPLIEGUE.md)
+- [Manual del administrador](docs/MANUAL_ADMINISTRADOR.md) · [Manual del usuario](docs/MANUAL_USUARIO.md)
+- [Roadmap](docs/ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+© Fusión Profesional. Todos los derechos reservados.
