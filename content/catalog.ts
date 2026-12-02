@@ -34,7 +34,7 @@ export const CATALOG: CatalogEntry[] = [
   { code: "CA-004", title: "Introducción a la gestión de calidad", status: "complete", topics: ["Calidad de productos y servicios", "Satisfacción del cliente", "Enfoque basado en procesos", "Indicadores", "Mejora continua"] },
   { code: "CA-005", title: "Resolución de problemas y análisis de causa raíz", status: "complete", topics: ["Cinco porqués", "Diagrama de Ishikawa", "Pareto", "Identificación de causas", "Acciones correctivas"] },
   { code: "CA-006", title: "Introducción a ISO 9001", status: "planned", regulatory: true, topics: ["Principios de gestión de calidad", "Enfoque a procesos", "Información documentada", "Riesgos y oportunidades", "Mejora continua"], note: "No es una certificación oficial ISO. No reproducir texto normativo protegido por derechos de autor." },
-  { code: "CA-007", title: "Auditorías internas y gestión de no conformidades", status: "planned", topics: ["Planificación", "Evidencias", "Hallazgos", "Acciones correctivas", "Seguimiento"] },
+  { code: "CA-007", title: "Auditorías internas y gestión de no conformidades", status: "complete", topics: ["Planificación", "Evidencias", "Hallazgos", "Acciones correctivas", "Seguimiento"] },
   { code: "CA-008", title: "Lean Management y eliminación de desperdicios", status: "planned", topics: ["Valor", "Flujo", "Desperdicios", "Sobreproducción", "Esperas", "Movimientos innecesarios", "Retrabajos"] },
   // ACADEMIA 4 — Buenas Prácticas de Manufactura e Inocuidad
   { code: "BM-001", title: "Buenas Prácticas de Manufactura — BPM", status: "planned", regulatory: true, topics: ["Principios generales", "Higiene personal", "Instalaciones", "Equipos", "Manipulación", "Almacenamiento", "Control de contaminación", "Registros"] },

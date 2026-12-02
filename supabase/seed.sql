@@ -1428,6 +1428,306 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', '652b44f9-0e95-48e2-a255-6e99c1489ada', 12, '¿Qué paso del informe de 8 disciplinas protege al cliente mientras se investiga?', '["Formación del equipo","Prevención de recurrencia","Reconocimiento","Contención inmediata"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', 3, 'Evita que el problema siga afectando.');
 
+-- CA-007 · Auditorías internas y gestión de no conformidades (v1.0.0)
+delete from public.courses where id = 'd66a984f-82f3-4bcb-a8c1-49962a9bb154';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d66a984f-82f3-4bcb-a8c1-49962a9bb154', null, 'CA-007', 'Auditorías internas y gestión de no conformidades', (select id from public.course_categories where code = 'CA'), 'Curso para participar en auditorías internas de sistemas de gestión —como auditor o como área auditada— y para gestionar no conformidades: planificación, recolección de evidencias, redacción de hallazgos, acciones correctivas y seguimiento hasta verificar su eficacia.', 'Auditores internos en formación, responsables de calidad, jefaturas y funcionarios de áreas que serán auditadas.', 'intermedio', 200, array['Explicar el propósito de una auditoría interna y los principios que la guían.','Planificar un programa y un plan de auditoría, y preparar listas de verificación.','Recolectar evidencias objetivas mediante entrevistas, observación y revisión de registros.','Clasificar y redactar hallazgos claros, verificables y basados en evidencia.','Gestionar no conformidades con análisis de causa y acciones correctivas.','Dar seguimiento y verificar la eficacia de las acciones.']::text[], array['CA-004 Introducción a la gestión de calidad.','Recomendado: CA-005 Resolución de problemas y análisis de causa raíz.']::text[], array['Auditoría interna','Análisis de evidencias','Comunicación objetiva','Gestión de acciones correctivas']::text[], 75, null, false, 'Este curso brinda una formación introductoria en auditoría interna basada en prácticas generalmente aceptadas. No constituye una certificación de auditor ni reemplaza las normas aplicables, cuyos textos deben consultarse en sus fuentes oficiales.', '{"references":[{"title":"ISO 19011 — Directrices para la auditoría de los sistemas de gestión (referencia general)","publisher":"International Organization for Standardization (ISO)"},{"title":"The ASQ Auditing Handbook (4.ª ed.)","publisher":"J. P. Russell (ed.). ASQ Quality Press","year":2013},{"title":"Juran''s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.)","publisher":"Joseph A. De Feo (ed.). McGraw-Hill","year":2016}],"resources":[{"title":"Plantilla de programa anual de auditorías","description":"Procesos, riesgo, frecuencia, fechas y equipo auditor."},{"title":"Plantilla de plan de auditoría","description":"Objetivo, alcance, criterios, equipo y agenda."},{"title":"Lista de verificación modelo","description":"Preguntas abiertas y evidencias a buscar por proceso."},{"title":"Formulario de no conformidad y acción correctiva","description":"Requisito, evidencia, incumplimiento, causa, acciones y verificación de eficacia."},{"title":"Registro de no conformidades","description":"Planilla con indicadores de seguimiento."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('2375cd15-be81-4647-a26c-a629d7944d83', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 1, 'Planificación de la auditoría', 'Una auditoría interna es un proceso sistemático, independiente y documentado para obtener evidencias y evaluar en qué medida se cumplen los criterios. Se planifica en dos niveles: el programa anual, basado en riesgos, y el plan de cada auditoría, con objetivo, alcance, criterios, equipo y agenda.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('8fcaefb6-c7dc-43e9-acd2-49a6ed888411', '2375cd15-be81-4647-a26c-a629d7944d83', 1, 'Propósito, principios y programa', '## ¿Qué es una auditoría interna?
+
+Un **proceso sistemático, independiente y documentado** para obtener **evidencias objetivas** y evaluarlas con el fin de determinar en qué medida se cumplen los **criterios de auditoría** (requisitos de una norma, procedimientos internos, requisitos legales o del cliente).
+
+**No es** una inspección para buscar culpables: es una herramienta de la dirección para conocer el estado real del sistema y **mejorar**.
+
+## Términos clave
+
+| Término | Significado |
+|---|---|
+| Criterios | Requisitos contra los que se compara (norma, procedimiento, contrato) |
+| Evidencia objetiva | Datos verificables: registros, observaciones, declaraciones confirmadas |
+| Hallazgo | Resultado de comparar la evidencia con los criterios |
+| Conclusión | Resultado de la auditoría tras considerar todos los hallazgos |
+| Alcance | Procesos, áreas, sedes y período cubiertos |
+
+## Principios del auditor
+
+Las directrices internacionales para auditar sistemas de gestión (por ejemplo, la norma ISO 19011) destacan principios como:
+- **Integridad**: honestidad, imparcialidad y responsabilidad.
+- **Presentación ecuánime**: informar con veracidad y exactitud.
+- **Debido cuidado profesional.**
+- **Confidencialidad** de la información.
+- **Independencia**: no auditar el propio trabajo.
+- **Enfoque basado en evidencia.**
+- **Enfoque basado en riesgos.**
+
+## Programa de auditoría
+
+Planificación de las auditorías de un período (generalmente un año). Considera:
+- **Importancia y riesgos** de cada proceso.
+- **Resultados de auditorías anteriores** y no conformidades abiertas.
+- **Cambios** en procesos, personal o requisitos.
+- **Reclamos** y desempeño.
+
+Los procesos críticos o con problemas se auditan con mayor frecuencia.', 'Una empresa de alimentos organizó su programa anual auditando dos veces el proceso de recepción de materias primas (por los reclamos del año anterior) y una vez los procesos de apoyo como compras y capacitación.', null, 'Haga un listado de los procesos de su empresa y clasifíquelos por riesgo (alto, medio, bajo) para proponer cuántas veces al año auditaría cada uno.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('7313b5d7-71b7-4faa-a273-ae8d0b8db8c5', '2375cd15-be81-4647-a26c-a629d7944d83', 2, 'Plan de auditoría y lista de verificación', '## Plan de una auditoría
+
+| Elemento | Ejemplo |
+|---|---|
+| Objetivo | Verificar el cumplimiento del procedimiento de despacho y su eficacia |
+| Alcance | Proceso de despacho, depósito central, último trimestre |
+| Criterios | Procedimiento de despacho v3, requisitos del cliente X |
+| Equipo auditor | Auditor líder y un auditor, ninguno del área de logística |
+| Fecha y agenda | Reunión de apertura, entrevistas, recorrido, revisión de registros, cierre |
+| Documentos a revisar | Procedimiento, registros de despacho, reclamos |
+
+El plan se **comunica con anticipación** al área auditada.
+
+## Preparación
+
+- **Leer** los criterios y la documentación del proceso.
+- **Revisar** resultados de auditorías anteriores, indicadores y reclamos.
+- **Preparar una lista de verificación**: preguntas y evidencias a buscar.
+
+## Lista de verificación
+
+Ayuda a no omitir aspectos importantes. Buenas preguntas son **abiertas** y orientadas a evidencias:
+
+- ❌ "¿Cumplen el procedimiento?" (respuesta sí/no, sin evidencia)
+- ✅ "¿Cómo verifican que el pedido está completo antes de cargarlo? ¿Dónde queda registrado? Muéstreme los registros de la última semana."
+
+La lista es una guía, no un límite: si aparecen otros temas relevantes durante la auditoría, se investigan dentro del alcance.
+
+## Reunión de apertura
+
+Breve (10 a 15 minutos): presentar al equipo, confirmar objetivo, alcance y agenda, explicar cómo se informarán los hallazgos y aclarar dudas.', null, 'Un auditor interno de compras va a auditar el proceso de compras, que él mismo coordina, "porque es quien mejor lo conoce". Su lista de verificación tiene diez preguntas de respuesta sí/no. Identifique los problemas y proponga cómo corregirlos.', 'Prepare el plan y una lista de verificación de 10 preguntas abiertas para auditar un proceso que conozca, sin que sea el suyo.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('dffa67ee-f798-4fcf-aa71-d5aa4008e539', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', '2375cd15-be81-4647-a26c-a629d7944d83', 'module', 'Evaluación: Planificación de la auditoría');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5bf4f868-f372-422c-a8ae-11626398149b', 'dffa67ee-f798-4fcf-aa71-d5aa4008e539', 1, '¿Qué son los criterios de auditoría?', '["Los nombres de los auditados","Los horarios","Los requisitos contra los que se compara la evidencia","Las opiniones del auditor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5bf4f868-f372-422c-a8ae-11626398149b', 2, 'Normas, procedimientos, requisitos legales o del cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7d7acfbf-6c9f-4d75-a8c7-53119d7c06dc', 'dffa67ee-f798-4fcf-aa71-d5aa4008e539', 2, '¿Qué principio impide que una persona audite su propio trabajo?', '["Confidencialidad","Presentación ecuánime","Independencia","Debido cuidado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7d7acfbf-6c9f-4d75-a8c7-53119d7c06dc', 2, 'La independencia asegura objetividad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e6c3a435-e324-46b4-a4ba-5b6f80ff5b8a', 'dffa67ee-f798-4fcf-aa71-d5aa4008e539', 3, '¿Qué procesos se auditan con mayor frecuencia en un programa basado en riesgos?', '["Los críticos o con problemas recientes","Los más simples","Los que nadie conoce","Ninguno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e6c3a435-e324-46b4-a4ba-5b6f80ff5b8a', 0, 'Se prioriza según riesgo e importancia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f424874a-dccc-4de8-a697-05e110cc6819', 'dffa67ee-f798-4fcf-aa71-d5aa4008e539', 4, '¿Cuál es una buena pregunta de auditoría?', '["\"¿Les gusta su trabajo?\"","\"¿Cómo verifican el pedido antes de cargarlo? Muéstreme los registros.\"","\"¿Está todo bien?\"","\"¿Cumplen el procedimiento?\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f424874a-dccc-4de8-a697-05e110cc6819', 1, 'Es abierta y orientada a evidencia.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('87e3a222-0488-4e18-a945-4087991b41bf', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 2, 'Evidencias', 'La evidencia objetiva se obtiene combinando entrevistas, observación de actividades y revisión de documentos y registros, con muestreo adecuado. Todo lo que se afirma en un hallazgo debe poder verificarse y quedar registrado en las notas del auditor.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6cf22f4e-2fad-409f-a84c-b0d18bf8a51f', '87e3a222-0488-4e18-a945-4087991b41bf', 1, 'Recolectar evidencia objetiva', '## Tres fuentes de evidencia
+
+| Fuente | Ejemplo | Cuidado |
+|---|---|---|
+| **Entrevistas** | Preguntar al operario cómo realiza la tarea | Confirmar lo dicho con registros u observación |
+| **Observación** | Ver cómo se prepara un despacho | Observar sin interferir |
+| **Documentos y registros** | Procedimiento vigente, planillas de control, informes del sistema | Verificar versión, fecha, firmas, completitud |
+
+**Triangulación**: una evidencia es más sólida cuando varias fuentes coinciden.
+
+## Técnicas de entrevista
+
+- Entrevistar a **quien realiza el trabajo**, no solo al jefe.
+- Presentarse, explicar el propósito y generar confianza.
+- Preguntas **abiertas**: qué, cómo, cuándo, quién, dónde, muéstreme.
+- **Escuchar** más de lo que se habla.
+- No discutir, no juzgar, no sugerir respuestas.
+- Agradecer y confirmar lo entendido.
+
+## Muestreo
+
+No se revisa todo: se toma una **muestra** representativa.
+- Defina el **tamaño** según el volumen y el riesgo (por ejemplo, 10 a 25 registros).
+- Seleccione registros de **distintos períodos, turnos o personas**.
+- No deje que el auditado elija la muestra.
+- Registre qué se revisó: "Se revisaron 20 órdenes de despacho de octubre (números …)".
+
+## Notas del auditor
+
+Registre durante la auditoría:
+- Qué se revisó y a quién se entrevistó (cargo, no necesariamente nombre).
+- Identificación de documentos y registros (número, fecha, versión).
+- Observaciones concretas.
+
+Las notas permiten **fundamentar** los hallazgos y responder preguntas posteriores.
+
+## Evidencia insuficiente
+
+Rumores, opiniones o suposiciones **no son evidencia**. Si algo no puede verificarse, se puede mencionar como aspecto a investigar, pero no como hallazgo.', 'Durante una auditoría de mantenimiento, el jefe aseguró que todas las máquinas tenían mantenimiento mensual. El auditor seleccionó 15 órdenes de trabajo de distintas máquinas y meses: 4 máquinas no tenían registro en dos de los últimos tres meses. Esa fue la evidencia del hallazgo.', 'Un auditor escucha en el comedor que "en el turno noche nunca se hace el control de temperatura". Al día siguiente quiere incluirlo como no conformidad en el informe. ¿Es correcto? ¿Qué debería hacer para determinar si existe un hallazgo?', 'Practique una entrevista de 10 minutos con un colega sobre una tarea de su proceso, usando solo preguntas abiertas, y registre notas como lo haría un auditor.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7864b1db-fe5d-46d4-ae9a-c6c64f3b7565', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', '87e3a222-0488-4e18-a945-4087991b41bf', 'module', 'Evaluación: Evidencias');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b0a2a6e6-4443-4184-a3de-f75fa6c29687', '7864b1db-fe5d-46d4-ae9a-c6c64f3b7565', 1, '¿Qué es la triangulación de evidencias?', '["Usar tres auditores","Revisar tres documentos al azar","Dibujar un triángulo","Confirmar un hecho con varias fuentes coincidentes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b0a2a6e6-4443-4184-a3de-f75fa6c29687', 3, 'Fortalece la evidencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('19e44fd1-3312-404f-a08b-9099849bb501', '7864b1db-fe5d-46d4-ae9a-c6c64f3b7565', 2, '¿Quién debe elegir la muestra de registros?', '["El auditado","Nadie","El cliente","El auditor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('19e44fd1-3312-404f-a08b-9099849bb501', 3, 'Evita sesgos en la selección.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('888f4dfc-2c19-4085-a36d-a658113eb32c', '7864b1db-fe5d-46d4-ae9a-c6c64f3b7565', 3, 'Un comentario escuchado en el comedor es:', '["Una conclusión","Evidencia objetiva suficiente","Información a verificar, no evidencia por sí sola","Una no conformidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('888f4dfc-2c19-4085-a36d-a658113eb32c', 2, 'Debe confirmarse con registros u observación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('98f12c60-5196-4917-a2ec-9995b80ae84a', '7864b1db-fe5d-46d4-ae9a-c6c64f3b7565', 4, '¿A quién conviene entrevistar?', '["A quien realiza efectivamente el trabajo","A nadie","Solo al gerente","A un proveedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('98f12c60-5196-4917-a2ec-9995b80ae84a', 0, 'Conoce cómo se hace en la práctica.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('2fe3239c-8939-415b-a137-7c8cf5c9a1cc', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 3, 'Hallazgos', 'Los hallazgos resultan de comparar la evidencia con los criterios: pueden ser conformidades, no conformidades, observaciones u oportunidades de mejora. Una no conformidad bien redactada indica el requisito, la evidencia y el incumplimiento, de forma objetiva y sin culpar a personas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6d113d0c-99ec-47a1-ad38-8704ffaa9ce7', '2fe3239c-8939-415b-a137-7c8cf5c9a1cc', 1, 'Clasificar y redactar hallazgos', '## Tipos de hallazgos
+
+| Tipo | Significado |
+|---|---|
+| **Conformidad** | Se cumple el requisito |
+| **No conformidad mayor** | Incumplimiento que afecta la capacidad del sistema de lograr sus resultados, o ausencia total de un requisito, o riesgo significativo para el cliente |
+| **No conformidad menor** | Incumplimiento puntual que no compromete el sistema |
+| **Observación** | Situación que podría derivar en no conformidad si no se atiende |
+| **Oportunidad de mejora** | Sugerencia para mejorar, aunque se cumpla el requisito |
+
+La clasificación exacta y sus nombres varían según la organización: lo importante es que estén **definidos** y se apliquen de forma **consistente**.
+
+## Redacción de una no conformidad
+
+Tres partes:
+1. **Requisito**: qué se exige (citar el criterio).
+2. **Evidencia**: qué se encontró, con datos verificables.
+3. **Incumplimiento**: por qué la evidencia no cumple el requisito.
+
+**Ejemplo bien redactado:**
+> **Requisito**: el procedimiento de despacho v3, punto 5.2, establece que cada pedido debe tener registrada la verificación de cantidades antes de la carga.
+> **Evidencia**: de 20 órdenes de despacho de octubre revisadas, 6 (números 4512, 4520, 4533, 4541, 4547 y 4560) no tienen registro de verificación.
+> **Incumplimiento**: no se registra la verificación de cantidades en todos los pedidos según lo exige el procedimiento.
+
+**Mal redactado:**
+> "El personal de despacho no cumple los procedimientos y trabaja desordenado."
+(Generaliza, no tiene evidencia concreta, juzga a personas.)
+
+## Reunión de cierre
+
+- Agradecer la colaboración.
+- Presentar las **conclusiones** y los hallazgos, comenzando por fortalezas.
+- Confirmar que los hallazgos se **entienden** y que están basados en evidencia (el área puede aportar evidencia adicional).
+- Explicar los **próximos pasos**: informe, plazos para acciones correctivas, seguimiento.
+
+## Informe de auditoría
+
+Incluye objetivo, alcance, criterios, equipo, fechas, resumen de conclusiones, hallazgos clasificados, fortalezas y distribución. Debe emitirse en un **plazo breve** acordado.', 'En una auditoría a un laboratorio, el auditor encontró una balanza con la etiqueta de calibración vencida hacía dos meses y registros de mediciones realizadas con ella. Redactó la no conformidad citando el requisito interno de calibración, identificando la balanza, las fechas y los registros afectados.', 'Redacte correctamente esta no conformidad: "En RRHH no capacitan a la gente". Datos: el procedimiento de inducción exige capacitación en seguridad dentro de los primeros 5 días; de 12 legajos de ingresos del último semestre revisados, 4 no tienen registro de esa capacitación.', 'Redacte una no conformidad y una oportunidad de mejora a partir de la entrevista o la lista de verificación que preparó en módulos anteriores.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('df631dc2-8f51-445d-a77e-1e9a2c925ed2', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', '2fe3239c-8939-415b-a137-7c8cf5c9a1cc', 'module', 'Evaluación: Hallazgos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1188a8d5-8003-4edc-afde-54e9f93b6532', 'df631dc2-8f51-445d-a77e-1e9a2c925ed2', 1, '¿Qué tres partes tiene una no conformidad bien redactada?', '["Problema, culpable y castigo","Fecha, hora y lugar","Nombre, cargo y sanción","Requisito, evidencia e incumplimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1188a8d5-8003-4edc-afde-54e9f93b6532', 3, 'Permite que sea objetiva y verificable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3f99a0e4-388b-4f25-aa0a-a5f0708cdc5e', 'df631dc2-8f51-445d-a77e-1e9a2c925ed2', 2, 'Una sugerencia para mejorar aunque se cumpla el requisito es:', '["Oportunidad de mejora","No conformidad mayor","No conformidad menor","Conclusión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3f99a0e4-388b-4f25-aa0a-a5f0708cdc5e', 0, 'No implica incumplimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c72ad828-4dc8-449f-a870-c6dc7b9c7c15', 'df631dc2-8f51-445d-a77e-1e9a2c925ed2', 3, '¿Qué hace inadecuada la frase "el personal trabaja desordenado"?', '["Es muy breve","Cita el requisito","Es demasiado precisa","Generaliza, no aporta evidencia y juzga a personas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c72ad828-4dc8-449f-a870-c6dc7b9c7c15', 3, 'Los hallazgos deben ser objetivos y concretos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9c047268-34b0-4471-a432-98158fde6571', 'df631dc2-8f51-445d-a77e-1e9a2c925ed2', 4, 'En la reunión de cierre se recomienda:', '["No explicar los próximos pasos","Discutir quién tuvo la culpa","Comenzar por las sanciones","Presentar conclusiones y hallazgos, comenzando por fortalezas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9c047268-34b0-4471-a432-98158fde6571', 3, 'Favorece la aceptación y la mejora.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('2b91c332-61ea-492f-a09d-05908b6c4c59', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 4, 'Gestión de no conformidades y acciones correctivas', 'Cada no conformidad se gestiona en un circuito: registro, contención y corrección, análisis de causa raíz, plan de acciones correctivas con responsables y plazos, e implementación. Las no conformidades pueden provenir de auditorías, reclamos, controles internos o incidentes.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d73508ff-75d1-430f-a100-f17f757e644e', '2b91c332-61ea-492f-a09d-05908b6c4c59', 1, 'Del hallazgo a la acción', '## Fuentes de no conformidades
+
+- Auditorías internas y externas.
+- Reclamos de clientes.
+- Controles de calidad e inspecciones.
+- Incidentes y accidentes.
+- Incumplimiento de indicadores u objetivos.
+- Detección por los propios funcionarios.
+
+## Circuito de gestión
+
+1. **Registrar**: descripción, fuente, fecha, área, clasificación.
+2. **Contener y corregir**: limitar el impacto inmediato (por ejemplo, segregar producto, completar registros faltantes cuando corresponda).
+3. **Analizar la causa raíz** (cinco porqués, Ishikawa, datos; ver CA-005).
+4. **Evaluar** si existen o podrían ocurrir no conformidades similares en otros lugares.
+5. **Definir acciones correctivas** que eliminen la causa.
+6. **Implementar** con responsables y plazos.
+7. **Verificar la eficacia** (siguiente módulo).
+8. **Actualizar** documentación y riesgos si corresponde.
+
+## Responsabilidades
+
+- El **área auditada** es responsable de analizar causas y proponer acciones.
+- El **auditor** no impone soluciones (preserva su independencia), pero puede evaluar si el plan es razonable.
+- **Calidad** administra el registro y el seguimiento.
+- La **dirección** asegura recursos y revisa los resultados.
+
+## Ejemplo de plan
+
+| No conformidad | Causa raíz | Acción correctiva | Responsable | Plazo |
+|---|---|---|---|---|
+| 6 de 20 pedidos sin verificación registrada | El campo de verificación no es obligatorio en el sistema y en picos de trabajo se omite | Hacer el campo obligatorio para habilitar la carga; ajustar dotación en picos | Jefe de logística / Sistemas | 30 días |
+
+## Errores frecuentes
+
+- Proponer solo la corrección ("completar los registros faltantes").
+- "Capacitar nuevamente" como única acción.
+- Plazos irreales o sin responsable.
+- Cerrar la no conformidad apenas se implementa la acción, sin verificar eficacia.', 'Tras una no conformidad por registros de limpieza incompletos, el área analizó la causa: las planillas estaban en una oficina alejada del área de producción. La acción correctiva fue ubicar la planilla en el punto de uso con un soporte y un bolígrafo atado. Los registros se completaron de forma consistente desde entonces.', 'Un área responde a una no conformidad con el plan: "Acción: se completarán los registros faltantes. Responsable: el área. Plazo: a la brevedad". Evalúe el plan y reescríbalo de forma adecuada, suponiendo una causa raíz razonable.', 'Para la no conformidad que redactó en el módulo anterior, complete el circuito: contención, análisis de causa raíz y plan de acciones correctivas.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7aad271b-b000-40fd-aafe-acfee7ef77c7', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', '2b91c332-61ea-492f-a09d-05908b6c4c59', 'module', 'Evaluación: Gestión de no conformidades y acciones correctivas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('42f15499-5a2d-44e4-a6cb-db544aacb3ba', '7aad271b-b000-40fd-aafe-acfee7ef77c7', 1, '¿Quién es responsable de proponer las acciones correctivas?', '["El cliente","El área auditada","El auditor","Un proveedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('42f15499-5a2d-44e4-a6cb-db544aacb3ba', 1, 'El auditor preserva su independencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b1324751-15a1-4f7c-a840-6e0f4cd76ff2', '7aad271b-b000-40fd-aafe-acfee7ef77c7', 2, '"Completar los registros faltantes" es:', '["Una acción correctiva completa","Una acción preventiva","Una corrección que no elimina la causa","Una auditoría"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b1324751-15a1-4f7c-a840-6e0f4cd76ff2', 2, 'Hay que atacar por qué no se registró.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('74d03ccd-7cd7-4964-a72f-77061c4ea345', '7aad271b-b000-40fd-aafe-acfee7ef77c7', 3, '¿Qué paso sigue a la contención y corrección?', '["Cerrar la no conformidad","Analizar la causa raíz","Archivar","Sancionar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('74d03ccd-7cd7-4964-a72f-77061c4ea345', 1, 'Sin causa raíz no hay acción eficaz.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('043b996b-2d0f-4900-aa76-c61ff4bd0b2f', '7aad271b-b000-40fd-aafe-acfee7ef77c7', 4, '¿Por qué evaluar si existen no conformidades similares en otros lugares?', '["Para extender las acciones y prevenir repeticiones","Para ampliar sanciones","No es necesario","Para alargar el informe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('043b996b-2d0f-4900-aa76-c61ff4bd0b2f', 0, 'El mismo problema puede existir en otras áreas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('3012e777-2c6e-4e3c-ad57-c5702b93f119', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 5, 'Seguimiento', 'El seguimiento confirma que las acciones se implementaron en plazo y, sobre todo, que fueron eficaces: el problema no se repite. Se gestiona con un registro de no conformidades, indicadores del proceso de auditoría y la revisión periódica por la dirección.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ef8a2166-81ef-4222-ad15-959fa21b48af', '3012e777-2c6e-4e3c-ad57-c5702b93f119', 1, 'Verificar eficacia y cerrar', '## Dos verificaciones distintas
+
+| Verificación | Pregunta | Cuándo |
+|---|---|---|
+| **Implementación** | ¿Se hizo lo planificado? | Al vencer el plazo de la acción |
+| **Eficacia** | ¿Se eliminó la causa? ¿El problema dejó de ocurrir? | Después de un período suficiente de funcionamiento |
+
+Una no conformidad se **cierra** cuando se verificó la **eficacia**, no solo la implementación.
+
+## Cómo verificar la eficacia
+
+- Revisar una **nueva muestra** de registros posteriores a la acción.
+- Analizar la **tendencia** del indicador relacionado.
+- Comprobar que **no hubo reclamos** o incidentes del mismo tipo.
+- Observar en el lugar que el nuevo método se aplica.
+
+Si no fue eficaz: **reabrir**, revisar el análisis de causa y definir nuevas acciones.
+
+## Registro de no conformidades
+
+| N.º | Fecha | Fuente | Área | Descripción | Clasificación | Causa raíz | Acción | Responsable | Plazo | Implementada | Eficaz | Cierre |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Indicadores del proceso de auditoría y acciones
+
+- % de auditorías del programa realizadas en plazo.
+- % de acciones correctivas implementadas en plazo.
+- % de no conformidades cerradas como eficaces.
+- No conformidades **repetidas** (mismo problema, misma área).
+- Antigüedad promedio de las no conformidades abiertas.
+
+## Revisión por la dirección
+
+Los resultados de auditorías y el estado de las acciones se presentan periódicamente a la dirección, que evalúa el desempeño del sistema, asigna recursos y define prioridades.
+
+## Cultura
+
+Las auditorías aportan valor cuando las áreas las ven como **ayuda para mejorar** y no como una amenaza. Auditores respetuosos, hallazgos objetivos y acciones útiles construyen esa confianza.', 'Tres meses después de hacer obligatorio el campo de verificación de cantidades, el auditor revisó 25 nuevas órdenes de despacho: todas tenían la verificación registrada, y los reclamos por cantidades incorrectas bajaron de 11 a 2 por mes. La no conformidad se cerró como eficaz.', 'El registro de no conformidades de una empresa muestra 48 no conformidades abiertas, 15 con más de un año de antigüedad, y la misma no conformidad de calibración repetida en las tres últimas auditorías. Analice la situación y proponga medidas de gestión para el responsable de calidad y la dirección.', 'Diseñe el registro de no conformidades para su área y defina cómo y cuándo verificaría la eficacia de la acción que planificó.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('bb560266-5f40-4968-a115-f77f236248bf', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', '3012e777-2c6e-4e3c-ad57-c5702b93f119', 'module', 'Evaluación: Seguimiento');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('29e1195d-4c29-4d04-ad0b-4ec0a653550d', 'bb560266-5f40-4968-a115-f77f236248bf', 1, '¿Cuándo se cierra una no conformidad?', '["Al final del año","Cuando se verifica la eficacia de la acción","Cuando se implementa la acción","Al registrarla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('29e1195d-4c29-4d04-ad0b-4ec0a653550d', 1, 'Implementar no garantiza resolver.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('249fced6-e555-4528-a954-2bf5778b4c64', 'bb560266-5f40-4968-a115-f77f236248bf', 2, 'Una no conformidad que se repite en varias auditorías indica:', '["Que el auditor se equivoca","Buen funcionamiento","Nada relevante","Que las acciones no fueron eficaces o no atacaron la causa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('249fced6-e555-4528-a954-2bf5778b4c64', 3, 'Debe reabrirse el análisis.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d17bad0a-1e50-46d5-a563-57ddd1ac0059', 'bb560266-5f40-4968-a115-f77f236248bf', 3, '¿Qué indicador mide la gestión de acciones?', '["Cantidad de empleados","% de acciones correctivas implementadas en plazo","Temperatura de la oficina","Ventas por mes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d17bad0a-1e50-46d5-a563-57ddd1ac0059', 1, 'Refleja la capacidad de respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6754972c-2637-46c3-a7a9-279c4cc6bcb5', 'bb560266-5f40-4968-a115-f77f236248bf', 4, '¿Quién revisa periódicamente los resultados de auditorías para decidir recursos y prioridades?', '["Solo el auditor","Un proveedor","La dirección","El cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6754972c-2637-46c3-a7a9-279c4cc6bcb5', 2, 'Forma parte de la revisión por la dirección.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 'd66a984f-82f3-4bcb-a8c1-49962a9bb154', 'final', 'Evaluación final: Auditorías internas y gestión de no conformidades', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bc1cde00-fa2e-410d-a76a-8eefbbd08bb0', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 1, 'Una auditoría interna es:', '["Una inspección policial","Una búsqueda de culpables","Un proceso sistemático, independiente y documentado para evaluar el cumplimiento de criterios","Una reunión informal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bc1cde00-fa2e-410d-a76a-8eefbbd08bb0', 2, 'Es una herramienta de mejora para la dirección.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('98aecec8-80cf-4038-a391-8ff317aaeaa4', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 2, '¿Qué define el alcance de una auditoría?', '["El sueldo del auditor","El color del informe","Procesos, áreas, sedes y período cubiertos","La cantidad de preguntas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('98aecec8-80cf-4038-a391-8ff317aaeaa4', 2, 'Delimita qué se audita.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e6d0a161-0253-47c0-aa08-711cf0d2a510', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 3, 'El programa de auditoría se basa principalmente en:', '["Sorteo","Importancia y riesgos de los procesos y resultados anteriores","Orden alfabético","Preferencias personales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e6d0a161-0253-47c0-aa08-711cf0d2a510', 1, 'Enfoque basado en riesgos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('534b0646-8c94-4304-a8f1-d64f7a6ff173', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 4, '¿Qué es evidencia objetiva?', '["Una opinión","Un rumor","Una suposición del auditor","Datos verificables como registros, observaciones y declaraciones confirmadas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('534b0646-8c94-4304-a8f1-d64f7a6ff173', 3, 'Es la base de todo hallazgo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7c27d9fb-3875-4534-aba4-e1b80947c5e7', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 5, 'Al revisar registros, el auditor debe:', '["Seleccionar una muestra representativa él mismo","No revisar registros","Revisar los que el área elige","Revisar solo uno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7c27d9fb-3875-4534-aba4-e1b80947c5e7', 0, 'Evita sesgos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c58b79f8-8933-44c6-acd7-4044080a548f', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 6, 'Un incumplimiento que compromete la capacidad del sistema se clasifica habitualmente como:', '["No conformidad mayor","Conformidad","Observación","Oportunidad de mejora"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c58b79f8-8933-44c6-acd7-4044080a548f', 0, 'Por su impacto en el sistema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('040a1e7d-e48a-4085-ad9a-32a738f97bf8', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 7, '¿Cuál es una no conformidad bien redactada?', '["\"Todo está mal\"","\"Mantenimiento no hace su trabajo\"","\"Faltan cosas\"","\"El plan exige mantenimiento mensual; 4 de 15 órdenes revisadas no tienen registro en septiembre; no se cumple la frecuencia\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('040a1e7d-e48a-4085-ad9a-32a738f97bf8', 3, 'Incluye requisito, evidencia e incumplimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('64664726-20bf-41cb-a51f-5058ba0b4e6d', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 8, '¿Por qué el auditor no impone las acciones correctivas?', '["Porque está prohibido opinar","Porque no le interesa","Porque no sabe","Para preservar su independencia; el área es responsable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('64664726-20bf-41cb-a51f-5058ba0b4e6d', 3, 'El área auditada analiza y propone.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4ed507cb-ee96-4e9b-ae68-9a93189b2b34', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 9, 'Completar registros faltantes sin analizar por qué faltaban es:', '["Solo una corrección","Un cierre válido","Una acción correctiva eficaz","Una acción preventiva"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4ed507cb-ee96-4e9b-ae68-9a93189b2b34', 0, 'No elimina la causa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('145585f6-97b2-43b9-ab14-3e4f5b03bdc9', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 10, '¿Cómo se verifica la eficacia de una acción?', '["Firmando el plan","Preguntando si se implementó","No se verifica","Revisando registros posteriores, tendencias y ausencia de repetición"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('145585f6-97b2-43b9-ab14-3e4f5b03bdc9', 3, 'La eficacia se demuestra con resultados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9fc80be1-56fa-4fa3-a295-7999803cb608', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 11, 'En la reunión de apertura se:', '["Cierra la auditoría","Redactan los hallazgos","Confirman objetivo, alcance y agenda","Presentan las sanciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9fc80be1-56fa-4fa3-a295-7999803cb608', 2, 'Prepara el trabajo de auditoría.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bdce8e68-e5fa-453b-a137-fd4ce45e42af', '2d4b4d76-9b9c-4af8-a5f8-73b9300e3a12', 12, '¿Qué actitud construye confianza en el proceso de auditoría?', '["Hallazgos objetivos y trato respetuoso","Buscar culpables","Hallazgos sin evidencia","Ocultar el informe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bdce8e68-e5fa-453b-a137-fd4ce45e42af', 0, 'Las áreas ven la auditoría como ayuda para mejorar.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
