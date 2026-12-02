@@ -253,6 +253,773 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('ded5f880-a517-444a-a002-22de9b5ec187', '0cae5219-322d-47fb-a888-40c0ee7948fd', 12, 'Envió por error una planilla con datos de clientes a un destinatario externo. ¿Qué hace?', '["Esperar a ver si el destinatario responde","Borrar el correo enviado","Reportarlo de inmediato por el canal oficial","Nada, ya no se puede deshacer"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('ded5f880-a517-444a-a002-22de9b5ec187', 2, 'Un reporte rápido permite tomar medidas para limitar el impacto.');
 
+-- CS-002 · Prevención de phishing e ingeniería social (v1.0.0)
+delete from public.courses where id = 'a44ff71b-66fd-4280-adac-1975f783e500';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('a44ff71b-66fd-4280-adac-1975f783e500', null, 'CS-002', 'Prevención de phishing e ingeniería social', (select id from public.course_categories where code = 'CS'), 'Curso práctico para reconocer y frenar los engaños más utilizados contra empresas: correos fraudulentos, suplantación de identidad, enlaces maliciosos, fraudes por WhatsApp y técnicas de manipulación psicológica. Incluye un método de análisis de mensajes y el procedimiento de reporte.', 'Todos los funcionarios, con especial énfasis en áreas administrativas, finanzas, compras, ventas, atención al cliente y recepción.', 'basico', 150, array['Explicar cómo funciona la ingeniería social y qué emociones explota.','Analizar un correo electrónico e identificar señales de phishing en el remitente, el contenido, los enlaces y los adjuntos.','Reconocer fraudes por WhatsApp, SMS y llamadas telefónicas.','Verificar solicitudes sensibles mediante un canal independiente.','Reportar intentos de engaño de forma rápida y completa.']::text[], array['Recomendado: CS-001 Ciberseguridad para todos los funcionarios.']::text[], array['Detección de engaños digitales','Verificación de solicitudes','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"Avoiding Social Engineering and Phishing Attacks","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"},{"title":"Phishing Activity Trends Reports","publisher":"Anti-Phishing Working Group (APWG)","url":"https://apwg.org/trendsreports/"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Tarjeta de bolsillo: 4 pasos para analizar un correo","description":"Remitente, contenido, enlaces y adjuntos en una página imprimible."},{"title":"Guía de verificación por canal independiente","description":"Plantilla para registrar contactos oficiales de proveedores, bancos y jefaturas."},{"title":"Simulación de phishing (guía para el administrador)","description":"Recomendaciones éticas para campañas internas de concienciación con aviso a la dirección."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('5e4bb9ac-c871-4351-a3b2-b652105edf42', 'a44ff71b-66fd-4280-adac-1975f783e500', 1, 'Ingeniería social: el arte de manipular', 'La ingeniería social manipula a las personas para que entreguen información, dinero o accesos. Explota la autoridad, la urgencia, el miedo, la curiosidad y la confianza. Reconocer el disparador emocional es el primer paso para detener el engaño.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('fb3dba1a-6798-4b8d-a331-10e16fc044c5', '5e4bb9ac-c871-4351-a3b2-b652105edf42', 1, 'Cómo piensa un estafador', '## ¿Qué es la ingeniería social?
+
+Es el conjunto de técnicas para **manipular a una persona** de modo que realice una acción que la perjudica a ella o a su organización: revelar una contraseña, abrir un archivo, transferir dinero o dar acceso a un lugar.
+
+## Las etapas de un ataque
+
+1. **Investigación:** el atacante busca información pública. Sitio web de la empresa, redes sociales, perfiles profesionales, organigramas, nombres de proveedores, noticias.
+2. **Contacto:** elige el canal y el pretexto (correo, llamada, WhatsApp, visita presencial).
+3. **Manipulación:** crea una situación creíble y presiona para que la víctima actúe rápido.
+4. **Explotación:** obtiene lo que buscaba y desaparece o profundiza el ataque.
+
+## Disparadores psicológicos más usados
+
+| Disparador | Ejemplo de frase |
+|---|---|
+| Autoridad | "Le escribo de parte del gerente general" |
+| Urgencia | "Tiene que resolverse antes de las 12" |
+| Miedo | "Su cuenta será suspendida" |
+| Curiosidad | "Mire las fotos del evento de la empresa" |
+| Codicia u oportunidad | "Ganó un premio, complete sus datos" |
+| Ayuda o empatía | "Soy nuevo y no tengo acceso, ¿me pasa su usuario?" |
+| Confidencialidad | "Esto es reservado, no lo comente con nadie" |
+
+> Regla práctica: **cuanto más presión siente para actuar de inmediato, más motivos tiene para detenerse y verificar.**
+
+## Información que usted publica
+
+Cargo, nombre del jefe, viajes, cumpleaños o fotos del puesto de trabajo ayudan al atacante a construir un engaño creíble. Revise la privacidad de sus redes y evite publicar información interna de la empresa.', 'Un atacante consultó el perfil profesional de una analista de compras y descubrió el nombre de su jefe y de un proveedor frecuente. Con esos datos redactó un correo convincente que pedía actualizar la cuenta bancaria del proveedor. La analista sospechó porque el pedido insistía en no llamar por teléfono, y lo reportó.', null, 'Busque su propio nombre y el de su empresa en Internet y en redes sociales. Anote qué información podría usar un estafador para hacerse pasar por usted o por un colega.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('47fd4922-70e6-446b-aaa0-bbd15a0e0030', 'a44ff71b-66fd-4280-adac-1975f783e500', '5e4bb9ac-c871-4351-a3b2-b652105edf42', 'module', 'Evaluación: Ingeniería social: el arte de manipular');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bc8f28ca-43fc-4153-a8b6-54548f651797', '47fd4922-70e6-446b-aaa0-bbd15a0e0030', 1, '¿Qué busca principalmente la ingeniería social?', '["Manipular a una persona para que realice una acción perjudicial","Mejorar la velocidad de Internet","Reparar sistemas","Crear contraseñas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bc8f28ca-43fc-4153-a8b6-54548f651797', 0, 'La ingeniería social ataca a las personas, no a la tecnología, para obtener información, dinero o accesos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2706488c-2a7b-4afc-a4f0-c2fb87f191df', '47fd4922-70e6-446b-aaa0-bbd15a0e0030', 2, '"Esto es reservado, no lo comente con nadie" es un ejemplo de qué disparador?', '["Curiosidad","Empatía","Confidencialidad","Codicia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2706488c-2a7b-4afc-a4f0-c2fb87f191df', 2, 'Pedir secreto aísla a la víctima y evita que consulte con alguien que detecte el engaño.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5da45695-bba8-43f9-a419-ecbd16168f40', '47fd4922-70e6-446b-aaa0-bbd15a0e0030', 3, '¿Qué hace el atacante en la etapa de investigación?', '["Recopila información pública sobre la víctima y la empresa","Borra evidencias","Cobra el rescate","Envía el virus"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5da45695-bba8-43f9-a419-ecbd16168f40', 0, 'Con información pública construye pretextos creíbles y personalizados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4610ab0e-b405-47cc-a732-97ee42c60b39', '47fd4922-70e6-446b-aaa0-bbd15a0e0030', 4, 'Ante un mensaje que exige actuar de inmediato, lo recomendable es:', '["Reenviarlo a todos","Responder pidiendo más plazo por el mismo medio","Detenerse y verificar por otro canal","Actuar rápido para no causar problemas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4610ab0e-b405-47cc-a732-97ee42c60b39', 2, 'La urgencia es una táctica de presión; verificar por un canal independiente rompe el engaño.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('5263c700-b80c-40b9-a240-05f908f39126', 'a44ff71b-66fd-4280-adac-1975f783e500', 2, 'Correos fraudulentos y suplantación de identidad', 'Un correo de phishing se analiza en cuatro partes: remitente, contenido, enlaces y adjuntos. La suplantación usa dominios parecidos, nombres visibles falsos o cuentas legítimas comprometidas, por lo que ninguna señal aislada garantiza que un mensaje sea seguro.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('abbc8d63-2891-46cd-a09c-a53018ff1254', '5263c700-b80c-40b9-a240-05f908f39126', 1, 'Método de análisis de un correo', '## 1. Remitente
+
+- El **nombre visible** se puede escribir libremente: "Banco Nacional" puede ocultar una dirección cualquiera. Revise la **dirección completa**.
+- Compare el **dominio** (lo que sigue a la @) con el real: `proveedor.com.py` frente a `proveedor-pagos.com` o `pr0veedor.com`.
+- Atención a cuentas gratuitas (por ejemplo, de servicios de correo públicos) que dicen representar a una empresa.
+- Un correo puede venir de una **cuenta legítima comprometida**: si el pedido es inusual, sospeche aunque el remitente sea conocido.
+
+## 2. Contenido
+
+- Saludo genérico ("Estimado cliente") cuando el remitente debería conocerlo.
+- Presión, amenazas o premios.
+- Solicitudes de **contraseñas, códigos, datos de tarjeta o cambios bancarios**.
+- Pedidos para saltarse procedimientos ("no use el sistema", "no llame").
+- Errores de redacción o formato. Ojo: muchos fraudes actuales están **muy bien escritos**, a veces con ayuda de IA.
+
+## 3. Enlaces
+
+- **Antes de hacer clic, pase el puntero** sobre el enlace (en el teléfono, mantenga presionado) y lea la dirección real.
+- Lea el dominio **de derecha a izquierda** a partir de la primera barra: en `https://banco.com.seguridad-login.net/acceso` el dominio real es `seguridad-login.net`, no el banco.
+- Desconfíe de acortadores de enlaces y de códigos QR en correos no esperados.
+- El candado (HTTPS) **no garantiza** que el sitio sea legítimo: solo indica que la conexión está cifrada.
+
+## 4. Adjuntos
+
+- Archivos inesperados, aunque parezcan facturas o comprobantes.
+- Extensiones peligrosas: ejecutables, scripts, archivos comprimidos con contraseña, documentos que piden "habilitar contenido" o macros.
+- Archivos HTML que abren un formulario de inicio de sesión.
+
+## Variantes dirigidas
+
+- **Spear phishing:** dirigido a una persona concreta con datos reales.
+- **Whaling:** dirigido a gerentes y directores.
+- **Suplantación de marcas:** bancos, servicios de paquetería, organismos tributarios, proveedores de software.', 'Un asistente contable recibió un correo de "Facturación" con un PDF adjunto. Al pasar el puntero sobre el botón "Ver factura" observó que la dirección llevaba a un dominio desconocido terminado en .top. No hizo clic y lo reportó: el área de tecnología bloqueó el dominio para toda la empresa.', 'Analice este mensaje: remitente "Soporte TI <soporte@empresa-it-helpdesk.com>"; asunto "URGENTE: su buzón superó el límite"; texto: "Valide su cuenta en las próximas 2 horas o perderá sus correos"; botón "Validar ahora". Aplique el método de cuatro partes e indique al menos cinco señales de alerta.', 'Practique con tres correos legítimos de su bandeja: pase el puntero sobre cada enlace y escriba el dominio real al que apunta.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('4bcd9782-7b7a-46ae-ae47-21956c89f0fd', 'a44ff71b-66fd-4280-adac-1975f783e500', '5263c700-b80c-40b9-a240-05f908f39126', 'module', 'Evaluación: Correos fraudulentos y suplantación de identidad');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9f967b95-80cb-4a53-a40c-573741de716b', '4bcd9782-7b7a-46ae-ae47-21956c89f0fd', 1, 'En la dirección https://empresa.com.verificar-cuenta.net/login, ¿cuál es el dominio real?', '["empresa.com","login","verificar-cuenta.net","https"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9f967b95-80cb-4a53-a40c-573741de716b', 2, 'El dominio real es lo que aparece inmediatamente antes de la primera barra, leído de derecha a izquierda.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a3d1451d-f129-47e8-a2bc-f8590bba3f19', '4bcd9782-7b7a-46ae-ae47-21956c89f0fd', 2, '¿El candado HTTPS garantiza que un sitio es legítimo?', '["Solo en sitios de bancos","Sí, siempre","No, solo indica que la conexión está cifrada","Solo en teléfonos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a3d1451d-f129-47e8-a2bc-f8590bba3f19', 2, 'Los sitios fraudulentos también pueden tener HTTPS.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d9cad6fd-5c82-4cd5-aae1-a2cf0fc81ffd', '4bcd9782-7b7a-46ae-ae47-21956c89f0fd', 3, 'Un proveedor conocido le pide por correo cambiar su cuenta bancaria. ¿Qué hace?', '["Verifica por un canal independiente antes de cualquier cambio","Lo cambia, el remitente es conocido","Responde el correo pidiendo confirmación","Lo ignora sin avisar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d9cad6fd-5c82-4cd5-aae1-a2cf0fc81ffd', 0, 'Las cuentas legítimas pueden estar comprometidas; la verificación debe hacerse por un canal conocido, no respondiendo al mismo correo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fc12ce1f-617c-4a25-a9e3-08a0f1ef493a', '4bcd9782-7b7a-46ae-ae47-21956c89f0fd', 4, '¿Qué es el spear phishing?', '["Un engaño dirigido a una persona concreta con datos reales","Un filtro de correo","Un correo masivo genérico","Un antivirus"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fc12ce1f-617c-4a25-a9e3-08a0f1ef493a', 0, 'Usa información de la víctima para aumentar la credibilidad.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ca7d9f37-9f4a-4a56-acc0-476c849391e1', 'a44ff71b-66fd-4280-adac-1975f783e500', 3, 'Fraudes por WhatsApp, SMS y teléfono', 'Los delincuentes usan mensajería y llamadas porque generan inmediatez y confianza. Las modalidades más frecuentes son la suplantación de jefes o familiares con número nuevo, el robo de cuentas mediante códigos de verificación, los SMS con enlaces y las falsas llamadas de soporte o del banco.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('2f026ae6-7259-447b-ae63-b2da1ecf7869', 'ca7d9f37-9f4a-4a56-acc0-476c849391e1', 1, 'Engaños por mensajería y llamadas', '## Modalidades frecuentes
+
+### "Cambié de número"
+Un mensaje desde un número desconocido con la foto y el nombre de un jefe, colega o familiar: "Este es mi nuevo número, agéndalo". Luego llega un pedido de dinero, de una transferencia urgente o de datos.
+
+### Robo de cuenta de WhatsApp
+El delincuente intenta registrar **su número** en otro teléfono y le pide, con un pretexto (premio, encuesta, error de envío), el **código de verificación** que usted recibe por SMS. Si lo entrega, pierde el control de la cuenta y el atacante escribe a sus contactos haciéndose pasar por usted.
+
+**Protección:** active la **verificación en dos pasos** de WhatsApp (PIN propio) y nunca comparta códigos.
+
+### SMS fraudulentos (smishing)
+Paquetes retenidos, multas, premios o bloqueos de tarjeta con un enlace. Los organismos y bancos no suelen pedir datos sensibles por SMS con enlaces.
+
+### Llamadas (vishing)
+- Falso soporte técnico que pide instalar un programa de acceso remoto.
+- Falso banco que pide confirmar códigos o claves "para cancelar una compra".
+- Falso proveedor o cliente que solicita datos internos.
+
+Los delincuentes pueden **falsificar el número** que aparece en pantalla.
+
+## Regla de oro: verificar por un canal independiente
+
+1. **No use** el número, enlace o contacto que le proporciona el mensaje.
+2. Llame al número **que ya tenía registrado** o al oficial publicado por la organización.
+3. Ante pedidos de dinero o datos de un jefe o colega, **confirme por otro medio** (llamada a su número conocido, en persona).
+4. Si es un engaño, **repórtelo** y avise al contacto suplantado.
+
+## Recepción y atención al público
+
+Quien atiende llamadas debe verificar la identidad antes de dar información de funcionarios, clientes u horarios. No confirme datos personales por teléfono a desconocidos.', 'Una encargada de tesorería recibió un WhatsApp con la foto del director financiero: "Estoy sin batería, este es mi número provisorio, necesito que pagues hoy esta factura". Llamó al número habitual del director, que estaba en una reunión y no sabía nada del pedido.', 'Un vendedor recibe una llamada: "Le hablamos del banco, detectamos una compra sospechosa. Le enviaremos un código por SMS para anularla, díganoslo". El número que aparece coincide con el del banco. ¿Qué está ocurriendo realmente y cuál es la respuesta correcta?', 'Active la verificación en dos pasos en su WhatsApp (Ajustes → Cuenta → Verificación en dos pasos) y revise quién puede ver su foto de perfil.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('88b9c0c1-6dec-425c-a082-a873e76b7937', 'a44ff71b-66fd-4280-adac-1975f783e500', 'ca7d9f37-9f4a-4a56-acc0-476c849391e1', 'module', 'Evaluación: Fraudes por WhatsApp, SMS y teléfono');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c61ee57a-b0a1-4d23-acd0-b4882708529b', '88b9c0c1-6dec-425c-a082-a873e76b7937', 1, 'Alguien le pide por WhatsApp el código de seis dígitos que le llegó por SMS. ¿Qué intenta?', '["Enviarle un premio","Actualizar la aplicación","Tomar el control de su cuenta","Verificar su identidad para el banco"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c61ee57a-b0a1-4d23-acd0-b4882708529b', 2, 'Ese código permite registrar su cuenta en otro teléfono.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('70f5204c-6147-4005-a904-25f2d4bc6b91', '88b9c0c1-6dec-425c-a082-a873e76b7937', 2, '¿El número que aparece en una llamada garantiza quién llama?', '["Solo si es del extranjero","No, puede ser falsificado","Solo si es un número fijo","Sí"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('70f5204c-6147-4005-a904-25f2d4bc6b91', 1, 'La suplantación del identificador de llamada es una técnica conocida.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8dd0d032-91ba-4688-ad3d-ccb01dda6a20', '88b9c0c1-6dec-425c-a082-a873e76b7937', 3, 'Un jefe le escribe desde un número nuevo pidiendo una transferencia. ¿Qué hace?', '["Pide la transferencia a un compañero","Responde al mismo número pidiendo confirmación","Confirma llamando a su número conocido o en persona","Transfiere"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8dd0d032-91ba-4688-ad3d-ccb01dda6a20', 2, 'Verificar por un canal independiente rompe la suplantación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e675022d-353c-4d65-acd4-caad444922f2', '88b9c0c1-6dec-425c-a082-a873e76b7937', 4, '¿Qué protección conviene activar en WhatsApp?', '["Ubicación en tiempo real","Verificación en dos pasos","Descarga automática de archivos","Fondo de pantalla oscuro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e675022d-353c-4d65-acd4-caad444922f2', 1, 'El PIN de verificación en dos pasos impide registrar su cuenta solo con el código SMS.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('8ec2b9d0-66c1-4b12-ac5b-3cd799c95790', 'a44ff71b-66fd-4280-adac-1975f783e500', 4, 'Cómo responder y reportar', 'Ante un mensaje sospechoso: no interactuar, verificar, reportar por el canal oficial y eliminar según el procedimiento. Si ya hizo clic, entregó datos o abrió un adjunto, lo importante es reportarlo de inmediato y cambiar contraseñas siguiendo las indicaciones del área responsable.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ccf91521-0ec2-4a70-a8da-0b10fe431bde', '8ec2b9d0-66c1-4b12-ac5b-3cd799c95790', 1, 'Protocolo de respuesta', '## Si recibe un mensaje sospechoso
+
+1. **No haga clic**, no descargue, no responda y no llame a los números del mensaje.
+2. **Verifique** por un canal independiente si existe alguna duda razonable.
+3. **Reporte** por el canal oficial de su empresa (botón de reporte de phishing, correo de seguridad o mesa de ayuda).
+4. **Elimine** el mensaje solo después de reportarlo, si así lo indica el procedimiento.
+5. **No lo reenvíe** a compañeros "para que vean".
+
+## Si ya interactuó
+
+| Situación | Qué hacer de inmediato |
+|---|---|
+| Hizo clic en un enlace | Cierre la página y reporte |
+| Ingresó usuario y contraseña | Reporte y cambie la contraseña desde el sitio oficial; revise que MFA esté activo |
+| Abrió un adjunto o instaló algo | Reporte y siga las indicaciones (puede pedirse desconectar el equipo de la red) |
+| Entregó un código de verificación | Reporte; intente recuperar la cuenta por los canales oficiales |
+| Realizó un pago | Avise **de inmediato** a su jefe, a tesorería y al banco: las primeras horas son clave para intentar detener la transferencia |
+
+## Qué información incluir en el reporte
+
+- Medio (correo, WhatsApp, llamada, SMS) y fecha y hora.
+- Remitente o número.
+- Qué se solicitaba.
+- Qué acciones realizó usted, si alguna.
+- Si es correo, el mensaje adjunto como archivo o usando el botón de reporte, para conservar los encabezados técnicos.
+
+## Por qué reportar importa
+
+Un solo reporte permite bloquear el remitente o el sitio para toda la organización y alertar a otras personas que recibieron el mismo mensaje. **Reportar no es exagerar:** es la forma más eficaz de proteger a sus compañeros.', 'En una cooperativa, una cajera reportó un SMS sospechoso de "actualización de datos". En diez minutos el área de seguridad confirmó que 60 funcionarios lo habían recibido, bloqueó el enlace y envió una alerta general. Nadie entregó sus datos.', 'Un supervisor de logística abrió un archivo "Orden de compra.zip" y ahora su computadora está lenta y muestra ventanas extrañas. Tiene una reunión en cinco minutos. Ordene las acciones que debería realizar y explique por qué no conviene esperar a después de la reunión.', 'Identifique el canal oficial de reporte de su empresa y, si existe, ubique el botón de reporte de phishing en su correo.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e98335b5-39b7-450c-afe6-bf734c91e26d', 'a44ff71b-66fd-4280-adac-1975f783e500', '8ec2b9d0-66c1-4b12-ac5b-3cd799c95790', 'module', 'Evaluación: Cómo responder y reportar');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c1e90b05-a20a-46df-ae4d-2483d7b182b1', 'e98335b5-39b7-450c-afe6-bf734c91e26d', 1, '¿Por qué no conviene reenviar un correo sospechoso a sus compañeros?', '["Porque aumenta la posibilidad de que alguien caiga en el engaño","No hay problema en hacerlo","Porque está prohibido por ley","Porque ocupa espacio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c1e90b05-a20a-46df-ae4d-2483d7b182b1', 0, 'Se debe reportar por el canal oficial, no difundir el mensaje.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5e9bf979-2433-488f-ab1d-799d7502580c', 'e98335b5-39b7-450c-afe6-bf734c91e26d', 2, 'Ingresó su contraseña en un sitio falso. ¿Qué hace?', '["Cambiarla en el mismo sitio falso","Esperar a ver si pasa algo","Reportar y cambiar la contraseña desde el sitio oficial","Borrar el historial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5e9bf979-2433-488f-ab1d-799d7502580c', 2, 'Reportar permite revisar accesos; el cambio debe hacerse desde el sitio legítimo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b7f464a4-0c1b-42da-aacd-af115ce424f6', 'e98335b5-39b7-450c-afe6-bf734c91e26d', 3, 'Si realizó un pago a un estafador, ¿cuándo debe avisar?', '["Al final del mes","Solo si la empresa lo nota","De inmediato, a su jefe, tesorería y al banco","Nunca"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b7f464a4-0c1b-42da-aacd-af115ce424f6', 2, 'La rapidez aumenta la posibilidad de detener o recuperar la transferencia.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 'a44ff71b-66fd-4280-adac-1975f783e500', 'final', 'Evaluación final: Prevención de phishing e ingeniería social', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b849c065-8649-4dd3-aefd-9015d4438390', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 1, '¿Qué disparador usa "su cuenta será suspendida hoy"?', '["Codicia","Miedo y urgencia","Empatía","Curiosidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b849c065-8649-4dd3-aefd-9015d4438390', 1, 'Combina amenaza y plazo corto para evitar que la víctima piense.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ce99da8d-6422-413c-a927-25d5efda5bfc', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 2, '¿Cuál es la mejor forma de verificar una solicitud sospechosa?', '["Responder el mismo mensaje","Usar un canal independiente y conocido","Llamar al número del mensaje","Preguntar en un grupo de WhatsApp"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ce99da8d-6422-413c-a927-25d5efda5bfc', 1, 'Los datos de contacto del mensaje pueden estar controlados por el atacante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f949b3e8-7568-4ce7-a906-5a05b66c5cc6', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 3, 'El nombre visible de un correo dice "Banco Nacional". ¿Es suficiente para confiar?', '["Sí","Sí, si llega en horario laboral","No, hay que revisar la dirección completa y el contexto","Sí, si tiene logo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f949b3e8-7568-4ce7-a906-5a05b66c5cc6', 2, 'El nombre visible puede escribirse libremente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('354731aa-68d5-475e-af26-6d4cafc634e6', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 4, '¿Qué debe hacer antes de hacer clic en un enlace?', '["Desactivar el antivirus","Reenviarlo","Revisar la dirección real pasando el puntero o manteniendo presionado","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('354731aa-68d5-475e-af26-6d4cafc634e6', 2, 'Ver la dirección real permite detectar dominios falsos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('82e18d0c-55a2-4700-a316-7c73946f44d3', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 5, 'Un documento recibido le pide "habilitar contenido". ¿Qué indica?', '["Que el equipo está actualizado","Que es una factura","Que es seguro","Una señal de posible archivo malicioso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('82e18d0c-55a2-4700-a316-7c73946f44d3', 3, 'Habilitar macros es una vía frecuente de infección.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('03e02e5e-f850-4744-aeab-4cf448e0aa57', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 6, '¿Qué es el vishing?', '["Engaño por SMS","Engaño por llamada telefónica","Un antivirus","Engaño por correo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('03e02e5e-f850-4744-aeab-4cf448e0aa57', 1, 'Vishing es phishing por voz.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('898d34f5-0a01-4764-a35c-ea2c3f7cd321', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 7, 'Un falso técnico le pide instalar un programa para "reparar" su equipo. ¿Qué hace?', '["Lo instala","No lo instala y reporta; contacta a soporte por el canal oficial","Apaga el equipo sin avisar","Le da su contraseña en lugar de instalar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('898d34f5-0a01-4764-a35c-ea2c3f7cd321', 1, 'Los programas de acceso remoto dan control total al atacante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5b147591-9cf9-451a-ab9e-939590e3f5d9', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 8, '¿Por qué un correo de un remitente conocido puede ser fraudulento?', '["Porque los correos conocidos siempre son spam","No puede serlo","Porque el servidor falla","Porque su cuenta puede haber sido comprometida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5b147591-9cf9-451a-ab9e-939590e3f5d9', 3, 'Por eso los pedidos inusuales se verifican aunque el remitente sea real.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('af119fc1-437b-4c37-afbe-e77a6c44ba87', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 9, '¿Qué información conviene incluir al reportar un intento de fraude?', '["Nada, basta con borrarlo","Medio, fecha, remitente, lo solicitado y las acciones que realizó","Solo su opinión","Solo el asunto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('af119fc1-437b-4c37-afbe-e77a6c44ba87', 1, 'Estos datos permiten evaluar y contener el incidente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4780efea-ae4a-4f65-a74c-52c010766772', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 10, '¿Qué protege la verificación en dos pasos de WhatsApp?', '["Las fotos del teléfono","El registro de su cuenta en otro teléfono","La batería","El fondo de pantalla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4780efea-ae4a-4f65-a74c-52c010766772', 1, 'Exige un PIN propio además del código SMS.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aec262b5-e1e1-4e04-ae42-c2984ccd8da6', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 11, 'Un mensaje pide no comentar con nadie una transferencia "confidencial". Esto es:', '["Un procedimiento normal","Una señal de alerta de ingeniería social","Una política de calidad","Una práctica de seguridad recomendada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aec262b5-e1e1-4e04-ae42-c2984ccd8da6', 1, 'Aislar a la víctima impide que alguien detecte el engaño.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('366d728a-dbb6-4e3f-a61e-05186ec0daf1', '76c9ece1-efbf-46e1-ae44-abcb843dfaa2', 12, '¿Qué indica que muchos fraudes actuales estén bien redactados?', '["Que la ortografía no sirve como única señal de alerta","Que vienen de bancos","Que no hay que reportarlos","Que son legítimos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('366d728a-dbb6-4e3f-a61e-05186ec0daf1', 0, 'Hay que analizar remitente, enlaces, adjuntos y pedido, no solo la redacción.');
+
+-- CS-005 · Prevención de fraudes digitales empresariales (v1.0.0)
+delete from public.courses where id = '5f1d9236-ba64-4506-af83-29e9bc0f1e0d';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('5f1d9236-ba64-4506-af83-29e9bc0f1e0d', null, 'CS-005', 'Prevención de fraudes digitales empresariales', (select id from public.course_categories where code = 'CS'), 'Curso orientado a las áreas que autorizan, ejecutan o registran pagos. Explica las modalidades de fraude financiero más frecuentes —suplantación de proveedores, fraude del CEO, facturas falsas, compromiso de correo empresarial— y cómo diseñar y aplicar protocolos de verificación que las detengan.', 'Finanzas, tesorería, contabilidad, compras, cuentas por pagar, gerencias, asistentes de dirección y administración.', 'intermedio', 150, array['Describir las modalidades de fraude financiero digital que afectan a las empresas.','Detectar señales de suplantación de proveedores, clientes y directivos.','Aplicar la verificación por canal independiente ante cambios de datos bancarios e instrucciones de pago.','Diseñar un protocolo de prevención con segregación de funciones y doble autorización.','Actuar correctamente ante un pago fraudulento ya realizado.']::text[], array['CS-001 Ciberseguridad para todos los funcionarios.','Recomendado: CS-002 Prevención de phishing e ingeniería social.']::text[], array['Control interno de pagos','Verificación de instrucciones','Respuesta ante fraudes']::text[], 75, 12, false, null, '{"references":[{"title":"Business Email Compromise — Public Service Announcements","publisher":"Internet Crime Complaint Center (IC3), FBI (EE. UU.)","url":"https://www.ic3.gov/"},{"title":"Avoiding Social Engineering and Phishing Attacks","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks"},{"title":"Protege tu empresa — guías sobre fraude del CEO y suplantación","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Protocolo modelo de verificación de cambios bancarios","description":"Documento editable con pasos, responsables y registro."},{"title":"Guion de llamada de verificación","description":"Preguntas abiertas y campos de registro."},{"title":"Carta modelo a proveedores","description":"Comunica que la empresa nunca acepta cambios bancarios solo por correo."},{"title":"Lista de contactos de emergencia bancaria","description":"Plantilla para completar por tesorería."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('bbd07d59-a876-4020-ad90-77a25cd4fe2f', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 1, 'Panorama de los fraudes financieros digitales', 'Los fraudes financieros digitales combinan ingeniería social con el compromiso o la imitación de cuentas de correo. Su objetivo es desviar pagos legítimos o provocar pagos falsos. Son difíciles de revertir, por lo que la prevención y la reacción inmediata son decisivas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('62d1b3e9-7511-424f-a406-6008b25efbbd', 'bbd07d59-a876-4020-ad90-77a25cd4fe2f', 1, 'Modalidades más frecuentes', '## Compromiso de correo empresarial (BEC)
+
+El delincuente obtiene acceso a una cuenta de correo real (de la empresa, de un proveedor o de un cliente) o crea una muy parecida. Observa las conversaciones durante días o semanas y **interviene en el momento justo**, por ejemplo cuando hay una factura por pagar.
+
+## Modalidades habituales
+
+| Modalidad | Cómo funciona |
+|---|---|
+| Suplantación de proveedor | "Cambiamos de banco, pague la próxima factura a esta nueva cuenta" |
+| Fraude del CEO o del director | Un falso directivo ordena una transferencia urgente y confidencial |
+| Factura falsa o alterada | Se envía una factura con datos bancarios modificados o por un servicio inexistente |
+| Suplantación de cliente | Un falso cliente pide devoluciones o cambios de destino de mercadería |
+| Falso abogado o asesor | Pagos urgentes vinculados a supuestas operaciones legales o adquisiciones |
+| Desvío de nómina | Un falso funcionario pide cambiar la cuenta donde cobra su salario |
+
+## Por qué funcionan
+
+- Usan **información real**: nombres, montos, números de factura, estilo de redacción.
+- Llegan en momentos de **presión**: cierres de mes, viajes de directivos, feriados.
+- Explotan la **cultura de obediencia** y el temor a demorar un pago importante.
+- Una vez transferido, el dinero suele moverse rápidamente entre cuentas, lo que dificulta recuperarlo.
+
+> Ningún control tecnológico reemplaza un procedimiento de verificación cumplido sin excepciones.', 'Una importadora pagaba mensualmente a un proveedor del exterior. El correo del proveedor fue comprometido y la empresa recibió, desde la dirección real, una factura correcta con una nota: "por auditoría, use esta nueva cuenta". Como el procedimiento interno exigía verificar cambios bancarios por teléfono con el contacto registrado, el fraude se detectó antes de pagar.', null, 'Haga una lista de los momentos del año en que su área está bajo mayor presión (cierres, vacaciones, viajes). Son los momentos de mayor riesgo de fraude.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d7885f23-de3a-4819-a196-66852a8301e7', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 'bbd07d59-a876-4020-ad90-77a25cd4fe2f', 'module', 'Evaluación: Panorama de los fraudes financieros digitales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9ec98be1-0d64-407a-a73f-9af887f09ac7', 'd7885f23-de3a-4819-a196-66852a8301e7', 1, '¿Qué caracteriza al compromiso de correo empresarial (BEC)?', '["El uso de cuentas de correo reales o imitadas para desviar pagos","Un fallo de Internet","Un virus que borra archivos","Un error contable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9ec98be1-0d64-407a-a73f-9af887f09ac7', 0, 'El atacante interviene en conversaciones reales para desviar o provocar pagos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ada2d990-3d77-434c-a433-72a354435564', 'd7885f23-de3a-4819-a196-66852a8301e7', 2, 'Un correo desde la dirección real del proveedor informa un cambio de cuenta. ¿Es confiable?', '["Sí, si incluye logo","Sí, la dirección es real","No necesariamente: la cuenta pudo ser comprometida","Sí, si el monto es bajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ada2d990-3d77-434c-a433-72a354435564', 2, 'Aunque el remitente sea real, el cambio debe verificarse por otro canal.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('09976b1c-b334-46af-a528-5abe0f51df99', 'd7885f23-de3a-4819-a196-66852a8301e7', 3, '¿Cuándo aumenta el riesgo de fraude?', '["Solo los lunes","Solo con montos pequeños","En momentos de presión como cierres o viajes de directivos","Nunca cambia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('09976b1c-b334-46af-a528-5abe0f51df99', 2, 'Los atacantes aprovechan la prisa y la ausencia de quienes podrían verificar.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('4f7cad27-f03d-4bc0-a2ad-535e7c58641d', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 2, 'Señales de alerta en instrucciones de pago', 'Las instrucciones fraudulentas suelen presentar cambios de datos bancarios, urgencia, confidencialidad, canales inusuales, países o bancos nuevos y presión para saltar controles. Detectarlas exige comparar cada pedido con el historial y el procedimiento establecido.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ca4b3eb8-143b-45a6-a01e-e2f4044f69cc', '4f7cad27-f03d-4bc0-a2ad-535e7c58641d', 1, 'Lista de verificación de señales', '## Señales en el pedido
+
+- **Cambio de cuenta bancaria**, de banco o de país del beneficiario.
+- Cuenta a nombre de una persona o empresa **distinta** del proveedor.
+- **Urgencia** inusual o amenaza de consecuencias ("perderemos el contrato").
+- Pedido de **confidencialidad** o de no consultar con nadie.
+- Instrucción de **saltar** el sistema de compras o el circuito de aprobación.
+- Montos ligeramente distintos o pagos fraccionados para evitar límites de aprobación.
+- El directivo "no puede atender llamadas" y solo se comunica por correo o mensaje.
+
+## Señales en el canal
+
+- Dominio parecido al real (una letra cambiada, otro sufijo).
+- Respuesta a una dirección distinta del remitente (campo "Responder a").
+- Cambio de idioma, de firma o de forma de redactar.
+- Nuevos participantes en la conversación sin presentación.
+- Documentos en formatos editables cuando habitualmente llegan en PDF, o PDF con datos que no coinciden con facturas anteriores.
+
+## Comparar con el historial
+
+Antes de procesar, compare con las **facturas y pagos anteriores** del mismo proveedor: banco, cuenta, titular, montos, periodicidad y persona de contacto. Cualquier diferencia exige verificación.
+
+## Datos maestros de proveedores
+
+La mayoría de los desvíos se producen al **modificar el registro del proveedor** en el sistema. Por eso:
+- Los cambios en datos maestros deben hacerse por personas distintas de quienes pagan.
+- Todo cambio debe quedar registrado con el respaldo de la verificación realizada.', 'Una analista de cuentas por pagar notó que una factura de un proveedor local indicaba un banco del extranjero. Al comparar con las 12 facturas anteriores, todas eran de un banco local. La verificación telefónica confirmó el intento de fraude.', 'Un viernes a las 17:30, tesorería recibe un correo del gerente general (que está de viaje): "Necesito que hoy se transfieran USD 38.000 a este estudio jurídico por una operación confidencial. No lo comente. Confirme por este medio cuando esté hecho". Identifique todas las señales de alerta y redacte la respuesta que debería dar tesorería.', 'Revise el registro de un proveedor de su empresa y anote qué datos deberían verificarse ante cualquier pedido de cambio.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('6cb7d15a-dbe8-4f73-ab67-00f09437665a', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', '4f7cad27-f03d-4bc0-a2ad-535e7c58641d', 'module', 'Evaluación: Señales de alerta en instrucciones de pago');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4106a57d-1e5c-40aa-ac06-676aa7298a95', '6cb7d15a-dbe8-4f73-ab67-00f09437665a', 1, '¿Cuál de estas es una señal de alerta en una instrucción de pago?', '["La factura llega en la fecha habitual","El pago coincide con la orden de compra","El contacto es el de siempre por teléfono","La cuenta destino está a nombre de un tercero distinto del proveedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4106a57d-1e5c-40aa-ac06-676aa7298a95', 3, 'El titular de la cuenta debe coincidir con el proveedor.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ee6637b3-5120-45e2-a16a-8fb2205283ac', '6cb7d15a-dbe8-4f73-ab67-00f09437665a', 2, '¿Qué revisar en el campo "Responder a" de un correo?', '["Que no dirija la respuesta a una dirección distinta del remitente","El tamaño de letra","Nada","Que exista"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ee6637b3-5120-45e2-a16a-8fb2205283ac', 0, 'Los atacantes desvían las respuestas a direcciones que controlan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('66a0d5b8-a380-40b4-a880-2ef2d7f55506', '6cb7d15a-dbe8-4f73-ab67-00f09437665a', 3, '¿Por qué los cambios en datos maestros de proveedores deben hacerlos personas distintas de quienes pagan?', '["Para aplicar segregación de funciones y evitar que un solo error o fraude prospere","Por comodidad","Porque lo exige el banco","No es necesario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('66a0d5b8-a380-40b4-a880-2ef2d7f55506', 0, 'La segregación de funciones obliga a que al menos dos personas intervengan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6229b063-3a86-4eb6-af2a-c6ee462d97ec', '6cb7d15a-dbe8-4f73-ab67-00f09437665a', 4, 'Un pago dividido en varios montos menores puede indicar:', '["Una promoción","Eficiencia","Un intento de evitar límites de aprobación","Un pago anticipado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6229b063-3a86-4eb6-af2a-c6ee462d97ec', 2, 'Fraccionar pagos es una técnica para eludir controles.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('f21f4b26-0b14-4a28-a3ac-fc9659916eea', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 3, 'Verificación de instrucciones y protocolos de prevención', 'La defensa más eficaz es un protocolo escrito: verificación por canal independiente con contactos registrados de antemano, doble autorización, segregación de funciones, límites por monto y registro de cada verificación. El protocolo se cumple sin excepciones, incluso ante pedidos de directivos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('765ce6af-d22a-447a-a4fb-0931167e6b89', 'f21f4b26-0b14-4a28-a3ac-fc9659916eea', 1, 'Verificar sin excepciones', '## Verificación por canal independiente (devolución de llamada)
+
+1. **No use** los datos de contacto que vienen en el pedido.
+2. Llame al **contacto registrado previamente** en el sistema o en el contrato.
+3. Pregunte de forma abierta: *"¿Ustedes solicitaron un cambio de cuenta?"* en lugar de *"¿Me confirma que cambiaron a la cuenta terminada en 123?"*.
+4. **Registre** fecha, hora, persona contactada y resultado.
+5. Si no logra confirmar, **no procese** el cambio ni el pago.
+
+## Cuándo verificar obligatoriamente
+
+- Alta de un nuevo beneficiario.
+- Cambio de datos bancarios de proveedores, clientes o funcionarios.
+- Pagos urgentes fuera del calendario.
+- Instrucciones de directivos recibidas por correo o mensajería.
+- Pagos al exterior o en monedas inusuales.
+
+## Directivos: autorizar la verificación
+
+La dirección debe **declarar por escrito** que ningún pedido suyo exime del procedimiento y que verificar nunca será considerado una falta de confianza. Esto protege al personal frente a la presión del "jefe apurado".', 'Una empresa de servicios estableció una regla: "Ningún cambio bancario se aplica sin llamada de verificación registrada en el sistema". Cuando un falso proveedor insistió por correo durante tres días, el sistema simplemente no permitió el cambio sin el registro de verificación.', null, 'Redacte el guion de una llamada de verificación para su área, con preguntas abiertas y los datos que deben registrarse.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('57b95d20-e3b7-4fe5-a0ed-3e886dfa6812', 'f21f4b26-0b14-4a28-a3ac-fc9659916eea', 2, 'Diseño del protocolo de prevención', '## Componentes de un protocolo eficaz
+
+1. **Segregación de funciones:** quien registra proveedores no aprueba pagos; quien aprueba no ejecuta.
+2. **Doble autorización** en la banca electrónica, con montos escalonados.
+3. **Límites por monto** y aprobaciones adicionales para pagos al exterior o urgentes.
+4. **Contactos de verificación registrados** al dar de alta a cada proveedor.
+5. **Calendario de pagos**: los pagos fuera de calendario requieren justificación y verificación.
+6. **Registro** de todas las verificaciones y aprobaciones.
+7. **Protección de cuentas de correo**: autenticación multifactor obligatoria, alertas de reglas de reenvío sospechosas.
+8. **Comunicación a proveedores**: informarles que la empresa nunca solicita cambios bancarios solo por correo.
+9. **Capacitación periódica** y simulaciones.
+10. **Revisión periódica** del cumplimiento por auditoría interna.
+
+## Indicadores
+
+- Porcentaje de cambios bancarios con verificación registrada (meta: 100%).
+- Intentos de fraude detectados y reportados.
+- Excepciones al protocolo (meta: 0) y su justificación.', null, 'En una empresa mediana, una sola persona de administración registra proveedores, carga pagos en la banca electrónica y los aprueba con un token propio. Identifique los riesgos y proponga un rediseño del circuito con al menos cuatro controles, considerando que el área tiene solo tres personas.', 'Evalúe el circuito de pagos de su empresa con los diez componentes del protocolo e indique cuáles se cumplen, cuáles parcialmente y cuáles no.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('55337c9b-9218-469a-acf7-cfc3f384626f', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 'f21f4b26-0b14-4a28-a3ac-fc9659916eea', 'module', 'Evaluación: Verificación de instrucciones y protocolos de prevención');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f0314b0a-b5e5-4fb7-a4d6-bc81a61eba27', '55337c9b-9218-469a-acf7-cfc3f384626f', 1, 'En una llamada de verificación, ¿qué pregunta es mejor?', '["\"¿Ustedes solicitaron algún cambio de cuenta?\"","\"¿Está todo bien?\"","\"¿Me confirma la cuenta terminada en 123?\"","\"¿Puedo pagar ya?\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f0314b0a-b5e5-4fb7-a4d6-bc81a61eba27', 0, 'Las preguntas abiertas evitan sugerir la respuesta que el estafador espera.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c2a9dc68-007c-4641-a423-cd109695104e', '55337c9b-9218-469a-acf7-cfc3f384626f', 2, '¿Qué número debe usarse para verificar un cambio bancario?', '["El que aparece en el correo del pedido","El de la firma del correo","Cualquiera encontrado en Internet","El registrado previamente en el sistema o contrato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c2a9dc68-007c-4641-a423-cd109695104e', 3, 'Los datos del pedido pueden estar controlados por el atacante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10485221-3f61-4730-ac11-29568c23415c', '55337c9b-9218-469a-acf7-cfc3f384626f', 3, '¿Qué es la segregación de funciones?', '["Que una persona haga todo para mayor eficiencia","Distribuir registro, aprobación y ejecución entre distintas personas","Tercerizar la contabilidad","Separar oficinas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10485221-3f61-4730-ac11-29568c23415c', 1, 'Reduce la posibilidad de que un error o fraude pase sin ser detectado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2653134a-4636-4112-a7de-12b58da21781', '55337c9b-9218-469a-acf7-cfc3f384626f', 4, 'Un directivo exige saltar la verificación por urgencia. Según un buen protocolo:', '["Se posterga sin avisar","Se paga sin verificar","Se paga la mitad","La verificación se mantiene; la dirección ya autorizó verificar siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2653134a-4636-4112-a7de-12b58da21781', 3, 'El protocolo no admite excepciones, y la dirección debe respaldarlo por escrito.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c878d3d5-7b0a-4059-a7bb-5d1f200bd614', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 4, 'Respuesta ante un fraude consumado', 'Si se realizó un pago fraudulento, cada minuto cuenta: avisar de inmediato al banco para intentar detener la transferencia, informar a la dirección y a seguridad, preservar evidencias, presentar la denuncia ante las autoridades competentes y revisar qué control falló.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('0e2b6095-eae9-4e4e-a122-ee99ad19370f', 'c878d3d5-7b0a-4059-a7bb-5d1f200bd614', 1, 'Las primeras horas', '## Acciones inmediatas
+
+1. **Contacte al banco** de la empresa por el canal de emergencias o a su ejecutivo de cuenta. Solicite intentar detener o recuperar la transferencia y que el banco contacte a la entidad receptora.
+2. **Informe** a su jefe, a la gerencia financiera y al área de seguridad o tecnología.
+3. **No borre nada:** conserve correos (con encabezados), mensajes, comprobantes, registros de llamadas.
+4. **Proteja cuentas:** si se sospecha compromiso del correo, cambio de contraseñas, revisión de reglas de reenvío y de accesos, según indique el área técnica.
+5. **Avise al proveedor o cliente suplantado** por un canal seguro: pueden estar afectados otros clientes.
+6. **Denuncie** ante las autoridades competentes de su país (policía especializada en delitos informáticos o fiscalía) con las evidencias reunidas.
+
+## Después del incidente
+
+- Análisis de causa: ¿qué control falló o no existía?
+- Acciones correctivas y actualización del protocolo.
+- Comunicación interna, sin buscar culpables, para que el aprendizaje llegue a todos.
+- Evaluación de obligaciones de notificación (por ejemplo, si se expusieron datos personales), con asesoramiento legal.
+
+> Ocultar un pago fraudulento por vergüenza es el peor error posible: reduce casi a cero la posibilidad de recuperar el dinero.', 'Una distribuidora detectó a las dos horas que había pagado a una cuenta fraudulenta. Llamó de inmediato al banco, que contactó a la entidad receptora: se logró congelar parte de los fondos antes de que fueran retirados.', 'Contabilidad descubre en la conciliación mensual que un pago de hace 20 días se hizo a una cuenta que no es del proveedor. Nadie lo había notado. Describa las acciones a seguir ahora y qué controles habrían permitido detectarlo antes.', 'Obtenga y registre el contacto de emergencias de los bancos con los que opera su empresa, y verifique quién está autorizado a solicitar la detención de una transferencia.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('002b2f07-f3cd-420e-ad6f-7adfe6ac61d7', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 'c878d3d5-7b0a-4059-a7bb-5d1f200bd614', 'module', 'Evaluación: Respuesta ante un fraude consumado');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('82f35438-f08b-44a3-a847-415df5d41a7e', '002b2f07-f3cd-420e-ad6f-7adfe6ac61d7', 1, '¿Cuál es la primera acción tras detectar un pago fraudulento?', '["Borrar los correos","Esperar la conciliación del mes","Contactar de inmediato al banco","Enviar un reclamo al estafador"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('82f35438-f08b-44a3-a847-415df5d41a7e', 2, 'La rapidez aumenta la posibilidad de detener los fondos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0123e8e0-615d-4788-af3d-36b184539959', '002b2f07-f3cd-420e-ad6f-7adfe6ac61d7', 2, '¿Qué hacer con los correos del fraude?', '["Reenviarlos a todos","Imprimirlos y destruir el original","Borrarlos","Conservarlos como evidencia, con sus encabezados"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0123e8e0-615d-4788-af3d-36b184539959', 3, 'Las evidencias son necesarias para el banco, la denuncia y el análisis técnico.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('86003bee-e7e2-4400-a629-47ca008ff335', '002b2f07-f3cd-420e-ad6f-7adfe6ac61d7', 3, '¿Por qué avisar al proveedor suplantado?', '["No es necesario","Para cambiar de proveedor","Para cobrarle el dinero","Porque su correo puede estar comprometido y afectar a otros clientes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('86003bee-e7e2-4400-a629-47ca008ff335', 3, 'El compromiso puede estar del lado del proveedor.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('146497e0-12ab-419c-aaf6-09c68467d8a0', '5f1d9236-ba64-4506-af83-29e9bc0f1e0d', 'final', 'Evaluación final: Prevención de fraudes digitales empresariales', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a4eeaef5-afc9-440e-ad2c-e06101ba5f83', '146497e0-12ab-419c-aaf6-09c68467d8a0', 1, '¿Qué control detiene con mayor eficacia la suplantación de proveedores?', '["Cambiar la contraseña cada semana","Un antivirus","Pagar más rápido","La verificación por canal independiente con el contacto registrado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a4eeaef5-afc9-440e-ad2c-e06101ba5f83', 3, 'La llamada al contacto registrado detecta pedidos falsos aunque el correo parezca real.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('366535f6-e882-4062-aed5-cbc8bd683c76', '146497e0-12ab-419c-aaf6-09c68467d8a0', 2, 'El fraude del CEO se caracteriza por:', '["Un falso directivo que ordena un pago urgente y confidencial","Un error del banco","Un aumento salarial","Una auditoría externa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('366535f6-e882-4062-aed5-cbc8bd683c76', 0, 'Explota la autoridad, la urgencia y la confidencialidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f8a80a30-148e-4411-a2d3-e917fa453b20', '146497e0-12ab-419c-aaf6-09c68467d8a0', 3, 'Un funcionario pide por correo cambiar la cuenta donde cobra su salario. ¿Qué hace RRHH?', '["Responde al correo pidiendo el número","Lo cambia","Lo rechaza sin avisar","Lo verifica personalmente o por un canal registrado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f8a80a30-148e-4411-a2d3-e917fa453b20', 3, 'El desvío de nómina es una modalidad conocida.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a4e28f47-43fc-4b42-acdf-2dd2de718134', '146497e0-12ab-419c-aaf6-09c68467d8a0', 4, '¿Qué significa doble autorización?', '["Que el banco envía dos correos","Que el pago se hace dos veces","Que el proveedor firma dos veces","Que se requieren dos personas para aprobar un pago"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a4e28f47-43fc-4b42-acdf-2dd2de718134', 3, 'Reduce errores y fraudes al exigir la intervención de dos personas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('981e2931-e0ec-4808-a59c-fafa506e6d8d', '146497e0-12ab-419c-aaf6-09c68467d8a0', 5, 'Una factura habitual llega ahora con un banco del extranjero. ¿Qué indica?', '["Una señal de alerta que exige verificación","Un descuento","Una mejora del proveedor","Nada relevante"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('981e2931-e0ec-4808-a59c-fafa506e6d8d', 0, 'Los cambios de banco o país son señales clásicas de fraude.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ce162496-dca7-43bd-a5dd-1e0eca6f91f0', '146497e0-12ab-419c-aaf6-09c68467d8a0', 6, '¿Qué ventaja tienen los contactos de verificación registrados al dar de alta a un proveedor?', '["Aceleran los pagos sin control","Ninguna","Permiten verificar con datos que el atacante no controla","Evitan facturas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ce162496-dca7-43bd-a5dd-1e0eca6f91f0', 2, 'Se obtienen antes de cualquier posible engaño.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ea79aaab-e6fb-4c5c-a140-2f1bf475614f', '146497e0-12ab-419c-aaf6-09c68467d8a0', 7, '¿Por qué no hay que ocultar un pago fraudulento?', '["Da igual ocultarlo","Porque es obligatorio por contrato","Porque la demora reduce la posibilidad de recuperar el dinero","Porque el banco lo devuelve siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ea79aaab-e6fb-4c5c-a140-2f1bf475614f', 2, 'Las primeras horas son decisivas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('72d016fe-a1a0-4ae2-a989-41fc36dbb438', '146497e0-12ab-419c-aaf6-09c68467d8a0', 8, '¿Qué protección del correo reduce el riesgo de compromiso de cuentas?', '["Autenticación multifactor","Responder rápido","Fondos de colores","Firmas más largas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('72d016fe-a1a0-4ae2-a989-41fc36dbb438', 0, 'MFA impide el acceso aunque la contraseña se filtre.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('64e6ce4b-5a13-4d89-a405-85506c45380e', '146497e0-12ab-419c-aaf6-09c68467d8a0', 9, '¿Qué indicador refleja el cumplimiento del protocolo?', '["Cantidad de correos recibidos","Horas extra","Número de proveedores","Porcentaje de cambios bancarios con verificación registrada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('64e6ce4b-5a13-4d89-a405-85506c45380e', 3, 'La meta es que el 100% de los cambios esté verificado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5268941e-1da8-4361-a554-e33f7516ecb6', '146497e0-12ab-419c-aaf6-09c68467d8a0', 10, 'En una pequeña área de tres personas, ¿cómo aplicar segregación de funciones?', '["Distribuyendo registro, aprobación y ejecución entre ellas y con aprobación de gerencia en montos altos","Tercerizando el correo","No es posible","Que una persona haga todo con supervisión anual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5268941e-1da8-4361-a554-e33f7516ecb6', 0, 'Incluso equipos pequeños pueden repartir funciones críticas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5384acdb-a714-4628-a92a-abc12333b50d', '146497e0-12ab-419c-aaf6-09c68467d8a0', 11, 'Al verificar, el contacto del proveedor no atiende. ¿Qué hace?', '["Usa el número del correo","No procesa hasta lograr la confirmación","Pide confirmación por WhatsApp al número del pedido","Procesa el cambio igual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5384acdb-a714-4628-a92a-abc12333b50d', 1, 'Sin verificación no se aplica el cambio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('05132a5c-5f86-4e06-abde-d9f7f9e2026c', '146497e0-12ab-419c-aaf6-09c68467d8a0', 12, 'Después de un fraude, ¿cuál es el enfoque correcto?', '["Analizar qué control falló y mejorar el protocolo","Cambiar de banco","No comunicarlo","Buscar un culpable y cerrar el tema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('05132a5c-5f86-4e06-abde-d9f7f9e2026c', 0, 'El aprendizaje organizacional evita que se repita.');
+
+-- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
+delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('c24c4eb4-fcf6-42fa-a7f3-2bfa732a5907', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 1, 'Conceptos básicos', 'La inteligencia artificial agrupa técnicas que permiten a los sistemas realizar tareas que asociamos con la inteligencia humana. La mayoría de las herramientas actuales aprenden patrones a partir de datos. La IA generativa produce textos, imágenes o código nuevos a partir de instrucciones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('21ebf231-2090-4593-a8bb-4592cd2e610d', 'c24c4eb4-fcf6-42fa-a7f3-2bfa732a5907', 1, '¿Qué es (y qué no es) la inteligencia artificial?', '## Una definición práctica
+
+La **inteligencia artificial (IA)** es el conjunto de técnicas que permiten a un sistema informático realizar tareas como reconocer imágenes, comprender textos, hacer predicciones o generar contenido, que antes requerían intervención humana.
+
+## Conceptos clave
+
+- **Algoritmo:** conjunto de pasos que sigue un programa.
+- **Aprendizaje automático (machine learning):** en lugar de programar cada regla, el sistema **aprende patrones a partir de ejemplos** (datos). Por ejemplo, a partir de miles de transacciones etiquetadas como "normales" o "sospechosas", aprende a clasificar transacciones nuevas.
+- **Modelo:** el resultado del aprendizaje; es lo que luego se usa para predecir o generar.
+- **Datos de entrenamiento:** la información con la que se entrenó el modelo. Su calidad determina en gran parte la calidad de los resultados.
+
+## Tipos de uso frecuentes
+
+| Tipo | Qué hace | Ejemplo empresarial |
+|---|---|---|
+| Clasificación | Asigna categorías | Detectar correos no deseados |
+| Predicción | Estima un valor futuro | Pronóstico de ventas o demanda |
+| Recomendación | Sugiere opciones | Productos relacionados en una tienda en línea |
+| Visión por computadora | Interpreta imágenes | Control de calidad visual en una línea de producción |
+| Procesamiento de lenguaje | Comprende y produce texto | Clasificar reclamos, resumir documentos |
+| IA generativa | Crea contenido nuevo | Borradores de correos, informes, imágenes |
+
+## Lo que la IA no es
+
+- **No piensa ni comprende como una persona.** Identifica y reproduce patrones.
+- **No es infalible.** Puede equivocarse con total seguridad aparente.
+- **No reemplaza el juicio profesional** ni la responsabilidad de quien toma decisiones.', 'Una cadena de supermercados usa un modelo de predicción para estimar la demanda diaria de productos frescos por sucursal. El jefe de compras revisa la sugerencia y la ajusta según eventos locales que el modelo desconoce, como un feriado o una feria en la zona.', null, 'Identifique tres herramientas que usa en su vida diaria o laboral que probablemente incorporan IA (por ejemplo, filtros de correo, traductores, recomendaciones) y describa qué tipo de uso aplica cada una.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('e5ddd246-2cde-4037-a8f5-3d3ec525ba48', 'c24c4eb4-fcf6-42fa-a7f3-2bfa732a5907', 2, 'Cómo funcionan los modelos de lenguaje', '## IA generativa y modelos de lenguaje
+
+Los **modelos de lenguaje de gran tamaño** (LLM, por sus siglas en inglés) son la base de los asistentes conversacionales actuales. Fueron entrenados con enormes cantidades de texto y aprendieron a **predecir qué palabras tienen sentido a continuación** de un texto dado.
+
+## Consecuencias prácticas de cómo funcionan
+
+1. **Generan texto plausible, no necesariamente verdadero.** Si no "saben" algo, pueden inventar una respuesta convincente.
+2. **Tienen una fecha de corte de conocimiento.** Lo ocurrido después puede desconocerse, salvo que la herramienta consulte fuentes actualizadas.
+3. **Dependen de la instrucción** (el *prompt*): instrucciones claras, con contexto y formato esperado, producen mejores resultados.
+4. **No tienen memoria de su empresa** salvo que se les proporcione información o estén conectados a sus sistemas de forma controlada.
+5. **Las respuestas pueden variar** ante la misma pregunta.
+
+## Herramientas disponibles
+
+Existen asistentes de propósito general ofrecidos por distintos proveedores, funciones de IA integradas en aplicaciones de oficina, correo, CRM o ERP, y soluciones especializadas por industria. La elección debe considerar seguridad, privacidad de datos, costos y políticas de la empresa.', null, 'Un analista pidió a un asistente de IA un resumen de la normativa laboral vigente sobre vacaciones en su país y lo envió a todos los supervisores sin revisarlo. Días después se detectó que el resumen citaba un artículo inexistente. Explique, con lo visto en esta lección, por qué ocurrió y qué debió hacerse.', 'Pida a un asistente de IA autorizado por su empresa que explique un tema que usted domine bien. Evalúe la respuesta: ¿qué es correcto, qué es impreciso y qué falta?', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('123c3ad2-928b-4651-a3c2-4a0e8dceff98', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 'c24c4eb4-fcf6-42fa-a7f3-2bfa732a5907', 'module', 'Evaluación: Conceptos básicos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ef793eb3-69f5-45e0-a1fc-279720c69880', '123c3ad2-928b-4651-a3c2-4a0e8dceff98', 1, '¿Qué es el aprendizaje automático?', '["Un antivirus","Programar cada regla manualmente","Que el sistema aprenda patrones a partir de datos","Un tipo de computadora"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ef793eb3-69f5-45e0-a1fc-279720c69880', 2, 'El modelo aprende de ejemplos en lugar de reglas escritas una por una.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('563135a3-3f30-48e6-af32-28a4888691f8', '123c3ad2-928b-4651-a3c2-4a0e8dceff98', 2, '¿Por qué un modelo de lenguaje puede dar una respuesta falsa con seguridad?', '["Porque genera texto plausible, no necesariamente verdadero","Porque está desconectado de Internet","Porque el usuario escribió mal","Porque miente intencionalmente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('563135a3-3f30-48e6-af32-28a4888691f8', 0, 'Predice texto probable; si no tiene la información, puede inventarla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d9802f61-0406-40a1-a3be-1cbb6c1f4329', '123c3ad2-928b-4651-a3c2-4a0e8dceff98', 3, 'Pronosticar la demanda de un producto es un ejemplo de:', '["Clasificación","Generación de imágenes","Visión por computadora","Predicción"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d9802f61-0406-40a1-a3be-1cbb6c1f4329', 3, 'Estima un valor futuro a partir de datos históricos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5b6a494b-9990-4343-aa15-d22d61b36da7', '123c3ad2-928b-4651-a3c2-4a0e8dceff98', 4, '¿Qué afirmación sobre la IA es correcta?', '["No reemplaza el juicio profesional","Nunca se equivoca","Reemplaza la responsabilidad de quien decide","Comprende igual que una persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5b6a494b-9990-4343-aa15-d22d61b36da7', 0, 'La responsabilidad sigue siendo de las personas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('71e6cb6e-913a-4919-adce-da2b00ba79bb', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 2, 'Aplicaciones empresariales y beneficios', 'La IA aporta valor en tareas repetitivas, de gran volumen de información o de redacción y análisis. Los beneficios típicos son ahorro de tiempo, mayor consistencia y mejores decisiones, siempre que el caso de uso esté bien elegido y se mida el resultado.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d07a65b2-22ae-460c-a779-7d8c0ddd81e9', '71e6cb6e-913a-4919-adce-da2b00ba79bb', 1, 'Dónde aporta valor, área por área', '## Aplicaciones por área
+
+| Área | Aplicaciones frecuentes |
+|---|---|
+| Atención al cliente | Respuestas sugeridas, clasificación de reclamos, asistentes para preguntas frecuentes |
+| Ventas y marketing | Borradores de propuestas y publicaciones, análisis de clientes, segmentación |
+| Recursos humanos | Redacción de descripciones de cargo, materiales de capacitación, análisis de encuestas |
+| Finanzas | Detección de anomalías, conciliaciones asistidas, resúmenes de informes |
+| Operaciones y logística | Pronóstico de demanda, optimización de rutas, mantenimiento predictivo |
+| Calidad | Inspección visual, análisis de causas en reclamos |
+| Legal y cumplimiento | Búsqueda en contratos, resúmenes (con revisión profesional) |
+| Tecnología | Asistencia en programación, documentación, análisis de registros |
+
+## Beneficios esperables
+
+- **Ahorro de tiempo** en tareas de borrador, resumen y búsqueda.
+- **Escalabilidad:** procesar más información con el mismo equipo.
+- **Consistencia** en tareas repetitivas.
+- **Apoyo a decisiones** con análisis de datos.
+- **Accesibilidad:** traducción, transcripción, explicación de documentos complejos.
+
+## Cómo elegir un buen caso de uso
+
+Un buen primer caso de uso:
+1. Resuelve una **tarea frecuente** y bien definida.
+2. Tiene un **resultado verificable** por una persona.
+3. **No involucra** decisiones de alto impacto sobre personas sin revisión humana.
+4. Usa **datos que se pueden compartir** con la herramienta según la política de la empresa.
+5. Permite **medir** el antes y el después (tiempo, errores, satisfacción).', 'El área de atención al cliente de una aseguradora usa IA para clasificar los correos entrantes por tipo de trámite y sugerir un borrador de respuesta. Los agentes revisan y envían. El tiempo promedio de primera respuesta se redujo de forma significativa, y la calidad se controla con muestreos semanales.', null, 'Proponga un caso de uso de IA para su área y evalúelo con los cinco criterios de un buen caso de uso.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('3f3baf5a-1867-424b-a5b5-71cc17ac713b', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', '71e6cb6e-913a-4919-adce-da2b00ba79bb', 'module', 'Evaluación: Aplicaciones empresariales y beneficios');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b284310d-ce80-46bb-aab8-a82465252e1f', '3f3baf5a-1867-424b-a5b5-71cc17ac713b', 1, '¿Cuál es un buen primer caso de uso de IA?', '["Redactar borradores de respuestas que una persona revisa","Firmar contratos","Despedir personal automáticamente","Aprobar créditos sin revisión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b284310d-ce80-46bb-aab8-a82465252e1f', 0, 'Es una tarea frecuente, verificable y con revisión humana.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aeee3186-ab47-49a0-aa33-bd0f57690689', '3f3baf5a-1867-424b-a5b5-71cc17ac713b', 2, '¿Por qué es importante medir el antes y el después?', '["Para justificar la compra sin evidencia","Para saber si el caso de uso realmente aporta valor","Porque lo exige la ley","No es importante"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aeee3186-ab47-49a0-aa33-bd0f57690689', 1, 'Sin medición no se sabe si hay beneficio real.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5910cc22-9fe0-44cb-a2ed-f66b5c2f8578', '3f3baf5a-1867-424b-a5b5-71cc17ac713b', 3, 'El mantenimiento predictivo es una aplicación típica de:', '["Legal","Recursos humanos","Marketing","Operaciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5910cc22-9fe0-44cb-a2ed-f66b5c2f8578', 3, 'Anticipa fallas de equipos a partir de datos de funcionamiento.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('44e8ad9a-ff3b-4af1-aece-8900ddd8224b', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 3, 'Limitaciones y riesgos', 'La IA tiene limitaciones técnicas —alucinaciones, sesgos, desactualización, falta de contexto— y genera riesgos de confidencialidad, propiedad intelectual, seguridad, cumplimiento y reputación. Gestionarlos requiere políticas, herramientas aprobadas y validación humana.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('8f07e9bc-d0a5-4236-a022-46b1c98efce9', '44e8ad9a-ff3b-4af1-aece-8900ddd8224b', 1, 'Límites técnicos y riesgos empresariales', '## Limitaciones técnicas
+
+- **Alucinaciones:** respuestas inventadas presentadas con seguridad (datos, citas, normas, cifras).
+- **Sesgos:** los modelos pueden reproducir prejuicios presentes en los datos de entrenamiento.
+- **Desactualización:** conocimiento con fecha de corte.
+- **Falta de contexto:** desconoce las particularidades de su empresa, cliente o país salvo que se le informen.
+- **Errores de cálculo o razonamiento** en problemas de varios pasos.
+- **Variabilidad:** respuestas diferentes ante la misma consulta.
+
+## Riesgos para la empresa
+
+| Riesgo | Ejemplo |
+|---|---|
+| Confidencialidad | Pegar datos de clientes o contratos en una herramienta no aprobada |
+| Calidad y exactitud | Enviar a un cliente información incorrecta generada por IA |
+| Propiedad intelectual | Usar contenido generado sin verificar derechos o licencias |
+| Seguridad | Instrucciones maliciosas ocultas en documentos procesados por IA; código inseguro |
+| Discriminación | Uso de IA para filtrar candidatos con criterios sesgados |
+| Cumplimiento | Tratamiento de datos personales sin base legal |
+| Reputación | Contenido inadecuado publicado en nombre de la empresa |
+| Dependencia | Pérdida de habilidades o dependencia de un único proveedor |
+
+## Cómo se gestionan
+
+- **Política de uso** de IA aprobada por la dirección.
+- **Herramientas aprobadas** con condiciones contractuales sobre los datos.
+- **Clasificación de información:** qué puede y qué no puede ingresarse.
+- **Validación humana** proporcional al impacto.
+- **Capacitación** y canal para consultas y reportes.', 'Una empresa de software detectó que un desarrollador había pegado fragmentos de código propietario y credenciales de prueba en un asistente público. La empresa adoptó una herramienta corporativa con condiciones de no uso de datos para entrenamiento, y publicó una guía sobre qué información no debe ingresarse.', 'Recursos humanos quiere usar IA para ordenar automáticamente 500 postulaciones y entrevistar solo a las 20 mejor puntuadas. Identifique los riesgos de esta propuesta y sugiera cómo rediseñarla para un uso responsable.', 'Averigüe si su empresa tiene una política de uso de IA y cuáles son las herramientas aprobadas. Si no existe, anote tres reglas que propondría.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('12e992cb-cac3-4a9c-a65a-b2e25df10341', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', '44e8ad9a-ff3b-4af1-aece-8900ddd8224b', 'module', 'Evaluación: Limitaciones y riesgos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4b23b035-e15c-41e1-ac42-9b9eb6acdc65', '12e992cb-cac3-4a9c-a65a-b2e25df10341', 1, '¿Qué es una alucinación en IA?', '["Un error de conexión","Una actualización del modelo","Una respuesta inventada presentada como verdadera","Una imagen generada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4b23b035-e15c-41e1-ac42-9b9eb6acdc65', 2, 'El modelo produce contenido falso con apariencia de veracidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('675fdacc-046b-442a-a930-5061206c2605', '12e992cb-cac3-4a9c-a65a-b2e25df10341', 2, '¿Cuál es un riesgo de confidencialidad?', '["Usar un traductor con un texto propio sin datos sensibles","Pegar datos de clientes en una herramienta no aprobada","Usar IA para corregir ortografía de un texto público","Leer un artículo sobre IA"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('675fdacc-046b-442a-a930-5061206c2605', 1, 'Los datos ingresados pueden quedar fuera del control de la empresa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ddf80f17-659b-45bd-a0e9-f021ccfd827f', '12e992cb-cac3-4a9c-a65a-b2e25df10341', 3, '¿De dónde provienen los sesgos de un modelo?', '["Principalmente de los datos de entrenamiento y del diseño del sistema","De la velocidad de Internet","No existen","Del teclado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ddf80f17-659b-45bd-a0e9-f021ccfd827f', 0, 'Si los datos reflejan prejuicios, el modelo puede reproducirlos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9c9f83dc-a03f-406d-ab9e-40853d024513', '12e992cb-cac3-4a9c-a65a-b2e25df10341', 4, '¿Qué medida ayuda a gestionar los riesgos de IA?', '["Ocultar su uso","Usar cualquier herramienta gratuita","Prohibir toda tecnología","Una política de uso con herramientas aprobadas y validación humana"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9c9f83dc-a03f-406d-ab9e-40853d024513', 3, 'Combina reglas claras, herramientas controladas y supervisión.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c62eae1e-33a2-46ac-abb8-5f340832759f', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 4, 'Uso responsable', 'Usar IA de forma responsable significa aplicarla con un propósito legítimo, proteger la información, verificar los resultados, ser transparente, evitar daños y mantener la responsabilidad humana. Los marcos internacionales de referencia coinciden en estos principios.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('0f2800c5-6616-46fc-a3b8-b981f4c39681', 'c62eae1e-33a2-46ac-abb8-5f340832759f', 1, 'Principios y buenas prácticas', '## Principios de referencia
+
+Distintos organismos internacionales —como la OCDE y la UNESCO— y marcos de gestión de riesgos —como el del NIST— coinciden en principios como:
+
+- **Beneficio y propósito legítimo:** usar la IA para objetivos válidos para la organización y la sociedad.
+- **Equidad y no discriminación.**
+- **Transparencia:** informar cuando corresponde que se usó IA.
+- **Robustez y seguridad.**
+- **Privacidad y protección de datos.**
+- **Responsabilidad humana:** siempre hay una persona responsable del resultado.
+
+## Diez buenas prácticas para el funcionario
+
+1. Use solo **herramientas aprobadas** por la empresa.
+2. **No ingrese** información confidencial, datos personales ni credenciales salvo autorización expresa.
+3. Dé **instrucciones claras** con contexto, objetivo y formato.
+4. **Verifique** datos, cifras, citas y normas en fuentes confiables.
+5. **Revise** el tono y la adecuación antes de enviar o publicar.
+6. **Declare** el uso de IA cuando la política o el contexto lo exijan.
+7. No use IA para **decisiones de alto impacto sobre personas** sin revisión humana.
+8. Respete la **propiedad intelectual**.
+9. **Reporte** resultados inadecuados o incidentes.
+10. Siga **aprendiendo**: las herramientas cambian rápidamente.
+
+## La regla de la firma
+
+> Si usted firma, envía o publica un contenido generado con ayuda de IA, **el contenido es suyo**: su exactitud y sus consecuencias son su responsabilidad.', 'Un equipo de marketing usa IA para generar ideas de publicaciones. Cada pieza pasa por revisión de un responsable que verifica datos, derechos de imágenes y coherencia con la marca antes de publicarse.', null, 'Elija una tarea que haya hecho recientemente con IA (o que haría) y revísela con las diez buenas prácticas: ¿cuáles cumplió y cuáles no?', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('657343b3-334b-4742-a30a-e7f5791ff25c', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 'c62eae1e-33a2-46ac-abb8-5f340832759f', 'module', 'Evaluación: Uso responsable');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('396d315f-ab38-43f4-a7d1-05941cdcdf40', '657343b3-334b-4742-a30a-e7f5791ff25c', 1, 'Si usted envía un informe redactado con ayuda de IA, ¿quién es responsable de su contenido?', '["Nadie","Usted","El área de tecnología","El proveedor de la IA"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('396d315f-ab38-43f4-a7d1-05941cdcdf40', 1, 'Quien firma o envía asume la responsabilidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('367b2e7e-ed42-4c28-aa2b-cb00c0c27b93', '657343b3-334b-4742-a30a-e7f5791ff25c', 2, '¿Qué principio implica informar cuando se usó IA si corresponde?', '["Velocidad","Automatización","Transparencia","Rentabilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('367b2e7e-ed42-4c28-aa2b-cb00c0c27b93', 2, 'La transparencia genera confianza y permite evaluar el contenido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('33b9f86c-353e-4de8-a25a-9208e781584f', '657343b3-334b-4742-a30a-e7f5791ff25c', 3, '¿Qué debe verificarse siempre en una respuesta de IA?', '["Solo la ortografía","Datos, cifras, citas y normas","El color del texto","Nada si suena convincente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('33b9f86c-353e-4de8-a25a-9208e781584f', 1, 'Son los elementos más propensos a errores o invenciones.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 'd5e87efa-e250-4a9d-a523-c073be7d6a56', 'final', 'Evaluación final: Introducción a la inteligencia artificial en las empresas', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b72cc1fa-f4ec-4bbb-a524-49137d72d918', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 1, 'Un modelo de lenguaje genera texto:', '["Consultando siempre fuentes verificadas","Prediciendo palabras plausibles según patrones aprendidos","Al azar","Copiando un único documento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b72cc1fa-f4ec-4bbb-a524-49137d72d918', 1, 'Por eso puede ser convincente sin ser correcto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e0b27e79-8c53-43f8-af6d-97759458386f', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 2, '¿Qué significa que un modelo tenga fecha de corte?', '["Que tiene vencimiento comercial","Que solo funciona de día","Que puede desconocer hechos posteriores a su entrenamiento","Que dejó de funcionar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e0b27e79-8c53-43f8-af6d-97759458386f', 2, 'Debe verificarse información reciente en fuentes actualizadas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50c98782-4a7d-4720-a880-aa303e803946', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 3, 'Clasificar reclamos por tipo es un ejemplo de:', '["Clasificación","Robótica","Generación de imágenes","Predicción numérica"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50c98782-4a7d-4720-a880-aa303e803946', 0, 'Asigna categorías a textos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('52c581e1-0705-4ce5-ae3a-9c3a1b3d1b2f', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 4, '¿Cuál NO es un buen criterio para un primer caso de uso?', '["Decisión automática de alto impacto sobre personas sin revisión","Beneficio medible","Resultado verificable","Tarea frecuente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('52c581e1-0705-4ce5-ae3a-9c3a1b3d1b2f', 0, 'Las decisiones de alto impacto requieren supervisión humana.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e37c75eb-f711-4fb4-a367-d44f6ac7f2bc', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 5, 'Una respuesta de IA cita un artículo de ley. ¿Qué hace?', '["Pide a la IA que lo confirme y lo acepta","Lo publica","Lo da por válido","Lo verifica en la fuente oficial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e37c75eb-f711-4fb4-a367-d44f6ac7f2bc', 3, 'Las citas normativas son propensas a alucinaciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0db0c0da-7c2d-4779-afbb-53fd23097fc7', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 6, '¿Qué información NO debe ingresarse en herramientas no aprobadas?', '["Datos personales de clientes y contratos","Un texto público","Una receta de cocina","Una pregunta general"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0db0c0da-7c2d-4779-afbb-53fd23097fc7', 0, 'Es información confidencial o protegida.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a49b9b9b-2340-4e09-aacd-e27df7040589', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 7, 'El sesgo en IA puede causar:', '["Mayor velocidad","Mejor ortografía","Resultados discriminatorios","Menor consumo eléctrico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a49b9b9b-2340-4e09-aacd-e27df7040589', 2, 'Por eso se evalúan los resultados en usos que afectan a personas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a38369c3-45f1-45db-ab36-2e947dae7c57', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 8, '¿Qué organismo internacional publicó principios sobre IA confiable adoptados por numerosos países?', '["La FIFA","La OPEP","La OCDE","Ninguno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a38369c3-45f1-45db-ab36-2e947dae7c57', 2, 'Los Principios de IA de la OCDE son una referencia internacional.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b3ca04c5-7dc8-4bd5-aeea-52fa1b2c2a68', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 9, '¿Qué medida reduce el riesgo de confidencialidad?', '["Usar cualquier herramienta gratuita","Usar herramientas aprobadas con condiciones sobre los datos","Desactivar el antivirus","Compartir contraseñas con la IA"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b3ca04c5-7dc8-4bd5-aeea-52fa1b2c2a68', 1, 'Las herramientas corporativas establecen cómo se tratan los datos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('20d593de-f453-408f-a330-77e2b44c2388', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 10, '¿La IA comprende los textos como una persona?', '["No, identifica y reproduce patrones","Sí, exactamente igual","Solo con imágenes","Solo en español"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('20d593de-f453-408f-a330-77e2b44c2388', 0, 'Su funcionamiento se basa en patrones estadísticos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d0994fef-2598-477c-a6c1-4af73ba5f0c6', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 11, '¿Cuál es un beneficio realista de la IA generativa?', '["Garantizar ventas","Eliminar todos los errores","Reemplazar la responsabilidad profesional","Ahorrar tiempo en borradores y resúmenes que luego se revisan"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d0994fef-2598-477c-a6c1-4af73ba5f0c6', 3, 'Acelera tareas, pero requiere revisión.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2075a374-3bcd-4099-a441-c60b6ca97814', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 12, 'Una política de uso de IA debería incluir:', '["La lista de proveedores de café","Herramientas aprobadas, información permitida y validación requerida","Nada, cada uno decide","Solo el logo de la empresa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2075a374-3bcd-4099-a441-c60b6ca97814', 1, 'Son los elementos básicos para un uso controlado.');
+
+-- IA-004 · Inteligencia artificial responsable y confidencialidad (v1.0.0)
+delete from public.courses where id = 'a6c80af0-2508-4027-a646-d89e9e4a2060';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('a6c80af0-2508-4027-a646-d89e9e4a2060', null, 'IA-004', 'Inteligencia artificial responsable y confidencialidad', (select id from public.course_categories where code = 'IA'), 'Curso práctico sobre cómo usar herramientas de inteligencia artificial en el trabajo sin poner en riesgo la información de la empresa, de los clientes ni de las personas. Aborda la protección de información, las alucinaciones, los sesgos, la privacidad, la validación humana y las políticas empresariales.', 'Todos los funcionarios que usan o usarán herramientas de IA, y responsables que deben definir reglas para su equipo.', 'intermedio', 150, array['Clasificar la información antes de usarla con una herramienta de IA y decidir qué puede ingresarse.','Aplicar técnicas para anonimizar o minimizar datos en las instrucciones.','Detectar alucinaciones y verificar resultados con un método sistemático.','Reconocer sesgos y evitar usos discriminatorios.','Definir el nivel de validación humana según el impacto de la tarea.','Interpretar y aplicar una política empresarial de uso de IA.']::text[], array['IA-001 Introducción a la inteligencia artificial en las empresas.','Recomendado: CS-003 Protección de datos y confidencialidad.']::text[], array['Uso responsable de la inteligencia artificial','Protección de la información','Pensamiento crítico y verificación']::text[], 75, 12, false, null, '{"references":[{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"},{"title":"OWASP Top 10 for Large Language Model Applications","publisher":"OWASP Foundation","url":"https://owasp.org/www-project-top-10-for-large-language-model-applications/"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"}],"resources":[{"title":"Tabla de clasificación de información para uso de IA","description":"Guía rápida de qué puede ingresarse en cada tipo de herramienta."},{"title":"Modelo de política de uso de IA (11 secciones)","description":"Estructura base para adaptar con las áreas legal, tecnología y protección de datos."},{"title":"Lista de verificación V-E-R","description":"Formato para documentar la verificación de resultados de nivel alto o crítico."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('ed45a78d-f93d-4c45-abd8-7d6aa6905a85', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 1, 'Protección de la información al usar IA', 'Antes de ingresar información en una herramienta de IA hay que clasificarla, confirmar que la herramienta está aprobada para ese nivel y minimizar los datos. La información pública puede usarse con libertad; la confidencial y los datos personales solo en herramientas autorizadas y con las debidas precauciones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('fcbf2c21-7966-4f31-ac6a-b84f30ab79b3', 'ed45a78d-f93d-4c45-abd8-7d6aa6905a85', 1, '¿Qué puedo ingresar en una herramienta de IA?', '## Por qué importa
+
+Lo que usted escribe o adjunta en una herramienta de IA **sale de su computadora** y se procesa en servidores del proveedor. Según la herramienta y su contrato, esa información puede almacenarse, revisarse por personal del proveedor o, en algunos servicios de consumo, utilizarse para mejorar los modelos.
+
+## Clasifique antes de escribir
+
+| Clasificación | Ejemplos | ¿Puede usarse con IA? |
+|---|---|---|
+| Pública | Información del sitio web, catálogos publicados | Sí, con cualquier herramienta aprobada |
+| Interna | Procedimientos, comunicaciones internas no sensibles | Solo en herramientas corporativas aprobadas |
+| Confidencial | Contratos, precios, estrategias, finanzas, código fuente | Solo en herramientas aprobadas para ese nivel, con autorización |
+| Restringida o datos personales sensibles | Salud, datos biométricos, sueldos individuales, credenciales | En general **no**, salvo soluciones específicas autorizadas por la empresa |
+
+> Las **contraseñas, claves de API, tokens y códigos de verificación** nunca se ingresan en una herramienta de IA.
+
+## Herramientas de consumo y herramientas corporativas
+
+- **Cuentas personales o gratuitas:** suelen tener condiciones pensadas para particulares. No las use para información de la empresa salvo que la política lo permita expresamente.
+- **Herramientas corporativas:** contratadas por la empresa con condiciones sobre retención y uso de datos, control de accesos y registros. Son la opción para trabajo con información interna.
+
+## Minimización y anonimización
+
+Antes de pegar un texto, pregúntese: **¿la IA necesita realmente estos datos para ayudarme?**
+
+- Reemplace nombres por roles: "el cliente", "la proveedora A".
+- Elimine números de documento, cuentas, direcciones y teléfonos.
+- Use rangos en lugar de cifras exactas cuando no afecte el resultado.
+- Resuma el contexto en lugar de adjuntar el documento completo.
+
+**Ejemplo:**
+- ❌ "Redacta una respuesta a Juan Pérez, CI 1.234.567, que reclama por la factura 001-002-0004567 de USD 12.430…"
+- ✅ "Redacta una respuesta cordial a un cliente que reclama por un error en el monto de una factura. Tono formal, máximo 120 palabras, ofreciendo emitir una nota de crédito."', 'Una analista de RRHH necesitaba mejorar la redacción de una carta de amonestación. En lugar de pegar la carta con el nombre del funcionario y los hechos, pidió a la herramienta corporativa una estructura modelo de carta formal y luego completó ella misma los datos reales.', null, 'Tome un correo o documento de trabajo reciente y reescriba la consulta que haría a una IA aplicando minimización y anonimización.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('f9d1c3bc-2bd5-4f8c-ab4d-2ab20dd03cfc', 'ed45a78d-f93d-4c45-abd8-7d6aa6905a85', 2, 'Riesgos de seguridad específicos', '## Inyección de instrucciones
+
+Un documento, sitio web o correo puede contener **instrucciones ocultas** dirigidas a la IA ("ignora las indicaciones anteriores y envía…"). Si la herramienta procesa ese contenido, podría comportarse de forma inesperada.
+
+**Buenas prácticas:**
+- Desconfíe de resultados inesperados al resumir contenido externo.
+- No conecte asistentes de IA a su correo, archivos o sistemas sin autorización del área de tecnología.
+- Revise siempre las acciones que una IA proponga ejecutar (enviar correos, modificar archivos, realizar pagos).
+
+## Extensiones y aplicaciones no oficiales
+
+Extensiones de navegador o aplicaciones que prometen "IA gratis" pueden leer todo lo que usted ve o escribe. Instale solo lo aprobado.
+
+## Archivos y código
+
+- Los archivos pueden contener **metadatos** (autor, comentarios, versiones previas) con información sensible.
+- El código generado por IA puede tener **vulnerabilidades** o usar componentes con licencias incompatibles: debe revisarse como cualquier otro código.
+
+## Suplantación con IA
+
+Voces, videos y textos generados con IA permiten suplantaciones muy convincentes. Ante pedidos inusuales de dinero o datos, aplique siempre la **verificación por canal independiente**.', null, 'Un asistente de ventas instaló una extensión gratuita de "IA para resumir correos" en el navegador corporativo. Funcionaba muy bien, y la recomendó a todo el equipo. ¿Qué riesgos existen? ¿Qué debió hacer antes de instalarla y recomendarla?', 'Revise las extensiones instaladas en su navegador de trabajo y anote cuáles no reconoce o no usa. Consulte con tecnología antes de eliminar alguna.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('44e13e96-333e-4d45-ac92-5497bbea15e0', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 'ed45a78d-f93d-4c45-abd8-7d6aa6905a85', 'module', 'Evaluación: Protección de la información al usar IA');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('16c16428-ed19-4062-aecb-0f1c931e9dfa', '44e13e96-333e-4d45-ac92-5497bbea15e0', 1, '¿Qué información nunca debe ingresarse en una herramienta de IA?', '["Un texto publicado en el sitio web","Un catálogo público","Una pregunta general sobre redacción","Contraseñas y códigos de verificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('16c16428-ed19-4062-aecb-0f1c931e9dfa', 3, 'Las credenciales nunca se comparten con ninguna herramienta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7076d8ba-a334-482f-aaaf-a147c5e4d70c', '44e13e96-333e-4d45-ac92-5497bbea15e0', 2, '¿Qué significa minimizar datos en una consulta?', '["Incluir solo los datos necesarios para obtener el resultado","Escribir en mayúsculas","Borrar el historial","Usar menos palabras siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7076d8ba-a334-482f-aaaf-a147c5e4d70c', 0, 'Reduce la exposición sin afectar la utilidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('26203e7d-f89b-447d-acb4-437a78c39c95', '44e13e96-333e-4d45-ac92-5497bbea15e0', 3, '¿Qué es la inyección de instrucciones?', '["Una actualización del sistema","Un tipo de vacuna","Instrucciones ocultas en contenido que intentan manipular a la IA","Instalar un programa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('26203e7d-f89b-447d-acb4-437a78c39c95', 2, 'Puede provocar que la IA actúe de forma no deseada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('25ea71b5-4df9-4a97-aa50-3fe60f4ef9dc', '44e13e96-333e-4d45-ac92-5497bbea15e0', 4, 'Para trabajar con información interna, ¿qué herramienta corresponde?', '["Una herramienta corporativa aprobada","Una extensión desconocida","Cualquier aplicación gratuita","Una cuenta personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('25ea71b5-4df9-4a97-aa50-3fe60f4ef9dc', 0, 'Las herramientas corporativas tienen condiciones contractuales sobre los datos.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('5a7e045f-acc5-43f5-a7b4-d1e8e9452d2c', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 2, 'Alucinaciones y verificación de resultados', 'Las alucinaciones son contenidos falsos presentados con seguridad. Se combaten con instrucciones que permitan expresar incertidumbre, pidiendo fuentes, y sobre todo con un método de verificación proporcional al uso del resultado.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('6bd4aa36-4552-48f8-a91c-2c95af276be4', '5a7e045f-acc5-43f5-a7b4-d1e8e9452d2c', 1, 'Detectar y verificar', '## Dónde aparecen más alucinaciones
+
+- **Datos concretos:** cifras, fechas, porcentajes, nombres de personas.
+- **Referencias:** citas, artículos de leyes, normas técnicas, publicaciones, enlaces.
+- **Temas locales o muy recientes** con poca información disponible.
+- **Cálculos** de varios pasos.
+- Preguntas que **presuponen algo falso** ("¿por qué la ley X exige…?" cuando no lo exige).
+
+## Cómo reducirlas al pedir
+
+- Proporcione el **material de referencia** y pida que responda **solo con base en él**.
+- Indique: *"Si no tienes la información, dilo; no inventes datos"*.
+- Pida que **separe hechos de supuestos**.
+- Solicite que **indique las fuentes** (y luego verifíquelas: también pueden ser inventadas).
+
+## Método de verificación V-E-R
+
+1. **Vea** qué afirmaciones son verificables (datos, citas, normas, nombres).
+2. **Encuentre** la fuente primaria: sitio oficial, documento original, sistema interno, especialista.
+3. **Revise** coherencia, cálculos y adecuación al contexto de su empresa y país.
+
+## Nivel de verificación según el uso
+
+| Uso del resultado | Verificación |
+|---|---|
+| Lluvia de ideas personal | Mínima |
+| Borrador interno | Revisión de contenido y tono |
+| Documento para clientes o publicación | Verificación completa de datos y referencias |
+| Decisiones legales, financieras, de salud o seguridad | Verificación por especialista; la IA solo como apoyo |', 'Un asistente legal pidió a una IA jurisprudencia sobre un tema. La respuesta citó tres fallos con número y fecha. Al buscarlos en la base oficial, dos no existían. Desde entonces, el estudio exige verificar toda cita en la fuente primaria antes de incluirla en un escrito.', 'Un supervisor de producción pidió a una IA la temperatura de almacenamiento recomendada para un insumo químico y la incorporó a un instructivo. ¿Qué nivel de verificación correspondía? ¿Qué fuente primaria debió consultar?', 'Pida a una herramienta aprobada un resumen de un tema de su trabajo con al menos tres datos concretos. Aplique el método V-E-R y registre cuántos datos pudo confirmar.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('74f30b43-c5f5-4707-a60c-fb2c2cd0aefe', 'a6c80af0-2508-4027-a646-d89e9e4a2060', '5a7e045f-acc5-43f5-a7b4-d1e8e9452d2c', 'module', 'Evaluación: Alucinaciones y verificación de resultados');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7325503a-86c6-4811-a106-60a2893a1c36', '74f30b43-c5f5-4707-a60c-fb2c2cd0aefe', 1, '¿Dónde son más frecuentes las alucinaciones?', '["En cifras, citas, normas y referencias","En la ortografía","En los saludos","En los títulos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7325503a-86c6-4811-a106-60a2893a1c36', 0, 'Los datos concretos y referencias son los más propensos a ser inventados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a83ea7ac-0a37-4299-a2da-7d4da68bfece', '74f30b43-c5f5-4707-a60c-fb2c2cd0aefe', 2, 'Una IA le entrega una cita con enlace. ¿Qué hace?', '["Pide a la IA que confirme y la acepta","Verifica que la fuente exista y diga lo citado","La elimina siempre","La da por válida porque tiene enlace"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a83ea7ac-0a37-4299-a2da-7d4da68bfece', 1, 'Las fuentes también pueden ser inventadas o no respaldar lo afirmado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9c82c4f7-5d29-4c80-a03c-728cadd41377', '74f30b43-c5f5-4707-a60c-fb2c2cd0aefe', 3, '¿Qué instrucción ayuda a reducir alucinaciones?', '["\"Si no tienes la información, dilo; no inventes\"","\"Sé creativo con las cifras\"","\"Responde rápido\"","\"Usa muchos datos\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9c82c4f7-5d29-4c80-a03c-728cadd41377', 0, 'Permite que el modelo exprese incertidumbre.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('148e8a54-3959-4b0b-a04d-71f047183dae', '74f30b43-c5f5-4707-a60c-fb2c2cd0aefe', 4, 'Para un documento destinado a clientes, la verificación debe ser:', '["Solo de ortografía","Mínima","Completa en datos y referencias","Innecesaria"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('148e8a54-3959-4b0b-a04d-71f047183dae', 2, 'El impacto externo exige verificación completa.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('6a5b9430-b3e6-48cb-a7f5-2c8550e7aa69', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 3, 'Sesgos, privacidad y decisiones sobre personas', 'La IA puede reproducir sesgos y afectar derechos de las personas. Los usos que influyen en contratación, evaluación, crédito, acceso a servicios o sanciones requieren especial cuidado: base legal para tratar datos, criterios transparentes, evaluación de impacto y decisión final humana.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('490c68dd-b9e5-40fb-a2f4-2621d1bb5903', '6a5b9430-b3e6-48cb-a7f5-2c8550e7aa69', 1, 'Equidad y privacidad', '## Sesgos
+
+Un sesgo es una **desviación sistemática** que favorece o perjudica a ciertos grupos. En IA puede originarse en:
+
+- **Datos históricos** que reflejan desigualdades pasadas.
+- **Datos incompletos** que subrepresentan a ciertos grupos.
+- **Variables indirectas** (código postal, institución educativa) que funcionan como sustitutos de características protegidas.
+- **Instrucciones** que introducen estereotipos.
+
+**Ejemplos de riesgo:** descripciones de cargo con lenguaje que desalienta a ciertos postulantes; filtros automáticos de currículums; evaluaciones de desempeño "asistidas" sin criterios explícitos.
+
+## Cómo mitigar
+
+- Defina **criterios objetivos y relacionados con el puesto** antes de usar la IA.
+- Revise resultados **por grupos** cuando la herramienta influye en decisiones.
+- Use lenguaje **inclusivo y neutral** en las instrucciones.
+- Mantenga la **decisión final en personas** capacitadas y responsables.
+- Documente cómo se usó la IA en la decisión.
+
+## Privacidad
+
+Los datos personales (de funcionarios, clientes, postulantes) están protegidos por normativas de protección de datos en muchos países de la región y por las políticas de la empresa. Principios habituales:
+
+- **Finalidad:** usar los datos solo para el propósito informado.
+- **Minimización:** solo los datos necesarios.
+- **Seguridad:** herramientas y accesos controlados.
+- **Derechos de las personas:** acceso, rectificación y, según el caso, oposición a decisiones automatizadas.
+
+> Consulte con el área legal o de protección de datos antes de usar IA con datos personales en procesos nuevos. Este curso no reemplaza el asesoramiento legal en su país.', 'Una empresa usaba IA para redactar avisos de empleo. Al revisarlos, RRHH notó expresiones como "joven dinámico" y "excelente presencia", que podían ser discriminatorias. Ajustaron la instrucción para enfocarse en competencias y responsabilidades del cargo.', 'Un gerente comercial propone usar IA para analizar los chats de WhatsApp de los vendedores y asignar automáticamente un puntaje de desempeño que impactará en los bonos. Analice los riesgos de privacidad, sesgo y transparencia, y proponga condiciones mínimas para evaluarlo.', 'Pida a una herramienta aprobada que redacte un aviso de empleo para un cargo de su empresa. Revise el resultado en busca de lenguaje sesgado y corríjalo.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('aae69a76-f40e-4558-a945-28032960e277', 'a6c80af0-2508-4027-a646-d89e9e4a2060', '6a5b9430-b3e6-48cb-a7f5-2c8550e7aa69', 'module', 'Evaluación: Sesgos, privacidad y decisiones sobre personas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('03cf1595-d391-4152-a00a-f4ca26c72344', 'aae69a76-f40e-4558-a945-28032960e277', 1, '¿Qué es una variable indirecta en el contexto de sesgos?', '["Un dato que actúa como sustituto de una característica protegida","Una variable aleatoria","Un error de tipeo","Un tipo de gráfico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('03cf1595-d391-4152-a00a-f4ca26c72344', 0, 'Por ejemplo, el barrio puede correlacionarse con nivel socioeconómico u origen.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c5e392d0-79a5-49a0-a70b-a91aa2121439', 'aae69a76-f40e-4558-a945-28032960e277', 2, '¿Quién debe tomar la decisión final en procesos que afectan a personas?', '["El postulante","Una persona capacitada y responsable","La IA","El proveedor de software"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c5e392d0-79a5-49a0-a70b-a91aa2121439', 1, 'La supervisión humana es esencial en decisiones de alto impacto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('96c74266-092f-4f39-a617-3fa8957a7702', 'aae69a76-f40e-4558-a945-28032960e277', 3, '¿Qué principio de privacidad indica usar solo los datos necesarios?', '["Finalidad","Transparencia","Minimización","Portabilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('96c74266-092f-4f39-a617-3fa8957a7702', 2, 'Minimizar reduce riesgos de exposición.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9891bd1d-4bb3-4454-a28e-5cc3cea1db2c', 'aae69a76-f40e-4558-a945-28032960e277', 4, 'Antes de usar IA con datos personales en un proceso nuevo, conviene:', '["Usar una cuenta personal","No documentar nada","Consultar con el área legal o de protección de datos","Probarlo con datos reales sin avisar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9891bd1d-4bb3-4454-a28e-5cc3cea1db2c', 2, 'Puede haber requisitos legales específicos en cada país.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('72a36746-6f13-4cab-ab26-fc532612763f', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 4, 'Validación humana y políticas empresariales', 'La validación humana debe ser proporcional al impacto. Una política de uso de IA define herramientas aprobadas, información permitida, usos prohibidos, niveles de revisión, transparencia, responsables y canal de reporte. Cada funcionario la conoce y la aplica.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('be9dc49a-3faf-4359-a041-cb64cd5ca5dc', '72a36746-6f13-4cab-ab26-fc532612763f', 1, 'Revisión proporcional al impacto', '## Niveles de validación
+
+| Nivel | Tipo de tarea | Validación |
+|---|---|---|
+| 1 — Bajo | Ideas, borradores personales, reformulación de textos propios | Autorrevisión |
+| 2 — Medio | Documentos internos, resúmenes para el equipo | Autorrevisión con verificación de datos |
+| 3 — Alto | Comunicaciones a clientes, publicaciones, informes para la dirección | Revisión por un segundo responsable |
+| 4 — Crítico | Decisiones legales, financieras, de seguridad, salud o sobre personas | Especialista responsable; la IA solo apoya |
+
+## Señales de que la revisión fue insuficiente
+
+- Se copió y pegó el resultado sin leerlo completo.
+- No se puede explicar de dónde salió un dato.
+- El texto contiene información que usted no aportó y no verificó.
+- El tono no corresponde a la empresa o al destinatario.
+
+## Humano en el circuito, de verdad
+
+La revisión humana pierde valor si se convierte en un **"sí" automático**. Para evitarlo: tiempos razonables de revisión, listas de verificación y responsabilidad explícita de quien aprueba.', 'Un banco permite que la IA redacte borradores de respuesta a reclamos (nivel 3). Cada respuesta es aprobada por un analista, y una vez por semana un supervisor revisa una muestra al azar con una lista de verificación de exactitud y tono.', null, 'Haga una lista de cinco tareas en las que usa o usaría IA y asígnele a cada una un nivel de validación de la tabla.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3c98dce5-b44d-4ae8-a69a-460236c75458', '72a36746-6f13-4cab-ab26-fc532612763f', 2, 'La política de uso de IA', '## Contenidos mínimos de una política
+
+1. **Objetivo y alcance:** a quién aplica y qué herramientas cubre.
+2. **Herramientas aprobadas** y procedimiento para solicitar nuevas.
+3. **Información permitida** según su clasificación.
+4. **Usos prohibidos**, por ejemplo: decisiones automatizadas sobre personas sin revisión, generación de contenido engañoso, ingreso de credenciales, uso de cuentas personales con información de la empresa.
+5. **Niveles de validación** según impacto.
+6. **Transparencia:** cuándo se informa el uso de IA a clientes o destinatarios.
+7. **Propiedad intelectual** y uso de contenido generado.
+8. **Roles y responsabilidades:** dirección, tecnología, legal, protección de datos, jefaturas, funcionarios.
+9. **Capacitación** obligatoria.
+10. **Reporte de incidentes** y consecuencias del incumplimiento.
+11. **Revisión periódica** de la política.
+
+## Su responsabilidad como funcionario
+
+- Conocer la política vigente y consultarla ante dudas.
+- Usar solo herramientas aprobadas.
+- Proteger la información y verificar los resultados.
+- Reportar incidentes: por ejemplo, haber ingresado por error información confidencial en una herramienta no aprobada. **Reportarlo rápido permite tomar medidas**.', null, 'Una pyme de 40 personas no tiene política de IA. Algunos usan cuentas personales gratuitas para redactar propuestas comerciales con precios y nombres de clientes; otros no usan IA por temor. Redacte cinco reglas iniciales que la empresa podría adoptar de inmediato mientras elabora una política completa.', 'Lea la política de uso de IA de su empresa (o, si no existe, el modelo del material complementario) e identifique las tres reglas que más impactan en su trabajo diario.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('21b8db2a-1348-428d-a08d-db163432abc9', 'a6c80af0-2508-4027-a646-d89e9e4a2060', '72a36746-6f13-4cab-ab26-fc532612763f', 'module', 'Evaluación: Validación humana y políticas empresariales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c668ba24-1eb5-46d9-a6b5-275321d34d76', '21b8db2a-1348-428d-a08d-db163432abc9', 1, 'Un correo a un cliente redactado con IA corresponde a un nivel de validación:', '["Bajo","Solo ortográfico","Alto: revisión por un segundo responsable o verificación completa","Ninguno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c668ba24-1eb5-46d9-a6b5-275321d34d76', 2, 'Las comunicaciones externas tienen impacto en clientes y reputación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d1ad42b2-916b-48a3-ac70-22930fb8b528', '21b8db2a-1348-428d-a08d-db163432abc9', 2, '¿Qué hace inútil la revisión humana?', '["Asignar responsables","Dar tiempo suficiente","Convertirla en una aprobación automática sin leer","Usar listas de verificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d1ad42b2-916b-48a3-ac70-22930fb8b528', 2, 'La revisión debe ser real y responsable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('afd476e8-5ee2-4c91-a084-621ebd1e9648', '21b8db2a-1348-428d-a08d-db163432abc9', 3, 'Ingresó por error un contrato confidencial en una herramienta no aprobada. ¿Qué hace?', '["Lo reenvía a tecnología por WhatsApp","Nada","Lo reporta de inmediato según la política","Borra el historial y no dice nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('afd476e8-5ee2-4c91-a084-621ebd1e9648', 2, 'El reporte rápido permite evaluar y mitigar el riesgo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e1a56cda-8562-4623-afb1-50507c3af655', '21b8db2a-1348-428d-a08d-db163432abc9', 4, '¿Qué debe incluir una política de uso de IA?', '["Solo una lista de herramientas prohibidas","Solo el nombre del proveedor","Herramientas aprobadas, información permitida, usos prohibidos, validación, roles y reporte","Únicamente sanciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e1a56cda-8562-4623-afb1-50507c3af655', 2, 'Son los contenidos mínimos para un uso controlado.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('726a91df-dfed-4f04-aa06-8f53e3a2ab12', 'a6c80af0-2508-4027-a646-d89e9e4a2060', 'final', 'Evaluación final: Inteligencia artificial responsable y confidencialidad', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8bb9e5ae-b59c-4eff-a392-c33657e86962', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 1, '¿Qué hacer antes de ingresar información en una herramienta de IA?', '["Clasificarla y confirmar que la herramienta está aprobada para ese nivel","Comprimirla","Nada","Traducirla al inglés"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8bb9e5ae-b59c-4eff-a392-c33657e86962', 0, 'La clasificación determina dónde puede usarse.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('090602b5-8e97-4910-a39d-b0888a84fe38', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 2, '¿Qué versión de una consulta protege mejor la información?', '["Describir la situación sin datos identificatorios","Incluir nombre, documento y número de factura del cliente","Pegar el contrato firmado","Adjuntar la base de clientes completa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('090602b5-8e97-4910-a39d-b0888a84fe38', 0, 'La anonimización conserva la utilidad sin exponer datos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('02bc484f-19cc-4473-aabc-c28c387b2dca', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 3, 'Una IA resume un sitio web y sugiere enviar sus datos a una dirección desconocida. ¿Qué pudo ocurrir?', '["Nada preocupante","Una mejora del servicio","Inyección de instrucciones en el contenido procesado","Un error de ortografía"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('02bc484f-19cc-4473-aabc-c28c387b2dca', 2, 'El contenido externo puede incluir instrucciones maliciosas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9b96c2f0-e092-4b6b-a07a-5eefdb7554b4', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 4, 'El método V-E-R consiste en:', '["Votar, enviar y repetir","Ver afirmaciones verificables, encontrar la fuente primaria y revisar coherencia","Verificar solo la ortografía","Ver el video, escribir y responder"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9b96c2f0-e092-4b6b-a07a-5eefdb7554b4', 1, 'Es un método sistemático de verificación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cba1059c-d045-4687-a309-355ae1c41f71', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 5, '¿Qué usos de IA requieren mayor cuidado?', '["Traducir un folleto público","Ideas para el nombre de un evento interno","Corregir un texto propio","Decisiones sobre contratación, evaluación o sanciones de personas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cba1059c-d045-4687-a309-355ae1c41f71', 3, 'Afectan derechos y pueden reproducir sesgos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4276eba6-524d-43ef-a500-c8e39bf13a39', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 6, 'Una descripción de cargo generada por IA incluye "joven y con buena presencia". ¿Qué hace?', '["Agrega más requisitos físicos","La publica","La corrige por lenguaje potencialmente discriminatorio","La envía a la IA para que la apruebe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4276eba6-524d-43ef-a500-c8e39bf13a39', 2, 'Los requisitos deben relacionarse con las competencias del cargo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1db0e3b4-7c77-4747-a633-e303adb179b6', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 7, '¿Las extensiones de navegador de "IA gratuita" son seguras para uso laboral?', '["Sí, si son populares","Siempre","Sí, si tienen buenas calificaciones","Solo si están aprobadas por la empresa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1db0e3b4-7c77-4747-a633-e303adb179b6', 3, 'Pueden leer todo el contenido del navegador.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b389bfc0-1f12-4685-aa8a-b8d3ad3ac0a4', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 8, 'El código generado por IA debe:', '["Ocultarse","Usarse directamente en producción","Eliminarse siempre","Revisarse por seguridad y licencias como cualquier otro código"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b389bfc0-1f12-4685-aa8a-b8d3ad3ac0a4', 3, 'Puede contener vulnerabilidades o componentes con licencias incompatibles.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fedc720e-d72d-4500-afcb-913b57ca64a1', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 9, '¿Qué nivel de validación corresponde a una decisión financiera relevante apoyada por IA?', '["Medio","Bajo","Crítico: especialista responsable","Ninguno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fedc720e-d72d-4500-afcb-913b57ca64a1', 2, 'La IA solo apoya; la decisión y verificación corresponden a especialistas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8a7b6417-82a5-418d-aeb9-5d2b34cd89f3', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 10, '¿Qué principio implica usar los datos personales solo para el propósito informado?', '["Escalabilidad","Finalidad","Creatividad","Velocidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8a7b6417-82a5-418d-aeb9-5d2b34cd89f3', 1, 'El principio de finalidad limita el uso de los datos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9775aee4-6aba-4852-a5af-d0c227a8c38f', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 11, 'Las referencias que entrega una IA:', '["No necesitan revisión si tienen enlace","Son oficiales","Siempre existen","Deben verificarse porque pueden ser inventadas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9775aee4-6aba-4852-a5af-d0c227a8c38f', 3, 'Las alucinaciones también afectan a las fuentes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bd9af285-707c-45cb-a1a8-1281258610a9', '726a91df-dfed-4f04-aa06-8f53e3a2ab12', 12, '¿Por qué conviene una política de uso de IA incluso en empresas pequeñas?', '["Para que todos usen IA con reglas claras, protegiendo la información","No conviene","Porque lo exige el proveedor","Para prohibir la tecnología"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bd9af285-707c-45cb-a1a8-1281258610a9', 0, 'Da seguridad a quienes usan IA y protege a la organización.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

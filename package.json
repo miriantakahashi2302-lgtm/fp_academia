@@ -12,7 +12,8 @@
     "test:all": "vitest run",
     "typecheck": "tsc --noEmit",
     "seed:build": "tsx scripts/build-seed.ts",
-    "db:local": "bash scripts/db-local.sh"
+    "db:local": "bash scripts/db-local.sh",
+    "content:export": "tsx scripts/export-courses.ts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

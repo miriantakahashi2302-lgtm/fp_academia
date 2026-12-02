@@ -1,14 +1,14 @@
 # Roadmap
 
 ## Estado actual (v0.1.0)
-Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **CS-001** y **CA-001** completos (pendientes de revisión editorial y técnica).
+Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **CS-001, CS-002, CS-005, IA-001, IA-004 y CA-001** completos (pendientes de revisión editorial y técnica). Vista de lectura en `docs/cursos/` (`npm run content:export`).
 
 ## Biblioteca — plan editorial
 Cada curso: 4–8 módulos, lecciones desarrolladas, ejemplos, casos, actividades, evaluación por módulo, final ≥ 10 preguntas, referencias verificables. Validación automática en `content/validate.ts`.
 
 | Prioridad | Cursos |
 |---|---|
-| 1 | CS-002 Phishing e ingeniería social · CS-005 Fraudes digitales · IA-001 · IA-004 |
+| 1 | ✅ CS-002 · ✅ CS-005 · ✅ IA-001 · ✅ IA-004 |
 | 2 | CS-003 · CS-004 · CS-006 · IA-002 · IA-003 · IA-005 |
 | 3 | CA-002 Kaizen · CA-003 PDCA · CA-004 · CA-005 Causa raíz · CA-007 · CA-008 Lean |
 | 4 (regulatorios, revisión por especialistas) | CA-006 ISO 9001 (no certificación oficial) · BM-001 a BM-006 |

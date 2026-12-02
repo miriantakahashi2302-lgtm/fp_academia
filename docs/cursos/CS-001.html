@@ -1,0 +1,203 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CS-001 · Ciberseguridad para todos los funcionarios</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Ciberseguridad y Cultura Digital · CS-001 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Ciberseguridad para todos los funcionarios</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.<br><b>Nivel:</b> basico · <b>Duración:</b> 3 h · <b>Aprobación:</b> 70/100 · <b>Vigencia del certificado:</b> 12 meses</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.</li><li>Reconocer las amenazas informáticas más frecuentes en el entorno laboral.</li><li>Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.</li><li>Activar y utilizar la autenticación multifactor de forma segura.</li><li>Aplicar medidas básicas de protección en computadoras y teléfonos.</li><li>Identificar sus responsabilidades y cómo reportar situaciones sospechosas.</li></ul>
+<p><b>Requisitos previos:</b> Uso básico de computadora, correo electrónico y teléfono inteligente.</p>
+<p><b>Competencias:</b> Uso seguro de la tecnología · Protección de la información · Reporte oportuno de incidentes</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Conceptos fundamentales de ciberseguridad</a></li><li><a href="#m2">Amenazas informáticas frecuentes</a></li><li><a href="#m3">Contraseñas seguras y autenticación multifactor</a></li><li><a href="#m4">Protección de dispositivos</a></li><li><a href="#m5">Responsabilidad del funcionario y reporte</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Conceptos fundamentales de ciberseguridad</h2>
+<h3>1.1 ¿Qué protegemos y por qué? <span class="meta">(20 min)</span></h3>
+<h3>La información es un activo</h3>
+<p>Las bases de clientes, los precios, los contratos, las planillas de sueldos, los diseños de productos y las credenciales de acceso tienen valor para la empresa… y para los delincuentes.</p>
+<h3>Los tres pilares</h3>
+<ul>
+<li><strong>Confidencialidad:</strong> solo acceden a la información las personas autorizadas. <em>Ejemplo de falla:</em> una planilla de sueldos enviada por error a un grupo de WhatsApp.</li>
+<li><strong>Integridad:</strong> la información es exacta y no fue alterada sin autorización. <em>Ejemplo de falla:</em> un delincuente modifica el número de cuenta de un proveedor en una factura.</li>
+<li><strong>Disponibilidad:</strong> la información y los sistemas funcionan cuando se necesitan. <em>Ejemplo de falla:</em> un programa malicioso cifra los archivos y el sistema de facturación queda detenido.</li>
+</ul>
+<h3>El factor humano</h3>
+<p>Los atacantes saben que suele ser más fácil engañar a una persona que vulnerar un sistema bien configurado. Por eso usan correos falsos, llamadas, mensajes y sitios web fraudulentos. <strong>La tecnología protege, pero las decisiones de cada persona son determinantes.</strong></p>
+<h3>Ciberseguridad es responsabilidad de todos</h3>
+<ul>
+<li>El área de tecnología configura y mantiene las defensas.</li>
+<li>La dirección define políticas y asigna recursos.</li>
+<li><strong>Cada funcionario</strong> protege sus credenciales, sus dispositivos y la información que maneja, y reporta lo sospechoso.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa comercial recibió un correo que aparentaba ser de su proveedor habitual informando un cambio de cuenta bancaria. El pago se realizó sin verificar por teléfono y el dinero se transfirió a una cuenta de terceros. Se afectó la integridad de la información (datos bancarios falsos) y la empresa sufrió una pérdida económica.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Haga una lista de cinco tipos de información que usted maneja en su trabajo. Para cada uno indique qué pasaría si se divulga, se altera o deja de estar disponible.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La ciberseguridad protege la confidencialidad, integridad y disponibilidad de la información. La mayoría de los incidentes aprovecha errores humanos, por lo que cada funcionario es una parte esencial de la defensa de la empresa.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué pilar se afecta cuando una persona no autorizada lee información reservada?</b></p><ul><li class="">A) Integridad</li><li class="ok">B) Confidencialidad ✔</li><li class="">C) Trazabilidad</li><li class="">D) Disponibilidad</li></ul><p class="exp">La confidencialidad asegura que solo accedan personas autorizadas.</p></li><li><p><b>Un atacante cambia el número de cuenta en una factura. ¿Qué pilar se afecta?</b></p><ul><li class="">A) Ninguno</li><li class="">B) Confidencialidad</li><li class="ok">C) Integridad ✔</li><li class="">D) Disponibilidad</li></ul><p class="exp">La información fue alterada sin autorización: se afecta su integridad.</p></li><li><p><b>¿Por qué los atacantes suelen dirigirse a las personas?</b></p><ul><li class="">A) Porque la ley lo permite</li><li class="">B) Porque las personas no usan computadoras</li><li class="ok">C) Porque es más fácil engañar a una persona que vulnerar un sistema bien configurado ✔</li><li class="">D) Porque los sistemas no tienen información</li></ul><p class="exp">La ingeniería social explota la confianza, la urgencia o la distracción de las personas.</p></li><li><p><b>¿Quién es responsable de la ciberseguridad en la empresa?</b></p><ul><li class="">A) Solo la gerencia</li><li class="ok">B) Todos, cada uno según su función ✔</li><li class="">C) El proveedor de Internet</li><li class="">D) Solo el área de tecnología</li></ul><p class="exp">Tecnología, dirección y cada funcionario cumplen roles complementarios.</p></li></ol>
+<h2 id="m2">Módulo 2. Amenazas informáticas frecuentes</h2>
+<h3>2.1 Conociendo a las amenazas <span class="meta">(25 min)</span></h3>
+<h3>Phishing y sus variantes</h3>
+<p>Mensajes que suplantan a una entidad confiable (banco, proveedor, jefe, área de tecnología) para que la víctima haga clic en un enlace, abra un adjunto o entregue datos.</p>
+<ul>
+<li><strong>Phishing</strong> por correo electrónico.</li>
+<li><strong>Smishing</strong> por SMS.</li>
+<li><strong>Vishing</strong> por llamada telefónica.</li>
+<li>Mensajes por <strong>WhatsApp</strong> y redes sociales.</li>
+</ul>
+<h3>Software malicioso (malware)</h3>
+<p>Programas diseñados para dañar, espiar o tomar control de un equipo. Llegan por adjuntos, descargas de sitios no oficiales, memorias USB o enlaces.</p>
+<ul>
+<li><strong>Ransomware:</strong> cifra los archivos y exige un pago para liberarlos. Puede detener la operación de toda la empresa.</li>
+<li><strong>Troyanos y spyware:</strong> se ocultan para robar contraseñas o información.</li>
+</ul>
+<h3>Robo y reutilización de credenciales</h3>
+<p>Cuando una contraseña se filtra en un sitio (por ejemplo, una tienda en línea), los delincuentes la prueban automáticamente en correos y sistemas corporativos. Si se reutiliza la misma contraseña, el acceso es inmediato.</p>
+<h3>Fraude por suplantación</h3>
+<p>Un mensaje urgente que aparenta venir de un gerente o proveedor solicita una transferencia, un cambio de datos bancarios o la compra de tarjetas de regalo.</p>
+<h3>Fuga de información</h3>
+<p>Envío de información a destinatarios equivocados, uso de servicios personales no autorizados para trabajar o pérdida de dispositivos sin protección.</p>
+<h3>Señales de alerta comunes</h3>
+<ul>
+<li><strong>Urgencia o amenaza:</strong> &quot;su cuenta será bloqueada hoy&quot;.</li>
+<li><strong>Solicitudes inusuales:</strong> contraseñas, códigos, pagos fuera del procedimiento.</li>
+<li><strong>Remitentes o enlaces que no coinciden</strong> con la organización que dicen representar.</li>
+<li><strong>Errores de redacción</strong> o formatos extraños (aunque los fraudes actuales pueden estar muy bien escritos).</li>
+<li><strong>Ofertas demasiado buenas</strong> para ser verdad.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Un viernes a última hora, una asistente administrativa recibe un WhatsApp con la foto del gerente general: &#34;Estoy en una reunión, necesito que hagas urgente una transferencia a este proveedor, después te explico. No me llames&#34;. Identifique al menos cuatro señales de alerta y describa qué debería hacer la asistente.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Revise su bandeja de correo no deseado y, sin hacer clic en nada, identifique un mensaje sospechoso. Anote qué señales de alerta presenta.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las amenazas más comunes en el trabajo son el phishing, el software malicioso (incluido el ransomware), el robo de credenciales, los fraudes por suplantación y la fuga de información. Reconocer sus señales permite detenerlas antes de que causen daño.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Qué es el ransomware?</b></p><ul><li class="">A) Una red Wi-Fi pública</li><li class="ok">B) Un programa que cifra archivos y exige un pago ✔</li><li class="">C) Un tipo de contraseña</li><li class="">D) Un antivirus gratuito</li></ul><p class="exp">El ransomware impide el acceso a la información hasta que se paga un rescate, sin garantía de recuperación.</p></li><li><p><b>¿Qué nombre recibe el engaño por SMS?</b></p><ul><li class="ok">A) Smishing ✔</li><li class="">B) Vishing</li><li class="">C) Spoofing</li><li class="">D) Pharming</li></ul><p class="exp">Smishing combina SMS y phishing.</p></li><li><p><b>¿Por qué es peligroso reutilizar la misma contraseña?</b></p><ul><li class="">A) Porque es más lenta</li><li class="">B) Porque se olvida más fácil</li><li class="ok">C) Porque si se filtra en un sitio, pueden usarla en otros ✔</li><li class="">D) No es peligroso</li></ul><p class="exp">Los atacantes prueban contraseñas filtradas en otros servicios de forma automatizada.</p></li><li><p><b>¿Cuál es una señal de alerta típica de un mensaje fraudulento?</b></p><ul><li class="">A) Que esté en español</li><li class="">B) Que tenga firma</li><li class="">C) Que provenga de un dominio conocido y esperado</li><li class="ok">D) Que genere urgencia y pida saltar procedimientos ✔</li></ul><p class="exp">La urgencia y la solicitud de evitar controles son tácticas habituales de manipulación.</p></li></ol>
+<h2 id="m3">Módulo 3. Contraseñas seguras y autenticación multifactor</h2>
+<h3>3.1 Contraseñas robustas y gestores de contraseñas <span class="meta">(20 min)</span></h3>
+<h3>¿Qué hace fuerte a una contraseña?</h3>
+<ul>
+<li><strong>Longitud:</strong> es el factor más importante. Se recomienda usar frases de contraseña largas, por ejemplo de <strong>15 caracteres o más</strong>, salvo que la política de su empresa indique otra cosa.</li>
+<li><strong>Unicidad:</strong> una contraseña distinta para cada servicio, especialmente para el correo corporativo.</li>
+<li><strong>Impredecibilidad:</strong> no usar datos personales (nombres, fechas, número de documento), ni secuencias (123456, qwerty), ni el nombre de la empresa.</li>
+</ul>
+<h3>Frases de contraseña</h3>
+<p>Combinar varias palabras sin relación evidente forma una contraseña larga y fácil de recordar, por ejemplo: <em>cactus-lámpara-río-violeta-27</em>. <strong>No use este ejemplo:</strong> cree una propia.</p>
+<h3>Gestores de contraseñas</h3>
+<p>Un gestor de contraseñas almacena cifradas todas sus claves y solo requiere recordar una contraseña maestra. Ventajas:</p>
+<ul>
+<li>Permite usar contraseñas largas y distintas en cada servicio.</li>
+<li>Completa automáticamente solo en el sitio legítimo, lo que ayuda a detectar sitios falsos.</li>
+<li>Use el gestor <strong>aprobado por su empresa</strong> para las credenciales laborales.</li>
+</ul>
+<h3>Prácticas que debe evitar</h3>
+<ul>
+<li>Escribir contraseñas en papeles pegados al monitor.</li>
+<li>Compartirlas con compañeros, aunque sea &quot;por un momento&quot;.</li>
+<li>Enviarlas por correo o chat.</li>
+<li>Guardarlas en archivos de texto sin protección.</li>
+</ul>
+<h3>¿Cuándo cambiarla?</h3>
+<p>Cámbiela <strong>de inmediato</strong> si sospecha que fue expuesta, si la ingresó en un sitio sospechoso o si el servicio informa una filtración.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una empresa de transporte, un empleado utilizaba la misma contraseña para su correo corporativo y para una aplicación de compras. Cuando esa aplicación sufrió una filtración, los atacantes ingresaron a su correo y enviaron facturas falsas a clientes.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Revise si usa la misma contraseña en más de un servicio. Elabore un plan para cambiar las repetidas, comenzando por el correo y la banca.</p></div><h3>3.2 Autenticación multifactor (MFA) <span class="meta">(20 min)</span></h3>
+<h3>¿Qué es?</h3>
+<p>La autenticación multifactor exige <strong>dos o más factores</strong> de distinto tipo para ingresar:</p>
+<ol>
+<li><strong>Algo que sabe:</strong> contraseña o PIN.</li>
+<li><strong>Algo que tiene:</strong> teléfono con aplicación autenticadora, llave de seguridad física.</li>
+<li><strong>Algo que es:</strong> huella digital o reconocimiento facial.</li>
+</ol>
+<p>Aunque un atacante obtenga su contraseña, sin el segundo factor no podrá ingresar.</p>
+<h3>Métodos más habituales (de mayor a menor protección, en términos generales)</h3>
+<ul>
+<li><strong>Llaves de seguridad físicas y passkeys:</strong> resistentes al phishing.</li>
+<li><strong>Aplicaciones autenticadoras</strong> con códigos temporales o notificaciones con número de verificación.</li>
+<li><strong>Códigos por SMS:</strong> mejor que no tener MFA, pero más vulnerables (por ejemplo, ante duplicación de la línea).</li>
+</ul>
+<h3>Reglas de oro</h3>
+<ul>
+<li><strong>Nunca comparta un código de verificación.</strong> Ningún banco, proveedor ni área de tecnología legítima se lo pedirá.</li>
+<li><strong>No apruebe notificaciones que no solicitó.</strong> Si recibe solicitudes de acceso repetidas que usted no inició, rechácelas y repórtelas: alguien tiene su contraseña.</li>
+<li><strong>Guarde los códigos de recuperación</strong> en un lugar seguro.</li>
+<li><strong>Informe</strong> si pierde o cambia el teléfono asociado.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Un vendedor recibe a medianoche diez notificaciones seguidas para aprobar un inicio de sesión en su correo. Cansado, aprueba una para que dejen de llegar. Explique qué estaba ocurriendo, qué consecuencias puede tener y cuál era la respuesta correcta.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Verifique si su correo corporativo y su banca personal tienen MFA activado. Si no lo tienen, actívelo siguiendo las instrucciones oficiales del servicio o de su área de tecnología.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Una contraseña robusta es larga, única para cada servicio y se guarda en un gestor de contraseñas. La autenticación multifactor agrega una segunda barrera que impide el acceso aunque la contraseña se filtre; nunca se deben compartir los códigos.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Cuál es el factor más importante para la fortaleza de una contraseña?</b></p><ul><li class="ok">A) La longitud ✔</li><li class="">B) Que sea corta y fácil</li><li class="">C) Que incluya el nombre de la empresa</li><li class="">D) Que se cambie todos los días</li></ul><p class="exp">Las contraseñas largas, como las frases de contraseña, son mucho más difíciles de descubrir.</p></li><li><p><b>¿Qué ventaja ofrece un gestor de contraseñas?</b></p><ul><li class="">A) Permite usar la misma contraseña en todo</li><li class="">B) Elimina la necesidad de MFA</li><li class="ok">C) Permite usar contraseñas largas y únicas sin memorizarlas ✔</li><li class="">D) Comparte contraseñas automáticamente con compañeros</li></ul><p class="exp">El gestor almacena cifradas contraseñas distintas para cada servicio.</p></li><li><p><b>Una persona que dice ser del área de tecnología le pide el código que recibió por SMS. ¿Qué hace?</b></p><ul><li class="">A) Se lo da si llama desde un número local</li><li class="">B) Le envía la contraseña en su lugar</li><li class="">C) Se lo da si es amable</li><li class="ok">D) No lo comparte y reporta la situación ✔</li></ul><p class="exp">Los códigos de verificación nunca se comparten: quien los pide intenta tomar su cuenta.</p></li><li><p><b>Recibe solicitudes de aprobación de acceso que usted no inició. ¿Qué indica?</b></p><ul><li class="ok">A) Que alguien probablemente tiene su contraseña ✔</li><li class="">B) Que su teléfono está nuevo</li><li class="">C) Que debe aprobarlas</li><li class="">D) Un error del sistema sin importancia</li></ul><p class="exp">Debe rechazarlas, cambiar la contraseña y reportar el incidente.</p></li></ol>
+<h2 id="m4">Módulo 4. Protección de dispositivos</h2>
+<h3>4.1 Computadoras y teléfonos seguros <span class="meta">(25 min)</span></h3>
+<h3>Actualizaciones</h3>
+<p>Las actualizaciones corrigen vulnerabilidades que los atacantes ya conocen. <strong>Instálelas cuando el sistema lo solicite</strong> o según el procedimiento de su área de tecnología; no las posponga indefinidamente.</p>
+<h3>Bloqueo de pantalla</h3>
+<ul>
+<li>Bloquee la computadora cada vez que se levante del puesto (en Windows: <strong>tecla Windows + L</strong>; en macOS: <strong>Control + Comando + Q</strong>).</li>
+<li>Configure el bloqueo automático tras pocos minutos de inactividad.</li>
+<li>En el teléfono, use PIN, patrón complejo o biometría.</li>
+</ul>
+<h3>Software y aplicaciones</h3>
+<ul>
+<li>Instale programas <strong>solo desde fuentes oficiales</strong> o aprobadas por la empresa.</li>
+<li>No desactive el antivirus ni las herramientas de seguridad.</li>
+<li>Desconfíe de &quot;activadores&quot;, programas &quot;crackeados&quot; o extensiones desconocidas del navegador: son una vía frecuente de malware.</li>
+</ul>
+<h3>Memorias USB y dispositivos externos</h3>
+<ul>
+<li>No conecte memorias encontradas o de origen desconocido.</li>
+<li>Use los medios de almacenamiento autorizados y, de ser posible, cifrados.</li>
+</ul>
+<h3>Pérdida o robo</h3>
+<p>Informe <strong>de inmediato</strong> a su supervisor y al área de tecnología. Cuanto antes se bloqueen el equipo y las cuentas, menor será el daño.</p>
+<h3>Copias de seguridad</h3>
+<p>Guarde la información laboral en las ubicaciones definidas por la empresa (servidores o nubes corporativas), que cuentan con copias de seguridad. La información guardada solo en el escritorio del equipo puede perderse.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un técnico de campo perdió su teléfono con acceso al sistema de órdenes de trabajo. Como lo reportó en menos de una hora, el área de tecnología cerró la sesión y bloqueó el acceso a distancia, sin consecuencias para la empresa.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Verifique en su computadora y teléfono: actualizaciones pendientes, bloqueo automático configurado y aplicaciones instaladas que ya no utiliza.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Computadoras y teléfonos deben mantenerse actualizados, bloqueados cuando no se usan, protegidos con antivirus o herramientas aprobadas, y con aplicaciones solo de fuentes oficiales. Ante pérdida o robo, se reporta de inmediato.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Por qué es importante instalar actualizaciones?</b></p><ul><li class="">A) Porque aceleran Internet</li><li class="">B) Para cambiar el fondo de pantalla</li><li class="">C) No es importante</li><li class="ok">D) Porque corrigen vulnerabilidades conocidas ✔</li></ul><p class="exp">Los atacantes aprovechan vulnerabilidades conocidas en equipos no actualizados.</p></li><li><p><b>¿Qué debe hacer al levantarse de su puesto?</b></p><ul><li class="">A) Dejar la sesión abierta si vuelve pronto</li><li class="">B) Cerrar el navegador</li><li class="ok">C) Bloquear la sesión ✔</li><li class="">D) Apagar el monitor</li></ul><p class="exp">Bloquear la sesión impide que otra persona use su cuenta en su ausencia.</p></li><li><p><b>Encuentra una memoria USB en el estacionamiento. ¿Qué hace?</b></p><ul><li class="">A) La usa para sus archivos</li><li class="">B) La formatea en su computadora</li><li class="">C) La conecta para identificar al dueño</li><li class="ok">D) No la conecta y la entrega al área de tecnología o seguridad ✔</li></ul><p class="exp">Las memorias abandonadas pueden contener malware diseñado para infectar al conectarlas.</p></li><li><p><b>Pierde su teléfono con correo corporativo. ¿Cuándo lo reporta?</b></p><ul><li class="">A) Solo si aparece</li><li class="ok">B) De inmediato ✔</li><li class="">C) No es necesario si tenía PIN</li><li class="">D) Al final de la semana</li></ul><p class="exp">Reportar de inmediato permite bloquear accesos antes de que se aprovechen.</p></li></ol>
+<h2 id="m5">Módulo 5. Responsabilidad del funcionario y reporte</h2>
+<h3>5.1 Mis responsabilidades y cómo reportar <span class="meta">(20 min)</span></h3>
+<h3>Responsabilidades básicas</h3>
+<ul>
+<li>Conocer y cumplir las <strong>políticas de seguridad</strong> y de uso aceptable de la empresa.</li>
+<li>Usar los recursos tecnológicos para fines laborales y de forma autorizada.</li>
+<li>Proteger credenciales, dispositivos e información.</li>
+<li>Acceder solo a la información necesaria para su trabajo.</li>
+<li><strong>Reportar</strong> incidentes y situaciones sospechosas.</li>
+</ul>
+<h3>¿Qué reportar?</h3>
+<ul>
+<li>Correos, mensajes o llamadas sospechosas.</li>
+<li>Haber hecho clic en un enlace o abierto un adjunto dudoso.</li>
+<li>Haber ingresado su contraseña en un sitio sospechoso.</li>
+<li>Comportamiento extraño del equipo (lentitud repentina, ventanas inesperadas, archivos con extensiones extrañas).</li>
+<li>Pérdida o robo de dispositivos.</li>
+<li>Información enviada a un destinatario equivocado.</li>
+</ul>
+<h3>¿Cómo reportar?</h3>
+<ol>
+<li><strong>Use el canal oficial</strong> definido por su empresa (correo de seguridad, mesa de ayuda, botón de reporte, teléfono).</li>
+<li>Describa <strong>qué pasó, cuándo y qué hizo</strong>.</li>
+<li><strong>No reenvíe</strong> el mensaje sospechoso a compañeros ni intente investigarlo por su cuenta.</li>
+<li>Si el equipo parece infectado, <strong>desconéctelo de la red</strong> (cable o Wi-Fi) si así lo indica el procedimiento, pero no lo apague sin instrucciones.</li>
+</ol>
+<h3>Una cultura sin culpas</h3>
+<p>Equivocarse le puede pasar a cualquiera. <strong>Lo grave es ocultarlo.</strong> Un reporte rápido permite contener el daño. Las empresas con buena cultura de seguridad agradecen y valoran los reportes hechos de buena fe.</p>
+
+<div class="box cs"><b>Caso práctico</b><p>Un analista de compras se da cuenta de que ingresó su usuario y contraseña en una página que imitaba al correo corporativo. Siente vergüenza y decide cambiar la contraseña sin avisar a nadie. ¿Es suficiente? ¿Qué riesgos persisten y qué debería hacer?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Averigüe cuál es el canal oficial de reporte de incidentes de seguridad en su empresa y guárdelo en sus contactos.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Cada funcionario cumple las políticas de seguridad de la empresa, protege la información que maneja y reporta de inmediato cualquier situación sospechosa, sin intentar investigar por su cuenta y sin temor a represalias por errores reportados de buena fe.</p></div>
+<h3>Evaluación del módulo 5</h3><ol class="quiz"><li><p><b>Hizo clic en un enlace sospechoso. ¿Qué es lo más adecuado?</b></p><ul><li class="ok">A) Reportarlo de inmediato por el canal oficial ✔</li><li class="">B) Reenviarlo a compañeros para que opinen</li><li class="">C) Borrar el correo y olvidarlo</li><li class="">D) No decir nada</li></ul><p class="exp">El reporte inmediato permite al área responsable evaluar y contener posibles daños.</p></li><li><p><b>¿Qué información conviene incluir al reportar?</b></p><ul><li class="">A) Su opinión sobre el atacante</li><li class="">B) Solo su nombre</li><li class="">C) Nada, solo llamar</li><li class="ok">D) Qué pasó, cuándo y qué acciones realizó ✔</li></ul><p class="exp">Estos datos permiten evaluar el alcance y responder rápido.</p></li><li><p><b>¿Por qué una cultura sin culpas favorece la seguridad?</b></p><ul><li class="">A) Porque evita usar antivirus</li><li class="">B) Porque elimina las políticas</li><li class="">C) Porque no hace falta capacitar</li><li class="ok">D) Porque las personas reportan rápido sus errores y se contiene el daño ✔</li></ul><p class="exp">El temor a represalias provoca ocultamiento, lo que agrava los incidentes.</p></li><li><p><b>¿Qué debe evitar al recibir un mensaje sospechoso?</b></p><ul><li class="">A) Verificar con el remitente por otro medio</li><li class="">B) Reportarlo</li><li class="ok">C) Reenviarlo a compañeros ✔</li><li class="">D) Consultar el canal oficial</li></ul><p class="exp">Reenviar el mensaje aumenta el riesgo de que alguien caiga en el engaño.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>La disponibilidad de la información significa que:</b></p><ul><li class="">A) Está cifrada</li><li class="">B) Solo la ven personas autorizadas</li><li class="">C) Es exacta y completa</li><li class="ok">D) Está accesible cuando se necesita ✔</li></ul><p class="exp">Disponibilidad es poder acceder a la información y los sistemas cuando se requieren.</p></li><li><p><b>¿Cuál es la mejor práctica para contraseñas?</b></p><ul><li class="">A) Anotarlas en el monitor</li><li class="ok">B) Contraseñas largas y únicas guardadas en un gestor aprobado ✔</li><li class="">C) Usar la fecha de nacimiento</li><li class="">D) Una contraseña corta para todo</li></ul><p class="exp">Longitud, unicidad y un gestor de contraseñas son la combinación recomendada.</p></li><li><p><b>¿Qué protege la autenticación multifactor?</b></p><ul><li class="">A) Acelera el inicio de sesión</li><li class="">B) Reemplaza el antivirus</li><li class="">C) Evita que el equipo se infecte</li><li class="ok">D) Impide el acceso aunque la contraseña se filtre ✔</li></ul><p class="exp">El segundo factor bloquea el acceso de quien solo conoce la contraseña.</p></li><li><p><b>¿Cuál de estos métodos de MFA es el más resistente al phishing?</b></p><ul><li class="">A) Correo de confirmación</li><li class="ok">B) Llave de seguridad física o passkey ✔</li><li class="">C) Código por SMS</li><li class="">D) Pregunta secreta</li></ul><p class="exp">Las llaves físicas y passkeys verifican el sitio legítimo y resisten el phishing.</p></li><li><p><b>Un mensaje de su &#39;gerente&#39; pide una transferencia urgente y que no lo llame. ¿Qué hace?</b></p><ul><li class="">A) Lo ignora sin reportar</li><li class="">B) Transfiere para no demorar</li><li class="">C) Responde pidiendo más datos por el mismo chat</li><li class="ok">D) Verifica por un canal conocido y sigue el procedimiento de pagos ✔</li></ul><p class="exp">La verificación por un canal independiente es clave ante solicitudes inusuales de dinero.</p></li><li><p><b>¿Qué es el phishing?</b></p><ul><li class="">A) Una red privada</li><li class="ok">B) Un engaño que suplanta a una entidad confiable para obtener datos o acciones ✔</li><li class="">C) Una copia de seguridad</li><li class="">D) Un antivirus</li></ul><p class="exp">El phishing busca que la víctima entregue datos, haga clic o ejecute acciones.</p></li><li><p><b>¿Dónde debe guardar la información laboral?</b></p><ul><li class="">A) En una memoria USB personal</li><li class="">B) Solo en el escritorio de su computadora</li><li class="ok">C) En las ubicaciones corporativas definidas, que tienen copias de seguridad ✔</li><li class="">D) En su correo personal</li></ul><p class="exp">Las ubicaciones corporativas aplican controles y respaldos.</p></li><li><p><b>Su computadora muestra archivos con extensiones extrañas y un mensaje de rescate. ¿Qué hace primero?</b></p><ul><li class="">A) Paga el rescate</li><li class="">B) Intenta descifrar los archivos por su cuenta</li><li class="ok">C) Sigue el procedimiento: desconecta de la red si así se indica y reporta de inmediato ✔</li><li class="">D) Apaga y se va a su casa sin avisar</li></ul><p class="exp">La contención rápida y el reporte inmediato limitan la propagación.</p></li><li><p><b>¿Qué hacer con un programa &#39;crackeado&#39; que un amigo le recomienda?</b></p><ul><li class="">A) Desactivar el antivirus para instalarlo</li><li class="">B) Instalarlo si es gratis</li><li class="ok">C) No instalarlo: puede contener malware y violar licencias ✔</li><li class="">D) Instalarlo solo en la computadora laboral</li></ul><p class="exp">Los programas piratas son una vía frecuente de infección.</p></li><li><p><b>¿Cuándo debe cambiar inmediatamente una contraseña?</b></p><ul><li class="ok">A) Cuando sospecha que fue expuesta ✔</li><li class="">B) Nunca</li><li class="">C) Solo cuando la olvida</li><li class="">D) Cada vez que inicia sesión</li></ul><p class="exp">Ante sospecha de exposición, el cambio inmediato reduce el riesgo.</p></li><li><p><b>¿Qué hacer si recibe notificaciones de acceso que no solicitó?</b></p><ul><li class="">A) Aprobarlas</li><li class="">B) Ignorarlas</li><li class="">C) Desinstalar la aplicación</li><li class="ok">D) Rechazarlas, cambiar la contraseña y reportar ✔</li></ul><p class="exp">Indican que alguien intenta acceder con su contraseña.</p></li><li><p><b>Envió por error una planilla con datos de clientes a un destinatario externo. ¿Qué hace?</b></p><ul><li class="">A) Esperar a ver si el destinatario responde</li><li class="">B) Borrar el correo enviado</li><li class="ok">C) Reportarlo de inmediato por el canal oficial ✔</li><li class="">D) Nada, ya no se puede deshacer</li></ul><p class="exp">Un reporte rápido permite tomar medidas para limitar el impacto.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Guía rápida: cómo crear una frase de contraseña:</b> Infografía de una página para exhibir en áreas comunes.</li><li><b>Lista de verificación de seguridad del puesto de trabajo:</b> Diez controles que cada funcionario puede revisar en cinco minutos.</li><li><b>Ficha del canal de reporte de incidentes:</b> Plantilla para que la empresa complete sus contactos oficiales.</li></ul>
+<h2>Referencias</h2><ul><li>NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management. National Institute of Standards and Technology (EE. UU.)</li><li>Secure Our World — recursos de concienciación. Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.). <a href="https://www.cisa.gov/secure-our-world">https://www.cisa.gov/secure-our-world</a></li><li>Protege tu empresa — guías y recursos de ciberseguridad. Instituto Nacional de Ciberseguridad (INCIBE, España). <a href="https://www.incibe.es/empresas">https://www.incibe.es/empresas</a></li></ul></main></body></html>

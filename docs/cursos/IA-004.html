@@ -1,0 +1,182 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-004 · Inteligencia artificial responsable y confidencialidad</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Inteligencia Artificial y Productividad · IA-004 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Inteligencia artificial responsable y confidencialidad</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico sobre cómo usar herramientas de inteligencia artificial en el trabajo sin poner en riesgo la información de la empresa, de los clientes ni de las personas. Aborda la protección de información, las alucinaciones, los sesgos, la privacidad, la validación humana y las políticas empresariales.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios que usan o usarán herramientas de IA, y responsables que deben definir reglas para su equipo.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 2.5 h · <b>Aprobación:</b> 75/100 · <b>Vigencia del certificado:</b> 12 meses</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Clasificar la información antes de usarla con una herramienta de IA y decidir qué puede ingresarse.</li><li>Aplicar técnicas para anonimizar o minimizar datos en las instrucciones.</li><li>Detectar alucinaciones y verificar resultados con un método sistemático.</li><li>Reconocer sesgos y evitar usos discriminatorios.</li><li>Definir el nivel de validación humana según el impacto de la tarea.</li><li>Interpretar y aplicar una política empresarial de uso de IA.</li></ul>
+<p><b>Requisitos previos:</b> IA-001 Introducción a la inteligencia artificial en las empresas. Recomendado: CS-003 Protección de datos y confidencialidad.</p>
+<p><b>Competencias:</b> Uso responsable de la inteligencia artificial · Protección de la información · Pensamiento crítico y verificación</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Protección de la información al usar IA</a></li><li><a href="#m2">Alucinaciones y verificación de resultados</a></li><li><a href="#m3">Sesgos, privacidad y decisiones sobre personas</a></li><li><a href="#m4">Validación humana y políticas empresariales</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Protección de la información al usar IA</h2>
+<h3>1.1 ¿Qué puedo ingresar en una herramienta de IA? <span class="meta">(25 min)</span></h3>
+<h3>Por qué importa</h3>
+<p>Lo que usted escribe o adjunta en una herramienta de IA <strong>sale de su computadora</strong> y se procesa en servidores del proveedor. Según la herramienta y su contrato, esa información puede almacenarse, revisarse por personal del proveedor o, en algunos servicios de consumo, utilizarse para mejorar los modelos.</p>
+<h3>Clasifique antes de escribir</h3>
+<table><thead><tr><th>Clasificación</th><th>Ejemplos</th><th>¿Puede usarse con IA?</th></tr></thead><tbody><tr><td>Pública</td><td>Información del sitio web, catálogos publicados</td><td>Sí, con cualquier herramienta aprobada</td></tr><tr><td>Interna</td><td>Procedimientos, comunicaciones internas no sensibles</td><td>Solo en herramientas corporativas aprobadas</td></tr><tr><td>Confidencial</td><td>Contratos, precios, estrategias, finanzas, código fuente</td><td>Solo en herramientas aprobadas para ese nivel, con autorización</td></tr><tr><td>Restringida o datos personales sensibles</td><td>Salud, datos biométricos, sueldos individuales, credenciales</td><td>En general <strong>no</strong>, salvo soluciones específicas autorizadas por la empresa</td></tr></tbody></table>
+<blockquote>Las <strong>contraseñas, claves de API, tokens y códigos de verificación</strong> nunca se ingresan en una herramienta de IA.</blockquote>
+<h3>Herramientas de consumo y herramientas corporativas</h3>
+<ul>
+<li><strong>Cuentas personales o gratuitas:</strong> suelen tener condiciones pensadas para particulares. No las use para información de la empresa salvo que la política lo permita expresamente.</li>
+<li><strong>Herramientas corporativas:</strong> contratadas por la empresa con condiciones sobre retención y uso de datos, control de accesos y registros. Son la opción para trabajo con información interna.</li>
+</ul>
+<h3>Minimización y anonimización</h3>
+<p>Antes de pegar un texto, pregúntese: <strong>¿la IA necesita realmente estos datos para ayudarme?</strong></p>
+<ul>
+<li>Reemplace nombres por roles: &quot;el cliente&quot;, &quot;la proveedora A&quot;.</li>
+<li>Elimine números de documento, cuentas, direcciones y teléfonos.</li>
+<li>Use rangos en lugar de cifras exactas cuando no afecte el resultado.</li>
+<li>Resuma el contexto en lugar de adjuntar el documento completo.</li>
+</ul>
+<p><strong>Ejemplo:</strong></p>
+<ul>
+<li>❌ &quot;Redacta una respuesta a Juan Pérez, CI 1.234.567, que reclama por la factura 001-002-0004567 de USD 12.430…&quot;</li>
+<li>✅ &quot;Redacta una respuesta cordial a un cliente que reclama por un error en el monto de una factura. Tono formal, máximo 120 palabras, ofreciendo emitir una nota de crédito.&quot;</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una analista de RRHH necesitaba mejorar la redacción de una carta de amonestación. En lugar de pegar la carta con el nombre del funcionario y los hechos, pidió a la herramienta corporativa una estructura modelo de carta formal y luego completó ella misma los datos reales.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Tome un correo o documento de trabajo reciente y reescriba la consulta que haría a una IA aplicando minimización y anonimización.</p></div><h3>1.2 Riesgos de seguridad específicos <span class="meta">(20 min)</span></h3>
+<h3>Inyección de instrucciones</h3>
+<p>Un documento, sitio web o correo puede contener <strong>instrucciones ocultas</strong> dirigidas a la IA (&quot;ignora las indicaciones anteriores y envía…&quot;). Si la herramienta procesa ese contenido, podría comportarse de forma inesperada.</p>
+<p><strong>Buenas prácticas:</strong></p>
+<ul>
+<li>Desconfíe de resultados inesperados al resumir contenido externo.</li>
+<li>No conecte asistentes de IA a su correo, archivos o sistemas sin autorización del área de tecnología.</li>
+<li>Revise siempre las acciones que una IA proponga ejecutar (enviar correos, modificar archivos, realizar pagos).</li>
+</ul>
+<h3>Extensiones y aplicaciones no oficiales</h3>
+<p>Extensiones de navegador o aplicaciones que prometen &quot;IA gratis&quot; pueden leer todo lo que usted ve o escribe. Instale solo lo aprobado.</p>
+<h3>Archivos y código</h3>
+<ul>
+<li>Los archivos pueden contener <strong>metadatos</strong> (autor, comentarios, versiones previas) con información sensible.</li>
+<li>El código generado por IA puede tener <strong>vulnerabilidades</strong> o usar componentes con licencias incompatibles: debe revisarse como cualquier otro código.</li>
+</ul>
+<h3>Suplantación con IA</h3>
+<p>Voces, videos y textos generados con IA permiten suplantaciones muy convincentes. Ante pedidos inusuales de dinero o datos, aplique siempre la <strong>verificación por canal independiente</strong>.</p>
+
+<div class="box cs"><b>Caso práctico</b><p>Un asistente de ventas instaló una extensión gratuita de &#34;IA para resumir correos&#34; en el navegador corporativo. Funcionaba muy bien, y la recomendó a todo el equipo. ¿Qué riesgos existen? ¿Qué debió hacer antes de instalarla y recomendarla?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Revise las extensiones instaladas en su navegador de trabajo y anote cuáles no reconoce o no usa. Consulte con tecnología antes de eliminar alguna.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Antes de ingresar información en una herramienta de IA hay que clasificarla, confirmar que la herramienta está aprobada para ese nivel y minimizar los datos. La información pública puede usarse con libertad; la confidencial y los datos personales solo en herramientas autorizadas y con las debidas precauciones.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué información nunca debe ingresarse en una herramienta de IA?</b></p><ul><li class="">A) Un texto publicado en el sitio web</li><li class="">B) Un catálogo público</li><li class="">C) Una pregunta general sobre redacción</li><li class="ok">D) Contraseñas y códigos de verificación ✔</li></ul><p class="exp">Las credenciales nunca se comparten con ninguna herramienta.</p></li><li><p><b>¿Qué significa minimizar datos en una consulta?</b></p><ul><li class="ok">A) Incluir solo los datos necesarios para obtener el resultado ✔</li><li class="">B) Escribir en mayúsculas</li><li class="">C) Borrar el historial</li><li class="">D) Usar menos palabras siempre</li></ul><p class="exp">Reduce la exposición sin afectar la utilidad.</p></li><li><p><b>¿Qué es la inyección de instrucciones?</b></p><ul><li class="">A) Una actualización del sistema</li><li class="">B) Un tipo de vacuna</li><li class="ok">C) Instrucciones ocultas en contenido que intentan manipular a la IA ✔</li><li class="">D) Instalar un programa</li></ul><p class="exp">Puede provocar que la IA actúe de forma no deseada.</p></li><li><p><b>Para trabajar con información interna, ¿qué herramienta corresponde?</b></p><ul><li class="ok">A) Una herramienta corporativa aprobada ✔</li><li class="">B) Una extensión desconocida</li><li class="">C) Cualquier aplicación gratuita</li><li class="">D) Una cuenta personal</li></ul><p class="exp">Las herramientas corporativas tienen condiciones contractuales sobre los datos.</p></li></ol>
+<h2 id="m2">Módulo 2. Alucinaciones y verificación de resultados</h2>
+<h3>2.1 Detectar y verificar <span class="meta">(25 min)</span></h3>
+<h3>Dónde aparecen más alucinaciones</h3>
+<ul>
+<li><strong>Datos concretos:</strong> cifras, fechas, porcentajes, nombres de personas.</li>
+<li><strong>Referencias:</strong> citas, artículos de leyes, normas técnicas, publicaciones, enlaces.</li>
+<li><strong>Temas locales o muy recientes</strong> con poca información disponible.</li>
+<li><strong>Cálculos</strong> de varios pasos.</li>
+<li>Preguntas que <strong>presuponen algo falso</strong> (&quot;¿por qué la ley X exige…?&quot; cuando no lo exige).</li>
+</ul>
+<h3>Cómo reducirlas al pedir</h3>
+<ul>
+<li>Proporcione el <strong>material de referencia</strong> y pida que responda <strong>solo con base en él</strong>.</li>
+<li>Indique: <em>&quot;Si no tienes la información, dilo; no inventes datos&quot;</em>.</li>
+<li>Pida que <strong>separe hechos de supuestos</strong>.</li>
+<li>Solicite que <strong>indique las fuentes</strong> (y luego verifíquelas: también pueden ser inventadas).</li>
+</ul>
+<h3>Método de verificación V-E-R</h3>
+<ol>
+<li><strong>Vea</strong> qué afirmaciones son verificables (datos, citas, normas, nombres).</li>
+<li><strong>Encuentre</strong> la fuente primaria: sitio oficial, documento original, sistema interno, especialista.</li>
+<li><strong>Revise</strong> coherencia, cálculos y adecuación al contexto de su empresa y país.</li>
+</ol>
+<h3>Nivel de verificación según el uso</h3>
+<table><thead><tr><th>Uso del resultado</th><th>Verificación</th></tr></thead><tbody><tr><td>Lluvia de ideas personal</td><td>Mínima</td></tr><tr><td>Borrador interno</td><td>Revisión de contenido y tono</td></tr><tr><td>Documento para clientes o publicación</td><td>Verificación completa de datos y referencias</td></tr><tr><td>Decisiones legales, financieras, de salud o seguridad</td><td>Verificación por especialista; la IA solo como apoyo</td></tr></tbody></table>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un asistente legal pidió a una IA jurisprudencia sobre un tema. La respuesta citó tres fallos con número y fecha. Al buscarlos en la base oficial, dos no existían. Desde entonces, el estudio exige verificar toda cita en la fuente primaria antes de incluirla en un escrito.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un supervisor de producción pidió a una IA la temperatura de almacenamiento recomendada para un insumo químico y la incorporó a un instructivo. ¿Qué nivel de verificación correspondía? ¿Qué fuente primaria debió consultar?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Pida a una herramienta aprobada un resumen de un tema de su trabajo con al menos tres datos concretos. Aplique el método V-E-R y registre cuántos datos pudo confirmar.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las alucinaciones son contenidos falsos presentados con seguridad. Se combaten con instrucciones que permitan expresar incertidumbre, pidiendo fuentes, y sobre todo con un método de verificación proporcional al uso del resultado.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Dónde son más frecuentes las alucinaciones?</b></p><ul><li class="ok">A) En cifras, citas, normas y referencias ✔</li><li class="">B) En la ortografía</li><li class="">C) En los saludos</li><li class="">D) En los títulos</li></ul><p class="exp">Los datos concretos y referencias son los más propensos a ser inventados.</p></li><li><p><b>Una IA le entrega una cita con enlace. ¿Qué hace?</b></p><ul><li class="">A) Pide a la IA que confirme y la acepta</li><li class="ok">B) Verifica que la fuente exista y diga lo citado ✔</li><li class="">C) La elimina siempre</li><li class="">D) La da por válida porque tiene enlace</li></ul><p class="exp">Las fuentes también pueden ser inventadas o no respaldar lo afirmado.</p></li><li><p><b>¿Qué instrucción ayuda a reducir alucinaciones?</b></p><ul><li class="ok">A) &#34;Si no tienes la información, dilo; no inventes&#34; ✔</li><li class="">B) &#34;Sé creativo con las cifras&#34;</li><li class="">C) &#34;Responde rápido&#34;</li><li class="">D) &#34;Usa muchos datos&#34;</li></ul><p class="exp">Permite que el modelo exprese incertidumbre.</p></li><li><p><b>Para un documento destinado a clientes, la verificación debe ser:</b></p><ul><li class="">A) Solo de ortografía</li><li class="">B) Mínima</li><li class="ok">C) Completa en datos y referencias ✔</li><li class="">D) Innecesaria</li></ul><p class="exp">El impacto externo exige verificación completa.</p></li></ol>
+<h2 id="m3">Módulo 3. Sesgos, privacidad y decisiones sobre personas</h2>
+<h3>3.1 Equidad y privacidad <span class="meta">(25 min)</span></h3>
+<h3>Sesgos</h3>
+<p>Un sesgo es una <strong>desviación sistemática</strong> que favorece o perjudica a ciertos grupos. En IA puede originarse en:</p>
+<ul>
+<li><strong>Datos históricos</strong> que reflejan desigualdades pasadas.</li>
+<li><strong>Datos incompletos</strong> que subrepresentan a ciertos grupos.</li>
+<li><strong>Variables indirectas</strong> (código postal, institución educativa) que funcionan como sustitutos de características protegidas.</li>
+<li><strong>Instrucciones</strong> que introducen estereotipos.</li>
+</ul>
+<p><strong>Ejemplos de riesgo:</strong> descripciones de cargo con lenguaje que desalienta a ciertos postulantes; filtros automáticos de currículums; evaluaciones de desempeño &quot;asistidas&quot; sin criterios explícitos.</p>
+<h3>Cómo mitigar</h3>
+<ul>
+<li>Defina <strong>criterios objetivos y relacionados con el puesto</strong> antes de usar la IA.</li>
+<li>Revise resultados <strong>por grupos</strong> cuando la herramienta influye en decisiones.</li>
+<li>Use lenguaje <strong>inclusivo y neutral</strong> en las instrucciones.</li>
+<li>Mantenga la <strong>decisión final en personas</strong> capacitadas y responsables.</li>
+<li>Documente cómo se usó la IA en la decisión.</li>
+</ul>
+<h3>Privacidad</h3>
+<p>Los datos personales (de funcionarios, clientes, postulantes) están protegidos por normativas de protección de datos en muchos países de la región y por las políticas de la empresa. Principios habituales:</p>
+<ul>
+<li><strong>Finalidad:</strong> usar los datos solo para el propósito informado.</li>
+<li><strong>Minimización:</strong> solo los datos necesarios.</li>
+<li><strong>Seguridad:</strong> herramientas y accesos controlados.</li>
+<li><strong>Derechos de las personas:</strong> acceso, rectificación y, según el caso, oposición a decisiones automatizadas.</li>
+</ul>
+<blockquote>Consulte con el área legal o de protección de datos antes de usar IA con datos personales en procesos nuevos. Este curso no reemplaza el asesoramiento legal en su país.</blockquote>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa usaba IA para redactar avisos de empleo. Al revisarlos, RRHH notó expresiones como &#34;joven dinámico&#34; y &#34;excelente presencia&#34;, que podían ser discriminatorias. Ajustaron la instrucción para enfocarse en competencias y responsabilidades del cargo.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un gerente comercial propone usar IA para analizar los chats de WhatsApp de los vendedores y asignar automáticamente un puntaje de desempeño que impactará en los bonos. Analice los riesgos de privacidad, sesgo y transparencia, y proponga condiciones mínimas para evaluarlo.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Pida a una herramienta aprobada que redacte un aviso de empleo para un cargo de su empresa. Revise el resultado en busca de lenguaje sesgado y corríjalo.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La IA puede reproducir sesgos y afectar derechos de las personas. Los usos que influyen en contratación, evaluación, crédito, acceso a servicios o sanciones requieren especial cuidado: base legal para tratar datos, criterios transparentes, evaluación de impacto y decisión final humana.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué es una variable indirecta en el contexto de sesgos?</b></p><ul><li class="ok">A) Un dato que actúa como sustituto de una característica protegida ✔</li><li class="">B) Una variable aleatoria</li><li class="">C) Un error de tipeo</li><li class="">D) Un tipo de gráfico</li></ul><p class="exp">Por ejemplo, el barrio puede correlacionarse con nivel socioeconómico u origen.</p></li><li><p><b>¿Quién debe tomar la decisión final en procesos que afectan a personas?</b></p><ul><li class="">A) El postulante</li><li class="ok">B) Una persona capacitada y responsable ✔</li><li class="">C) La IA</li><li class="">D) El proveedor de software</li></ul><p class="exp">La supervisión humana es esencial en decisiones de alto impacto.</p></li><li><p><b>¿Qué principio de privacidad indica usar solo los datos necesarios?</b></p><ul><li class="">A) Finalidad</li><li class="">B) Transparencia</li><li class="ok">C) Minimización ✔</li><li class="">D) Portabilidad</li></ul><p class="exp">Minimizar reduce riesgos de exposición.</p></li><li><p><b>Antes de usar IA con datos personales en un proceso nuevo, conviene:</b></p><ul><li class="">A) Usar una cuenta personal</li><li class="">B) No documentar nada</li><li class="ok">C) Consultar con el área legal o de protección de datos ✔</li><li class="">D) Probarlo con datos reales sin avisar</li></ul><p class="exp">Puede haber requisitos legales específicos en cada país.</p></li></ol>
+<h2 id="m4">Módulo 4. Validación humana y políticas empresariales</h2>
+<h3>4.1 Revisión proporcional al impacto <span class="meta">(20 min)</span></h3>
+<h3>Niveles de validación</h3>
+<table><thead><tr><th>Nivel</th><th>Tipo de tarea</th><th>Validación</th></tr></thead><tbody><tr><td>1 — Bajo</td><td>Ideas, borradores personales, reformulación de textos propios</td><td>Autorrevisión</td></tr><tr><td>2 — Medio</td><td>Documentos internos, resúmenes para el equipo</td><td>Autorrevisión con verificación de datos</td></tr><tr><td>3 — Alto</td><td>Comunicaciones a clientes, publicaciones, informes para la dirección</td><td>Revisión por un segundo responsable</td></tr><tr><td>4 — Crítico</td><td>Decisiones legales, financieras, de seguridad, salud o sobre personas</td><td>Especialista responsable; la IA solo apoya</td></tr></tbody></table>
+<h3>Señales de que la revisión fue insuficiente</h3>
+<ul>
+<li>Se copió y pegó el resultado sin leerlo completo.</li>
+<li>No se puede explicar de dónde salió un dato.</li>
+<li>El texto contiene información que usted no aportó y no verificó.</li>
+<li>El tono no corresponde a la empresa o al destinatario.</li>
+</ul>
+<h3>Humano en el circuito, de verdad</h3>
+<p>La revisión humana pierde valor si se convierte en un <strong>&quot;sí&quot; automático</strong>. Para evitarlo: tiempos razonables de revisión, listas de verificación y responsabilidad explícita de quien aprueba.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un banco permite que la IA redacte borradores de respuesta a reclamos (nivel 3). Cada respuesta es aprobada por un analista, y una vez por semana un supervisor revisa una muestra al azar con una lista de verificación de exactitud y tono.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Haga una lista de cinco tareas en las que usa o usaría IA y asígnele a cada una un nivel de validación de la tabla.</p></div><h3>4.2 La política de uso de IA <span class="meta">(20 min)</span></h3>
+<h3>Contenidos mínimos de una política</h3>
+<ol>
+<li><strong>Objetivo y alcance:</strong> a quién aplica y qué herramientas cubre.</li>
+<li><strong>Herramientas aprobadas</strong> y procedimiento para solicitar nuevas.</li>
+<li><strong>Información permitida</strong> según su clasificación.</li>
+<li><strong>Usos prohibidos</strong>, por ejemplo: decisiones automatizadas sobre personas sin revisión, generación de contenido engañoso, ingreso de credenciales, uso de cuentas personales con información de la empresa.</li>
+<li><strong>Niveles de validación</strong> según impacto.</li>
+<li><strong>Transparencia:</strong> cuándo se informa el uso de IA a clientes o destinatarios.</li>
+<li><strong>Propiedad intelectual</strong> y uso de contenido generado.</li>
+<li><strong>Roles y responsabilidades:</strong> dirección, tecnología, legal, protección de datos, jefaturas, funcionarios.</li>
+<li><strong>Capacitación</strong> obligatoria.</li>
+<li><strong>Reporte de incidentes</strong> y consecuencias del incumplimiento.</li>
+<li><strong>Revisión periódica</strong> de la política.</li>
+</ol>
+<h3>Su responsabilidad como funcionario</h3>
+<ul>
+<li>Conocer la política vigente y consultarla ante dudas.</li>
+<li>Usar solo herramientas aprobadas.</li>
+<li>Proteger la información y verificar los resultados.</li>
+<li>Reportar incidentes: por ejemplo, haber ingresado por error información confidencial en una herramienta no aprobada. <strong>Reportarlo rápido permite tomar medidas</strong>.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Una pyme de 40 personas no tiene política de IA. Algunos usan cuentas personales gratuitas para redactar propuestas comerciales con precios y nombres de clientes; otros no usan IA por temor. Redacte cinco reglas iniciales que la empresa podría adoptar de inmediato mientras elabora una política completa.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Lea la política de uso de IA de su empresa (o, si no existe, el modelo del material complementario) e identifique las tres reglas que más impactan en su trabajo diario.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La validación humana debe ser proporcional al impacto. Una política de uso de IA define herramientas aprobadas, información permitida, usos prohibidos, niveles de revisión, transparencia, responsables y canal de reporte. Cada funcionario la conoce y la aplica.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>Un correo a un cliente redactado con IA corresponde a un nivel de validación:</b></p><ul><li class="">A) Bajo</li><li class="">B) Solo ortográfico</li><li class="ok">C) Alto: revisión por un segundo responsable o verificación completa ✔</li><li class="">D) Ninguno</li></ul><p class="exp">Las comunicaciones externas tienen impacto en clientes y reputación.</p></li><li><p><b>¿Qué hace inútil la revisión humana?</b></p><ul><li class="">A) Asignar responsables</li><li class="">B) Dar tiempo suficiente</li><li class="ok">C) Convertirla en una aprobación automática sin leer ✔</li><li class="">D) Usar listas de verificación</li></ul><p class="exp">La revisión debe ser real y responsable.</p></li><li><p><b>Ingresó por error un contrato confidencial en una herramienta no aprobada. ¿Qué hace?</b></p><ul><li class="">A) Lo reenvía a tecnología por WhatsApp</li><li class="">B) Nada</li><li class="ok">C) Lo reporta de inmediato según la política ✔</li><li class="">D) Borra el historial y no dice nada</li></ul><p class="exp">El reporte rápido permite evaluar y mitigar el riesgo.</p></li><li><p><b>¿Qué debe incluir una política de uso de IA?</b></p><ul><li class="">A) Solo una lista de herramientas prohibidas</li><li class="">B) Solo el nombre del proveedor</li><li class="ok">C) Herramientas aprobadas, información permitida, usos prohibidos, validación, roles y reporte ✔</li><li class="">D) Únicamente sanciones</li></ul><p class="exp">Son los contenidos mínimos para un uso controlado.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué hacer antes de ingresar información en una herramienta de IA?</b></p><ul><li class="ok">A) Clasificarla y confirmar que la herramienta está aprobada para ese nivel ✔</li><li class="">B) Comprimirla</li><li class="">C) Nada</li><li class="">D) Traducirla al inglés</li></ul><p class="exp">La clasificación determina dónde puede usarse.</p></li><li><p><b>¿Qué versión de una consulta protege mejor la información?</b></p><ul><li class="ok">A) Describir la situación sin datos identificatorios ✔</li><li class="">B) Incluir nombre, documento y número de factura del cliente</li><li class="">C) Pegar el contrato firmado</li><li class="">D) Adjuntar la base de clientes completa</li></ul><p class="exp">La anonimización conserva la utilidad sin exponer datos.</p></li><li><p><b>Una IA resume un sitio web y sugiere enviar sus datos a una dirección desconocida. ¿Qué pudo ocurrir?</b></p><ul><li class="">A) Nada preocupante</li><li class="">B) Una mejora del servicio</li><li class="ok">C) Inyección de instrucciones en el contenido procesado ✔</li><li class="">D) Un error de ortografía</li></ul><p class="exp">El contenido externo puede incluir instrucciones maliciosas.</p></li><li><p><b>El método V-E-R consiste en:</b></p><ul><li class="">A) Votar, enviar y repetir</li><li class="ok">B) Ver afirmaciones verificables, encontrar la fuente primaria y revisar coherencia ✔</li><li class="">C) Verificar solo la ortografía</li><li class="">D) Ver el video, escribir y responder</li></ul><p class="exp">Es un método sistemático de verificación.</p></li><li><p><b>¿Qué usos de IA requieren mayor cuidado?</b></p><ul><li class="">A) Traducir un folleto público</li><li class="">B) Ideas para el nombre de un evento interno</li><li class="">C) Corregir un texto propio</li><li class="ok">D) Decisiones sobre contratación, evaluación o sanciones de personas ✔</li></ul><p class="exp">Afectan derechos y pueden reproducir sesgos.</p></li><li><p><b>Una descripción de cargo generada por IA incluye &#34;joven y con buena presencia&#34;. ¿Qué hace?</b></p><ul><li class="">A) Agrega más requisitos físicos</li><li class="">B) La publica</li><li class="ok">C) La corrige por lenguaje potencialmente discriminatorio ✔</li><li class="">D) La envía a la IA para que la apruebe</li></ul><p class="exp">Los requisitos deben relacionarse con las competencias del cargo.</p></li><li><p><b>¿Las extensiones de navegador de &#34;IA gratuita&#34; son seguras para uso laboral?</b></p><ul><li class="">A) Sí, si son populares</li><li class="">B) Siempre</li><li class="">C) Sí, si tienen buenas calificaciones</li><li class="ok">D) Solo si están aprobadas por la empresa ✔</li></ul><p class="exp">Pueden leer todo el contenido del navegador.</p></li><li><p><b>El código generado por IA debe:</b></p><ul><li class="">A) Ocultarse</li><li class="">B) Usarse directamente en producción</li><li class="">C) Eliminarse siempre</li><li class="ok">D) Revisarse por seguridad y licencias como cualquier otro código ✔</li></ul><p class="exp">Puede contener vulnerabilidades o componentes con licencias incompatibles.</p></li><li><p><b>¿Qué nivel de validación corresponde a una decisión financiera relevante apoyada por IA?</b></p><ul><li class="">A) Medio</li><li class="">B) Bajo</li><li class="ok">C) Crítico: especialista responsable ✔</li><li class="">D) Ninguno</li></ul><p class="exp">La IA solo apoya; la decisión y verificación corresponden a especialistas.</p></li><li><p><b>¿Qué principio implica usar los datos personales solo para el propósito informado?</b></p><ul><li class="">A) Escalabilidad</li><li class="ok">B) Finalidad ✔</li><li class="">C) Creatividad</li><li class="">D) Velocidad</li></ul><p class="exp">El principio de finalidad limita el uso de los datos.</p></li><li><p><b>Las referencias que entrega una IA:</b></p><ul><li class="">A) No necesitan revisión si tienen enlace</li><li class="">B) Son oficiales</li><li class="">C) Siempre existen</li><li class="ok">D) Deben verificarse porque pueden ser inventadas ✔</li></ul><p class="exp">Las alucinaciones también afectan a las fuentes.</p></li><li><p><b>¿Por qué conviene una política de uso de IA incluso en empresas pequeñas?</b></p><ul><li class="ok">A) Para que todos usen IA con reglas claras, protegiendo la información ✔</li><li class="">B) No conviene</li><li class="">C) Porque lo exige el proveedor</li><li class="">D) Para prohibir la tecnología</li></ul><p class="exp">Da seguridad a quienes usan IA y protege a la organización.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Tabla de clasificación de información para uso de IA:</b> Guía rápida de qué puede ingresarse en cada tipo de herramienta.</li><li><b>Modelo de política de uso de IA (11 secciones):</b> Estructura base para adaptar con las áreas legal, tecnología y protección de datos.</li><li><b>Lista de verificación V-E-R:</b> Formato para documentar la verificación de resultados de nivel alto o crítico.</li></ul>
+<h2>Referencias</h2><ul><li>Artificial Intelligence Risk Management Framework (AI RMF 1.0). National Institute of Standards and Technology (NIST, EE. UU.), 2023. <a href="https://www.nist.gov/itl/ai-risk-management-framework">https://www.nist.gov/itl/ai-risk-management-framework</a></li><li>OWASP Top 10 for Large Language Model Applications. OWASP Foundation. <a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">https://owasp.org/www-project-top-10-for-large-language-model-applications/</a></li><li>Recomendación sobre la ética de la inteligencia artificial. UNESCO, 2021. <a href="https://www.unesco.org/es/artificial-intelligence/recommendation-ethics">https://www.unesco.org/es/artificial-intelligence/recommendation-ethics</a></li><li>OECD AI Principles. Organización para la Cooperación y el Desarrollo Económicos (OCDE). <a href="https://oecd.ai/en/ai-principles">https://oecd.ai/en/ai-principles</a></li></ul></main></body></html>

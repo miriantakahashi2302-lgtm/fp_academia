@@ -1,0 +1,150 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-001 · Introducción a la inteligencia artificial en las empresas</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Inteligencia Artificial y Productividad · IA-001 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Introducción a la inteligencia artificial en las empresas</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.<br><b>Nivel:</b> basico · <b>Duración:</b> 2.5 h · <b>Aprobación:</b> 70/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.</li><li>Identificar aplicaciones empresariales concretas por área.</li><li>Distinguir beneficios reales de expectativas exageradas.</li><li>Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.</li><li>Describir los principales riesgos y los principios de uso responsable.</li></ul>
+<p><b>Requisitos previos:</b> Ninguno.</p>
+<p><b>Competencias:</b> Alfabetización en inteligencia artificial · Pensamiento crítico · Uso responsable de la tecnología</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Conceptos básicos</a></li><li><a href="#m2">Aplicaciones empresariales y beneficios</a></li><li><a href="#m3">Limitaciones y riesgos</a></li><li><a href="#m4">Uso responsable</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Conceptos básicos</h2>
+<h3>1.1 ¿Qué es (y qué no es) la inteligencia artificial? <span class="meta">(25 min)</span></h3>
+<h3>Una definición práctica</h3>
+<p>La <strong>inteligencia artificial (IA)</strong> es el conjunto de técnicas que permiten a un sistema informático realizar tareas como reconocer imágenes, comprender textos, hacer predicciones o generar contenido, que antes requerían intervención humana.</p>
+<h3>Conceptos clave</h3>
+<ul>
+<li><strong>Algoritmo:</strong> conjunto de pasos que sigue un programa.</li>
+<li><strong>Aprendizaje automático (machine learning):</strong> en lugar de programar cada regla, el sistema <strong>aprende patrones a partir de ejemplos</strong> (datos). Por ejemplo, a partir de miles de transacciones etiquetadas como &quot;normales&quot; o &quot;sospechosas&quot;, aprende a clasificar transacciones nuevas.</li>
+<li><strong>Modelo:</strong> el resultado del aprendizaje; es lo que luego se usa para predecir o generar.</li>
+<li><strong>Datos de entrenamiento:</strong> la información con la que se entrenó el modelo. Su calidad determina en gran parte la calidad de los resultados.</li>
+</ul>
+<h3>Tipos de uso frecuentes</h3>
+<table><thead><tr><th>Tipo</th><th>Qué hace</th><th>Ejemplo empresarial</th></tr></thead><tbody><tr><td>Clasificación</td><td>Asigna categorías</td><td>Detectar correos no deseados</td></tr><tr><td>Predicción</td><td>Estima un valor futuro</td><td>Pronóstico de ventas o demanda</td></tr><tr><td>Recomendación</td><td>Sugiere opciones</td><td>Productos relacionados en una tienda en línea</td></tr><tr><td>Visión por computadora</td><td>Interpreta imágenes</td><td>Control de calidad visual en una línea de producción</td></tr><tr><td>Procesamiento de lenguaje</td><td>Comprende y produce texto</td><td>Clasificar reclamos, resumir documentos</td></tr><tr><td>IA generativa</td><td>Crea contenido nuevo</td><td>Borradores de correos, informes, imágenes</td></tr></tbody></table>
+<h3>Lo que la IA no es</h3>
+<ul>
+<li><strong>No piensa ni comprende como una persona.</strong> Identifica y reproduce patrones.</li>
+<li><strong>No es infalible.</strong> Puede equivocarse con total seguridad aparente.</li>
+<li><strong>No reemplaza el juicio profesional</strong> ni la responsabilidad de quien toma decisiones.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una cadena de supermercados usa un modelo de predicción para estimar la demanda diaria de productos frescos por sucursal. El jefe de compras revisa la sugerencia y la ajusta según eventos locales que el modelo desconoce, como un feriado o una feria en la zona.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Identifique tres herramientas que usa en su vida diaria o laboral que probablemente incorporan IA (por ejemplo, filtros de correo, traductores, recomendaciones) y describa qué tipo de uso aplica cada una.</p></div><h3>1.2 Cómo funcionan los modelos de lenguaje <span class="meta">(20 min)</span></h3>
+<h3>IA generativa y modelos de lenguaje</h3>
+<p>Los <strong>modelos de lenguaje de gran tamaño</strong> (LLM, por sus siglas en inglés) son la base de los asistentes conversacionales actuales. Fueron entrenados con enormes cantidades de texto y aprendieron a <strong>predecir qué palabras tienen sentido a continuación</strong> de un texto dado.</p>
+<h3>Consecuencias prácticas de cómo funcionan</h3>
+<ol>
+<li><strong>Generan texto plausible, no necesariamente verdadero.</strong> Si no &quot;saben&quot; algo, pueden inventar una respuesta convincente.</li>
+<li><strong>Tienen una fecha de corte de conocimiento.</strong> Lo ocurrido después puede desconocerse, salvo que la herramienta consulte fuentes actualizadas.</li>
+<li><strong>Dependen de la instrucción</strong> (el <em>prompt</em>): instrucciones claras, con contexto y formato esperado, producen mejores resultados.</li>
+<li><strong>No tienen memoria de su empresa</strong> salvo que se les proporcione información o estén conectados a sus sistemas de forma controlada.</li>
+<li><strong>Las respuestas pueden variar</strong> ante la misma pregunta.</li>
+</ol>
+<h3>Herramientas disponibles</h3>
+<p>Existen asistentes de propósito general ofrecidos por distintos proveedores, funciones de IA integradas en aplicaciones de oficina, correo, CRM o ERP, y soluciones especializadas por industria. La elección debe considerar seguridad, privacidad de datos, costos y políticas de la empresa.</p>
+
+<div class="box cs"><b>Caso práctico</b><p>Un analista pidió a un asistente de IA un resumen de la normativa laboral vigente sobre vacaciones en su país y lo envió a todos los supervisores sin revisarlo. Días después se detectó que el resumen citaba un artículo inexistente. Explique, con lo visto en esta lección, por qué ocurrió y qué debió hacerse.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Pida a un asistente de IA autorizado por su empresa que explique un tema que usted domine bien. Evalúe la respuesta: ¿qué es correcto, qué es impreciso y qué falta?</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La inteligencia artificial agrupa técnicas que permiten a los sistemas realizar tareas que asociamos con la inteligencia humana. La mayoría de las herramientas actuales aprenden patrones a partir de datos. La IA generativa produce textos, imágenes o código nuevos a partir de instrucciones.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué es el aprendizaje automático?</b></p><ul><li class="">A) Un antivirus</li><li class="">B) Programar cada regla manualmente</li><li class="ok">C) Que el sistema aprenda patrones a partir de datos ✔</li><li class="">D) Un tipo de computadora</li></ul><p class="exp">El modelo aprende de ejemplos en lugar de reglas escritas una por una.</p></li><li><p><b>¿Por qué un modelo de lenguaje puede dar una respuesta falsa con seguridad?</b></p><ul><li class="ok">A) Porque genera texto plausible, no necesariamente verdadero ✔</li><li class="">B) Porque está desconectado de Internet</li><li class="">C) Porque el usuario escribió mal</li><li class="">D) Porque miente intencionalmente</li></ul><p class="exp">Predice texto probable; si no tiene la información, puede inventarla.</p></li><li><p><b>Pronosticar la demanda de un producto es un ejemplo de:</b></p><ul><li class="">A) Clasificación</li><li class="">B) Generación de imágenes</li><li class="">C) Visión por computadora</li><li class="ok">D) Predicción ✔</li></ul><p class="exp">Estima un valor futuro a partir de datos históricos.</p></li><li><p><b>¿Qué afirmación sobre la IA es correcta?</b></p><ul><li class="ok">A) No reemplaza el juicio profesional ✔</li><li class="">B) Nunca se equivoca</li><li class="">C) Reemplaza la responsabilidad de quien decide</li><li class="">D) Comprende igual que una persona</li></ul><p class="exp">La responsabilidad sigue siendo de las personas.</p></li></ol>
+<h2 id="m2">Módulo 2. Aplicaciones empresariales y beneficios</h2>
+<h3>2.1 Dónde aporta valor, área por área <span class="meta">(25 min)</span></h3>
+<h3>Aplicaciones por área</h3>
+<table><thead><tr><th>Área</th><th>Aplicaciones frecuentes</th></tr></thead><tbody><tr><td>Atención al cliente</td><td>Respuestas sugeridas, clasificación de reclamos, asistentes para preguntas frecuentes</td></tr><tr><td>Ventas y marketing</td><td>Borradores de propuestas y publicaciones, análisis de clientes, segmentación</td></tr><tr><td>Recursos humanos</td><td>Redacción de descripciones de cargo, materiales de capacitación, análisis de encuestas</td></tr><tr><td>Finanzas</td><td>Detección de anomalías, conciliaciones asistidas, resúmenes de informes</td></tr><tr><td>Operaciones y logística</td><td>Pronóstico de demanda, optimización de rutas, mantenimiento predictivo</td></tr><tr><td>Calidad</td><td>Inspección visual, análisis de causas en reclamos</td></tr><tr><td>Legal y cumplimiento</td><td>Búsqueda en contratos, resúmenes (con revisión profesional)</td></tr><tr><td>Tecnología</td><td>Asistencia en programación, documentación, análisis de registros</td></tr></tbody></table>
+<h3>Beneficios esperables</h3>
+<ul>
+<li><strong>Ahorro de tiempo</strong> en tareas de borrador, resumen y búsqueda.</li>
+<li><strong>Escalabilidad:</strong> procesar más información con el mismo equipo.</li>
+<li><strong>Consistencia</strong> en tareas repetitivas.</li>
+<li><strong>Apoyo a decisiones</strong> con análisis de datos.</li>
+<li><strong>Accesibilidad:</strong> traducción, transcripción, explicación de documentos complejos.</li>
+</ul>
+<h3>Cómo elegir un buen caso de uso</h3>
+<p>Un buen primer caso de uso:</p>
+<ol>
+<li>Resuelve una <strong>tarea frecuente</strong> y bien definida.</li>
+<li>Tiene un <strong>resultado verificable</strong> por una persona.</li>
+<li><strong>No involucra</strong> decisiones de alto impacto sobre personas sin revisión humana.</li>
+<li>Usa <strong>datos que se pueden compartir</strong> con la herramienta según la política de la empresa.</li>
+<li>Permite <strong>medir</strong> el antes y el después (tiempo, errores, satisfacción).</li>
+</ol>
+<div class="box ex"><b>Ejemplo empresarial</b><p>El área de atención al cliente de una aseguradora usa IA para clasificar los correos entrantes por tipo de trámite y sugerir un borrador de respuesta. Los agentes revisan y envían. El tiempo promedio de primera respuesta se redujo de forma significativa, y la calidad se controla con muestreos semanales.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Proponga un caso de uso de IA para su área y evalúelo con los cinco criterios de un buen caso de uso.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La IA aporta valor en tareas repetitivas, de gran volumen de información o de redacción y análisis. Los beneficios típicos son ahorro de tiempo, mayor consistencia y mejores decisiones, siempre que el caso de uso esté bien elegido y se mida el resultado.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>¿Cuál es un buen primer caso de uso de IA?</b></p><ul><li class="ok">A) Redactar borradores de respuestas que una persona revisa ✔</li><li class="">B) Firmar contratos</li><li class="">C) Despedir personal automáticamente</li><li class="">D) Aprobar créditos sin revisión</li></ul><p class="exp">Es una tarea frecuente, verificable y con revisión humana.</p></li><li><p><b>¿Por qué es importante medir el antes y el después?</b></p><ul><li class="">A) Para justificar la compra sin evidencia</li><li class="ok">B) Para saber si el caso de uso realmente aporta valor ✔</li><li class="">C) Porque lo exige la ley</li><li class="">D) No es importante</li></ul><p class="exp">Sin medición no se sabe si hay beneficio real.</p></li><li><p><b>El mantenimiento predictivo es una aplicación típica de:</b></p><ul><li class="">A) Legal</li><li class="">B) Recursos humanos</li><li class="">C) Marketing</li><li class="ok">D) Operaciones ✔</li></ul><p class="exp">Anticipa fallas de equipos a partir de datos de funcionamiento.</p></li></ol>
+<h2 id="m3">Módulo 3. Limitaciones y riesgos</h2>
+<h3>3.1 Límites técnicos y riesgos empresariales <span class="meta">(25 min)</span></h3>
+<h3>Limitaciones técnicas</h3>
+<ul>
+<li><strong>Alucinaciones:</strong> respuestas inventadas presentadas con seguridad (datos, citas, normas, cifras).</li>
+<li><strong>Sesgos:</strong> los modelos pueden reproducir prejuicios presentes en los datos de entrenamiento.</li>
+<li><strong>Desactualización:</strong> conocimiento con fecha de corte.</li>
+<li><strong>Falta de contexto:</strong> desconoce las particularidades de su empresa, cliente o país salvo que se le informen.</li>
+<li><strong>Errores de cálculo o razonamiento</strong> en problemas de varios pasos.</li>
+<li><strong>Variabilidad:</strong> respuestas diferentes ante la misma consulta.</li>
+</ul>
+<h3>Riesgos para la empresa</h3>
+<table><thead><tr><th>Riesgo</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Confidencialidad</td><td>Pegar datos de clientes o contratos en una herramienta no aprobada</td></tr><tr><td>Calidad y exactitud</td><td>Enviar a un cliente información incorrecta generada por IA</td></tr><tr><td>Propiedad intelectual</td><td>Usar contenido generado sin verificar derechos o licencias</td></tr><tr><td>Seguridad</td><td>Instrucciones maliciosas ocultas en documentos procesados por IA; código inseguro</td></tr><tr><td>Discriminación</td><td>Uso de IA para filtrar candidatos con criterios sesgados</td></tr><tr><td>Cumplimiento</td><td>Tratamiento de datos personales sin base legal</td></tr><tr><td>Reputación</td><td>Contenido inadecuado publicado en nombre de la empresa</td></tr><tr><td>Dependencia</td><td>Pérdida de habilidades o dependencia de un único proveedor</td></tr></tbody></table>
+<h3>Cómo se gestionan</h3>
+<ul>
+<li><strong>Política de uso</strong> de IA aprobada por la dirección.</li>
+<li><strong>Herramientas aprobadas</strong> con condiciones contractuales sobre los datos.</li>
+<li><strong>Clasificación de información:</strong> qué puede y qué no puede ingresarse.</li>
+<li><strong>Validación humana</strong> proporcional al impacto.</li>
+<li><strong>Capacitación</strong> y canal para consultas y reportes.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa de software detectó que un desarrollador había pegado fragmentos de código propietario y credenciales de prueba en un asistente público. La empresa adoptó una herramienta corporativa con condiciones de no uso de datos para entrenamiento, y publicó una guía sobre qué información no debe ingresarse.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Recursos humanos quiere usar IA para ordenar automáticamente 500 postulaciones y entrevistar solo a las 20 mejor puntuadas. Identifique los riesgos de esta propuesta y sugiera cómo rediseñarla para un uso responsable.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Averigüe si su empresa tiene una política de uso de IA y cuáles son las herramientas aprobadas. Si no existe, anote tres reglas que propondría.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La IA tiene limitaciones técnicas —alucinaciones, sesgos, desactualización, falta de contexto— y genera riesgos de confidencialidad, propiedad intelectual, seguridad, cumplimiento y reputación. Gestionarlos requiere políticas, herramientas aprobadas y validación humana.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué es una alucinación en IA?</b></p><ul><li class="">A) Un error de conexión</li><li class="">B) Una actualización del modelo</li><li class="ok">C) Una respuesta inventada presentada como verdadera ✔</li><li class="">D) Una imagen generada</li></ul><p class="exp">El modelo produce contenido falso con apariencia de veracidad.</p></li><li><p><b>¿Cuál es un riesgo de confidencialidad?</b></p><ul><li class="">A) Usar un traductor con un texto propio sin datos sensibles</li><li class="ok">B) Pegar datos de clientes en una herramienta no aprobada ✔</li><li class="">C) Usar IA para corregir ortografía de un texto público</li><li class="">D) Leer un artículo sobre IA</li></ul><p class="exp">Los datos ingresados pueden quedar fuera del control de la empresa.</p></li><li><p><b>¿De dónde provienen los sesgos de un modelo?</b></p><ul><li class="ok">A) Principalmente de los datos de entrenamiento y del diseño del sistema ✔</li><li class="">B) De la velocidad de Internet</li><li class="">C) No existen</li><li class="">D) Del teclado</li></ul><p class="exp">Si los datos reflejan prejuicios, el modelo puede reproducirlos.</p></li><li><p><b>¿Qué medida ayuda a gestionar los riesgos de IA?</b></p><ul><li class="">A) Ocultar su uso</li><li class="">B) Usar cualquier herramienta gratuita</li><li class="">C) Prohibir toda tecnología</li><li class="ok">D) Una política de uso con herramientas aprobadas y validación humana ✔</li></ul><p class="exp">Combina reglas claras, herramientas controladas y supervisión.</p></li></ol>
+<h2 id="m4">Módulo 4. Uso responsable</h2>
+<h3>4.1 Principios y buenas prácticas <span class="meta">(20 min)</span></h3>
+<h3>Principios de referencia</h3>
+<p>Distintos organismos internacionales —como la OCDE y la UNESCO— y marcos de gestión de riesgos —como el del NIST— coinciden en principios como:</p>
+<ul>
+<li><strong>Beneficio y propósito legítimo:</strong> usar la IA para objetivos válidos para la organización y la sociedad.</li>
+<li><strong>Equidad y no discriminación.</strong></li>
+<li><strong>Transparencia:</strong> informar cuando corresponde que se usó IA.</li>
+<li><strong>Robustez y seguridad.</strong></li>
+<li><strong>Privacidad y protección de datos.</strong></li>
+<li><strong>Responsabilidad humana:</strong> siempre hay una persona responsable del resultado.</li>
+</ul>
+<h3>Diez buenas prácticas para el funcionario</h3>
+<ol>
+<li>Use solo <strong>herramientas aprobadas</strong> por la empresa.</li>
+<li><strong>No ingrese</strong> información confidencial, datos personales ni credenciales salvo autorización expresa.</li>
+<li>Dé <strong>instrucciones claras</strong> con contexto, objetivo y formato.</li>
+<li><strong>Verifique</strong> datos, cifras, citas y normas en fuentes confiables.</li>
+<li><strong>Revise</strong> el tono y la adecuación antes de enviar o publicar.</li>
+<li><strong>Declare</strong> el uso de IA cuando la política o el contexto lo exijan.</li>
+<li>No use IA para <strong>decisiones de alto impacto sobre personas</strong> sin revisión humana.</li>
+<li>Respete la <strong>propiedad intelectual</strong>.</li>
+<li><strong>Reporte</strong> resultados inadecuados o incidentes.</li>
+<li>Siga <strong>aprendiendo</strong>: las herramientas cambian rápidamente.</li>
+</ol>
+<h3>La regla de la firma</h3>
+<blockquote>Si usted firma, envía o publica un contenido generado con ayuda de IA, <strong>el contenido es suyo</strong>: su exactitud y sus consecuencias son su responsabilidad.</blockquote>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un equipo de marketing usa IA para generar ideas de publicaciones. Cada pieza pasa por revisión de un responsable que verifica datos, derechos de imágenes y coherencia con la marca antes de publicarse.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Elija una tarea que haya hecho recientemente con IA (o que haría) y revísela con las diez buenas prácticas: ¿cuáles cumplió y cuáles no?</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Usar IA de forma responsable significa aplicarla con un propósito legítimo, proteger la información, verificar los resultados, ser transparente, evitar daños y mantener la responsabilidad humana. Los marcos internacionales de referencia coinciden en estos principios.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>Si usted envía un informe redactado con ayuda de IA, ¿quién es responsable de su contenido?</b></p><ul><li class="">A) Nadie</li><li class="ok">B) Usted ✔</li><li class="">C) El área de tecnología</li><li class="">D) El proveedor de la IA</li></ul><p class="exp">Quien firma o envía asume la responsabilidad.</p></li><li><p><b>¿Qué principio implica informar cuando se usó IA si corresponde?</b></p><ul><li class="">A) Velocidad</li><li class="">B) Automatización</li><li class="ok">C) Transparencia ✔</li><li class="">D) Rentabilidad</li></ul><p class="exp">La transparencia genera confianza y permite evaluar el contenido.</p></li><li><p><b>¿Qué debe verificarse siempre en una respuesta de IA?</b></p><ul><li class="">A) Solo la ortografía</li><li class="ok">B) Datos, cifras, citas y normas ✔</li><li class="">C) El color del texto</li><li class="">D) Nada si suena convincente</li></ul><p class="exp">Son los elementos más propensos a errores o invenciones.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>Un modelo de lenguaje genera texto:</b></p><ul><li class="">A) Consultando siempre fuentes verificadas</li><li class="ok">B) Prediciendo palabras plausibles según patrones aprendidos ✔</li><li class="">C) Al azar</li><li class="">D) Copiando un único documento</li></ul><p class="exp">Por eso puede ser convincente sin ser correcto.</p></li><li><p><b>¿Qué significa que un modelo tenga fecha de corte?</b></p><ul><li class="">A) Que tiene vencimiento comercial</li><li class="">B) Que solo funciona de día</li><li class="ok">C) Que puede desconocer hechos posteriores a su entrenamiento ✔</li><li class="">D) Que dejó de funcionar</li></ul><p class="exp">Debe verificarse información reciente en fuentes actualizadas.</p></li><li><p><b>Clasificar reclamos por tipo es un ejemplo de:</b></p><ul><li class="ok">A) Clasificación ✔</li><li class="">B) Robótica</li><li class="">C) Generación de imágenes</li><li class="">D) Predicción numérica</li></ul><p class="exp">Asigna categorías a textos.</p></li><li><p><b>¿Cuál NO es un buen criterio para un primer caso de uso?</b></p><ul><li class="ok">A) Decisión automática de alto impacto sobre personas sin revisión ✔</li><li class="">B) Beneficio medible</li><li class="">C) Resultado verificable</li><li class="">D) Tarea frecuente</li></ul><p class="exp">Las decisiones de alto impacto requieren supervisión humana.</p></li><li><p><b>Una respuesta de IA cita un artículo de ley. ¿Qué hace?</b></p><ul><li class="">A) Pide a la IA que lo confirme y lo acepta</li><li class="">B) Lo publica</li><li class="">C) Lo da por válido</li><li class="ok">D) Lo verifica en la fuente oficial ✔</li></ul><p class="exp">Las citas normativas son propensas a alucinaciones.</p></li><li><p><b>¿Qué información NO debe ingresarse en herramientas no aprobadas?</b></p><ul><li class="ok">A) Datos personales de clientes y contratos ✔</li><li class="">B) Un texto público</li><li class="">C) Una receta de cocina</li><li class="">D) Una pregunta general</li></ul><p class="exp">Es información confidencial o protegida.</p></li><li><p><b>El sesgo en IA puede causar:</b></p><ul><li class="">A) Mayor velocidad</li><li class="">B) Mejor ortografía</li><li class="ok">C) Resultados discriminatorios ✔</li><li class="">D) Menor consumo eléctrico</li></ul><p class="exp">Por eso se evalúan los resultados en usos que afectan a personas.</p></li><li><p><b>¿Qué organismo internacional publicó principios sobre IA confiable adoptados por numerosos países?</b></p><ul><li class="">A) La FIFA</li><li class="">B) La OPEP</li><li class="ok">C) La OCDE ✔</li><li class="">D) Ninguno</li></ul><p class="exp">Los Principios de IA de la OCDE son una referencia internacional.</p></li><li><p><b>¿Qué medida reduce el riesgo de confidencialidad?</b></p><ul><li class="">A) Usar cualquier herramienta gratuita</li><li class="ok">B) Usar herramientas aprobadas con condiciones sobre los datos ✔</li><li class="">C) Desactivar el antivirus</li><li class="">D) Compartir contraseñas con la IA</li></ul><p class="exp">Las herramientas corporativas establecen cómo se tratan los datos.</p></li><li><p><b>¿La IA comprende los textos como una persona?</b></p><ul><li class="ok">A) No, identifica y reproduce patrones ✔</li><li class="">B) Sí, exactamente igual</li><li class="">C) Solo con imágenes</li><li class="">D) Solo en español</li></ul><p class="exp">Su funcionamiento se basa en patrones estadísticos.</p></li><li><p><b>¿Cuál es un beneficio realista de la IA generativa?</b></p><ul><li class="">A) Garantizar ventas</li><li class="">B) Eliminar todos los errores</li><li class="">C) Reemplazar la responsabilidad profesional</li><li class="ok">D) Ahorrar tiempo en borradores y resúmenes que luego se revisan ✔</li></ul><p class="exp">Acelera tareas, pero requiere revisión.</p></li><li><p><b>Una política de uso de IA debería incluir:</b></p><ul><li class="">A) La lista de proveedores de café</li><li class="ok">B) Herramientas aprobadas, información permitida y validación requerida ✔</li><li class="">C) Nada, cada uno decide</li><li class="">D) Solo el logo de la empresa</li></ul><p class="exp">Son los elementos básicos para un uso controlado.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Glosario de inteligencia artificial para no especialistas:</b> Definiciones breves de los términos más usados.</li><li><b>Plantilla de evaluación de casos de uso:</b> Cinco criterios con puntaje para priorizar iniciativas.</li><li><b>Modelo de política de uso de IA:</b> Estructura base para adaptar con asesoramiento legal y de seguridad.</li></ul>
+<h2>Referencias</h2><ul><li>OECD AI Principles. Organización para la Cooperación y el Desarrollo Económicos (OCDE). <a href="https://oecd.ai/en/ai-principles">https://oecd.ai/en/ai-principles</a></li><li>Recomendación sobre la ética de la inteligencia artificial. UNESCO, 2021. <a href="https://www.unesco.org/es/artificial-intelligence/recommendation-ethics">https://www.unesco.org/es/artificial-intelligence/recommendation-ethics</a></li><li>Artificial Intelligence Risk Management Framework (AI RMF 1.0). National Institute of Standards and Technology (NIST, EE. UU.), 2023. <a href="https://www.nist.gov/itl/ai-risk-management-framework">https://www.nist.gov/itl/ai-risk-management-framework</a></li></ul></main></body></html>

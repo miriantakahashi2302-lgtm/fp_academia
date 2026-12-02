@@ -1,0 +1,147 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CS-002 · Prevención de phishing e ingeniería social</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Ciberseguridad y Cultura Digital · CS-002 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Prevención de phishing e ingeniería social</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico para reconocer y frenar los engaños más utilizados contra empresas: correos fraudulentos, suplantación de identidad, enlaces maliciosos, fraudes por WhatsApp y técnicas de manipulación psicológica. Incluye un método de análisis de mensajes y el procedimiento de reporte.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios, con especial énfasis en áreas administrativas, finanzas, compras, ventas, atención al cliente y recepción.<br><b>Nivel:</b> basico · <b>Duración:</b> 2.5 h · <b>Aprobación:</b> 70/100 · <b>Vigencia del certificado:</b> 12 meses</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar cómo funciona la ingeniería social y qué emociones explota.</li><li>Analizar un correo electrónico e identificar señales de phishing en el remitente, el contenido, los enlaces y los adjuntos.</li><li>Reconocer fraudes por WhatsApp, SMS y llamadas telefónicas.</li><li>Verificar solicitudes sensibles mediante un canal independiente.</li><li>Reportar intentos de engaño de forma rápida y completa.</li></ul>
+<p><b>Requisitos previos:</b> Recomendado: CS-001 Ciberseguridad para todos los funcionarios.</p>
+<p><b>Competencias:</b> Detección de engaños digitales · Verificación de solicitudes · Reporte oportuno de incidentes</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Ingeniería social: el arte de manipular</a></li><li><a href="#m2">Correos fraudulentos y suplantación de identidad</a></li><li><a href="#m3">Fraudes por WhatsApp, SMS y teléfono</a></li><li><a href="#m4">Cómo responder y reportar</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Ingeniería social: el arte de manipular</h2>
+<h3>1.1 Cómo piensa un estafador <span class="meta">(20 min)</span></h3>
+<h3>¿Qué es la ingeniería social?</h3>
+<p>Es el conjunto de técnicas para <strong>manipular a una persona</strong> de modo que realice una acción que la perjudica a ella o a su organización: revelar una contraseña, abrir un archivo, transferir dinero o dar acceso a un lugar.</p>
+<h3>Las etapas de un ataque</h3>
+<ol>
+<li><strong>Investigación:</strong> el atacante busca información pública. Sitio web de la empresa, redes sociales, perfiles profesionales, organigramas, nombres de proveedores, noticias.</li>
+<li><strong>Contacto:</strong> elige el canal y el pretexto (correo, llamada, WhatsApp, visita presencial).</li>
+<li><strong>Manipulación:</strong> crea una situación creíble y presiona para que la víctima actúe rápido.</li>
+<li><strong>Explotación:</strong> obtiene lo que buscaba y desaparece o profundiza el ataque.</li>
+</ol>
+<h3>Disparadores psicológicos más usados</h3>
+<table><thead><tr><th>Disparador</th><th>Ejemplo de frase</th></tr></thead><tbody><tr><td>Autoridad</td><td>&quot;Le escribo de parte del gerente general&quot;</td></tr><tr><td>Urgencia</td><td>&quot;Tiene que resolverse antes de las 12&quot;</td></tr><tr><td>Miedo</td><td>&quot;Su cuenta será suspendida&quot;</td></tr><tr><td>Curiosidad</td><td>&quot;Mire las fotos del evento de la empresa&quot;</td></tr><tr><td>Codicia u oportunidad</td><td>&quot;Ganó un premio, complete sus datos&quot;</td></tr><tr><td>Ayuda o empatía</td><td>&quot;Soy nuevo y no tengo acceso, ¿me pasa su usuario?&quot;</td></tr><tr><td>Confidencialidad</td><td>&quot;Esto es reservado, no lo comente con nadie&quot;</td></tr></tbody></table>
+<blockquote>Regla práctica: <strong>cuanto más presión siente para actuar de inmediato, más motivos tiene para detenerse y verificar.</strong></blockquote>
+<h3>Información que usted publica</h3>
+<p>Cargo, nombre del jefe, viajes, cumpleaños o fotos del puesto de trabajo ayudan al atacante a construir un engaño creíble. Revise la privacidad de sus redes y evite publicar información interna de la empresa.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un atacante consultó el perfil profesional de una analista de compras y descubrió el nombre de su jefe y de un proveedor frecuente. Con esos datos redactó un correo convincente que pedía actualizar la cuenta bancaria del proveedor. La analista sospechó porque el pedido insistía en no llamar por teléfono, y lo reportó.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Busque su propio nombre y el de su empresa en Internet y en redes sociales. Anote qué información podría usar un estafador para hacerse pasar por usted o por un colega.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La ingeniería social manipula a las personas para que entreguen información, dinero o accesos. Explota la autoridad, la urgencia, el miedo, la curiosidad y la confianza. Reconocer el disparador emocional es el primer paso para detener el engaño.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué busca principalmente la ingeniería social?</b></p><ul><li class="ok">A) Manipular a una persona para que realice una acción perjudicial ✔</li><li class="">B) Mejorar la velocidad de Internet</li><li class="">C) Reparar sistemas</li><li class="">D) Crear contraseñas</li></ul><p class="exp">La ingeniería social ataca a las personas, no a la tecnología, para obtener información, dinero o accesos.</p></li><li><p><b>&#34;Esto es reservado, no lo comente con nadie&#34; es un ejemplo de qué disparador?</b></p><ul><li class="">A) Curiosidad</li><li class="">B) Empatía</li><li class="ok">C) Confidencialidad ✔</li><li class="">D) Codicia</li></ul><p class="exp">Pedir secreto aísla a la víctima y evita que consulte con alguien que detecte el engaño.</p></li><li><p><b>¿Qué hace el atacante en la etapa de investigación?</b></p><ul><li class="ok">A) Recopila información pública sobre la víctima y la empresa ✔</li><li class="">B) Borra evidencias</li><li class="">C) Cobra el rescate</li><li class="">D) Envía el virus</li></ul><p class="exp">Con información pública construye pretextos creíbles y personalizados.</p></li><li><p><b>Ante un mensaje que exige actuar de inmediato, lo recomendable es:</b></p><ul><li class="">A) Reenviarlo a todos</li><li class="">B) Responder pidiendo más plazo por el mismo medio</li><li class="ok">C) Detenerse y verificar por otro canal ✔</li><li class="">D) Actuar rápido para no causar problemas</li></ul><p class="exp">La urgencia es una táctica de presión; verificar por un canal independiente rompe el engaño.</p></li></ol>
+<h2 id="m2">Módulo 2. Correos fraudulentos y suplantación de identidad</h2>
+<h3>2.1 Método de análisis de un correo <span class="meta">(25 min)</span></h3>
+<h3>1. Remitente</h3>
+<ul>
+<li>El <strong>nombre visible</strong> se puede escribir libremente: &quot;Banco Nacional&quot; puede ocultar una dirección cualquiera. Revise la <strong>dirección completa</strong>.</li>
+<li>Compare el <strong>dominio</strong> (lo que sigue a la @) con el real: <code>proveedor.com.py</code> frente a <code>proveedor-pagos.com</code> o <code>pr0veedor.com</code>.</li>
+<li>Atención a cuentas gratuitas (por ejemplo, de servicios de correo públicos) que dicen representar a una empresa.</li>
+<li>Un correo puede venir de una <strong>cuenta legítima comprometida</strong>: si el pedido es inusual, sospeche aunque el remitente sea conocido.</li>
+</ul>
+<h3>2. Contenido</h3>
+<ul>
+<li>Saludo genérico (&quot;Estimado cliente&quot;) cuando el remitente debería conocerlo.</li>
+<li>Presión, amenazas o premios.</li>
+<li>Solicitudes de <strong>contraseñas, códigos, datos de tarjeta o cambios bancarios</strong>.</li>
+<li>Pedidos para saltarse procedimientos (&quot;no use el sistema&quot;, &quot;no llame&quot;).</li>
+<li>Errores de redacción o formato. Ojo: muchos fraudes actuales están <strong>muy bien escritos</strong>, a veces con ayuda de IA.</li>
+</ul>
+<h3>3. Enlaces</h3>
+<ul>
+<li><strong>Antes de hacer clic, pase el puntero</strong> sobre el enlace (en el teléfono, mantenga presionado) y lea la dirección real.</li>
+<li>Lea el dominio <strong>de derecha a izquierda</strong> a partir de la primera barra: en <code>https://banco.com.seguridad-login.net/acceso</code> el dominio real es <code>seguridad-login.net</code>, no el banco.</li>
+<li>Desconfíe de acortadores de enlaces y de códigos QR en correos no esperados.</li>
+<li>El candado (HTTPS) <strong>no garantiza</strong> que el sitio sea legítimo: solo indica que la conexión está cifrada.</li>
+</ul>
+<h3>4. Adjuntos</h3>
+<ul>
+<li>Archivos inesperados, aunque parezcan facturas o comprobantes.</li>
+<li>Extensiones peligrosas: ejecutables, scripts, archivos comprimidos con contraseña, documentos que piden &quot;habilitar contenido&quot; o macros.</li>
+<li>Archivos HTML que abren un formulario de inicio de sesión.</li>
+</ul>
+<h3>Variantes dirigidas</h3>
+<ul>
+<li><strong>Spear phishing:</strong> dirigido a una persona concreta con datos reales.</li>
+<li><strong>Whaling:</strong> dirigido a gerentes y directores.</li>
+<li><strong>Suplantación de marcas:</strong> bancos, servicios de paquetería, organismos tributarios, proveedores de software.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un asistente contable recibió un correo de &#34;Facturación&#34; con un PDF adjunto. Al pasar el puntero sobre el botón &#34;Ver factura&#34; observó que la dirección llevaba a un dominio desconocido terminado en .top. No hizo clic y lo reportó: el área de tecnología bloqueó el dominio para toda la empresa.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Analice este mensaje: remitente &#34;Soporte TI &#60;soporte@empresa-it-helpdesk.com&#62;&#34;; asunto &#34;URGENTE: su buzón superó el límite&#34;; texto: &#34;Valide su cuenta en las próximas 2 horas o perderá sus correos&#34;; botón &#34;Validar ahora&#34;. Aplique el método de cuatro partes e indique al menos cinco señales de alerta.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Practique con tres correos legítimos de su bandeja: pase el puntero sobre cada enlace y escriba el dominio real al que apunta.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Un correo de phishing se analiza en cuatro partes: remitente, contenido, enlaces y adjuntos. La suplantación usa dominios parecidos, nombres visibles falsos o cuentas legítimas comprometidas, por lo que ninguna señal aislada garantiza que un mensaje sea seguro.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>En la dirección https://empresa.com.verificar-cuenta.net/login, ¿cuál es el dominio real?</b></p><ul><li class="">A) empresa.com</li><li class="">B) login</li><li class="ok">C) verificar-cuenta.net ✔</li><li class="">D) https</li></ul><p class="exp">El dominio real es lo que aparece inmediatamente antes de la primera barra, leído de derecha a izquierda.</p></li><li><p><b>¿El candado HTTPS garantiza que un sitio es legítimo?</b></p><ul><li class="">A) Solo en sitios de bancos</li><li class="">B) Sí, siempre</li><li class="ok">C) No, solo indica que la conexión está cifrada ✔</li><li class="">D) Solo en teléfonos</li></ul><p class="exp">Los sitios fraudulentos también pueden tener HTTPS.</p></li><li><p><b>Un proveedor conocido le pide por correo cambiar su cuenta bancaria. ¿Qué hace?</b></p><ul><li class="ok">A) Verifica por un canal independiente antes de cualquier cambio ✔</li><li class="">B) Lo cambia, el remitente es conocido</li><li class="">C) Responde el correo pidiendo confirmación</li><li class="">D) Lo ignora sin avisar</li></ul><p class="exp">Las cuentas legítimas pueden estar comprometidas; la verificación debe hacerse por un canal conocido, no respondiendo al mismo correo.</p></li><li><p><b>¿Qué es el spear phishing?</b></p><ul><li class="ok">A) Un engaño dirigido a una persona concreta con datos reales ✔</li><li class="">B) Un filtro de correo</li><li class="">C) Un correo masivo genérico</li><li class="">D) Un antivirus</li></ul><p class="exp">Usa información de la víctima para aumentar la credibilidad.</p></li></ol>
+<h2 id="m3">Módulo 3. Fraudes por WhatsApp, SMS y teléfono</h2>
+<h3>3.1 Engaños por mensajería y llamadas <span class="meta">(25 min)</span></h3>
+<h3>Modalidades frecuentes</h3>
+<h4>&quot;Cambié de número&quot;</h4>
+<p>Un mensaje desde un número desconocido con la foto y el nombre de un jefe, colega o familiar: &quot;Este es mi nuevo número, agéndalo&quot;. Luego llega un pedido de dinero, de una transferencia urgente o de datos.</p>
+<h4>Robo de cuenta de WhatsApp</h4>
+<p>El delincuente intenta registrar <strong>su número</strong> en otro teléfono y le pide, con un pretexto (premio, encuesta, error de envío), el <strong>código de verificación</strong> que usted recibe por SMS. Si lo entrega, pierde el control de la cuenta y el atacante escribe a sus contactos haciéndose pasar por usted.</p>
+<p><strong>Protección:</strong> active la <strong>verificación en dos pasos</strong> de WhatsApp (PIN propio) y nunca comparta códigos.</p>
+<h4>SMS fraudulentos (smishing)</h4>
+<p>Paquetes retenidos, multas, premios o bloqueos de tarjeta con un enlace. Los organismos y bancos no suelen pedir datos sensibles por SMS con enlaces.</p>
+<h4>Llamadas (vishing)</h4>
+<ul>
+<li>Falso soporte técnico que pide instalar un programa de acceso remoto.</li>
+<li>Falso banco que pide confirmar códigos o claves &quot;para cancelar una compra&quot;.</li>
+<li>Falso proveedor o cliente que solicita datos internos.</li>
+</ul>
+<p>Los delincuentes pueden <strong>falsificar el número</strong> que aparece en pantalla.</p>
+<h3>Regla de oro: verificar por un canal independiente</h3>
+<ol>
+<li><strong>No use</strong> el número, enlace o contacto que le proporciona el mensaje.</li>
+<li>Llame al número <strong>que ya tenía registrado</strong> o al oficial publicado por la organización.</li>
+<li>Ante pedidos de dinero o datos de un jefe o colega, <strong>confirme por otro medio</strong> (llamada a su número conocido, en persona).</li>
+<li>Si es un engaño, <strong>repórtelo</strong> y avise al contacto suplantado.</li>
+</ol>
+<h3>Recepción y atención al público</h3>
+<p>Quien atiende llamadas debe verificar la identidad antes de dar información de funcionarios, clientes u horarios. No confirme datos personales por teléfono a desconocidos.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una encargada de tesorería recibió un WhatsApp con la foto del director financiero: &#34;Estoy sin batería, este es mi número provisorio, necesito que pagues hoy esta factura&#34;. Llamó al número habitual del director, que estaba en una reunión y no sabía nada del pedido.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un vendedor recibe una llamada: &#34;Le hablamos del banco, detectamos una compra sospechosa. Le enviaremos un código por SMS para anularla, díganoslo&#34;. El número que aparece coincide con el del banco. ¿Qué está ocurriendo realmente y cuál es la respuesta correcta?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Active la verificación en dos pasos en su WhatsApp (Ajustes → Cuenta → Verificación en dos pasos) y revise quién puede ver su foto de perfil.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Los delincuentes usan mensajería y llamadas porque generan inmediatez y confianza. Las modalidades más frecuentes son la suplantación de jefes o familiares con número nuevo, el robo de cuentas mediante códigos de verificación, los SMS con enlaces y las falsas llamadas de soporte o del banco.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>Alguien le pide por WhatsApp el código de seis dígitos que le llegó por SMS. ¿Qué intenta?</b></p><ul><li class="">A) Enviarle un premio</li><li class="">B) Actualizar la aplicación</li><li class="ok">C) Tomar el control de su cuenta ✔</li><li class="">D) Verificar su identidad para el banco</li></ul><p class="exp">Ese código permite registrar su cuenta en otro teléfono.</p></li><li><p><b>¿El número que aparece en una llamada garantiza quién llama?</b></p><ul><li class="">A) Solo si es del extranjero</li><li class="ok">B) No, puede ser falsificado ✔</li><li class="">C) Solo si es un número fijo</li><li class="">D) Sí</li></ul><p class="exp">La suplantación del identificador de llamada es una técnica conocida.</p></li><li><p><b>Un jefe le escribe desde un número nuevo pidiendo una transferencia. ¿Qué hace?</b></p><ul><li class="">A) Pide la transferencia a un compañero</li><li class="">B) Responde al mismo número pidiendo confirmación</li><li class="ok">C) Confirma llamando a su número conocido o en persona ✔</li><li class="">D) Transfiere</li></ul><p class="exp">Verificar por un canal independiente rompe la suplantación.</p></li><li><p><b>¿Qué protección conviene activar en WhatsApp?</b></p><ul><li class="">A) Ubicación en tiempo real</li><li class="ok">B) Verificación en dos pasos ✔</li><li class="">C) Descarga automática de archivos</li><li class="">D) Fondo de pantalla oscuro</li></ul><p class="exp">El PIN de verificación en dos pasos impide registrar su cuenta solo con el código SMS.</p></li></ol>
+<h2 id="m4">Módulo 4. Cómo responder y reportar</h2>
+<h3>4.1 Protocolo de respuesta <span class="meta">(20 min)</span></h3>
+<h3>Si recibe un mensaje sospechoso</h3>
+<ol>
+<li><strong>No haga clic</strong>, no descargue, no responda y no llame a los números del mensaje.</li>
+<li><strong>Verifique</strong> por un canal independiente si existe alguna duda razonable.</li>
+<li><strong>Reporte</strong> por el canal oficial de su empresa (botón de reporte de phishing, correo de seguridad o mesa de ayuda).</li>
+<li><strong>Elimine</strong> el mensaje solo después de reportarlo, si así lo indica el procedimiento.</li>
+<li><strong>No lo reenvíe</strong> a compañeros &quot;para que vean&quot;.</li>
+</ol>
+<h3>Si ya interactuó</h3>
+<table><thead><tr><th>Situación</th><th>Qué hacer de inmediato</th></tr></thead><tbody><tr><td>Hizo clic en un enlace</td><td>Cierre la página y reporte</td></tr><tr><td>Ingresó usuario y contraseña</td><td>Reporte y cambie la contraseña desde el sitio oficial; revise que MFA esté activo</td></tr><tr><td>Abrió un adjunto o instaló algo</td><td>Reporte y siga las indicaciones (puede pedirse desconectar el equipo de la red)</td></tr><tr><td>Entregó un código de verificación</td><td>Reporte; intente recuperar la cuenta por los canales oficiales</td></tr><tr><td>Realizó un pago</td><td>Avise <strong>de inmediato</strong> a su jefe, a tesorería y al banco: las primeras horas son clave para intentar detener la transferencia</td></tr></tbody></table>
+<h3>Qué información incluir en el reporte</h3>
+<ul>
+<li>Medio (correo, WhatsApp, llamada, SMS) y fecha y hora.</li>
+<li>Remitente o número.</li>
+<li>Qué se solicitaba.</li>
+<li>Qué acciones realizó usted, si alguna.</li>
+<li>Si es correo, el mensaje adjunto como archivo o usando el botón de reporte, para conservar los encabezados técnicos.</li>
+</ul>
+<h3>Por qué reportar importa</h3>
+<p>Un solo reporte permite bloquear el remitente o el sitio para toda la organización y alertar a otras personas que recibieron el mismo mensaje. <strong>Reportar no es exagerar:</strong> es la forma más eficaz de proteger a sus compañeros.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una cooperativa, una cajera reportó un SMS sospechoso de &#34;actualización de datos&#34;. En diez minutos el área de seguridad confirmó que 60 funcionarios lo habían recibido, bloqueó el enlace y envió una alerta general. Nadie entregó sus datos.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un supervisor de logística abrió un archivo &#34;Orden de compra.zip&#34; y ahora su computadora está lenta y muestra ventanas extrañas. Tiene una reunión en cinco minutos. Ordene las acciones que debería realizar y explique por qué no conviene esperar a después de la reunión.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Identifique el canal oficial de reporte de su empresa y, si existe, ubique el botón de reporte de phishing en su correo.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Ante un mensaje sospechoso: no interactuar, verificar, reportar por el canal oficial y eliminar según el procedimiento. Si ya hizo clic, entregó datos o abrió un adjunto, lo importante es reportarlo de inmediato y cambiar contraseñas siguiendo las indicaciones del área responsable.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Por qué no conviene reenviar un correo sospechoso a sus compañeros?</b></p><ul><li class="ok">A) Porque aumenta la posibilidad de que alguien caiga en el engaño ✔</li><li class="">B) No hay problema en hacerlo</li><li class="">C) Porque está prohibido por ley</li><li class="">D) Porque ocupa espacio</li></ul><p class="exp">Se debe reportar por el canal oficial, no difundir el mensaje.</p></li><li><p><b>Ingresó su contraseña en un sitio falso. ¿Qué hace?</b></p><ul><li class="">A) Cambiarla en el mismo sitio falso</li><li class="">B) Esperar a ver si pasa algo</li><li class="ok">C) Reportar y cambiar la contraseña desde el sitio oficial ✔</li><li class="">D) Borrar el historial</li></ul><p class="exp">Reportar permite revisar accesos; el cambio debe hacerse desde el sitio legítimo.</p></li><li><p><b>Si realizó un pago a un estafador, ¿cuándo debe avisar?</b></p><ul><li class="">A) Al final del mes</li><li class="">B) Solo si la empresa lo nota</li><li class="ok">C) De inmediato, a su jefe, tesorería y al banco ✔</li><li class="">D) Nunca</li></ul><p class="exp">La rapidez aumenta la posibilidad de detener o recuperar la transferencia.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué disparador usa &#34;su cuenta será suspendida hoy&#34;?</b></p><ul><li class="">A) Codicia</li><li class="ok">B) Miedo y urgencia ✔</li><li class="">C) Empatía</li><li class="">D) Curiosidad</li></ul><p class="exp">Combina amenaza y plazo corto para evitar que la víctima piense.</p></li><li><p><b>¿Cuál es la mejor forma de verificar una solicitud sospechosa?</b></p><ul><li class="">A) Responder el mismo mensaje</li><li class="ok">B) Usar un canal independiente y conocido ✔</li><li class="">C) Llamar al número del mensaje</li><li class="">D) Preguntar en un grupo de WhatsApp</li></ul><p class="exp">Los datos de contacto del mensaje pueden estar controlados por el atacante.</p></li><li><p><b>El nombre visible de un correo dice &#34;Banco Nacional&#34;. ¿Es suficiente para confiar?</b></p><ul><li class="">A) Sí</li><li class="">B) Sí, si llega en horario laboral</li><li class="ok">C) No, hay que revisar la dirección completa y el contexto ✔</li><li class="">D) Sí, si tiene logo</li></ul><p class="exp">El nombre visible puede escribirse libremente.</p></li><li><p><b>¿Qué debe hacer antes de hacer clic en un enlace?</b></p><ul><li class="">A) Desactivar el antivirus</li><li class="">B) Reenviarlo</li><li class="ok">C) Revisar la dirección real pasando el puntero o manteniendo presionado ✔</li><li class="">D) Nada</li></ul><p class="exp">Ver la dirección real permite detectar dominios falsos.</p></li><li><p><b>Un documento recibido le pide &#34;habilitar contenido&#34;. ¿Qué indica?</b></p><ul><li class="">A) Que el equipo está actualizado</li><li class="">B) Que es una factura</li><li class="">C) Que es seguro</li><li class="ok">D) Una señal de posible archivo malicioso ✔</li></ul><p class="exp">Habilitar macros es una vía frecuente de infección.</p></li><li><p><b>¿Qué es el vishing?</b></p><ul><li class="">A) Engaño por SMS</li><li class="ok">B) Engaño por llamada telefónica ✔</li><li class="">C) Un antivirus</li><li class="">D) Engaño por correo</li></ul><p class="exp">Vishing es phishing por voz.</p></li><li><p><b>Un falso técnico le pide instalar un programa para &#34;reparar&#34; su equipo. ¿Qué hace?</b></p><ul><li class="">A) Lo instala</li><li class="ok">B) No lo instala y reporta; contacta a soporte por el canal oficial ✔</li><li class="">C) Apaga el equipo sin avisar</li><li class="">D) Le da su contraseña en lugar de instalar</li></ul><p class="exp">Los programas de acceso remoto dan control total al atacante.</p></li><li><p><b>¿Por qué un correo de un remitente conocido puede ser fraudulento?</b></p><ul><li class="">A) Porque los correos conocidos siempre son spam</li><li class="">B) No puede serlo</li><li class="">C) Porque el servidor falla</li><li class="ok">D) Porque su cuenta puede haber sido comprometida ✔</li></ul><p class="exp">Por eso los pedidos inusuales se verifican aunque el remitente sea real.</p></li><li><p><b>¿Qué información conviene incluir al reportar un intento de fraude?</b></p><ul><li class="">A) Nada, basta con borrarlo</li><li class="ok">B) Medio, fecha, remitente, lo solicitado y las acciones que realizó ✔</li><li class="">C) Solo su opinión</li><li class="">D) Solo el asunto</li></ul><p class="exp">Estos datos permiten evaluar y contener el incidente.</p></li><li><p><b>¿Qué protege la verificación en dos pasos de WhatsApp?</b></p><ul><li class="">A) Las fotos del teléfono</li><li class="ok">B) El registro de su cuenta en otro teléfono ✔</li><li class="">C) La batería</li><li class="">D) El fondo de pantalla</li></ul><p class="exp">Exige un PIN propio además del código SMS.</p></li><li><p><b>Un mensaje pide no comentar con nadie una transferencia &#34;confidencial&#34;. Esto es:</b></p><ul><li class="">A) Un procedimiento normal</li><li class="ok">B) Una señal de alerta de ingeniería social ✔</li><li class="">C) Una política de calidad</li><li class="">D) Una práctica de seguridad recomendada</li></ul><p class="exp">Aislar a la víctima impide que alguien detecte el engaño.</p></li><li><p><b>¿Qué indica que muchos fraudes actuales estén bien redactados?</b></p><ul><li class="ok">A) Que la ortografía no sirve como única señal de alerta ✔</li><li class="">B) Que vienen de bancos</li><li class="">C) Que no hay que reportarlos</li><li class="">D) Que son legítimos</li></ul><p class="exp">Hay que analizar remitente, enlaces, adjuntos y pedido, no solo la redacción.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Tarjeta de bolsillo: 4 pasos para analizar un correo:</b> Remitente, contenido, enlaces y adjuntos en una página imprimible.</li><li><b>Guía de verificación por canal independiente:</b> Plantilla para registrar contactos oficiales de proveedores, bancos y jefaturas.</li><li><b>Simulación de phishing (guía para el administrador):</b> Recomendaciones éticas para campañas internas de concienciación con aviso a la dirección.</li></ul>
+<h2>Referencias</h2><ul><li>Avoiding Social Engineering and Phishing Attacks. Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.). <a href="https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks">https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks</a></li><li>Phishing Activity Trends Reports. Anti-Phishing Working Group (APWG). <a href="https://apwg.org/trendsreports/">https://apwg.org/trendsreports/</a></li><li>Protege tu empresa — guías y recursos de ciberseguridad. Instituto Nacional de Ciberseguridad (INCIBE, España). <a href="https://www.incibe.es/empresas">https://www.incibe.es/empresas</a></li></ul></main></body></html>

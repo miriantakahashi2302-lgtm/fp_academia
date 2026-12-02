@@ -1,0 +1,331 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CA-001 · Metodología 5S</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Calidad y Mejora Continua · CA-001 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Metodología 5S</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.<br><b>Nivel:</b> basico · <b>Duración:</b> 5 h · <b>Aprobación:</b> 70/100</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Explicar el propósito y los beneficios de cada una de las 5S.</li><li>Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.</li><li>Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.</li><li>Convertir la limpieza en inspección e identificar fuentes de suciedad.</li><li>Redactar estándares visuales y rutinas que sostengan las mejoras.</li><li>Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.</li></ul>
+<p><b>Requisitos previos:</b> Ninguno.</p>
+<p><b>Competencias:</b> Orden y organización del puesto de trabajo · Trabajo en equipo · Mejora continua · Disciplina operativa</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Fundamentos de la metodología 5S</a></li><li><a href="#m2">Seiri — Clasificar</a></li><li><a href="#m3">Seiton — Ordenar</a></li><li><a href="#m4">Seiso — Limpiar</a></li><li><a href="#m5">Seiketsu y Shitsuke — Estandarizar y sostener</a></li><li><a href="#m6">Implementación, auditorías e indicadores</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Fundamentos de la metodología 5S</h2>
+<h3>1.1 ¿Qué son las 5S y por qué importan? <span class="meta">(20 min)</span></h3>
+<h3>Origen y significado</h3>
+<p>La metodología 5S se desarrolló en la industria japonesa durante la segunda mitad del siglo XX y se difundió ampliamente como parte de los sistemas de producción orientados a la calidad. Su nombre proviene de cinco palabras japonesas que comienzan con <strong>S</strong>:</p>
+<ol>
+<li><strong>Seiri</strong> — Clasificar: separar lo necesario de lo innecesario y eliminar lo que no se usa.</li>
+<li><strong>Seiton</strong> — Ordenar: un lugar para cada cosa y cada cosa en su lugar.</li>
+<li><strong>Seiso</strong> — Limpiar: eliminar la suciedad e inspeccionar mientras se limpia.</li>
+<li><strong>Seiketsu</strong> — Estandarizar: fijar reglas visuales y rutinas para mantener las tres primeras S.</li>
+<li><strong>Shitsuke</strong> — Disciplina: convertir las prácticas en hábitos y mejorarlas continuamente.</li>
+</ol>
+<h3>¿Por qué una empresa aplica 5S?</h3>
+<p>Un puesto de trabajo desordenado genera pérdidas que rara vez aparecen en los informes financieros, pero que se pagan todos los días:</p>
+<ul>
+<li><strong>Tiempo de búsqueda:</strong> herramientas, documentos o repuestos que no se encuentran.</li>
+<li><strong>Accidentes:</strong> cajas en pasillos, cables sueltos, derrames no detectados.</li>
+<li><strong>Errores de calidad:</strong> uso de materiales equivocados o vencidos.</li>
+<li><strong>Espacio desperdiciado:</strong> estanterías ocupadas con objetos que nadie usa.</li>
+<li><strong>Compras duplicadas:</strong> se compra lo que ya existe porque no se sabe dónde está.</li>
+<li><strong>Imagen ante clientes y auditores:</strong> el orden comunica control.</li>
+</ul>
+<h3>Lo que las 5S no son</h3>
+<ul>
+<li><strong>No son una campaña de limpieza</strong> de un fin de semana. Sin estandarización y disciplina, el desorden vuelve en pocas semanas.</li>
+<li><strong>No son tarea exclusiva del personal de limpieza.</strong> Cada persona es responsable de su área.</li>
+<li><strong>No son un fin en sí mismo.</strong> Son la base para trabajar con calidad, seguridad y productividad, y facilitan otras herramientas como Kaizen o Lean.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una distribuidora de repuestos midió durante una semana el tiempo que sus vendedores de mostrador demoraban en encontrar piezas: en promedio 4 minutos por pedido. Con 120 pedidos diarios, eso representaba 8 horas de trabajo perdidas por día, el equivalente a una persona a tiempo completo dedicada solamente a buscar.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Durante una jornada, anote cada vez que busca algo (un archivo, una herramienta, un insumo) y cuánto tiempo le lleva. Al final del día sume el total y compárelo con su jornada laboral.</p></div><h3>1.2 Roles, beneficios y factores de éxito <span class="meta">(20 min)</span></h3>
+<h3>Roles en un programa 5S</h3>
+<ul>
+<li><strong>Dirección:</strong> aprueba el programa, asigna tiempo y recursos, participa en recorridos y reconoce los avances.</li>
+<li><strong>Coordinador 5S:</strong> planifica, capacita, organiza auditorías y consolida indicadores.</li>
+<li><strong>Líderes de área:</strong> conducen la implementación en su sector y resuelven obstáculos.</li>
+<li><strong>Todos los funcionarios:</strong> aplican las prácticas en su puesto, proponen mejoras y respetan los estándares.</li>
+</ul>
+<h3>Beneficios esperados</h3>
+<table><thead><tr><th>Dimensión</th><th>Beneficio típico</th></tr></thead><tbody><tr><td>Seguridad</td><td>Menos tropiezos, golpes y derrames no detectados</td></tr><tr><td>Productividad</td><td>Menos tiempo de búsqueda y traslados</td></tr><tr><td>Calidad</td><td>Menos errores por confusión de materiales</td></tr><tr><td>Costos</td><td>Liberación de espacio, menos compras duplicadas</td></tr><tr><td>Clima laboral</td><td>Ambiente más agradable y sentido de pertenencia</td></tr></tbody></table>
+<h3>Factores de éxito</h3>
+<ol>
+<li><strong>Compromiso visible de la dirección.</strong> Si los jefes no respetan los estándares, nadie lo hará.</li>
+<li><strong>Empezar por un área piloto</strong> con alto impacto y un equipo motivado.</li>
+<li><strong>Medir desde el inicio:</strong> fotografía &quot;antes&quot;, auditoría base y metas.</li>
+<li><strong>Asignar tiempo dentro de la jornada</strong> para actividades 5S.</li>
+<li><strong>Comunicar resultados</strong> con fotografías &quot;antes y después&quot; y puntajes.</li>
+</ol>
+<h3>Errores frecuentes</h3>
+<ul>
+<li>Comprar etiquetas y estanterías antes de clasificar.</li>
+<li>Hacer las 5S &quot;para la auditoría&quot; y abandonarlas después.</li>
+<li>Imponer cambios sin consultar a quienes usan el puesto.</li>
+<li>No eliminar las causas de la suciedad y limpiar siempre lo mismo.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>Una empresa de servicios contables lanzó un &#34;Día 5S&#34; en todas sus oficinas sin preparación previa. Se descartaron carpetas que luego resultaron necesarias para una inspección tributaria y, tres meses después, los escritorios estaban igual que antes. ¿Qué factores de éxito se omitieron? Proponga cómo debería haberse planificado.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Identifique en su empresa un área candidata a piloto. Justifique su elección con tres criterios: impacto, visibilidad y disposición del equipo.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las 5S son cinco prácticas de origen japonés —clasificar, ordenar, limpiar, estandarizar y disciplina— que crean un lugar de trabajo seguro, eficiente y visualmente controlado. Son la base de otras herramientas de mejora y requieren participación de todos, apoyo de la dirección y medición periódica.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Cuál es el orden correcto de las 5S?</b></p><ul><li class="">A) Ordenar, clasificar, estandarizar, limpiar, disciplina</li><li class="">B) Estandarizar, clasificar, ordenar, limpiar, disciplina</li><li class="">C) Limpiar, ordenar, clasificar, disciplina, estandarizar</li><li class="ok">D) Clasificar, ordenar, limpiar, estandarizar, disciplina ✔</li></ul><p class="exp">La secuencia es Seiri (clasificar), Seiton (ordenar), Seiso (limpiar), Seiketsu (estandarizar) y Shitsuke (disciplina). Cada etapa se apoya en la anterior.</p></li><li><p><b>¿Por qué una jornada de limpieza aislada no equivale a implementar 5S?</b></p><ul><li class="ok">A) Porque sin estandarización y disciplina el desorden reaparece ✔</li><li class="">B) Porque la limpieza no forma parte de las 5S</li><li class="">C) Porque las 5S solo se aplican en fábricas</li><li class="">D) Porque requiere certificación externa</li></ul><p class="exp">Las 5S buscan sostener las mejoras en el tiempo. Sin estándares y hábitos, las condiciones vuelven a deteriorarse.</p></li><li><p><b>¿Quién es responsable de aplicar las 5S en un puesto de trabajo?</b></p><ul><li class="ok">A) Cada persona en su propia área, con apoyo de su líder ✔</li><li class="">B) Un auditor externo</li><li class="">C) Solo el coordinador 5S</li><li class="">D) Solo el personal de limpieza</li></ul><p class="exp">Cada funcionario es responsable de su área; los líderes y el coordinador facilitan, capacitan y verifican.</p></li><li><p><b>¿Cuál es un error frecuente al iniciar un programa 5S?</b></p><ul><li class="">A) Tomar fotografías del estado inicial</li><li class="">B) Medir con una auditoría base</li><li class="ok">C) Comprar estanterías y etiquetas antes de clasificar ✔</li><li class="">D) Elegir un área piloto</li></ul><p class="exp">Primero se elimina lo innecesario. Comprar mobiliario antes de clasificar suele llevar a ordenar objetos que deberían descartarse.</p></li></ol>
+<h2 id="m2">Módulo 2. Seiri — Clasificar</h2>
+<h3>2.1 Criterios para distinguir lo necesario <span class="meta">(20 min)</span></h3>
+<h3>La pregunta central</h3>
+<p>Para cada elemento del área se pregunta: <strong>¿es necesario para el trabajo que se realiza aquí, en la cantidad que hay y con la frecuencia con que se usa?</strong></p>
+<h3>Criterio de frecuencia de uso</h3>
+<table><thead><tr><th>Frecuencia de uso</th><th>Decisión habitual</th></tr></thead><tbody><tr><td>Varias veces por hora o por día</td><td>Mantener al alcance del puesto</td></tr><tr><td>Semanal</td><td>Mantener en el área, en ubicación cercana</td></tr><tr><td>Mensual</td><td>Almacenar en el sector, en zona menos accesible</td></tr><tr><td>Ocasional (una vez al año o menos)</td><td>Archivo o depósito general</td></tr><tr><td>Nunca o se desconoce</td><td>Tarjeta roja: evaluar descarte, reubicación o venta</td></tr></tbody></table>
+<h3>Categorías de elementos innecesarios</h3>
+<ul>
+<li><strong>Obsoletos:</strong> equipos fuera de uso, formularios de versiones anteriores, repuestos de máquinas que ya no existen.</li>
+<li><strong>Defectuosos:</strong> herramientas rotas, sillas dañadas, productos no conformes sin disposición.</li>
+<li><strong>Excedentes:</strong> cantidades superiores a las que el proceso necesita.</li>
+<li><strong>Personales o ajenos al proceso:</strong> objetos que no corresponden al puesto.</li>
+</ul>
+<h3>Precauciones antes de descartar</h3>
+<ul>
+<li><strong>Documentos:</strong> verificar los plazos legales y contractuales de conservación con el área responsable (administración, legal, calidad) antes de eliminar cualquier registro.</li>
+<li><strong>Información confidencial:</strong> destruirla de forma segura (trituradora, borrado seguro), nunca en la basura común.</li>
+<li><strong>Residuos especiales:</strong> químicos, baterías, aparatos electrónicos o aceites requieren disposición según la normativa ambiental local.</li>
+<li><strong>Activos fijos:</strong> su baja requiere autorización y registro contable.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En el depósito de una industria plástica se encontraron 37 moldes de productos discontinuados hacía más de cinco años. Tras evaluarlos con producción y comercial, se vendieron 30 como chatarra y se liberaron 60 m² de estanterías.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Recorra su puesto de trabajo y haga una lista de 10 elementos. Clasifique cada uno según la tabla de frecuencia de uso e indique la decisión que tomaría.</p></div><h3>2.2 La técnica de tarjeta roja <span class="meta">(25 min)</span></h3>
+<h3>¿Qué es?</h3>
+<p>La <strong>tarjeta roja</strong> es una etiqueta visible que se coloca sobre elementos cuya necesidad está en duda. Permite tomar decisiones de manera ordenada y participativa, en lugar de descartar impulsivamente.</p>
+<h3>Datos mínimos de la tarjeta</h3>
+<ul>
+<li>Número correlativo.</li>
+<li>Fecha de colocación.</li>
+<li>Descripción del elemento y cantidad.</li>
+<li>Categoría (obsoleto, defectuoso, excedente, desconocido).</li>
+<li>Área y responsable que la colocó.</li>
+<li>Acción propuesta (descartar, reubicar, vender, donar, reparar).</li>
+<li>Fecha límite de decisión.</li>
+</ul>
+<h3>Procedimiento paso a paso</h3>
+<ol>
+<li><strong>Definir criterios</strong> con el equipo: qué se considera innecesario y el plazo de cuarentena (por ejemplo, 30 días).</li>
+<li><strong>Preparar un área de cuarentena</strong> señalizada para elementos con tarjeta roja.</li>
+<li><strong>Recorrer el área</strong> y etiquetar los elementos dudosos. Fotografiar el estado inicial.</li>
+<li><strong>Registrar</strong> cada tarjeta en una planilla de control.</li>
+<li><strong>Comunicar</strong>: durante la cuarentena, cualquier sector puede reclamar un elemento justificando su uso.</li>
+<li><strong>Decidir</strong> al vencer el plazo, con autorización del responsable designado.</li>
+<li><strong>Ejecutar</strong> la disposición final y actualizar la planilla.</li>
+</ol>
+<h3>Indicadores de la etapa</h3>
+<ul>
+<li>Número de tarjetas colocadas y resueltas.</li>
+<li>Metros cuadrados o metros lineales de estantería liberados.</li>
+<li>Valor recuperado por venta de excedentes.</li>
+</ul>
+
+<div class="box cs"><b>Caso práctico</b><p>En una oficina administrativa se colocaron 85 tarjetas rojas. A los 30 días se habían resuelto 40 y las demás seguían en el área de cuarentena, que se convirtió en un nuevo depósito desordenado. Identifique qué falló en el procedimiento y proponga tres medidas correctivas.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Diseñe una tarjeta roja para su empresa con los datos mínimos indicados y defina quién autoriza la disposición final de cada categoría.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Clasificar consiste en separar lo necesario de lo innecesario y decidir qué hacer con cada elemento. La técnica de tarjeta roja, un área de cuarentena y criterios claros de frecuencia de uso permiten liberar espacio sin descartar elementos valiosos ni documentos con obligación de conservación.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>Un elemento se usa aproximadamente una vez al mes. ¿Dónde conviene ubicarlo?</b></p><ul><li class="ok">A) En el sector, en una zona menos accesible ✔</li><li class="">B) En el área de cuarentena</li><li class="">C) Descartarlo inmediatamente</li><li class="">D) Sobre el escritorio</li></ul><p class="exp">Los elementos de uso mensual permanecen en el sector, pero no ocupan el espacio de acceso inmediato reservado a los de uso diario.</p></li><li><p><b>¿Para qué sirve el área de cuarentena?</b></p><ul><li class="">A) Para guardar objetos personales</li><li class="">B) Para guardar productos terminados</li><li class="">C) Para almacenar definitivamente lo innecesario</li><li class="ok">D) Para dar un plazo en que otros sectores puedan reclamar elementos antes de decidir su destino ✔</li></ul><p class="exp">La cuarentena evita descartes impulsivos y permite que alguien justifique el uso de un elemento antes de la decisión final.</p></li><li><p><b>Antes de descartar archivos antiguos, ¿qué debe verificarse?</b></p><ul><li class="">A) Nada, si están en papel</li><li class="">B) Que ocupen mucho espacio</li><li class="ok">C) Los plazos legales y contractuales de conservación con el área responsable ✔</li><li class="">D) Que tengan más de un año</li></ul><p class="exp">Muchos documentos tienen plazos obligatorios de conservación. Su eliminación sin verificar puede generar incumplimientos.</p></li><li><p><b>¿Cuál es un indicador adecuado para la etapa de clasificación?</b></p><ul><li class="">A) Cantidad de horas extra</li><li class="">B) Número de clientes nuevos</li><li class="ok">C) Metros de estantería liberados ✔</li><li class="">D) Temperatura del depósito</li></ul><p class="exp">El espacio liberado y las tarjetas resueltas reflejan directamente el resultado de clasificar.</p></li></ol>
+<h2 id="m3">Módulo 3. Seiton — Ordenar</h2>
+<h3>3.1 Principios para ubicar los elementos <span class="meta">(20 min)</span></h3>
+<h3>Un lugar para cada cosa y cada cosa en su lugar</h3>
+<p>Ordenar no es acomodar para que se vea prolijo: es <strong>diseñar la ubicación</strong> para que encontrar, usar y devolver cualquier elemento lleve el menor tiempo y esfuerzo posible.</p>
+<h3>Principios de ubicación</h3>
+<ol>
+<li><strong>Frecuencia de uso:</strong> lo que se usa más, más cerca del punto de uso.</li>
+<li><strong>Secuencia del proceso:</strong> ubicar los elementos en el orden en que se utilizan.</li>
+<li><strong>Ergonomía:</strong> lo pesado entre la altura de la cintura y del hombro; evitar estirarse o agacharse con carga.</li>
+<li><strong>Seguridad:</strong> productos químicos separados y señalizados; pasillos y salidas libres.</li>
+<li><strong>FIFO (primero en entrar, primero en salir):</strong> organizar insumos y productos con vencimiento para que se use primero lo más antiguo.</li>
+<li><strong>Cantidades definidas:</strong> establecer mínimos y máximos para evitar excedentes y faltantes.</li>
+</ol>
+<h3>La regla de los 30 segundos</h3>
+<p>Una meta práctica habitual es que cualquier persona del área —no solo quien lo guardó— pueda encontrar un elemento en <strong>30 segundos o menos</strong>. Es una referencia útil para evaluar el orden, no una norma.</p>
+<h3>Nomenclatura de ubicaciones</h3>
+<p>Usar un código simple y consistente, por ejemplo <strong>Estante–Nivel–Posición</strong> (E2-N3-P05). La codificación debe estar escrita en el lugar y en el listado o sistema de inventario.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En un taller de mantenimiento se pintaron siluetas de cada herramienta en un tablero junto a la línea. El supervisor detecta en segundos qué herramienta falta al final del turno y se redujeron las pérdidas de herramientas.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Dibuje un croquis de su puesto o estantería y proponga una nueva ubicación aplicando al menos tres de los principios vistos.</p></div><h3>3.2 Controles visuales <span class="meta">(20 min)</span></h3>
+<h3>Gestión visual</h3>
+<p>Un <strong>control visual</strong> permite saber, sin preguntar ni buscar, si una situación es normal o anormal.</p>
+<h3>Herramientas habituales</h3>
+<ul>
+<li><strong>Demarcación de pisos:</strong> líneas que delimitan pasillos, áreas de trabajo, zonas de almacenamiento y de producto no conforme. Definir en el manual interno un código de colores y respetarlo en todas las áreas.</li>
+<li><strong>Siluetas o sombras:</strong> contornos de herramientas en tableros o cajones.</li>
+<li><strong>Etiquetas e identificación:</strong> en estantes, cajas, carpetas y archivos digitales.</li>
+<li><strong>Indicadores de nivel mínimo y máximo:</strong> marcas en estanterías o recipientes.</li>
+<li><strong>Tarjetas kanban</strong> o señales de reposición.</li>
+<li><strong>Tableros de gestión:</strong> estado de las 5S, indicadores y responsables por área.</li>
+</ul>
+<h3>Orden en entornos administrativos y digitales</h3>
+<p>Las 5S aplican también a la información:</p>
+<ul>
+<li>Estructura de carpetas compartidas con nombres estandarizados (por ejemplo, <code>AAAA-MM-DD_Cliente_TipoDocumento_v01</code>).</li>
+<li>Eliminación de duplicados y versiones obsoletas, respetando las políticas de conservación.</li>
+<li>Escritorio de computadora sin archivos sueltos.</li>
+<li>Bandeja de correo organizada con reglas y carpetas.</li>
+</ul>
+<blockquote>El objetivo es el mismo: encontrar rápido, evitar errores y reducir el riesgo de usar información desactualizada.</blockquote>
+
+<div class="box cs"><b>Caso práctico</b><p>En el depósito de una distribuidora de alimentos se demarcaron áreas con cinta amarilla, pero no se definió qué significaba cada color. A los dos meses había cajas en zonas de tránsito y productos vencidos mezclados con los vigentes. Proponga un código de colores y una regla FIFO aplicable a ese depósito.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Proponga una estructura de carpetas para la información digital de su área con una convención de nombres de archivos.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Ordenar es asignar un lugar definido, identificado y lógico a cada elemento necesario, según su frecuencia de uso y la secuencia del trabajo. Los controles visuales —demarcaciones, siluetas, etiquetas y códigos de color— permiten detectar de un vistazo lo que falta o está fuera de lugar.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué principio indica ubicar más cerca lo que se usa con mayor frecuencia?</b></p><ul><li class="">A) Demarcación</li><li class="ok">B) Frecuencia de uso ✔</li><li class="">C) FIFO</li><li class="">D) Tarjeta roja</li></ul><p class="exp">La frecuencia de uso determina la distancia al punto de trabajo.</p></li><li><p><b>¿Qué significa FIFO aplicado al almacenamiento?</b></p><ul><li class="">A) Lo último que ingresa se usa primero</li><li class="ok">B) Lo primero que ingresa se usa primero ✔</li><li class="">C) Se almacena por tamaño</li><li class="">D) Se almacena por color</li></ul><p class="exp">FIFO (first in, first out) asegura que se utilicen primero los productos más antiguos y reduce vencimientos.</p></li><li><p><b>¿Cuál es la función principal de un control visual?</b></p><ul><li class="">A) Decorar el área</li><li class="">B) Reemplazar la capacitación</li><li class="">C) Registrar asistencia</li><li class="ok">D) Mostrar de inmediato si una situación es normal o anormal ✔</li></ul><p class="exp">La gestión visual permite detectar anomalías sin buscar ni preguntar.</p></li><li><p><b>¿Las 5S se pueden aplicar a la información digital?</b></p><ul><li class="ok">A) Sí, por ejemplo con estructuras de carpetas y nombres estandarizados ✔</li><li class="">B) Solo si hay un sistema ERP</li><li class="">C) Solo en empresas tecnológicas</li><li class="">D) No, solo a objetos físicos</li></ul><p class="exp">Clasificar, ordenar y estandarizar archivos digitales reduce tiempos de búsqueda y errores por versiones desactualizadas.</p></li></ol>
+<h2 id="m4">Módulo 4. Seiso — Limpiar</h2>
+<h3>4.1 Limpiar es inspeccionar <span class="meta">(20 min)</span></h3>
+<h3>Más allá de la apariencia</h3>
+<p>En Seiso, la limpieza es una <strong>actividad de inspección</strong>. Al limpiar una máquina, un vehículo o un puesto de trabajo, el operador observa y detecta:</p>
+<ul>
+<li>Fugas de aceite, aire o agua.</li>
+<li>Tornillos flojos, piezas desgastadas o vibraciones anormales.</li>
+<li>Cables pelados o conexiones dañadas.</li>
+<li>Plagas o indicios de ellas.</li>
+<li>Daños en pisos y estructuras que pueden causar accidentes.</li>
+</ul>
+<h3>Plan de limpieza</h3>
+<p>Para cada área se define:</p>
+<table><thead><tr><th>Elemento</th><th>Qué limpiar</th><th>Método y materiales</th><th>Frecuencia</th><th>Responsable</th><th>Tiempo estimado</th></tr></thead><tbody></tbody></table>
+<p>La limpieza diaria del propio puesto suele requerir pocos minutos al inicio o al final del turno. Las tareas más complejas se programan con frecuencia semanal o mensual.</p>
+<h3>Seguridad durante la limpieza</h3>
+<ul>
+<li>Usar los elementos de protección personal indicados.</li>
+<li>No limpiar equipos en movimiento ni energizados: aplicar los procedimientos de bloqueo definidos por la empresa.</li>
+<li>Utilizar productos de limpieza según su ficha técnica y no mezclarlos.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una planta de envasado, los operadores comenzaron a limpiar sus máquinas cinco minutos antes del cierre de turno con una lista de verificación. En el primer mes detectaron dos rodamientos con ruido anormal que fueron reemplazados antes de que provocaran una parada.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Elabore el plan de limpieza de su puesto con la tabla propuesta e incluya al menos dos puntos de inspección.</p></div><h3>4.2 Eliminar las fuentes de suciedad <span class="meta">(15 min)</span></h3>
+<h3>Limpiar menos, ensuciando menos</h3>
+<p>Si siempre se limpia lo mismo, el problema no está resuelto. El siguiente nivel de Seiso es <strong>identificar y eliminar las fuentes de suciedad</strong>.</p>
+<h3>Pasos</h3>
+<ol>
+<li><strong>Registrar</strong> dónde aparece la suciedad, de qué tipo es y con qué frecuencia.</li>
+<li><strong>Rastrear el origen:</strong> goteo, polvo del proceso, embalajes, tránsito de personas o vehículos.</li>
+<li><strong>Analizar la causa</strong> con herramientas simples como los cinco porqués.</li>
+<li><strong>Implementar contramedidas:</strong> reparar fugas, instalar protecciones o colectores, cambiar el embalaje, modificar el recorrido.</li>
+<li><strong>Verificar</strong> si la frecuencia o el tiempo de limpieza disminuyeron.</li>
+</ol>
+<h3>Lugares de difícil acceso</h3>
+<p>Si un lugar es difícil de limpiar, suele ser también difícil de inspeccionar. Proponer mejoras: tapas transparentes, accesos desmontables, mobiliario elevado del piso.</p>
+
+<div class="box cs"><b>Caso práctico</b><p>En un centro de distribución se barría el mismo pasillo tres veces por turno por restos de film plástico. Al analizar la causa se encontró que el corte del film se hacía en el pasillo por falta de una mesa de embalaje. ¿Qué contramedida propondría y cómo mediría su efecto?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Identifique una fuente de suciedad recurrente en su área y aplique los cinco porqués para encontrar su causa.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Limpiar en el sentido de las 5S es también inspeccionar: al limpiar se detectan fugas, desgastes y anomalías. Se asignan responsables y frecuencias, y se atacan las fuentes de suciedad para que la limpieza sea cada vez más simple.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>En las 5S, ¿por qué se dice que limpiar es inspeccionar?</b></p><ul><li class="">A) Porque la limpieza la hace un inspector</li><li class="">B) Porque se debe limpiar antes de cada auditoría</li><li class="ok">C) Porque al limpiar se detectan anomalías como fugas o desgastes ✔</li><li class="">D) Porque reemplaza el mantenimiento</li></ul><p class="exp">El contacto cercano con el equipo durante la limpieza permite detectar problemas antes de que causen fallas o accidentes.</p></li><li><p><b>¿Qué indica que hay que atacar la fuente de suciedad?</b></p><ul><li class="ok">A) Que se limpia repetidamente el mismo lugar por la misma causa ✔</li><li class="">B) Que el área está limpia</li><li class="">C) Que el personal es nuevo</li><li class="">D) Que hay pocos productos de limpieza</li></ul><p class="exp">La suciedad recurrente señala una causa que, si se elimina, reduce el esfuerzo de limpieza.</p></li><li><p><b>¿Qué precaución de seguridad corresponde al limpiar una máquina?</b></p><ul><li class="ok">A) Aplicar los procedimientos de bloqueo y no limpiar equipos energizados ✔</li><li class="">B) Limpiarla en funcionamiento para ahorrar tiempo</li><li class="">C) Mezclar productos para mayor eficacia</li><li class="">D) No usar protección personal</li></ul><p class="exp">Limpiar equipos en movimiento o energizados es una causa frecuente de accidentes graves.</p></li><li><p><b>¿Qué elementos debe incluir un plan de limpieza?</b></p><ul><li class="">A) Solo el nombre del área</li><li class="">B) Solo el horario</li><li class="">C) Solo la lista de productos</li><li class="ok">D) Qué limpiar, método, frecuencia, responsable y tiempo ✔</li></ul><p class="exp">Un plan completo define qué, cómo, cuándo y quién, lo que permite verificar su cumplimiento.</p></li></ol>
+<h2 id="m5">Módulo 5. Seiketsu y Shitsuke — Estandarizar y sostener</h2>
+<h3>5.1 Estandarizar: hacer fácil lo correcto <span class="meta">(20 min)</span></h3>
+<h3>¿Qué se estandariza?</h3>
+<p>Las condiciones logradas con las tres primeras S: qué elementos deben estar en el área, dónde, en qué cantidad, cómo se limpian y con qué frecuencia.</p>
+<h3>Herramientas de estandarización</h3>
+<ul>
+<li><strong>Estándar visual del área:</strong> fotografía del estado correcto, exhibida en el lugar, con los elementos identificados.</li>
+<li><strong>Lista de verificación 5S</strong> del puesto, breve (no más de 10 puntos).</li>
+<li><strong>Procedimiento de una página (one point lesson):</strong> explica una práctica concreta con imágenes y pocas palabras.</li>
+<li><strong>Asignación de responsabilidades</strong> en un tablero por zona.</li>
+<li><strong>Código de colores</strong> uniforme para toda la empresa.</li>
+</ul>
+<h3>Características de un buen estándar</h3>
+<ol>
+<li>Es <strong>visual</strong> y se entiende sin leer un manual.</li>
+<li>Lo elaboran <strong>quienes trabajan en el área</strong>, con apoyo del líder.</li>
+<li>Es <strong>verificable</strong>: cualquiera puede comprobar si se cumple.</li>
+<li>Se <strong>revisa y mejora</strong> cuando cambia el proceso o se encuentra una forma mejor.</li>
+</ol>
+<h3>Prevención</h3>
+<p>El nivel más alto de estandarización busca <strong>evitar</strong> que el desorden ocurra: eliminar lugares donde se acumulan objetos, limitar el espacio de almacenamiento, diseñar formularios que solo permitan completar lo necesario.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una cadena de farmacias creó un estándar fotográfico para la trastienda de todas sus sucursales. Los supervisores zonales verifican en cada visita comparando con la foto, y las sucursales nuevas se habilitan ya ordenadas desde el primer día.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Tome una fotografía de su puesto ordenado y conviértala en un estándar visual: señale con flechas o números los elementos y su ubicación.</p></div><h3>5.2 Disciplina: del cumplimiento al hábito <span class="meta">(20 min)</span></h3>
+<h3>La S más difícil</h3>
+<p>Shitsuke es lograr que las personas <strong>mantengan los estándares sin necesidad de control</strong> y que busquen mejorarlos. No se impone: se construye.</p>
+<h3>Prácticas que generan disciplina</h3>
+<ul>
+<li><strong>Ejemplo de los líderes:</strong> los jefes respetan los estándares y participan en las rutinas.</li>
+<li><strong>Rutinas cortas y diarias:</strong> cinco minutos de 5S al inicio o cierre de turno.</li>
+<li><strong>Capacitación de nuevos ingresos:</strong> las 5S forman parte de la inducción.</li>
+<li><strong>Auditorías periódicas</strong> con retroalimentación constructiva, no punitiva.</li>
+<li><strong>Reconocimiento:</strong> destacar áreas con mejor puntaje o mayor mejora.</li>
+<li><strong>Participación:</strong> buzón o tablero de propuestas de mejora.</li>
+</ul>
+<h3>Señales de que la disciplina se debilita</h3>
+<ul>
+<li>Los estándares visuales están desactualizados o deteriorados.</li>
+<li>Aparecen objetos sin identificación o fuera de su lugar.</li>
+<li>Las auditorías se postergan.</li>
+<li>Los puntajes bajan durante dos o más períodos consecutivos.</li>
+</ul>
+<p>Ante estas señales, el líder debe actuar rápido: conversar con el equipo, identificar causas y renovar compromisos.</p>
+
+<div class="box cs"><b>Caso práctico</b><p>Una planta logró 90% de cumplimiento 5S en la primera auditoría. Seis meses después el puntaje bajó a 62%. En entrevistas, los operarios señalaron que los supervisores dejaron de participar y que las auditorías se hacían solo antes de visitas de clientes. Elabore un plan de acción de tres meses para recuperar la disciplina.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Defina una rutina 5S diaria de cinco minutos para su equipo: qué se hace, quién la lidera y cómo se registra.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Estandarizar fija por escrito y de forma visual cómo deben mantenerse las condiciones logradas. La disciplina convierte esos estándares en hábitos mediante el ejemplo de los líderes, la capacitación, las rutinas breves, las auditorías y el reconocimiento.</p></div>
+<h3>Evaluación del módulo 5</h3><ol class="quiz"><li><p><b>¿Cuál es una característica de un buen estándar 5S?</b></p><ul><li class="">A) Lo elabora solo la gerencia</li><li class="">B) Es extenso y detallado</li><li class="">C) No se modifica nunca</li><li class="ok">D) Es visual y verificable por cualquier persona ✔</li></ul><p class="exp">Un estándar visual y verificable facilita su cumplimiento y control por todo el equipo.</p></li><li><p><b>¿Qué práctica contribuye más a la disciplina?</b></p><ul><li class="">A) Hacer auditorías solo antes de visitas de clientes</li><li class="">B) Sancionar cada desvío</li><li class="">C) Delegar todo al coordinador</li><li class="ok">D) El ejemplo de los líderes y las rutinas diarias breves ✔</li></ul><p class="exp">La disciplina se construye con ejemplo, hábitos y reconocimiento, no solo con control.</p></li><li><p><b>¿Qué es una lección de un punto (one point lesson)?</b></p><ul><li class="">A) Una auditoría de un solo punto</li><li class="">B) Una sanción</li><li class="">C) Un indicador financiero</li><li class="ok">D) Un documento breve y visual que explica una práctica concreta ✔</li></ul><p class="exp">Es una herramienta de capacitación rápida, con imágenes y pocas palabras.</p></li><li><p><b>¿Cuál es una señal de que la disciplina se está debilitando?</b></p><ul><li class="">A) Los nuevos ingresos reciben capacitación 5S</li><li class="">B) Aumentan las propuestas de mejora</li><li class="">C) Los estándares se actualizan</li><li class="ok">D) Los puntajes de auditoría bajan durante varios períodos ✔</li></ul><p class="exp">Una tendencia descendente en las auditorías indica que los hábitos no se están sosteniendo.</p></li></ol>
+<h2 id="m6">Módulo 6. Implementación, auditorías e indicadores</h2>
+<h3>6.1 Plan de implementación y auditorías 5S <span class="meta">(25 min)</span></h3>
+<h3>Etapas de implementación</h3>
+<ol>
+<li><strong>Preparación:</strong> compromiso de la dirección, designación de coordinador, capacitación básica, selección del área piloto.</li>
+<li><strong>Diagnóstico:</strong> fotografías del estado inicial y auditoría base.</li>
+<li><strong>Ejecución piloto:</strong> aplicar Seiri, Seiton y Seiso con el equipo del área en jornadas programadas.</li>
+<li><strong>Estandarización:</strong> estándares visuales, listas de verificación y responsables.</li>
+<li><strong>Evaluación:</strong> auditoría posterior y comparación con la base.</li>
+<li><strong>Extensión:</strong> replicar en otras áreas con las lecciones aprendidas.</li>
+<li><strong>Sostenimiento:</strong> auditorías periódicas, reconocimiento y mejora de estándares.</li>
+</ol>
+<h3>Auditoría 5S</h3>
+<p>Una auditoría 5S compara el estado real del área con criterios definidos. Recomendaciones:</p>
+<ul>
+<li>Usar una <strong>lista de verificación con criterios por cada S</strong> (por ejemplo, cuatro o cinco ítems por S).</li>
+<li>Calificar cada ítem con una escala definida, por ejemplo <strong>0 a 4</strong>:</li>
+<li>0 = no se aplica; 1 = aplicación mínima; 2 = parcial; 3 = mayormente cumplido; 4 = totalmente cumplido.</li>
+<li>Auditar con <strong>frecuencia fija</strong> (por ejemplo, mensual) y en <strong>equipos rotativos</strong>: personas de otra área aportan una mirada objetiva.</li>
+<li>Registrar <strong>evidencias fotográficas</strong> de hallazgos.</li>
+<li>Entregar <strong>retroalimentación el mismo día</strong> y acordar acciones con responsables y fechas.</li>
+</ul>
+<h3>Ejemplo de ítems</h3>
+<ul>
+<li>Seiri: &quot;No hay elementos innecesarios en el área ni en los cajones.&quot;</li>
+<li>Seiton: &quot;Cada elemento tiene una ubicación identificada y se encuentra en ella.&quot;</li>
+<li>Seiso: &quot;Pisos, equipos y mobiliario están limpios; no hay fugas sin reportar.&quot;</li>
+<li>Seiketsu: &quot;El estándar visual está exhibido, vigente y coincide con el estado real.&quot;</li>
+<li>Shitsuke: &quot;La rutina 5S se cumplió según el registro del período.&quot;</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa metalúrgica audita mensualmente 12 áreas con equipos rotativos de dos personas. Los resultados se publican en un tablero en el comedor y el área con mayor mejora recibe un reconocimiento simbólico.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Construya una lista de verificación de 15 ítems (tres por cada S) para un área de su empresa usando la escala de 0 a 4.</p></div><h3>6.2 Indicadores de cumplimiento y casos por tipo de organización <span class="meta">(25 min)</span></h3>
+<h3>Indicadores</h3>
+<ul>
+<li><strong>Porcentaje de cumplimiento 5S</strong> = (puntaje obtenido ÷ puntaje máximo posible) × 100.</li>
+<li>Ejemplo: 15 ítems con escala 0–4 → máximo 60 puntos. Si el área obtiene 45, el cumplimiento es 45 ÷ 60 × 100 = <strong>75%</strong>.</li>
+<li><strong>Cumplimiento por S:</strong> permite identificar cuál etapa es la más débil.</li>
+<li><strong>Acciones cerradas en plazo</strong> = acciones cerradas a tiempo ÷ acciones vencidas en el período × 100.</li>
+<li><strong>Tendencia:</strong> evolución del puntaje mes a mes.</li>
+<li><strong>Indicadores de resultado:</strong> tiempo de búsqueda, espacio liberado, incidentes por tropiezos o golpes, errores de despacho.</li>
+</ul>
+<p>Fijar <strong>metas progresivas</strong>, por ejemplo: 60% a los tres meses, 75% a los seis y 85% al año, y revisarlas con la dirección.</p>
+<h3>Caso administrativo</h3>
+<p>Un estudio jurídico implementó 5S en su área de expedientes. Clasificó carpetas según plazos de conservación definidos por la dirección legal, digitalizó copias de consulta frecuente y estableció una nomenclatura de carpetas digitales. El tiempo promedio de búsqueda de un expediente bajó de 12 a 2 minutos.</p>
+<h3>Caso industrial</h3>
+<p>Una planta de alimentos balanceados aplicó 5S en el área de mantenimiento: tableros con siluetas, carros de herramientas por tipo de intervención y demarcación de repuestos con mínimos y máximos. Las paradas por espera de herramientas o repuestos se redujeron de forma notable en el semestre siguiente.</p>
+<h3>Caso logístico</h3>
+<p>Un centro de distribución demarcó zonas de recepción, almacenamiento, picking y despacho; implementó ubicaciones codificadas y FIFO con etiquetas de color por mes de ingreso. Disminuyeron los errores de picking y los productos vencidos en góndola.</p>
+<blockquote>Los resultados de cada caso son ilustrativos: cada organización debe medir su propia línea base y sus avances.</blockquote>
+
+<div class="box cs"><b>Caso práctico</b><p>Un área obtuvo en su auditoría: Seiri 14/16, Seiton 10/16, Seiso 12/16, Seiketsu 6/16 y Shitsuke 8/16. Calcule el porcentaje de cumplimiento total y por S, identifique las dos etapas más débiles y proponga dos acciones para cada una.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Defina tres indicadores para el programa 5S de su área, con fórmula, frecuencia de medición, responsable y meta.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Una implementación 5S exitosa se planifica por etapas, comienza por un área piloto y se mide con auditorías periódicas de puntaje estandarizado. Los indicadores de cumplimiento y los casos administrativos, industriales y logísticos muestran cómo adaptar la metodología a cada realidad.</p></div>
+<h3>Evaluación del módulo 6</h3><ol class="quiz"><li><p><b>Un área obtiene 48 puntos sobre un máximo de 60. ¿Cuál es su porcentaje de cumplimiento?</b></p><ul><li class="ok">A) 80% ✔</li><li class="">B) 60%</li><li class="">C) 75%</li><li class="">D) 48%</li></ul><p class="exp">48 ÷ 60 × 100 = 80%.</p></li><li><p><b>¿Por qué se recomiendan auditores rotativos de otras áreas?</b></p><ul><li class="">A) Para reducir costos</li><li class="">B) Para sancionar a otras áreas</li><li class="ok">C) Para aportar una mirada más objetiva ✔</li><li class="">D) Porque el área no puede autoevaluarse nunca</li></ul><p class="exp">Quien no trabaja a diario en el área detecta con más facilidad lo que el equipo ya naturalizó.</p></li><li><p><b>¿Qué etapa va inmediatamente después del diagnóstico inicial?</b></p><ul><li class="">A) Reconocimiento</li><li class="">B) Extensión a toda la empresa</li><li class="">C) Compra de mobiliario</li><li class="ok">D) Ejecución en el área piloto ✔</li></ul><p class="exp">Con la línea base registrada, se ejecuta el piloto para aprender antes de extender.</p></li><li><p><b>¿Para qué sirve medir el cumplimiento por cada S?</b></p><ul><li class="ok">A) Para identificar la etapa más débil y enfocar acciones ✔</li><li class="">B) No tiene utilidad</li><li class="">C) Para premiar a individuos</li><li class="">D) Para reemplazar el puntaje total</li></ul><p class="exp">El detalle por S permite priorizar acciones donde más se necesitan.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 15 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué significa Seiri?</b></p><ul><li class="">A) Limpiar</li><li class="">B) Ordenar</li><li class="ok">C) Clasificar ✔</li><li class="">D) Estandarizar</li></ul><p class="exp">Seiri es clasificar: separar lo necesario de lo innecesario.</p></li><li><p><b>¿Qué significa Seiton?</b></p><ul><li class="">A) Disciplina</li><li class="">B) Clasificar</li><li class="">C) Limpiar</li><li class="ok">D) Ordenar ✔</li></ul><p class="exp">Seiton es ordenar: un lugar para cada cosa y cada cosa en su lugar.</p></li><li><p><b>¿Qué significa Seiso?</b></p><ul><li class="">A) Disciplina</li><li class="ok">B) Limpiar ✔</li><li class="">C) Estandarizar</li><li class="">D) Ordenar</li></ul><p class="exp">Seiso es limpiar, entendido también como inspeccionar.</p></li><li><p><b>¿Qué significa Seiketsu?</b></p><ul><li class="">A) Ordenar</li><li class="">B) Clasificar</li><li class="ok">C) Estandarizar ✔</li><li class="">D) Limpiar</li></ul><p class="exp">Seiketsu es estandarizar para mantener las tres primeras S.</p></li><li><p><b>¿Qué significa Shitsuke?</b></p><ul><li class="">A) Limpiar</li><li class="ok">B) Disciplina ✔</li><li class="">C) Ordenar</li><li class="">D) Clasificar</li></ul><p class="exp">Shitsuke es disciplina: convertir las prácticas en hábitos.</p></li><li><p><b>¿Qué herramienta se utiliza para identificar elementos cuya necesidad está en duda?</b></p><ul><li class="">A) Kanban</li><li class="">B) Diagrama de Pareto</li><li class="">C) Siluetas</li><li class="ok">D) Tarjeta roja ✔</li></ul><p class="exp">La tarjeta roja identifica elementos a evaluar durante la clasificación.</p></li><li><p><b>Un elemento que nunca se usa y cuyo responsable se desconoce debe:</b></p><ul><li class="">A) Guardarse en el escritorio del jefe</li><li class="ok">B) Recibir tarjeta roja y pasar a cuarentena para decidir su destino ✔</li><li class="">C) Descartarse sin registro</li><li class="">D) Quedarse en el puesto</li></ul><p class="exp">Se etiqueta y evalúa ordenadamente antes de su disposición final.</p></li><li><p><b>¿Cuál es el propósito de las siluetas en un tablero de herramientas?</b></p><ul><li class="">A) Decorar</li><li class="">B) Señalar herramientas defectuosas</li><li class="ok">C) Mostrar de inmediato qué herramienta falta ✔</li><li class="">D) Reemplazar el inventario</li></ul><p class="exp">Es un control visual que hace evidente la ausencia de una herramienta.</p></li><li><p><b>Si se limpia el mismo lugar varias veces por turno, lo recomendable es:</b></p><ul><li class="ok">A) Identificar y eliminar la fuente de suciedad ✔</li><li class="">B) Cambiar el producto de limpieza</li><li class="">C) Aumentar la frecuencia de limpieza</li><li class="">D) Ignorarlo</li></ul><p class="exp">Eliminar la causa reduce el esfuerzo de limpieza de forma permanente.</p></li><li><p><b>¿Qué caracteriza a un buen estándar 5S?</b></p><ul><li class="ok">A) Es visual, verificable y elaborado con quienes trabajan en el área ✔</li><li class="">B) Es largo y técnico</li><li class="">C) Lo define un consultor externo sin consultar</li><li class="">D) Se mantiene sin cambios por años</li></ul><p class="exp">La participación y la claridad visual facilitan su cumplimiento.</p></li><li><p><b>¿Qué práctica fortalece la disciplina 5S?</b></p><ul><li class="">A) Auditar solo cuando hay visitas</li><li class="">B) Sanciones sin retroalimentación</li><li class="ok">C) Rutinas diarias breves y ejemplo de los líderes ✔</li><li class="">D) Eliminar el reconocimiento</li></ul><p class="exp">Los hábitos se construyen con constancia, ejemplo y reconocimiento.</p></li><li><p><b>En una auditoría con 20 ítems calificados de 0 a 4, el área obtiene 60 puntos. Su cumplimiento es:</b></p><ul><li class="">A) 60%</li><li class="ok">B) 75% ✔</li><li class="">C) 80%</li><li class="">D) 65%</li></ul><p class="exp">Máximo: 20 × 4 = 80. Cumplimiento: 60 ÷ 80 × 100 = 75%.</p></li><li><p><b>¿Qué debe verificarse antes de eliminar documentos durante Seiri?</b></p><ul><li class="">A) Su tamaño</li><li class="ok">B) Los plazos legales y contractuales de conservación ✔</li><li class="">C) Su color</li><li class="">D) Nada</li></ul><p class="exp">Algunos documentos deben conservarse por obligación legal o contractual.</p></li><li><p><b>¿Por qué conviene comenzar con un área piloto?</b></p><ul><li class="">A) Para evitar involucrar a la dirección</li><li class="">B) Para no medir</li><li class="ok">C) Para aprender y demostrar resultados antes de extender ✔</li><li class="">D) Porque las 5S solo funcionan en un área</li></ul><p class="exp">El piloto permite ajustar el método y generar evidencia que motive a otras áreas.</p></li><li><p><b>¿Cuál de estas afirmaciones sobre las 5S en oficinas es correcta?</b></p><ul><li class="">A) Solo aplican al depósito de la oficina</li><li class="">B) Solo las aplica el personal de limpieza</li><li class="ok">C) Aplican a documentos físicos y digitales, escritorios y archivos ✔</li><li class="">D) No aplican en oficinas</li></ul><p class="exp">Las 5S se adaptan a cualquier entorno, incluidos los administrativos y digitales.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla de tarjeta roja:</b> Formato imprimible con los campos mínimos para la etapa de clasificación.</li><li><b>Lista de verificación de auditoría 5S (15 ítems, escala 0–4):</b> Modelo editable para auditorías mensuales con cálculo automático del porcentaje.</li><li><b>Plan de limpieza por área:</b> Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado.</li><li><b>Guía de código de colores para demarcación:</b> Plantilla para que la empresa defina y documente su propio código de colores.</li></ul>
+<h2>Referencias</h2><ul><li>5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation. Hiroyuki Hirano. Productivity Press, 1995</li><li>The 5S&#39;s: Five Keys to a Total Quality Environment. Takashi Osada. Asian Productivity Organization, 1991</li><li>Gemba Kaizen: A Commonsense, Low-Cost Approach to Management. Masaaki Imai. McGraw-Hill, 1997</li></ul></main></body></html>
