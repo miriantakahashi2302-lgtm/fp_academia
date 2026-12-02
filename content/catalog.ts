@@ -49,7 +49,7 @@ export const CATALOG: CatalogEntry[] = [
   { code: "HB-003", title: "Inteligencia emocional en el trabajo", status: "complete", topics: ["Autoconocimiento", "Autorregulación", "Motivación", "Empatía", "Habilidades sociales", "Manejo del estrés"] },
   { code: "HB-004", title: "Comunicación interna eficiente", status: "complete", topics: ["Proceso de comunicación", "Canales internos", "Reuniones efectivas", "Comunicación escrita", "Escucha activa", "Comunicación entre áreas"] },
   { code: "HB-005", title: "Trabajo en equipo y colaboración", status: "complete", topics: ["Equipos de alto desempeño", "Roles y responsabilidades", "Confianza", "Colaboración entre áreas", "Herramientas colaborativas"] },
-  { code: "HB-006", title: "Gestión del tiempo y organización personal", status: "planned", topics: ["Prioridades", "Planificación", "Interrupciones", "Hábitos productivos", "Equilibrio"] },
+  { code: "HB-006", title: "Gestión del tiempo y organización personal", status: "complete", topics: ["Prioridades", "Planificación", "Interrupciones", "Hábitos productivos", "Equilibrio"] },
   { code: "HB-007", title: "Manejo de conflictos y negociación", status: "planned", topics: ["Origen de los conflictos", "Estilos de respuesta", "Conversaciones difíciles", "Negociación colaborativa", "Acuerdos"] },
   { code: "HB-008", title: "Ética, valores y conducta profesional", status: "planned", topics: ["Ética en el trabajo", "Código de conducta", "Conflictos de interés", "Respeto y no discriminación", "Canales de denuncia"] },
 ];

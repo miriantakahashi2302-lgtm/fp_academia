@@ -4243,6 +4243,244 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('71221777-515b-49ca-a8f0-748a2a469760', 'caabe4ab-68d6-4e9e-ae1f-6d434870e8ad', 12, 'Cuando algo sale mal, un equipo maduro se pregunta:', '["¿Cómo ocultarlo?","¿Qué falló en el proceso y cómo mejorarlo?","¿Quién tiene la culpa?","¿A quién sancionar?"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('71221777-515b-49ca-a8f0-748a2a469760', 1, 'La responsabilidad es compartida.');
 
+-- HB-006 · Gestión del tiempo y organización personal (v1.0.0)
+delete from public.courses where id = 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('ba6179d2-ff28-49fd-ac18-54ea559d5bd6', null, 'HB-006', 'Gestión del tiempo y organización personal', (select id from public.course_categories where code = 'HB'), 'Curso práctico para organizar el trabajo diario con menos estrés y mejores resultados: priorizar lo importante, planificar la semana y el día, manejar interrupciones, construir hábitos productivos y cuidar el equilibrio entre la vida laboral y personal.', 'Todos los funcionarios, especialmente quienes manejan múltiples tareas, plazos o interrupciones frecuentes.', 'basico', 150, array['Distinguir lo urgente de lo importante y priorizar con criterios claros.','Planificar la semana y el día con una lista única de pendientes y bloques de tiempo.','Reducir el impacto de interrupciones, reuniones y mensajes.','Aplicar técnicas y hábitos que favorecen la concentración y el avance.','Cuidar el equilibrio y la energía personal para sostener el desempeño.']::text[], array['Ninguno.']::text[], array['Planificación','Priorización','Autogestión','Productividad personal']::text[], 70, null, false, null, '{"references":[{"title":"The 7 Habits of Highly Effective People","publisher":"Stephen R. Covey. Free Press","year":1989},{"title":"Getting Things Done: The Art of Stress-Free Productivity","publisher":"David Allen. Viking","year":2001},{"title":"The Pomodoro Technique","publisher":"Francesco Cirillo. Currency","year":2018},{"title":"Deep Work: Rules for Focused Success in a Distracted World","publisher":"Cal Newport. Grand Central Publishing","year":2016},{"title":"Atomic Habits","publisher":"James Clear. Avery","year":2018},{"title":"The Cost of Interrupted Work: More Speed and Stress","publisher":"Gloria Mark, Daniela Gudith y Ulrich Klocke. Proceedings of CHI 2008, ACM","year":2008}],"resources":[{"title":"Plantilla de matriz urgente-importante","description":"Para clasificar tareas semanalmente."},{"title":"Planificador semanal y diario","description":"Lista única, tres tareas más importantes y bloques de tiempo."},{"title":"Registro de interrupciones","description":"Quién, motivo, duración y urgencia real, para dos días."},{"title":"Guía de revisión semanal","description":"Tres preguntas en 15 minutos."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('5feadcce-41d8-4e3a-addb-aa478dbfa864', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 1, 'Prioridades', 'No todo lo urgente es importante. Priorizar consiste en dedicar el tiempo a lo que más contribuye a los objetivos, distinguiendo urgencia e importancia, aclarando prioridades con el jefe y aprendiendo a renegociar o decir que no con alternativas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d17e45c4-ddd0-4cb6-a15d-0a1b1995fd35', '5feadcce-41d8-4e3a-addb-aa478dbfa864', 1, 'Urgente e importante', '## La matriz urgente-importante
+
+Popularizada por Stephen Covey a partir de una idea atribuida a Dwight Eisenhower:
+
+| | **Urgente** | **No urgente** |
+|---|---|---|
+| **Importante** | **1. Hacer ya:** crisis, problemas con clientes, plazos inminentes | **2. Planificar:** prevención, mejora, capacitación, relaciones, planificación |
+| **No importante** | **3. Delegar o acotar:** algunas interrupciones, ciertos correos y reuniones | **4. Eliminar:** distracciones, tareas sin valor |
+
+- **Importante:** contribuye a los objetivos del puesto, del equipo o de la empresa.
+- **Urgente:** exige atención inmediata.
+
+## El cuadrante 2
+
+Las personas más efectivas dedican **más tiempo al cuadrante 2**. Lo que no se planifica en el cuadrante 2 (mantenimiento, capacitación, revisión de procesos) termina convirtiéndose en crisis del cuadrante 1.
+
+## Criterios para priorizar
+
+1. **Impacto** en el cliente, la seguridad, la calidad o los resultados.
+2. **Plazo** y consecuencias de no cumplirlo.
+3. **Dependencias:** ¿otros esperan mi tarea para avanzar?
+4. **Esfuerzo** requerido.
+
+## Aclarar prioridades con el jefe
+
+Cuando llegan pedidos que compiten:
+"Tengo para hoy el informe de ventas y la conciliación bancaria. Me pidieron además preparar la presentación. ¿Cuál es la prioridad?"
+
+## Decir que no o renegociar
+
+"Hoy no llego con eso sin atrasar el cierre. Puedo tenerlo el jueves a las 10, ¿te sirve?"
+
+## Las tres tareas más importantes
+
+Cada día, identifique **las tres tareas que más impacto tienen** y asegure su avance antes de responder a todo lo demás.', 'Un jefe de mantenimiento pasaba el día atendiendo averías urgentes. Reservó dos mañanas por semana para mantenimiento preventivo (cuadrante 2). En seis meses, las averías urgentes disminuyeron y recuperó tiempo para planificar.', null, 'Liste todas sus tareas de la semana y ubíquelas en la matriz urgente-importante. Identifique dos tareas del cuadrante 4 que podría eliminar y una del cuadrante 2 que agendará.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('5a20f1d0-7eea-4598-a52d-90e07d18932e', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', '5feadcce-41d8-4e3a-addb-aa478dbfa864', 'module', 'Evaluación: Prioridades');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d1da2ffe-a548-432b-afcb-36952b0f7c3b', '5a20f1d0-7eea-4598-a52d-90e07d18932e', 1, '¿Qué cuadrante incluye prevención, capacitación y planificación?', '["2. Importante y no urgente","3. Urgente y no importante","1. Urgente e importante","4. Ni urgente ni importante"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d1da2ffe-a548-432b-afcb-36952b0f7c3b', 0, 'Es el cuadrante que previene crisis.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fc9d0dca-394e-4149-a88e-149f960008a8', '5a20f1d0-7eea-4598-a52d-90e07d18932e', 2, '¿Qué ocurre si se descuida el cuadrante 2?', '["Desaparecen las crisis","Se trabaja menos","Nada","Las tareas terminan convirtiéndose en crisis urgentes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fc9d0dca-394e-4149-a88e-149f960008a8', 3, 'Lo no prevenido se vuelve urgente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('994f0357-d49b-4f27-a851-bd5af19054fa', '5a20f1d0-7eea-4598-a52d-90e07d18932e', 3, 'Ante pedidos que compiten, conviene:', '["Elegir el más fácil","Ignorar ambos","Hacer todo a medias","Aclarar la prioridad con el jefe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('994f0357-d49b-4f27-a851-bd5af19054fa', 3, 'Alinea el trabajo con los objetivos.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d460ec0d-d97c-4cfc-a25a-0d3c8c1011f4', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 2, 'Planificación', 'Planificar es decidir de antemano qué hacer y cuándo. Una lista única de pendientes, la planificación semanal, los bloques de tiempo en la agenda y estimaciones realistas permiten trabajar con menos improvisación y cumplir plazos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('307c1543-01cf-4b04-a62d-f8e8a59430ec', 'd460ec0d-d97c-4cfc-a25a-0d3c8c1011f4', 1, 'Planificar la semana y el día', '## Una sola lista de pendientes
+
+Tener tareas en papeles sueltos, correos marcados, mensajes y la memoria genera olvidos y estrés. David Allen, en su método de organización personal, propone **capturar** todos los pendientes en un sistema confiable y revisarlo con frecuencia.
+
+Puede ser una libreta, una aplicación de tareas o el sistema que use su empresa: lo importante es que sea **una sola** y que la consulte.
+
+## Cómo escribir una tarea
+
+- Empezar con un **verbo de acción**: "Llamar a proveedor X por entrega atrasada".
+- Ser **concreta**: "Preparar informe" → "Completar tabla de ventas por sucursal para el informe mensual".
+- Dividir los proyectos en **pasos siguientes** visibles.
+
+## Planificación semanal (20 a 30 minutos)
+
+1. Revisar la lista de pendientes y el calendario.
+2. Identificar objetivos y entregas de la semana.
+3. Reservar **bloques de tiempo** para las tareas importantes.
+4. Prever reuniones, plazos y ausencias.
+
+## Planificación diaria (5 a 10 minutos)
+
+- Elegir las **tres tareas más importantes**.
+- Ubicarlas en los momentos de mayor energía.
+- Dejar **margen** para imprevistos (no planificar el 100% del tiempo).
+
+## Bloques de tiempo
+
+Agendar el trabajo importante como si fuera una reunión: "9:00 a 10:30 — Conciliación bancaria". Proteger esos bloques.
+
+## Estimar con realismo
+
+Solemos subestimar cuánto llevan las tareas. Registre durante una semana cuánto tiempo le lleva realmente cada tipo de tarea y use esos datos para planificar.', 'Una asistente administrativa anotaba pendientes en papeles adhesivos y olvidaba tareas. Pasó a una única lista digital y a planificar cada lunes 20 minutos. En un mes, dejó de recibir recordatorios de tareas vencidas y redujo las horas extra.', 'Un analista llega cada mañana y empieza respondiendo correos; al mediodía descubre que no avanzó en el informe que vence al día siguiente y termina trabajando hasta la noche. Proponga un plan diario concreto para este analista, con bloques de tiempo y las tres tareas más importantes.', 'Haga una planificación semanal: lista única, objetivos de la semana y al menos tres bloques de tiempo en su agenda para tareas importantes.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('b737a61b-05fd-442c-a1ae-3258c160994a', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 'd460ec0d-d97c-4cfc-a25a-0d3c8c1011f4', 'module', 'Evaluación: Planificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f17ebcf4-3fa2-481b-a13f-741b2d2bab13', 'b737a61b-05fd-442c-a1ae-3258c160994a', 1, '¿Por qué conviene una sola lista de pendientes?', '["Porque evita olvidos y reduce el estrés","Porque se ve mejor","Porque es obligatorio","No conviene"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f17ebcf4-3fa2-481b-a13f-741b2d2bab13', 0, 'Un único sistema confiable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b2a24592-00d9-4769-a39e-ad0b4b0b9984', 'b737a61b-05fd-442c-a1ae-3258c160994a', 2, '¿Cuál es una tarea bien escrita?', '["\"Cosas varias\"","\"Llamar al proveedor X por la entrega atrasada\"","\"Proveedor\"","\"Ver tema\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b2a24592-00d9-4769-a39e-ad0b4b0b9984', 1, 'Empieza con verbo y es concreta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9d60a722-8d8f-4674-a472-f5c861cfb34c', 'b737a61b-05fd-442c-a1ae-3258c160994a', 3, 'Al planificar el día, conviene:', '["Ocupar el 100% del tiempo","Dejar margen para imprevistos","Planificar solo reuniones","No planificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9d60a722-8d8f-4674-a472-f5c861cfb34c', 1, 'Siempre surgen imprevistos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9712e6e3-8279-46fb-a606-1e90763ae582', 'b737a61b-05fd-442c-a1ae-3258c160994a', 4, 'Un bloque de tiempo es:', '["Un tipo de licencia","Un espacio reservado en la agenda para una tarea importante","Una reunión obligatoria","Un descanso largo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9712e6e3-8279-46fb-a606-1e90763ae582', 1, 'Protege el trabajo importante.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('278f1329-672c-49e2-a729-bce381d821ab', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 3, 'Interrupciones', 'Las interrupciones frecuentes fragmentan la atención y aumentan errores y estrés. Se reducen identificando su origen, agrupando la revisión de mensajes, acordando horarios de concentración y manejando las reuniones con criterio.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('475a3cd4-d6f4-458a-ae13-4a6d18072c14', '278f1329-672c-49e2-a729-bce381d821ab', 1, 'Proteger la concentración', '## El costo de las interrupciones
+
+Cada interrupción obliga a **retomar** la tarea, lo que consume tiempo y energía. Investigaciones sobre trabajo interrumpido, como las de Gloria Mark y colaboradores, observaron que las personas compensan trabajando más rápido, pero con **más estrés y frustración**.
+
+## Identificar las interrupciones
+
+Durante dos días, anote cada interrupción: **quién o qué**, **motivo**, **duración** y si era **urgente de verdad**. Suelen repetirse los mismos patrones.
+
+## Estrategias
+
+| Fuente | Estrategia |
+|---|---|
+| Notificaciones | Desactivar las no esenciales; revisar correo en horarios definidos (por ejemplo, 3 o 4 veces al día) |
+| Consultas de compañeros | Acordar horarios de consulta; agrupar preguntas; documentar respuestas frecuentes |
+| Teléfono y chat | Estado "concentrado" en horarios acordados; definir qué es urgente |
+| Reuniones | Aceptar solo las necesarias; pedir agenda; proponer alternativas escritas (ver HB-004) |
+| Autointerrupciones | Teléfono personal fuera de la vista; una sola pestaña o aplicación abierta |
+
+## Acuerdos de equipo
+
+Las interrupciones son un tema **de equipo**: acuerden horarios de concentración, canales para urgencias y tiempos de respuesta esperados.
+
+## Atender una interrupción
+
+- Si es urgente: atienda.
+- Si no: "Ahora estoy terminando el cierre; ¿lo vemos a las 11?" y **anótelo** en su lista.
+- Antes de cambiar de tarea, anote **dónde quedó** para retomar más rápido.
+
+## Puestos de atención al público
+
+En roles donde la interrupción es parte del trabajo (mostrador, soporte), se planifican las tareas de concentración para los momentos de menor demanda y se usan listas de verificación para no perder el hilo.', 'Un equipo de contabilidad acordó un horario sin reuniones ni consultas de 8 a 10 de la mañana, con un canal de chat solo para urgencias. Las conciliaciones, que antes se terminaban a última hora, empezaron a completarse antes del mediodía.', 'Una analista de compras recibe en promedio 40 mensajes de chat y 60 correos por día, con notificaciones activas, y participa en cinco reuniones semanales sin agenda. Siente que "nunca termina nada". Proponga un plan de cinco medidas para reducir interrupciones, incluyendo al menos un acuerdo con su equipo.', 'Registre sus interrupciones durante dos días y elija tres estrategias de la tabla para aplicar la semana siguiente.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c0b95c84-58a7-404e-a6d3-84f69a21d108', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', '278f1329-672c-49e2-a729-bce381d821ab', 'module', 'Evaluación: Interrupciones');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c366596d-c239-49ab-aea7-36baaa3f0b2f', 'c0b95c84-58a7-404e-a6d3-84f69a21d108', 1, '¿Qué efecto tienen las interrupciones frecuentes?', '["Reducen el trabajo","Aumentan el estrés y los errores","Mejoran la concentración","No tienen efecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c366596d-c239-49ab-aea7-36baaa3f0b2f', 1, 'Fragmentan la atención.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edc9bee0-452a-4340-ad68-6c22eabcf783', 'c0b95c84-58a7-404e-a6d3-84f69a21d108', 2, 'Una buena práctica con el correo es:', '["Responder todo al instante","No leerlo nunca","Revisarlo cada minuto","Revisarlo en horarios definidos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edc9bee0-452a-4340-ad68-6c22eabcf783', 3, 'Reduce interrupciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cd3731f5-d0ea-45b6-a6fb-76be67dc5a54', 'c0b95c84-58a7-404e-a6d3-84f69a21d108', 3, 'Ante una consulta no urgente mientras se concentra:', '["Atenderla siempre de inmediato","Enojarse","Proponer otro horario y anotarla","Ignorarla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cd3731f5-d0ea-45b6-a6fb-76be67dc5a54', 2, 'Protege el foco sin desatender.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ac5ccedf-ebf6-4d3c-aee4-2721450e5fb7', 'c0b95c84-58a7-404e-a6d3-84f69a21d108', 4, 'Antes de cambiar de tarea por una interrupción, conviene:', '["Empezar otra","Olvidarla","Anotar dónde quedó para retomar","Cerrar todo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ac5ccedf-ebf6-4d3c-aee4-2721450e5fb7', 2, 'Facilita retomar la tarea.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('f170a834-d62c-4c9f-a96c-4c1716d91966', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 4, 'Hábitos productivos', 'Los hábitos reducen el esfuerzo de decidir y sostienen el avance. Técnicas como los bloques de trabajo con pausas, empezar por la tarea más difícil, la regla de los dos minutos y la revisión semanal ayudan a terminar más y postergar menos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('08579850-4d80-4d02-af86-e06ea077992f', 'f170a834-d62c-4c9f-a96c-4c1716d91966', 1, 'Técnicas para avanzar', '## Técnica Pomodoro
+
+Creada por Francesco Cirillo: trabajar en **bloques de 25 minutos** de concentración seguidos de **5 minutos de pausa**; cada cuatro bloques, una pausa más larga. Ayuda a empezar tareas pesadas y a medir el esfuerzo. Ajuste los tiempos a su trabajo.
+
+## Trabajo profundo
+
+Cal Newport llama así al trabajo concentrado, sin distracciones, en tareas que requieren pensar. Reserve para él bloques en sus horarios de mayor energía.
+
+## Regla de los dos minutos
+
+Si una tarea toma **menos de dos minutos**, hágala de inmediato en lugar de anotarla.
+
+## Empezar por lo difícil
+
+Hacer primero la tarea más importante o la que más se posterga, cuando la energía es mayor.
+
+## Postergación
+
+Suele aparecer cuando una tarea es **grande, poco clara o desagradable**. Estrategias:
+- Dividirla en un **primer paso pequeño** ("abrir el archivo y completar la primera tabla").
+- Comprometerse con **solo 10 minutos**.
+- Fijar plazos intermedios.
+- Pedir ayuda si la tarea no está clara.
+
+## Construir hábitos
+
+James Clear propone que los hábitos se facilitan cuando son **obvios** (recordatorios visibles), **atractivos**, **fáciles** (empezar pequeño) y **satisfactorios** (ver el avance). Un hábito nuevo se ancla mejor a uno existente: "después de servirme el café, planifico el día".
+
+## Revisión semanal
+
+Al final de la semana (15 minutos): ¿qué terminé?, ¿qué quedó pendiente y por qué?, ¿qué ajusto la semana próxima?
+
+## Orden del espacio
+
+Un escritorio y carpetas ordenados ahorran tiempo de búsqueda (ver CA-001 Metodología 5S).', 'Un diseñador postergaba durante semanas la actualización de manuales técnicos. Empezó a dedicar dos bloques Pomodoro cada mañana, antes de abrir el correo. En un mes terminó la actualización que llevaba tres meses pendiente.', null, 'Elija una tarea que viene postergando, defina su primer paso pequeño y dedíquele dos bloques de 25 minutos esta semana.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('38553d46-dfb1-4eb5-a9e5-4a7d6240e7ad', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 'f170a834-d62c-4c9f-a96c-4c1716d91966', 'module', 'Evaluación: Hábitos productivos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3e4f83d9-7002-4d3b-a71b-842f11b4857b', '38553d46-dfb1-4eb5-a9e5-4a7d6240e7ad', 1, 'La técnica Pomodoro propone:', '["Trabajar 4 horas seguidas","Trabajar solo de noche","Bloques de concentración de unos 25 minutos con pausas breves","Hacer varias tareas a la vez"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3e4f83d9-7002-4d3b-a71b-842f11b4857b', 2, 'Creada por Francesco Cirillo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2d76b0f2-b84d-45ac-a648-4cdda3baf50f', '38553d46-dfb1-4eb5-a9e5-4a7d6240e7ad', 2, 'Según la regla de los dos minutos:', '["Se descansa cada dos minutos","Se revisa el correo cada dos minutos","Toda tarea dura dos minutos","Si una tarea toma menos de dos minutos, se hace de inmediato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2d76b0f2-b84d-45ac-a648-4cdda3baf50f', 3, 'Evita acumular pequeñas tareas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b1fc10b9-cf79-4e45-a907-2bc62ed360e7', '38553d46-dfb1-4eb5-a9e5-4a7d6240e7ad', 3, 'Una estrategia contra la postergación es:', '["Esperar inspiración","Hacer la tarea entera de una vez sin plan","Ignorarla","Definir un primer paso pequeño"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b1fc10b9-cf79-4e45-a907-2bc62ed360e7', 3, 'Reduce la resistencia inicial.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1cd73979-4fe4-49ac-a19a-7f6f8053f959', '38553d46-dfb1-4eb5-a9e5-4a7d6240e7ad', 4, 'La revisión semanal sirve para:', '["Analizar lo terminado y ajustar la planificación","Hacer más reuniones","Nada","Castigar los atrasos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1cd73979-4fe4-49ac-a19a-7f6f8053f959', 0, 'Mejora la planificación siguiente.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('48409f92-71cf-47e3-a951-098c06669fb7', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 5, 'Equilibrio y energía', 'La productividad sostenible depende de la energía: descanso, pausas, límites razonables entre trabajo y vida personal, y una carga de trabajo realista. Trabajar más horas no siempre significa lograr más resultados.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c161bc2d-c5f5-4586-a357-4cf92827aeca', '48409f92-71cf-47e3-a951-098c06669fb7', 1, 'Rendir sin agotarse', '## Gestionar la energía, no solo el tiempo
+
+Las mismas horas rinden distinto según la energía. Identifique sus **momentos de mayor energía** y reserve para ellos las tareas que requieren concentración.
+
+## Pausas
+
+Pausas breves cada 60 a 90 minutos (pararse, estirarse, hidratarse, mirar a lo lejos) ayudan a sostener la atención y cuidan el cuerpo.
+
+## Límites saludables
+
+- Definir un **horario de cierre** y respetarlo cuando sea posible.
+- Desactivar notificaciones laborales fuera del horario, salvo guardias acordadas.
+- Planificar el día siguiente antes de terminar para "cerrar" mentalmente.
+- Usar las vacaciones para descansar de verdad.
+
+## Señales de sobrecarga
+
+Trabajar habitualmente fuera de horario, cansancio persistente, errores frecuentes, irritabilidad. Ante ellas:
+1. Revisar prioridades y eliminar lo prescindible.
+2. Conversar con el jefe con datos: tareas, tiempos estimados y propuesta de prioridades.
+3. Pedir apoyo o redistribuir.
+4. Si el malestar persiste, consultar con un profesional de la salud (ver HB-003).
+
+## El rol del líder
+
+Los líderes influyen en el equilibrio del equipo: carga realista, prioridades claras, respeto por los horarios y ejemplo personal.
+
+## Equilibrio no es lo mismo para todos
+
+Cada persona tiene responsabilidades y momentos de vida distintos. El objetivo es un ritmo **sostenible** que permita rendir bien y cuidar la salud y la vida personal.', 'Una supervisora respondía mensajes hasta medianoche y llegaba cansada. Acordó con su equipo que después de las 19 horas solo se usaría el teléfono para urgencias reales y empezó a planificar el día siguiente antes de salir. Mejoró su descanso y el equipo dejó de sentirse obligado a responder de noche.', 'Un analista trabaja todos los días dos horas extra, aunque su jefe nunca se lo pidió, porque "siempre hay algo pendiente". Su desempeño empieza a bajar y comete errores. Analice la situación y proponga cómo debería planificar su trabajo y qué conversación tener con su jefe.', 'Identifique su horario de mayor energía y defina dos límites saludables que aplicará durante el próximo mes.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('17f84c9f-978d-474d-af18-c0fdeece1806', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', '48409f92-71cf-47e3-a951-098c06669fb7', 'module', 'Evaluación: Equilibrio y energía');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c06ad2cc-abe8-472f-ab86-344b558f2559', '17f84c9f-978d-474d-af18-c0fdeece1806', 1, '¿Qué tareas conviene hacer en los momentos de mayor energía?', '["Solo revisar redes","Las que requieren concentración","Las más fáciles","Ninguna"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c06ad2cc-abe8-472f-ab86-344b558f2559', 1, 'Aprovecha el mejor rendimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4c7b8ece-47af-4fbc-a5db-2c49ea08babd', '17f84c9f-978d-474d-af18-c0fdeece1806', 2, 'Trabajar más horas habitualmente:', '["No siempre significa lograr más y puede aumentar errores y cansancio","Es la única forma de progresar","Siempre aumenta los resultados","No tiene efecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4c7b8ece-47af-4fbc-a5db-2c49ea08babd', 0, 'La energía es limitada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8506a860-b7e3-4db6-a1ca-3f6b9fc9c41e', '17f84c9f-978d-474d-af18-c0fdeece1806', 3, 'Ante una sobrecarga persistente, conviene:', '["Trabajar más horas","Conversar con el jefe con datos y una propuesta de prioridades","No decir nada","Abandonar tareas sin avisar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8506a860-b7e3-4db6-a1ca-3f6b9fc9c41e', 1, 'Permite ajustar la carga.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('f69392ee-ea30-4afe-afa5-29058eafb55a', 'ba6179d2-ff28-49fd-ac18-54ea559d5bd6', 'final', 'Evaluación final: Gestión del tiempo y organización personal', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7207616b-e3f0-421d-a661-1e480f51468c', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 1, 'Una tarea importante y no urgente se debe:', '["Eliminar","Hacer en el último momento","Delegar siempre","Planificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7207616b-e3f0-421d-a661-1e480f51468c', 3, 'Es el cuadrante 2.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c0fc2a12-e61d-4b03-a38e-1d73fe580153', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 2, 'Las distracciones sin valor pertenecen al cuadrante:', '["2","4","3","1"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c0fc2a12-e61d-4b03-a38e-1d73fe580153', 1, 'Ni urgentes ni importantes: eliminar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d5830b8d-0c75-47dd-aa21-4dad51366946', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 3, 'Un criterio para priorizar es:', '["El impacto en el cliente, la calidad o los resultados","El color de la carpeta","La tarea más divertida","El orden de llegada siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d5830b8d-0c75-47dd-aa21-4dad51366946', 0, 'Orienta el tiempo a lo que más aporta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('22f9a0d2-1b34-4281-a59f-a3ce7d210b8a', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 4, 'Una respuesta adecuada para renegociar un pedido es:', '["\"Hoy no llego sin atrasar el cierre; puedo tenerlo el jueves a las 10\"","Aceptar todo","No responder","\"No\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('22f9a0d2-1b34-4281-a59f-a3ce7d210b8a', 0, 'Dice que no con una alternativa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('634c758f-b086-41ee-a021-a90e88c1bd2f', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 5, 'La planificación semanal incluye:', '["Revisar pendientes y calendario, y reservar bloques para tareas importantes","Nada","Asistir a más reuniones","Solo leer correos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('634c758f-b086-41ee-a021-a90e88c1bd2f', 0, 'Ordena la semana.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('58a47408-67cd-4dbe-af89-98998f3460fc', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 6, '¿Por qué registrar cuánto llevan realmente las tareas?', '["Para estimar con realismo al planificar","No sirve","Por obligación","Para controlar a otros"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('58a47408-67cd-4dbe-af89-98998f3460fc', 0, 'Solemos subestimar los tiempos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8e7e4a62-a402-4bf7-a193-1138ea4b229c', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 7, 'Una buena estrategia contra las interrupciones del equipo es:', '["Acordar horarios de concentración y canales para urgencias","Prohibir hablar","Responder todo al instante","Trabajar con todas las notificaciones activas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8e7e4a62-a402-4bf7-a193-1138ea4b229c', 0, 'Es un tema de equipo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1bbc921e-8c14-4e5c-ae86-f25fc76a757e', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 8, 'Si una tarea toma menos de dos minutos:', '["Se delega","Se elimina","Se hace de inmediato","Se agenda para la semana próxima"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1bbc921e-8c14-4e5c-ae86-f25fc76a757e', 2, 'Regla de los dos minutos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('423a9b56-cf0b-4929-a512-d76c3c05a060', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 9, 'Para vencer la postergación de una tarea grande:', '["Evitarla","Hacerla de noche","Esperar el último día","Dividirla y empezar por un primer paso pequeño"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('423a9b56-cf0b-4929-a512-d76c3c05a060', 3, 'Reduce la resistencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cf4b5a08-421d-4db4-adbf-126ad8cc0c82', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 10, 'Las pausas breves durante la jornada:', '["Ayudan a sostener la atención y cuidan el cuerpo","Reducen la productividad siempre","Están prohibidas","No tienen efecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cf4b5a08-421d-4db4-adbf-126ad8cc0c82', 0, 'Recuperan energía.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('47330229-f8a2-4d42-af70-8079c779b7e1', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 11, 'Un límite saludable es:', '["Definir un horario de cierre y desactivar notificaciones no urgentes fuera de él","Trabajar los fines de semana siempre","No tomar vacaciones","Responder mensajes a toda hora"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('47330229-f8a2-4d42-af70-8079c779b7e1', 0, 'Protege el descanso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2bc73932-9776-4dcf-abf6-3b20f0edc9fe', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 12, 'Lo que no se atiende en el cuadrante 2:', '["Desaparece","Tiende a convertirse en crisis urgentes","No importa","Mejora solo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2bc73932-9776-4dcf-abf6-3b20f0edc9fe', 1, 'La prevención evita urgencias.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
