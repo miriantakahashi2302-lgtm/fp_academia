@@ -4481,6 +4481,243 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('2bc73932-9776-4dcf-abf6-3b20f0edc9fe', 'f69392ee-ea30-4afe-afa5-29058eafb55a', 12, 'Lo que no se atiende en el cuadrante 2:', '["Desaparece","Tiende a convertirse en crisis urgentes","No importa","Mejora solo"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('2bc73932-9776-4dcf-abf6-3b20f0edc9fe', 1, 'La prevención evita urgencias.');
 
+-- HB-007 · Manejo de conflictos y negociación (v1.0.0)
+delete from public.courses where id = '9255a560-49f8-4037-a31e-bd7561cd5840';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('9255a560-49f8-4037-a31e-bd7561cd5840', null, 'HB-007', 'Manejo de conflictos y negociación', (select id from public.course_categories where code = 'HB'), 'Curso práctico para abordar los desacuerdos del trabajo de forma constructiva: comprender el origen de los conflictos, elegir el estilo de respuesta adecuado, conducir conversaciones difíciles, negociar buscando intereses comunes y cerrar acuerdos claros que se cumplan.', 'Funcionarios, supervisores, jefaturas y personas que negocian con colegas, otras áreas, clientes o proveedores.', 'intermedio', 170, array['Identificar las fuentes más frecuentes de conflicto en el trabajo.','Reconocer los cinco estilos de respuesta al conflicto y cuándo usar cada uno.','Preparar y conducir una conversación difícil con respeto y foco en soluciones.','Aplicar los principios de la negociación basada en intereses.','Redactar acuerdos claros y darles seguimiento.']::text[], array['Recomendado: HB-003 Inteligencia emocional en el trabajo.']::text[], array['Manejo de conflictos','Negociación','Comunicación asertiva','Resolución de problemas']::text[], 75, null, false, null, '{"references":[{"title":"Getting to Yes: Negotiating Agreement Without Giving In","publisher":"Roger Fisher, William Ury y Bruce Patton. Penguin Books","year":1991},{"title":"Thomas-Kilmann Conflict Mode Instrument","publisher":"Kenneth W. Thomas y Ralph H. Kilmann. Xicom","year":1974},{"title":"Difficult Conversations: How to Discuss What Matters Most","publisher":"Douglas Stone, Bruce Patton y Sheila Heen. Viking","year":1999},{"title":"Crucial Conversations: Tools for Talking When Stakes Are High","publisher":"Kerry Patterson, Joseph Grenny, Ron McMillan y Al Switzler. McGraw-Hill","year":2002}],"resources":[{"title":"Autodiagnóstico de estilos ante el conflicto","description":"Reflexión sobre el estilo habitual y situaciones de uso."},{"title":"Guía de preparación de conversaciones difíciles","description":"Objetivo, hechos, aporte propio, momento y frases útiles."},{"title":"Tabla de preparación de negociaciones","description":"Intereses, MAAN, opciones y criterios objetivos."},{"title":"Plantilla de acuerdo","description":"Qué, quién, cuándo, cómo se verifica y fecha de revisión."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('3be8b964-39d6-4236-a016-530001b292a9', '9255a560-49f8-4037-a31e-bd7561cd5840', 1, 'Origen de los conflictos', 'Los conflictos son parte natural del trabajo. Surgen de diferencias en objetivos, recursos, información, valores, roles o estilos personales. Bien manejados, mejoran decisiones; ignorados, escalan y deterioran el clima y los resultados.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4ff60c76-de23-4e69-af6a-521a49461957', '3be8b964-39d6-4236-a016-530001b292a9', 1, 'Por qué surgen los conflictos', '## El conflicto no es necesariamente negativo
+
+Un conflicto es una situación en la que personas o grupos perciben que sus **intereses, necesidades u opiniones** son incompatibles. Puede:
+- **Mejorar** decisiones al poner en debate distintas perspectivas.
+- **Deteriorar** relaciones y resultados si se maneja mal o se evita.
+
+## Fuentes frecuentes en el trabajo
+
+| Fuente | Ejemplo |
+|---|---|
+| Objetivos distintos | Ventas quiere entregar rápido; Calidad quiere más controles |
+| Recursos escasos | Dos áreas necesitan el mismo vehículo el mismo día |
+| Información | Cada uno tiene datos diferentes o incompletos |
+| Roles poco claros | Nadie sabe quién decide; dos personas hacen lo mismo |
+| Valores y estilos | Uno prioriza el detalle; otro, la rapidez |
+| Relación | Malentendidos previos, desconfianza |
+| Cambios | Reorganizaciones, nuevos procesos, nuevas jefaturas |
+
+## Escalada del conflicto
+
+Si no se aborda a tiempo, el conflicto suele **escalar**:
+1. Diferencia de opiniones.
+2. Tensión y desconfianza.
+3. Se buscan aliados; aparecen bandos.
+4. Ataques personales.
+5. Ruptura de la relación o de la colaboración.
+
+**Cuanto antes se aborde, más fácil es resolverlo.**
+
+## Personas y problemas
+
+Separar **la persona del problema** es clave: el objetivo es resolver la situación, no ganarle al otro.', 'En una empresa de distribución, Ventas y Crédito discutían a diario porque Crédito bloqueaba pedidos de clientes con deudas. Al analizar el origen descubrieron que Ventas no tenía acceso al estado de cuenta de los clientes. Al compartir esa información, la mayoría de los conflictos desapareció.', null, 'Piense en un conflicto reciente de su trabajo e identifique su fuente principal según la tabla. ¿En qué etapa de escalada se encuentra?', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('def3147e-7c62-484c-a8ca-046d9fe05685', '9255a560-49f8-4037-a31e-bd7561cd5840', '3be8b964-39d6-4236-a016-530001b292a9', 'module', 'Evaluación: Origen de los conflictos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0f8583e8-bc84-41c0-a72b-a21ff604b70f', 'def3147e-7c62-484c-a8ca-046d9fe05685', 1, 'Un conflicto bien manejado puede:', '["Mejorar decisiones al incorporar perspectivas distintas","Ser ignorado sin consecuencias","Evitarse siempre","Siempre destruir relaciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0f8583e8-bc84-41c0-a72b-a21ff604b70f', 0, 'El conflicto constructivo enriquece.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('57795365-af48-4e97-aad1-4012526f2e76', 'def3147e-7c62-484c-a8ca-046d9fe05685', 2, 'Dos áreas que necesitan el mismo vehículo el mismo día es un conflicto por:', '["Información","Recursos escasos","Estilos","Valores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('57795365-af48-4e97-aad1-4012526f2e76', 1, 'Compiten por un recurso limitado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b309beb5-330b-44e7-a0c0-8cc7dabd0e8b', 'def3147e-7c62-484c-a8ca-046d9fe05685', 3, '¿Cuándo es más fácil resolver un conflicto?', '["Cuando ya hay bandos","Después de la ruptura","Nunca","Lo antes posible"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b309beb5-330b-44e7-a0c0-8cc7dabd0e8b', 3, 'Evita la escalada.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('5d92196a-07cc-4c5d-a747-2187f3612ad7', '9255a560-49f8-4037-a31e-bd7561cd5840', 2, 'Estilos de respuesta al conflicto', 'Ante un conflicto se puede competir, evitar, acomodarse, transigir o colaborar. Ningún estilo es siempre correcto: la elección depende de la importancia del tema, de la relación y del tiempo disponible. La colaboración suele ofrecer los mejores resultados en temas importantes.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('a2ca430d-2dea-4d83-a092-4c831ed1511f', '5d92196a-07cc-4c5d-a747-2187f3612ad7', 1, 'Cinco formas de responder', '## El modelo de Thomas-Kilmann
+
+Kenneth Thomas y Ralph Kilmann describieron cinco estilos según dos dimensiones: **asertividad** (cuánto se busca satisfacer lo propio) y **cooperación** (cuánto se busca satisfacer al otro).
+
+| Estilo | Qué hace | Cuándo puede ser útil | Riesgo si se abusa |
+|---|---|---|---|
+| **Competir** | Impone su posición | Emergencias, seguridad, decisiones impopulares necesarias | Resentimiento, pérdida de colaboración |
+| **Evitar** | Posterga o elude | Temas triviales, cuando hace falta tiempo para calmarse | Problemas que crecen sin resolverse |
+| **Acomodarse** | Cede ante el otro | Cuando el tema importa más al otro, o para preservar la relación | Sentirse usado, acumulación de malestar |
+| **Transigir** | Cada uno cede algo | Tiempo limitado, poder similar, soluciones temporales | Soluciones mediocres |
+| **Colaborar** | Busca una solución que satisfaga a ambos | Temas importantes, relaciones a largo plazo | Requiere tiempo y confianza |
+
+## Elegir el estilo
+
+Pregúntese:
+1. ¿Qué **tan importante** es el tema para mí y para la organización?
+2. ¿Qué **tan importante** es la relación?
+3. ¿Cuánto **tiempo** hay?
+4. ¿Hay riesgos de **seguridad o legales**? (en ese caso, no se negocia el estándar).
+
+## Conozca su estilo habitual
+
+Cada persona tiende a usar uno o dos estilos por costumbre. Reconocerlo permite elegir conscientemente cuando la situación requiere otro.', 'Un jefe de planta siempre evitaba los conflictos entre turnos. Cuando un desacuerdo sobre la limpieza de las máquinas terminó en una discusión fuerte, cambió de estilo: reunió a ambos turnos para colaborar en un estándar común. El tema que había evitado durante meses se resolvió en una reunión de una hora.', 'Analice qué estilo conviene en cada caso y por qué: (a) un operario quiere omitir un paso de seguridad para terminar más rápido; (b) dos compañeros discuten por la temperatura del aire acondicionado; (c) Compras y Producción no se ponen de acuerdo sobre el nivel de stock mínimo de un insumo crítico.', 'Recuerde tres conflictos recientes e identifique qué estilo usó en cada uno. ¿Cuál es su estilo habitual? ¿En qué situación le convendría usar otro?', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c3e7c2e3-5fec-4a41-a9cf-f483e3928955', '9255a560-49f8-4037-a31e-bd7561cd5840', '5d92196a-07cc-4c5d-a747-2187f3612ad7', 'module', 'Evaluación: Estilos de respuesta al conflicto');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('27c90372-8010-4329-a47e-bb69003db6d5', 'c3e7c2e3-5fec-4a41-a9cf-f483e3928955', 1, 'El estilo que busca una solución que satisfaga a ambas partes es:', '["Colaborar","Competir","Evitar","Acomodarse"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('27c90372-8010-4329-a47e-bb69003db6d5', 0, 'Combina alta asertividad y alta cooperación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a691fcd9-c551-49b9-aea0-f4c16c34c2ee', 'c3e7c2e3-5fec-4a41-a9cf-f483e3928955', 2, 'Ante un riesgo de seguridad, el estilo adecuado suele ser:', '["Competir: sostener el estándar de seguridad","Evitar","Acomodarse","Transigir"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a691fcd9-c551-49b9-aea0-f4c16c34c2ee', 0, 'La seguridad no se negocia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bcf050b8-4115-4a5e-ab50-edcb3e2f2ba5', 'c3e7c2e3-5fec-4a41-a9cf-f483e3928955', 3, '¿Cuál es el riesgo de evitar los conflictos habitualmente?', '["Que todos estén conformes","Ninguno","Que los problemas crezcan sin resolverse","Que se resuelvan rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bcf050b8-4115-4a5e-ab50-edcb3e2f2ba5', 2, 'Lo evitado suele escalar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ac0ebca8-be2e-4f30-afcc-c6b7df5ff1cd', 'c3e7c2e3-5fec-4a41-a9cf-f483e3928955', 4, 'Transigir puede llevar a:', '["Imposiciones","Soluciones óptimas siempre","Rupturas inmediatas","Soluciones intermedias o mediocres"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ac0ebca8-be2e-4f30-afcc-c6b7df5ff1cd', 3, 'Cada parte cede algo, a veces sin resolver el fondo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('db34ab9a-673a-4d30-a04f-829ddfb4c98a', '9255a560-49f8-4037-a31e-bd7561cd5840', 3, 'Conversaciones difíciles', 'Una conversación difícil se prepara: definir el objetivo, separar hechos de interpretaciones, elegir el momento y el lugar, abrir con respeto, escuchar la otra versión y buscar juntos una solución. Mantener la calma y el foco en el problema es más importante que tener razón.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('f66f76d7-0378-4fa4-abd6-c7a4748bf941', 'db34ab9a-673a-4d30-a04f-829ddfb4c98a', 1, 'Preparar y conducir la conversación', '## Tres conversaciones en una
+
+Douglas Stone, Bruce Patton y Sheila Heen describieron que toda conversación difícil incluye tres niveles:
+1. **¿Qué pasó?** Cada uno tiene su versión de los hechos e interpreta intenciones.
+2. **Los sentimientos** que están en juego.
+3. **La identidad:** lo que la situación dice de nosotros ("¿soy competente?", "¿soy justo?").
+
+## Preparación
+
+- **Objetivo:** ¿qué quiero lograr? (resolver, entender, acordar un cambio).
+- **Hechos vs. interpretaciones:** "Entregaste el informe dos días tarde" (hecho) vs. "No te importa el equipo" (interpretación).
+- **Mi aporte al problema:** ¿qué hice yo que contribuyó?
+- **Momento y lugar:** privado, sin apuro, con ánimo calmado.
+
+## Estructura sugerida
+
+1. **Apertura respetuosa:** "Quiero hablar del cierre de la semana pasada porque me preocupa cómo nos afecta a los dos".
+2. **Hechos y efecto:** describir lo observado y su impacto (ver la fórmula asertiva en HB-003).
+3. **Escuchar** su versión sin interrumpir; preguntar para entender.
+4. **Reconocer** lo que es válido de su punto de vista.
+5. **Buscar soluciones juntos:** "¿Qué podemos hacer para que no se repita?".
+6. **Acordar** pasos concretos y fecha de revisión.
+
+## Si la conversación se complica
+
+- Bajar el ritmo, respirar (técnica PARAR, HB-003).
+- Volver al objetivo común: "Los dos queremos que el cliente reciba a tiempo".
+- Proponer una pausa y retomar.
+- Si no hay avance, acordar pedir la intervención de un tercero (jefe, RRHH).
+
+## Frases útiles
+
+- "Ayúdame a entender cómo lo ves."
+- "Puede que yo también haya contribuido a esto."
+- "¿Qué necesitarías para que esto funcione?"', 'Una coordinadora debía hablar con un técnico que no cumplía los registros de mantenimiento. Preparó los hechos (12 de 30 órdenes sin registro) y abrió la conversación preguntando qué dificultades tenía. El técnico explicó que el formulario en papel quedaba lejos del taller. Acordaron cargar el registro desde el teléfono y revisar en dos semanas.', 'Usted debe hablar con un compañero que en las reuniones suele interrumpirle y descalificar sus propuestas. Hasta ahora no dijo nada y está muy molesto. Prepare la conversación: objetivo, hechos, posible aporte propio, momento y las frases de apertura y de búsqueda de soluciones.', 'Identifique una conversación difícil que viene postergando y complete la preparación con los cuatro elementos. Fije una fecha para tenerla.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d168d1f7-f518-4c28-ab52-4bbfd9f01257', '9255a560-49f8-4037-a31e-bd7561cd5840', 'db34ab9a-673a-4d30-a04f-829ddfb4c98a', 'module', 'Evaluación: Conversaciones difíciles');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e4c83d4f-2288-432c-ac6c-4c0097ef17e4', 'd168d1f7-f518-4c28-ab52-4bbfd9f01257', 1, '¿Cuál es un hecho y no una interpretación?', '["\"Lo haces a propósito\"","\"No te importa el equipo\"","\"Eres desorganizado\"","\"Entregaste el informe dos días después de la fecha acordada\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e4c83d4f-2288-432c-ac6c-4c0097ef17e4', 3, 'Describe algo observable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('76d4b83b-9d27-4444-abc2-773c1f0188f2', 'd168d1f7-f518-4c28-ab52-4bbfd9f01257', 2, 'Antes de una conversación difícil conviene preguntarse:', '["Cómo evitarla para siempre","Cómo ganar la discusión","Qué hice yo que contribuyó al problema","A quién contárselo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('76d4b83b-9d27-4444-abc2-773c1f0188f2', 2, 'Reconocer el propio aporte abre el diálogo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d367d68f-d10e-446e-a6f2-fb121b7c8e55', 'd168d1f7-f518-4c28-ab52-4bbfd9f01257', 3, 'Si la conversación se complica, una opción es:', '["Abandonar sin decir nada","Amenazar","Levantar la voz","Proponer una pausa y retomar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d367d68f-d10e-446e-a6f2-fb121b7c8e55', 3, 'Permite bajar la tensión.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('48e0243b-1777-4e6d-a8c0-671c0c4ec2bc', 'd168d1f7-f518-4c28-ab52-4bbfd9f01257', 4, '¿Dónde conviene tener una conversación difícil?', '["En el pasillo","Por el grupo de chat","Frente a todo el equipo","En privado y sin apuro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('48e0243b-1777-4e6d-a8c0-671c0c4ec2bc', 3, 'Protege a ambas partes.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c809e635-29b3-4370-a02f-314ba3d912ef', '9255a560-49f8-4037-a31e-bd7561cd5840', 4, 'Negociación colaborativa', 'La negociación basada en intereses busca acuerdos que satisfagan las necesidades de ambas partes. Sus principios son separar las personas del problema, concentrarse en intereses y no en posiciones, generar opciones de beneficio mutuo, usar criterios objetivos y conocer la mejor alternativa a un acuerdo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('5d83bbfc-4d33-47e6-a200-aa67b7a384e1', 'c809e635-29b3-4370-a02f-314ba3d912ef', 1, 'Intereses, no posiciones', '## El método de Harvard
+
+Roger Fisher y William Ury, del Proyecto de Negociación de Harvard, propusieron en *Getting to Yes* (*Obtenga el sí*) cuatro principios:
+
+1. **Separar las personas del problema.** Ser suave con las personas y firme con el problema.
+2. **Concentrarse en los intereses, no en las posiciones.**
+3. **Generar opciones de beneficio mutuo** antes de decidir.
+4. **Insistir en usar criterios objetivos** (precios de mercado, normas, datos, precedentes).
+
+## Posición e interés
+
+- **Posición:** lo que la parte dice que quiere. "Necesito el informe el lunes."
+- **Interés:** por qué lo quiere. "Tengo una reunión con el directorio el martes a las 9."
+
+Al conocer el interés aparecen nuevas opciones: "Si te envío el lunes a las 18 los datos clave y el informe completo el martes a las 8, ¿te sirve?".
+
+**Pregunta clave:** "¿Para qué lo necesita?" o "¿Qué es lo más importante para usted en esto?".
+
+## La mejor alternativa (MAAN)
+
+**MAAN**: mejor alternativa a un acuerdo negociado (en inglés, BATNA). Es lo que hará si no llega a un acuerdo. Conocerla:
+- Le indica cuándo **conviene aceptar** y cuándo **retirarse**.
+- Le da **tranquilidad** para negociar.
+
+## Preparación de una negociación
+
+| Pregunta | Mi lado | El otro lado |
+|---|---|---|
+| ¿Qué intereses hay detrás? | | |
+| ¿Cuál es la mejor alternativa si no hay acuerdo? | | |
+| ¿Qué opciones podrían servir a ambos? | | |
+| ¿Qué criterios objetivos podemos usar? | | |
+| ¿Qué es lo mínimo aceptable para mí? | | |
+
+## Negociaciones internas
+
+En la empresa se negocia a diario: plazos, recursos, prioridades, vacaciones. Como la relación continúa, **colaborar** suele ser la mejor estrategia.', 'Producción pedía (posición) que Mantenimiento no detuviera la línea en horario de trabajo. Mantenimiento pedía (posición) dos horas semanales de parada. Al explorar intereses —cumplir el plan de producción y evitar averías graves— acordaron hacer el mantenimiento en los cambios de formato y en la última hora del viernes, con menor producción planificada.', 'Un proveedor de transporte quiere aumentar su tarifa un 20%. Su empresa necesita mantener el costo logístico y asegurar entregas puntuales. Prepare la negociación con la tabla: intereses de ambos, MAAN de cada parte, al menos tres opciones de beneficio mutuo y criterios objetivos.', 'Piense en una negociación que tendrá pronto (interna o externa) y complete la tabla de preparación.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('4cf6fa84-b5a0-4218-ae17-8834b0aa003f', '9255a560-49f8-4037-a31e-bd7561cd5840', 'c809e635-29b3-4370-a02f-314ba3d912ef', 'module', 'Evaluación: Negociación colaborativa');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4124f691-9092-431a-a824-26bd53e29646', '4cf6fa84-b5a0-4218-ae17-8834b0aa003f', 1, '¿Qué es un interés en una negociación?', '["El precio final","La tasa bancaria","El motivo o necesidad detrás de lo que pide","Lo que la parte dice que quiere"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4124f691-9092-431a-a824-26bd53e29646', 2, 'Conocer intereses abre opciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e0f8c4b7-6c5d-4bf9-a2d2-d6945562d76c', '4cf6fa84-b5a0-4218-ae17-8834b0aa003f', 2, '¿Qué significa MAAN?', '["Mejor alternativa a un acuerdo negociado","Método de análisis de negociación","Máximo acuerdo aceptable negociado","Mínimo aceptable de ambas partes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e0f8c4b7-6c5d-4bf9-a2d2-d6945562d76c', 0, 'Es lo que hará si no hay acuerdo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('64bd283d-1412-4019-a933-a922fe695139', '4cf6fa84-b5a0-4218-ae17-8834b0aa003f', 3, 'Un criterio objetivo puede ser:', '["La antigüedad del negociador","El humor del día","Los precios de mercado o una norma técnica","\"Porque lo digo yo\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('64bd283d-1412-4019-a933-a922fe695139', 2, 'Da legitimidad al acuerdo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edba66ee-0d73-4e5d-adcb-fa761c055d1a', '4cf6fa84-b5a0-4218-ae17-8834b0aa003f', 4, '"Ser suave con las personas y firme con el problema" corresponde al principio de:', '["Separar las personas del problema","Evitar","Competir","Usar la MAAN"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edba66ee-0d73-4e5d-adcb-fa761c055d1a', 0, 'Cuida la relación sin ceder en lo sustancial.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('bc2e794b-3b5c-4a6a-a80b-50d350a9e1ec', '9255a560-49f8-4037-a31e-bd7561cd5840', 5, 'Acuerdos', 'Un buen acuerdo es claro, específico, realista y verificable: indica qué se hará, quién, cuándo y cómo se revisará. Escribirlo, comunicarlo a los involucrados y darle seguimiento evita que el conflicto reaparezca.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b89e258a-b36b-4609-a2c2-e66b5439c576', 'bc2e794b-3b5c-4a6a-a80b-50d350a9e1ec', 1, 'Cerrar y sostener acuerdos', '## Características de un buen acuerdo
+
+- **Específico:** qué se hará exactamente.
+- **Con responsables y fechas.**
+- **Realista:** ambas partes pueden cumplirlo.
+- **Verificable:** se puede comprobar si se cumplió.
+- **Equilibrado:** atiende los intereses principales de ambos.
+- **Con fecha de revisión.**
+
+## Ejemplo
+
+❌ "Vamos a coordinar mejor."
+✅ "A partir del lunes 15, Ventas cargará los pedidos hasta las 15:30. Logística confirmará la fecha de entrega en un máximo de 2 horas. Revisamos el funcionamiento el viernes 26 con el indicador de entregas a tiempo."
+
+## Formalizar
+
+- Resumir el acuerdo al final de la conversación y **confirmar** que ambos entienden lo mismo.
+- **Enviarlo por escrito** (correo o minuta) a los involucrados.
+- Si afecta a otros, **comunicarlo**.
+
+## Seguimiento
+
+- Revisar en la fecha acordada.
+- Reconocer el cumplimiento.
+- Si no se cumple, **volver a conversar** sobre las causas antes de escalar.
+
+## Cuándo pedir ayuda
+
+Si después de intentarlo no hay acuerdo, o si el conflicto involucra **acoso, discriminación, violencia o faltas éticas**, recurra a su jefe, RRHH o los canales de denuncia de la empresa (ver HB-008). Estos casos no se "negocian" entre las partes.
+
+## Mediación
+
+Un tercero neutral (jefe, RRHH, mediador) puede ayudar a que las partes conversen, identifiquen intereses y construyan opciones. No decide por ellas: facilita.', 'Dos supervisores de turno discutían por el estado en que recibían las máquinas. Con la ayuda de RRHH como mediador, acordaron una lista de verificación de entrega de turno firmada por ambos y una revisión mensual. A los tres meses, las quejas habían desaparecido y la lista se extendió a toda la planta.', 'Después de una reunión tensa, dos jefes de área dicen haber llegado a un acuerdo: "vamos a comunicarnos mejor". Dos semanas después, el conflicto vuelve. Reescriba el acuerdo con las características de un buen acuerdo y proponga cómo darle seguimiento.', 'Revise un acuerdo reciente de su trabajo y evalúelo con las seis características. Reescríbalo si hace falta.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d8d019c8-402f-4b88-af8b-75db0dd31bbc', '9255a560-49f8-4037-a31e-bd7561cd5840', 'bc2e794b-3b5c-4a6a-a80b-50d350a9e1ec', 'module', 'Evaluación: Acuerdos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cc0b6556-12ca-4768-a060-603a8f2b36d9', 'd8d019c8-402f-4b88-af8b-75db0dd31bbc', 1, '¿Cuál es un acuerdo bien formulado?', '["\"Nos comunicaremos más\"","\"Haremos lo posible\"","\"Vamos a mejorar\"","\"Desde el lunes 15, los pedidos se cargan hasta las 15:30 y se revisa el viernes 26 con el indicador de entregas\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cc0b6556-12ca-4768-a060-603a8f2b36d9', 3, 'Es específico, con fechas y verificable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('241fd094-b788-40d6-adb0-e0224424a0b2', 'd8d019c8-402f-4b88-af8b-75db0dd31bbc', 2, '¿Para qué escribir el acuerdo?', '["Por formalidad","No es necesario","Para confirmar que todos entienden lo mismo y facilitar el seguimiento","Para sancionar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('241fd094-b788-40d6-adb0-e0224424a0b2', 2, 'Evita malentendidos posteriores.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('699b45d4-75b5-4da1-ac0c-7ae6db9274c2', 'd8d019c8-402f-4b88-af8b-75db0dd31bbc', 3, 'Ante un caso de acoso o discriminación:', '["Se recurre a los canales formales de la empresa","Se ignora","Se negocia entre las partes","Se resuelve por chat"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('699b45d4-75b5-4da1-ac0c-7ae6db9274c2', 0, 'No son conflictos a negociar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6e8748bd-ebc4-43ae-a112-c2e5cfda9243', 'd8d019c8-402f-4b88-af8b-75db0dd31bbc', 4, 'El rol de un mediador es:', '["Representar a una parte","Sancionar","Facilitar que las partes construyan un acuerdo","Decidir por las partes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6e8748bd-ebc4-43ae-a112-c2e5cfda9243', 2, 'Es un tercero neutral.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('c8e5e4b9-31c4-4b78-a564-525ab247b822', '9255a560-49f8-4037-a31e-bd7561cd5840', 'final', 'Evaluación final: Manejo de conflictos y negociación', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7d86905c-94ae-4c3f-a524-38bdc496a236', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 1, 'Un conflicto originado en que cada área tiene datos diferentes es un conflicto de:', '["Estilos","Información","Recursos","Valores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7d86905c-94ae-4c3f-a524-38bdc496a236', 1, 'Compartir información suele resolverlo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('070f5749-c04c-43bf-a4c5-d94db43c6a96', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 2, 'Separar la persona del problema significa:', '["Evitar el tema","Enfocarse en resolver la situación sin atacar a la persona","Cambiar de compañero","Ignorar a la persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('070f5749-c04c-43bf-a4c5-d94db43c6a96', 1, 'Cuida la relación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6c69b965-d91e-4962-acac-aa3aeb3c2a42', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 3, 'Ceder ante el otro para preservar la relación es el estilo de:', '["Colaborar","Competir","Acomodarse","Evitar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6c69b965-d91e-4962-acac-aa3aeb3c2a42', 2, 'Útil cuando el tema importa más al otro.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5beee0ff-0010-40bb-a5fc-abfc173d0d82', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 4, 'Para un tema importante con una relación a largo plazo, conviene:', '["Acomodarse siempre","Competir","Colaborar","Evitar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5beee0ff-0010-40bb-a5fc-abfc173d0d82', 2, 'Busca satisfacer a ambas partes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2490b2b8-7458-4259-a9cb-8c99d7009b36', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 5, 'En una conversación difícil, lo primero es:', '["Exigir disculpas","Una apertura respetuosa que explique el objetivo","Acusar","Hablar del pasado lejano"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2490b2b8-7458-4259-a9cb-8c99d7009b36', 1, 'Crea condiciones para dialogar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ed9204af-9d87-422c-a77d-d4cf49c9c389', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 6, '"Necesito el informe el lunes" es:', '["Una posición","Una MAAN","Un criterio objetivo","Un interés"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ed9204af-9d87-422c-a77d-d4cf49c9c389', 0, 'El interés es el motivo detrás.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c17c1904-d78f-4714-a661-65523d90409a', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 7, 'Conocer su MAAN le permite:', '["Saber cuándo conviene aceptar o retirarse","Aceptar cualquier propuesta","Imponer condiciones","Evitar negociar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c17c1904-d78f-4714-a661-65523d90409a', 0, 'Da referencia y tranquilidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('32be548b-5da1-4f70-af56-6df9e66f24f5', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 8, 'Generar opciones de beneficio mutuo se hace:', '["Después de firmar","Nunca","Solo si la otra parte lo pide","Antes de decidir"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('32be548b-5da1-4f70-af56-6df9e66f24f5', 3, 'Amplía las posibilidades de acuerdo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('77665b25-3822-40d4-abad-d883882cb319', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 9, 'Un acuerdo verificable:', '["No tiene fechas","Permite comprobar si se cumplió","Es ambiguo","Es solo verbal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('77665b25-3822-40d4-abad-d883882cb319', 1, 'Facilita el seguimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('291cc177-1729-4f2c-a9f4-590abef45d16', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 10, 'Si un acuerdo no se cumple, primero conviene:', '["Escalar de inmediato","Ignorarlo","Romper la relación","Volver a conversar sobre las causas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('291cc177-1729-4f2c-a9f4-590abef45d16', 3, 'Entender antes de escalar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fba677b4-5f9a-4c22-adc0-691d5d47f8fe', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 11, 'La escalada de un conflicto puede terminar en:', '["Más productividad","Ataques personales y ruptura de la colaboración","Mejores relaciones automáticamente","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fba677b4-5f9a-4c22-adc0-691d5d47f8fe', 1, 'Por eso conviene abordarlo temprano.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('98348e2d-3d7a-495f-afa3-4fa2e9a93403', 'c8e5e4b9-31c4-4b78-a564-525ab247b822', 12, 'La frase "Ayúdame a entender cómo lo ves" sirve para:', '["Cerrar la conversación","Abrir la escucha de la otra versión","Imponer la propia idea","Terminar la relación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('98348e2d-3d7a-495f-afa3-4fa2e9a93403', 1, 'Invita al diálogo.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
