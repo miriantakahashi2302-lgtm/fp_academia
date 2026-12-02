@@ -1,0 +1,147 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CS-006 · Gestión y reporte de incidentes de seguridad</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Ciberseguridad y Cultura Digital · CS-006 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>Gestión y reporte de incidentes de seguridad</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso que prepara a los funcionarios y a los responsables de área para identificar incidentes de seguridad de la información, comunicarlos por los canales correctos, tomar las acciones iniciales adecuadas, preservar evidencias y cumplir sus responsabilidades durante la respuesta.</p>
+<p class="meta"><b>Público:</b> Todos los funcionarios; con contenidos específicos para supervisores, jefaturas y puntos de contacto de seguridad de cada área.<br><b>Nivel:</b> intermedio · <b>Duración:</b> 2.3 h · <b>Aprobación:</b> 75/100 · <b>Vigencia del certificado:</b> 12 meses</p>
+
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Distinguir un evento, un incidente y una vulnerabilidad de seguridad.</li><li>Identificar las señales de los incidentes más comunes en el puesto de trabajo.</li><li>Reportar incidentes por el canal oficial con la información necesaria.</li><li>Aplicar las acciones iniciales correctas y evitar las que agravan el daño.</li><li>Preservar evidencias digitales y físicas.</li><li>Describir los roles y responsabilidades en el ciclo de respuesta a incidentes.</li></ul>
+<p><b>Requisitos previos:</b> CS-001 Ciberseguridad para todos los funcionarios.</p>
+<p><b>Competencias:</b> Detección de incidentes · Comunicación de crisis · Respuesta inicial a incidentes</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Identificación de incidentes</a></li><li><a href="#m2">Canales de comunicación y reporte</a></li><li><a href="#m3">Acciones iniciales y preservación de evidencias</a></li><li><a href="#m4">Responsabilidades y ciclo de respuesta</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Identificación de incidentes</h2>
+<h3>1.1 ¿Qué es un incidente de seguridad? <span class="meta">(25 min)</span></h3>
+<h3>Conceptos básicos</h3>
+<ul>
+<li><strong>Evento:</strong> cualquier suceso observable en un sistema o proceso (un inicio de sesión, una alerta del antivirus).</li>
+<li><strong>Incidente:</strong> un evento o serie de eventos que <strong>compromete o amenaza</strong> la confidencialidad, integridad o disponibilidad de la información o de los sistemas, o que viola políticas de seguridad.</li>
+<li><strong>Vulnerabilidad:</strong> una debilidad que podría ser aprovechada (un equipo sin actualizar, una puerta sin cerrar).</li>
+</ul>
+<p>No hace falta que usted determine si algo &quot;es&quot; un incidente: <strong>si tiene dudas, repórtelo</strong>. El equipo responsable lo evaluará.</p>
+<h3>Tipos de incidentes frecuentes</h3>
+<table><thead><tr><th>Tipo</th><th>Ejemplos</th></tr></thead><tbody><tr><td>Ingeniería social</td><td>Phishing exitoso, entrega de credenciales, fraude por suplantación</td></tr><tr><td>Malware</td><td>Infección, ransomware, comportamiento extraño del equipo</td></tr><tr><td>Acceso no autorizado</td><td>Inicios de sesión desconocidos, cuentas compartidas, cambios no realizados por usted</td></tr><tr><td>Fuga de información</td><td>Envío erróneo, publicación indebida, pérdida de documentos</td></tr><tr><td>Pérdida o robo</td><td>Computadoras, teléfonos, memorias, documentos</td></tr><tr><td>Indisponibilidad</td><td>Sistemas caídos por ataques o fallas</td></tr><tr><td>Físicos</td><td>Accesos indebidos a áreas restringidas, personas no identificadas</td></tr><tr><td>Uso indebido</td><td>Uso de sistemas fuera de su finalidad, violación de políticas</td></tr></tbody></table>
+<h3>Señales de alerta en su puesto</h3>
+<ul>
+<li>El equipo se vuelve <strong>muy lento</strong> de repente, aparecen ventanas o programas desconocidos.</li>
+<li>Archivos con <strong>extensiones extrañas</strong> o que no se pueden abrir; notas de rescate.</li>
+<li><strong>Notificaciones de inicio de sesión</strong> o de cambio de contraseña que usted no realizó.</li>
+<li>Contactos que reciben <strong>mensajes que usted no envió</strong>.</li>
+<li><strong>Correos en &quot;Enviados&quot;</strong> que no escribió o reglas de reenvío desconocidas.</li>
+<li>El antivirus fue <strong>desactivado</strong> sin su intervención.</li>
+<li>Personas desconocidas en áreas restringidas o pidiendo acceso.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un asistente notó que varios clientes le respondían correos que él nunca había enviado. Lo reportó de inmediato: su cuenta había sido comprometida y el atacante tenía una regla que reenviaba los correos con facturas. Se cortó el acceso en menos de una hora.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Revise en su correo si existen reglas de reenvío o filtros que usted no configuró, y revise la actividad reciente de inicios de sesión si su servicio lo permite.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Un incidente de seguridad es un evento que compromete o puede comprometer la confidencialidad, integridad o disponibilidad de la información. Reconocer sus señales tempranas —en el equipo, en las cuentas, en el correo o en el entorno físico— permite reaccionar antes de que el daño crezca.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Qué es un incidente de seguridad?</b></p><ul><li class="">A) Cualquier inicio de sesión</li><li class="">B) Un correo publicitario</li><li class="ok">C) Un evento que compromete o amenaza la confidencialidad, integridad o disponibilidad ✔</li><li class="">D) Una actualización del sistema</li></ul><p class="exp">No todo evento es un incidente, pero ante la duda se reporta.</p></li><li><p><b>Si no está seguro de que algo sea un incidente, debe:</b></p><ul><li class="">A) Ignorarlo</li><li class="">B) Esperar a estar seguro</li><li class="">C) Investigarlo por su cuenta</li><li class="ok">D) Reportarlo para que lo evalúe el equipo responsable ✔</li></ul><p class="exp">La evaluación corresponde a los responsables; la demora agrava los daños.</p></li><li><p><b>¿Cuál es una señal de cuenta comprometida?</b></p><ul><li class="">A) Que el correo tenga carpetas</li><li class="">B) Recibir un boletín interno</li><li class="ok">C) Contactos que reciben mensajes que usted no envió ✔</li><li class="">D) Recibir publicidad</li></ul><p class="exp">Indica que otra persona está usando su cuenta.</p></li><li><p><b>Un equipo sin actualizar es un ejemplo de:</b></p><ul><li class="ok">A) Vulnerabilidad ✔</li><li class="">B) Fuga de información</li><li class="">C) Evento normal sin riesgo</li><li class="">D) Incidente</li></ul><p class="exp">Es una debilidad que podría aprovecharse.</p></li></ol>
+<h2 id="m2">Módulo 2. Canales de comunicación y reporte</h2>
+<h3>2.1 Reportar bien y a tiempo <span class="meta">(20 min)</span></h3>
+<h3>Canales habituales</h3>
+<p>Cada empresa define los suyos. Los más comunes son:</p>
+<ul>
+<li><strong>Mesa de ayuda o soporte</strong> (sistema de tickets, teléfono interno).</li>
+<li><strong>Correo o formulario de seguridad.</strong></li>
+<li><strong>Botón de reporte de phishing</strong> en el correo.</li>
+<li><strong>Supervisor directo</strong> como canal complementario.</li>
+<li><strong>Teléfono de emergencia</strong> para incidentes graves fuera del horario.</li>
+</ul>
+<blockquote>Si sospecha que su correo o su equipo están comprometidos, <strong>reporte por teléfono o en persona</strong>, no desde el canal posiblemente afectado.</blockquote>
+<h3>Información que debe incluir el reporte</h3>
+<ol>
+<li><strong>Quién</strong> reporta y cómo contactarlo.</li>
+<li><strong>Qué</strong> pasó: descripción breve y objetiva.</li>
+<li><strong>Cuándo</strong> se detectó y, si se sabe, cuándo comenzó.</li>
+<li><strong>Dónde:</strong> equipo, sistema, ubicación, cuentas involucradas.</li>
+<li><strong>Qué información</strong> podría estar afectada (datos de clientes, financieros, etc.).</li>
+<li><strong>Qué hizo</strong> usted hasta ahora.</li>
+</ol>
+<h3>Qué no hacer al comunicar</h3>
+<ul>
+<li>No difundir el incidente en grupos de chat ni redes sociales.</li>
+<li>No comunicarse con medios, clientes o autoridades por iniciativa propia: la comunicación externa la hacen los responsables designados.</li>
+<li>No especular ni culpar a personas.</li>
+<li>No minimizar (&quot;seguro no es nada&quot;) ni demorar el reporte por vergüenza.</li>
+</ul>
+<h3>Plazos</h3>
+<p>La rapidez es crítica. Además, según la normativa de cada país y los contratos, la empresa puede tener <strong>plazos legales</strong> para notificar ciertos incidentes a autoridades o personas afectadas. Un reporte tardío puede impedir cumplirlos.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una cajera notó que un técnico &#34;de mantenimiento&#34; sin identificación quería conectar un dispositivo a la computadora de caja. No lo permitió, llamó a su supervisor y reportó a seguridad. Se confirmó que no había ningún mantenimiento programado.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un jefe de área detecta que su computadora muestra una nota pidiendo un rescate en criptomonedas. Su primera idea es enviar un correo a todo el personal avisando. ¿Es correcto? ¿Qué canal y qué información debería usar para reportar?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Complete la ficha de contactos de seguridad de su empresa: canal principal, canal alternativo y teléfono de emergencia.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Los incidentes se reportan de inmediato por el canal oficial, con información clara sobre qué ocurrió, cuándo, qué sistemas o datos se afectan y qué acciones se tomaron. Si el canal habitual puede estar comprometido, se usa un canal alternativo.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>Sospecha que su correo está comprometido. ¿Cómo reporta?</b></p><ul><li class="">A) Por ese mismo correo</li><li class="">B) No reporta</li><li class="ok">C) Por teléfono o en persona ✔</li><li class="">D) Por redes sociales</li></ul><p class="exp">El canal afectado puede estar bajo control del atacante.</p></li><li><p><b>¿Qué datos debe incluir un reporte?</b></p><ul><li class="">A) Solo su nombre</li><li class="">B) Su opinión sobre el culpable</li><li class="ok">C) Qué, cuándo, dónde, información afectada y acciones realizadas ✔</li><li class="">D) Solo una captura de pantalla</li></ul><p class="exp">Permite evaluar y priorizar la respuesta.</p></li><li><p><b>¿Quién comunica un incidente a clientes o medios?</b></p><ul><li class="ok">A) Los responsables designados por la empresa ✔</li><li class="">B) El primero que lo detecta</li><li class="">C) Cualquier funcionario</li><li class="">D) Nadie nunca</li></ul><p class="exp">La comunicación externa debe ser coordinada.</p></li><li><p><b>¿Por qué la demora en reportar puede tener consecuencias legales?</b></p><ul><li class="">A) Porque la ley prohíbe reportar</li><li class="">B) Porque se pierde la garantía del equipo</li><li class="">C) No tiene consecuencias</li><li class="ok">D) Puede impedir cumplir plazos de notificación exigidos ✔</li></ul><p class="exp">Algunas normativas y contratos fijan plazos de notificación.</p></li></ol>
+<h2 id="m3">Módulo 3. Acciones iniciales y preservación de evidencias</h2>
+<h3>3.1 Qué hacer y qué no hacer <span class="meta">(25 min)</span></h3>
+<h3>Acciones iniciales recomendadas</h3>
+<table><thead><tr><th>Situación</th><th>Acción inicial</th></tr></thead><tbody><tr><td>Equipo con posible malware o ransomware</td><td>Desconectar de la red (cable y Wi-Fi) si el procedimiento lo indica; <strong>no apagar</strong>; reportar</td></tr><tr><td>Credenciales entregadas en un sitio falso</td><td>Reportar y cambiar la contraseña desde un equipo seguro según indicaciones</td></tr><tr><td>Pérdida o robo de dispositivo</td><td>Reportar de inmediato para bloqueo y borrado remoto</td></tr><tr><td>Envío erróneo de información</td><td>Reportar; no reenviar más; según indicaciones, pedir eliminación al receptor</td></tr><tr><td>Persona no autorizada en un área</td><td>Avisar a seguridad física; no confrontar si hay riesgo</td></tr></tbody></table>
+<h3>Lo que NO debe hacer</h3>
+<ul>
+<li><strong>Apagar o reiniciar</strong> el equipo sin instrucciones (se pierde información en memoria útil para la investigación).</li>
+<li><strong>Borrar</strong> correos, archivos, mensajes o registros.</li>
+<li><strong>Ejecutar herramientas</strong> de limpieza o &quot;antivirus milagrosos&quot; descargados.</li>
+<li><strong>Pagar</strong> rescates o negociar con atacantes.</li>
+<li><strong>Investigar</strong> por su cuenta, acceder a otros sistemas o &quot;probar&quot; el enlace malicioso.</li>
+<li><strong>Reinstalar</strong> el sistema.</li>
+</ul>
+<h3>Preservación de evidencias</h3>
+<p>La evidencia permite entender qué ocurrió, reparar correctamente, cumplir obligaciones legales y, si corresponde, presentar denuncias.</p>
+<ul>
+<li><strong>Conserve</strong> los mensajes originales (correo con encabezados, mensajes de chat, SMS).</li>
+<li><strong>Anote</strong> de inmediato: hora, lo que vio, mensajes en pantalla, acciones realizadas. Una <strong>foto de la pantalla con el teléfono</strong> puede ser útil.</li>
+<li><strong>No manipule</strong> el equipo más de lo indicado.</li>
+<li><strong>Entregue</strong> dispositivos y documentos al responsable, registrando quién los recibe (cadena de custodia).</li>
+<li>En incidentes físicos, <strong>no altere</strong> el lugar.</li>
+</ul>
+<h3>Cadena de custodia</h3>
+<p>Es el registro de <strong>quién tuvo una evidencia, cuándo y qué hizo con ella</strong>. Garantiza que no fue alterada y puede ser necesaria si el caso llega a instancias legales.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>En una distribuidora, el antivirus alertó de un archivo malicioso. El empleado no apagó la computadora: desconectó el cable de red, sacó una foto de la alerta, anotó la hora y llamó a soporte. El análisis permitió identificar el correo de origen y bloquearlo para toda la empresa.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un analista ve que sus archivos tienen la extensión &#34;.locked&#34; y hay una nota de rescate. Un compañero le sugiere reiniciar la computadora y restaurar una copia de seguridad que tiene en un disco externo personal. Evalúe la sugerencia y describa la secuencia correcta de acciones.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Redacte, en una tarjeta, las cinco acciones que debe hacer y las cinco que debe evitar ante un incidente en su equipo, y colóquela cerca de su puesto.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Las acciones iniciales buscan contener el daño sin destruir evidencias: desconectar de la red si el procedimiento lo indica, no apagar ni borrar, no intentar &#34;arreglar&#34; por cuenta propia, anotar lo observado y seguir las instrucciones del equipo responsable.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>Ante un posible ransomware, ¿qué conviene evitar?</b></p><ul><li class="">A) Reportar</li><li class="">B) Anotar la hora</li><li class="">C) Desconectar de la red según el procedimiento</li><li class="ok">D) Apagar el equipo sin instrucciones ✔</li></ul><p class="exp">Apagar puede destruir información útil para la investigación.</p></li><li><p><b>¿Qué es la cadena de custodia?</b></p><ul><li class="">A) Una cadena física para el equipo</li><li class="">B) Un tipo de contraseña</li><li class="ok">C) El registro de quién tuvo una evidencia, cuándo y qué hizo con ella ✔</li><li class="">D) Una red de seguridad</li></ul><p class="exp">Garantiza la integridad de la evidencia.</p></li><li><p><b>¿Por qué no borrar el correo malicioso tras reportarlo, salvo indicación?</b></p><ul><li class="">A) Porque es obligatorio guardarlo siempre</li><li class="">B) Por costumbre</li><li class="">C) Porque ocupa espacio</li><li class="ok">D) Porque es evidencia útil para la investigación ✔</li></ul><p class="exp">Sus encabezados permiten rastrear el origen y bloquear otros envíos.</p></li><li><p><b>¿Debe pagarse un rescate?</b></p><ul><li class="">A) Sí, siempre</li><li class="">B) Sí, si es poco dinero</li><li class="ok">C) No; la decisión y la respuesta corresponden a los responsables, y pagar no garantiza nada ✔</li><li class="">D) Sí, si el atacante lo pide amablemente</li></ul><p class="exp">Los funcionarios nunca negocian ni pagan; la empresa decide con asesoramiento.</p></li></ol>
+<h2 id="m4">Módulo 4. Responsabilidades y ciclo de respuesta</h2>
+<h3>4.1 Quién hace qué <span class="meta">(25 min)</span></h3>
+<h3>El ciclo de respuesta</h3>
+<p>Los marcos de referencia internacionales describen fases similares:</p>
+<ol>
+<li><strong>Preparación:</strong> políticas, equipo de respuesta, contactos, herramientas, capacitación y simulacros.</li>
+<li><strong>Detección y análisis:</strong> recibir reportes y alertas, confirmar el incidente, evaluar su alcance y prioridad.</li>
+<li><strong>Contención:</strong> limitar el daño (aislar equipos, bloquear cuentas o remitentes).</li>
+<li><strong>Erradicación y recuperación:</strong> eliminar la causa, restaurar sistemas y datos, verificar el funcionamiento normal.</li>
+<li><strong>Lecciones aprendidas:</strong> analizar qué pasó y mejorar controles y procedimientos.</li>
+</ol>
+<h3>Responsabilidades por rol</h3>
+<table><thead><tr><th>Rol</th><th>Responsabilidades</th></tr></thead><tbody><tr><td>Funcionario</td><td>Detectar, reportar de inmediato, tomar acciones iniciales, preservar evidencias, colaborar y mantener reserva</td></tr><tr><td>Supervisor o jefatura</td><td>Facilitar el reporte, apoyar la continuidad del área, no castigar reportes de buena fe, comunicar instrucciones</td></tr><tr><td>Equipo de respuesta (interno o externo)</td><td>Analizar, contener, erradicar, recuperar, documentar</td></tr><tr><td>Dirección</td><td>Decidir sobre impactos de negocio, recursos, comunicación externa y obligaciones legales</td></tr><tr><td>Legal y protección de datos</td><td>Evaluar obligaciones de notificación y aspectos contractuales</td></tr><tr><td>Comunicación</td><td>Mensajes internos y externos coordinados</td></tr></tbody></table>
+<h3>Clasificación de la severidad</h3>
+<p>Es habitual clasificar los incidentes (por ejemplo, <strong>bajo, medio, alto, crítico</strong>) según:</p>
+<ul>
+<li>Cantidad de personas o sistemas afectados.</li>
+<li>Tipo de información comprometida.</li>
+<li>Impacto en la operación y en los clientes.</li>
+<li>Implicancias legales o reputacionales.</li>
+</ul>
+<h3>Simulacros</h3>
+<p>Un plan que nunca se probó suele fallar el día que se necesita. Los <strong>ejercicios de mesa</strong> (discutir un escenario) y los simulacros ayudan a que cada persona sepa qué hacer.</p>
+<h3>Cultura de reporte</h3>
+<p>Los funcionarios reportan más y antes cuando saben que <strong>no serán castigados por un error cometido de buena fe</strong>. Las sanciones se reservan para ocultamientos, negligencia grave o mala fe.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una empresa de logística realiza cada seis meses un ejercicio de mesa: se plantea un escenario (por ejemplo, ransomware en el sistema de despacho) y cada área explica qué haría. En el último ejercicio descubrieron que nadie tenía el teléfono del proveedor de respaldo, y lo corrigieron.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Después de un incidente de fuga de datos, la gerencia decide sancionar a la funcionaria que lo reportó porque había enviado el archivo por error. En los meses siguientes, los reportes de incidentes caen a cero. Analice la situación y proponga cómo debería manejarse.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Identifique quiénes cumplen en su empresa los roles de la tabla de responsabilidades. Si algún rol no está definido, anótelo como una mejora a proponer.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La respuesta a incidentes sigue un ciclo: preparación, detección y análisis, contención, erradicación y recuperación, y lecciones aprendidas. Cada rol —funcionario, supervisor, equipo de respuesta, dirección— tiene responsabilidades claras que se ejercitan antes de que ocurra un incidente real.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué fase busca limitar el daño, por ejemplo aislando equipos?</b></p><ul><li class="">A) Detección</li><li class="">B) Preparación</li><li class="">C) Lecciones aprendidas</li><li class="ok">D) Contención ✔</li></ul><p class="exp">La contención evita que el incidente se propague.</p></li><li><p><b>¿Para qué sirve la fase de lecciones aprendidas?</b></p><ul><li class="">A) Para cerrar el caso sin registro</li><li class="">B) Para comprar equipos</li><li class="">C) Para buscar culpables</li><li class="ok">D) Para mejorar controles y procedimientos ✔</li></ul><p class="exp">Evita que el incidente se repita.</p></li><li><p><b>¿Qué favorece una cultura de reporte?</b></p><ul><li class="">A) Ocultar incidentes</li><li class="">B) Sancionar todo error</li><li class="">C) Reportar solo lo grave</li><li class="ok">D) No castigar reportes de buena fe ✔</li></ul><p class="exp">Las personas reportan antes si no temen represalias.</p></li><li><p><b>¿Qué es un ejercicio de mesa?</b></p><ul><li class="">A) Una reunión social</li><li class="">B) Un inventario de muebles</li><li class="ok">C) La discusión de un escenario de incidente para practicar la respuesta ✔</li><li class="">D) Una auditoría contable</li></ul><p class="exp">Permite detectar fallas del plan antes de un incidente real.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Cuál es un ejemplo de incidente de seguridad?</b></p><ul><li class="ok">A) Pérdida de una computadora con información de clientes ✔</li><li class="">B) Cambiar el fondo de pantalla</li><li class="">C) Recibir un boletín interno</li><li class="">D) Instalar una actualización aprobada</li></ul><p class="exp">Compromete la confidencialidad de la información.</p></li><li><p><b>Recibe una notificación de cambio de contraseña que no realizó. ¿Qué hace?</b></p><ul><li class="">A) Espera unos días</li><li class="ok">B) Reporta de inmediato por un canal seguro ✔</li><li class="">C) La ignora</li><li class="">D) Responde el correo de notificación</li></ul><p class="exp">Puede indicar que su cuenta fue tomada.</p></li><li><p><b>¿Qué acción inicial es adecuada ante un equipo infectado, si el procedimiento lo indica?</b></p><ul><li class="">A) Formatear el disco</li><li class="">B) Prestarlo a soporte de un amigo</li><li class="">C) Reinstalar el sistema</li><li class="ok">D) Desconectarlo de la red sin apagarlo ✔</li></ul><p class="exp">Contiene la propagación preservando evidencias.</p></li><li><p><b>¿Qué información es útil anotar al detectar un incidente?</b></p><ul><li class="">A) El clima</li><li class="">B) Nada</li><li class="ok">C) Hora, lo observado y las acciones realizadas ✔</li><li class="">D) Solo su nombre</li></ul><p class="exp">Ayuda a reconstruir lo ocurrido.</p></li><li><p><b>¿Por qué no investigar un incidente por su cuenta?</b></p><ul><li class="">A) Porque es aburrido</li><li class="ok">B) Porque puede alterar evidencias o agravar el daño ✔</li><li class="">C) Porque está prohibido usar la computadora</li><li class="">D) No hay problema en hacerlo</li></ul><p class="exp">La investigación corresponde al equipo responsable.</p></li><li><p><b>¿Qué fase incluye simulacros y capacitación?</b></p><ul><li class="">A) Recuperación</li><li class="ok">B) Preparación ✔</li><li class="">C) Contención</li><li class="">D) Erradicación</li></ul><p class="exp">Prepara a la organización antes de un incidente.</p></li><li><p><b>Un desconocido sin identificación quiere conectar un dispositivo a un equipo. ¿Qué hace?</b></p><ul><li class="">A) Lo deja solo con el equipo</li><li class="">B) Le presta su usuario</li><li class="">C) Se lo permite</li><li class="ok">D) No lo permite y avisa a su supervisor o a seguridad ✔</li></ul><p class="exp">Puede ser un intento de acceso físico malicioso.</p></li><li><p><b>¿Quién decide la comunicación externa de un incidente?</b></p><ul><li class="">A) El atacante</li><li class="">B) El funcionario que lo detectó</li><li class="ok">C) La dirección con los responsables designados ✔</li><li class="">D) Los clientes</li></ul><p class="exp">Debe ser coordinada y considerar obligaciones legales.</p></li><li><p><b>¿Qué criterio se usa para clasificar la severidad?</b></p><ul><li class="">A) El nombre del sistema</li><li class="">B) La hora del día</li><li class="ok">C) Impacto en operación, información comprometida y personas afectadas ✔</li><li class="">D) El color del equipo</li></ul><p class="exp">Permite priorizar la respuesta.</p></li><li><p><b>¿Qué no se debe hacer con un mensaje de rescate?</b></p><ul><li class="">A) Reportarlo</li><li class="">B) Anotar la hora</li><li class="ok">C) Negociar o pagar por iniciativa propia ✔</li><li class="">D) Fotografiarlo</li></ul><p class="exp">Las decisiones corresponden a la empresa con asesoramiento.</p></li><li><p><b>¿Qué rol tiene el supervisor ante un incidente?</b></p><ul><li class="">A) Castigar al que reporta</li><li class="">B) Investigar técnicamente</li><li class="">C) Ocultar el incidente</li><li class="ok">D) Facilitar el reporte, apoyar la continuidad y comunicar instrucciones ✔</li></ul><p class="exp">Es un facilitador clave de la respuesta.</p></li><li><p><b>Una vulnerabilidad es:</b></p><ul><li class="ok">A) Una debilidad que podría ser aprovechada ✔</li><li class="">B) Un antivirus</li><li class="">C) Un tipo de reporte</li><li class="">D) Un incidente ya ocurrido</li></ul><p class="exp">Corregirla previene incidentes.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Formulario de reporte de incidentes:</b> Campos mínimos: quién, qué, cuándo, dónde, información afectada y acciones.</li><li><b>Tarjeta de acciones iniciales:</b> Qué hacer y qué evitar, para tener junto al puesto de trabajo.</li><li><b>Guía para un ejercicio de mesa:</b> Escenario, preguntas y registro de mejoras.</li><li><b>Registro de cadena de custodia:</b> Plantilla para documentar entrega de evidencias.</li></ul>
+<h2>Referencias</h2><ul><li>NIST Special Publication 800-61: Computer Security Incident Handling Guide (y su revisión vigente). National Institute of Standards and Technology (NIST, EE. UU.)</li><li>ISO/IEC 27035 — Gestión de incidentes de seguridad de la información (referencia general). International Organization for Standardization (ISO) / IEC</li><li>Report a Cyber Issue / Incident Response resources. Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.). <a href="https://www.cisa.gov/report">https://www.cisa.gov/report</a></li></ul></main></body></html>

@@ -1384,6 +1384,204 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('05132a5c-5f86-4e06-abde-d9f7f9e2026c', '146497e0-12ab-419c-aaf6-09c68467d8a0', 12, 'Después de un fraude, ¿cuál es el enfoque correcto?', '["Analizar qué control falló y mejorar el protocolo","Cambiar de banco","No comunicarlo","Buscar un culpable y cerrar el tema"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('05132a5c-5f86-4e06-abde-d9f7f9e2026c', 0, 'El aprendizaje organizacional evita que se repita.');
 
+-- CS-006 · Gestión y reporte de incidentes de seguridad (v1.0.0)
+delete from public.courses where id = '006564bb-2e94-45ba-ad1d-f820beb180f1';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('006564bb-2e94-45ba-ad1d-f820beb180f1', null, 'CS-006', 'Gestión y reporte de incidentes de seguridad', (select id from public.course_categories where code = 'CS'), 'Curso que prepara a los funcionarios y a los responsables de área para identificar incidentes de seguridad de la información, comunicarlos por los canales correctos, tomar las acciones iniciales adecuadas, preservar evidencias y cumplir sus responsabilidades durante la respuesta.', 'Todos los funcionarios; con contenidos específicos para supervisores, jefaturas y puntos de contacto de seguridad de cada área.', 'intermedio', 140, array['Distinguir un evento, un incidente y una vulnerabilidad de seguridad.','Identificar las señales de los incidentes más comunes en el puesto de trabajo.','Reportar incidentes por el canal oficial con la información necesaria.','Aplicar las acciones iniciales correctas y evitar las que agravan el daño.','Preservar evidencias digitales y físicas.','Describir los roles y responsabilidades en el ciclo de respuesta a incidentes.']::text[], array['CS-001 Ciberseguridad para todos los funcionarios.']::text[], array['Detección de incidentes','Comunicación de crisis','Respuesta inicial a incidentes']::text[], 75, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-61: Computer Security Incident Handling Guide (y su revisión vigente)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)"},{"title":"ISO/IEC 27035 — Gestión de incidentes de seguridad de la información (referencia general)","publisher":"International Organization for Standardization (ISO) / IEC"},{"title":"Report a Cyber Issue / Incident Response resources","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/report"}],"resources":[{"title":"Formulario de reporte de incidentes","description":"Campos mínimos: quién, qué, cuándo, dónde, información afectada y acciones."},{"title":"Tarjeta de acciones iniciales","description":"Qué hacer y qué evitar, para tener junto al puesto de trabajo."},{"title":"Guía para un ejercicio de mesa","description":"Escenario, preguntas y registro de mejoras."},{"title":"Registro de cadena de custodia","description":"Plantilla para documentar entrega de evidencias."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('4f8b9108-8aa2-4be9-a9a0-8d0ff17e6043', '006564bb-2e94-45ba-ad1d-f820beb180f1', 1, 'Identificación de incidentes', 'Un incidente de seguridad es un evento que compromete o puede comprometer la confidencialidad, integridad o disponibilidad de la información. Reconocer sus señales tempranas —en el equipo, en las cuentas, en el correo o en el entorno físico— permite reaccionar antes de que el daño crezca.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('eff306eb-d3bc-420a-ad37-25d45d7ce41a', '4f8b9108-8aa2-4be9-a9a0-8d0ff17e6043', 1, '¿Qué es un incidente de seguridad?', '## Conceptos básicos
+
+- **Evento:** cualquier suceso observable en un sistema o proceso (un inicio de sesión, una alerta del antivirus).
+- **Incidente:** un evento o serie de eventos que **compromete o amenaza** la confidencialidad, integridad o disponibilidad de la información o de los sistemas, o que viola políticas de seguridad.
+- **Vulnerabilidad:** una debilidad que podría ser aprovechada (un equipo sin actualizar, una puerta sin cerrar).
+
+No hace falta que usted determine si algo "es" un incidente: **si tiene dudas, repórtelo**. El equipo responsable lo evaluará.
+
+## Tipos de incidentes frecuentes
+
+| Tipo | Ejemplos |
+|---|---|
+| Ingeniería social | Phishing exitoso, entrega de credenciales, fraude por suplantación |
+| Malware | Infección, ransomware, comportamiento extraño del equipo |
+| Acceso no autorizado | Inicios de sesión desconocidos, cuentas compartidas, cambios no realizados por usted |
+| Fuga de información | Envío erróneo, publicación indebida, pérdida de documentos |
+| Pérdida o robo | Computadoras, teléfonos, memorias, documentos |
+| Indisponibilidad | Sistemas caídos por ataques o fallas |
+| Físicos | Accesos indebidos a áreas restringidas, personas no identificadas |
+| Uso indebido | Uso de sistemas fuera de su finalidad, violación de políticas |
+
+## Señales de alerta en su puesto
+
+- El equipo se vuelve **muy lento** de repente, aparecen ventanas o programas desconocidos.
+- Archivos con **extensiones extrañas** o que no se pueden abrir; notas de rescate.
+- **Notificaciones de inicio de sesión** o de cambio de contraseña que usted no realizó.
+- Contactos que reciben **mensajes que usted no envió**.
+- **Correos en "Enviados"** que no escribió o reglas de reenvío desconocidas.
+- El antivirus fue **desactivado** sin su intervención.
+- Personas desconocidas en áreas restringidas o pidiendo acceso.', 'Un asistente notó que varios clientes le respondían correos que él nunca había enviado. Lo reportó de inmediato: su cuenta había sido comprometida y el atacante tenía una regla que reenviaba los correos con facturas. Se cortó el acceso en menos de una hora.', null, 'Revise en su correo si existen reglas de reenvío o filtros que usted no configuró, y revise la actividad reciente de inicios de sesión si su servicio lo permite.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('0d046276-5335-4003-a31d-1c84cc19b3e3', '006564bb-2e94-45ba-ad1d-f820beb180f1', '4f8b9108-8aa2-4be9-a9a0-8d0ff17e6043', 'module', 'Evaluación: Identificación de incidentes');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('87392809-4c05-47cc-ad20-514c4f67e666', '0d046276-5335-4003-a31d-1c84cc19b3e3', 1, '¿Qué es un incidente de seguridad?', '["Cualquier inicio de sesión","Un correo publicitario","Un evento que compromete o amenaza la confidencialidad, integridad o disponibilidad","Una actualización del sistema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('87392809-4c05-47cc-ad20-514c4f67e666', 2, 'No todo evento es un incidente, pero ante la duda se reporta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7efb7659-ea47-4393-afc9-718f3886bd2d', '0d046276-5335-4003-a31d-1c84cc19b3e3', 2, 'Si no está seguro de que algo sea un incidente, debe:', '["Ignorarlo","Esperar a estar seguro","Investigarlo por su cuenta","Reportarlo para que lo evalúe el equipo responsable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7efb7659-ea47-4393-afc9-718f3886bd2d', 3, 'La evaluación corresponde a los responsables; la demora agrava los daños.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5733bacf-22b1-4a97-ac6e-4c2d207f8652', '0d046276-5335-4003-a31d-1c84cc19b3e3', 3, '¿Cuál es una señal de cuenta comprometida?', '["Que el correo tenga carpetas","Recibir un boletín interno","Contactos que reciben mensajes que usted no envió","Recibir publicidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5733bacf-22b1-4a97-ac6e-4c2d207f8652', 2, 'Indica que otra persona está usando su cuenta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e200f06d-15dc-473e-aa3b-d5e4a2a4a968', '0d046276-5335-4003-a31d-1c84cc19b3e3', 4, 'Un equipo sin actualizar es un ejemplo de:', '["Vulnerabilidad","Fuga de información","Evento normal sin riesgo","Incidente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e200f06d-15dc-473e-aa3b-d5e4a2a4a968', 0, 'Es una debilidad que podría aprovecharse.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('04487804-883d-495b-a4f2-057e4a420778', '006564bb-2e94-45ba-ad1d-f820beb180f1', 2, 'Canales de comunicación y reporte', 'Los incidentes se reportan de inmediato por el canal oficial, con información clara sobre qué ocurrió, cuándo, qué sistemas o datos se afectan y qué acciones se tomaron. Si el canal habitual puede estar comprometido, se usa un canal alternativo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('96a265b4-51eb-4bef-a93e-39fa4f996c53', '04487804-883d-495b-a4f2-057e4a420778', 1, 'Reportar bien y a tiempo', '## Canales habituales
+
+Cada empresa define los suyos. Los más comunes son:
+
+- **Mesa de ayuda o soporte** (sistema de tickets, teléfono interno).
+- **Correo o formulario de seguridad.**
+- **Botón de reporte de phishing** en el correo.
+- **Supervisor directo** como canal complementario.
+- **Teléfono de emergencia** para incidentes graves fuera del horario.
+
+> Si sospecha que su correo o su equipo están comprometidos, **reporte por teléfono o en persona**, no desde el canal posiblemente afectado.
+
+## Información que debe incluir el reporte
+
+1. **Quién** reporta y cómo contactarlo.
+2. **Qué** pasó: descripción breve y objetiva.
+3. **Cuándo** se detectó y, si se sabe, cuándo comenzó.
+4. **Dónde:** equipo, sistema, ubicación, cuentas involucradas.
+5. **Qué información** podría estar afectada (datos de clientes, financieros, etc.).
+6. **Qué hizo** usted hasta ahora.
+
+## Qué no hacer al comunicar
+
+- No difundir el incidente en grupos de chat ni redes sociales.
+- No comunicarse con medios, clientes o autoridades por iniciativa propia: la comunicación externa la hacen los responsables designados.
+- No especular ni culpar a personas.
+- No minimizar ("seguro no es nada") ni demorar el reporte por vergüenza.
+
+## Plazos
+
+La rapidez es crítica. Además, según la normativa de cada país y los contratos, la empresa puede tener **plazos legales** para notificar ciertos incidentes a autoridades o personas afectadas. Un reporte tardío puede impedir cumplirlos.', 'Una cajera notó que un técnico "de mantenimiento" sin identificación quería conectar un dispositivo a la computadora de caja. No lo permitió, llamó a su supervisor y reportó a seguridad. Se confirmó que no había ningún mantenimiento programado.', 'Un jefe de área detecta que su computadora muestra una nota pidiendo un rescate en criptomonedas. Su primera idea es enviar un correo a todo el personal avisando. ¿Es correcto? ¿Qué canal y qué información debería usar para reportar?', 'Complete la ficha de contactos de seguridad de su empresa: canal principal, canal alternativo y teléfono de emergencia.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7e40dcff-718d-4c70-a2af-cdfec1108364', '006564bb-2e94-45ba-ad1d-f820beb180f1', '04487804-883d-495b-a4f2-057e4a420778', 'module', 'Evaluación: Canales de comunicación y reporte');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a90d6f13-4e08-4bad-aed1-2127459abc9f', '7e40dcff-718d-4c70-a2af-cdfec1108364', 1, 'Sospecha que su correo está comprometido. ¿Cómo reporta?', '["Por ese mismo correo","No reporta","Por teléfono o en persona","Por redes sociales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a90d6f13-4e08-4bad-aed1-2127459abc9f', 2, 'El canal afectado puede estar bajo control del atacante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2e5b326-3184-44fa-a1f5-9faae188ae40', '7e40dcff-718d-4c70-a2af-cdfec1108364', 2, '¿Qué datos debe incluir un reporte?', '["Solo su nombre","Su opinión sobre el culpable","Qué, cuándo, dónde, información afectada y acciones realizadas","Solo una captura de pantalla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2e5b326-3184-44fa-a1f5-9faae188ae40', 2, 'Permite evaluar y priorizar la respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9731e6b9-5ce1-45bd-a586-1d712d65b59a', '7e40dcff-718d-4c70-a2af-cdfec1108364', 3, '¿Quién comunica un incidente a clientes o medios?', '["Los responsables designados por la empresa","El primero que lo detecta","Cualquier funcionario","Nadie nunca"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9731e6b9-5ce1-45bd-a586-1d712d65b59a', 0, 'La comunicación externa debe ser coordinada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c662547c-b0ea-470c-a254-311ee9546319', '7e40dcff-718d-4c70-a2af-cdfec1108364', 4, '¿Por qué la demora en reportar puede tener consecuencias legales?', '["Porque la ley prohíbe reportar","Porque se pierde la garantía del equipo","No tiene consecuencias","Puede impedir cumplir plazos de notificación exigidos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c662547c-b0ea-470c-a254-311ee9546319', 3, 'Algunas normativas y contratos fijan plazos de notificación.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('007c75d9-4ef7-4dfa-a4ff-dae935e3721e', '006564bb-2e94-45ba-ad1d-f820beb180f1', 3, 'Acciones iniciales y preservación de evidencias', 'Las acciones iniciales buscan contener el daño sin destruir evidencias: desconectar de la red si el procedimiento lo indica, no apagar ni borrar, no intentar "arreglar" por cuenta propia, anotar lo observado y seguir las instrucciones del equipo responsable.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('730f7f84-2b1a-4d8b-ad38-b808fc9b10d0', '007c75d9-4ef7-4dfa-a4ff-dae935e3721e', 1, 'Qué hacer y qué no hacer', '## Acciones iniciales recomendadas
+
+| Situación | Acción inicial |
+|---|---|
+| Equipo con posible malware o ransomware | Desconectar de la red (cable y Wi-Fi) si el procedimiento lo indica; **no apagar**; reportar |
+| Credenciales entregadas en un sitio falso | Reportar y cambiar la contraseña desde un equipo seguro según indicaciones |
+| Pérdida o robo de dispositivo | Reportar de inmediato para bloqueo y borrado remoto |
+| Envío erróneo de información | Reportar; no reenviar más; según indicaciones, pedir eliminación al receptor |
+| Persona no autorizada en un área | Avisar a seguridad física; no confrontar si hay riesgo |
+
+## Lo que NO debe hacer
+
+- **Apagar o reiniciar** el equipo sin instrucciones (se pierde información en memoria útil para la investigación).
+- **Borrar** correos, archivos, mensajes o registros.
+- **Ejecutar herramientas** de limpieza o "antivirus milagrosos" descargados.
+- **Pagar** rescates o negociar con atacantes.
+- **Investigar** por su cuenta, acceder a otros sistemas o "probar" el enlace malicioso.
+- **Reinstalar** el sistema.
+
+## Preservación de evidencias
+
+La evidencia permite entender qué ocurrió, reparar correctamente, cumplir obligaciones legales y, si corresponde, presentar denuncias.
+
+- **Conserve** los mensajes originales (correo con encabezados, mensajes de chat, SMS).
+- **Anote** de inmediato: hora, lo que vio, mensajes en pantalla, acciones realizadas. Una **foto de la pantalla con el teléfono** puede ser útil.
+- **No manipule** el equipo más de lo indicado.
+- **Entregue** dispositivos y documentos al responsable, registrando quién los recibe (cadena de custodia).
+- En incidentes físicos, **no altere** el lugar.
+
+## Cadena de custodia
+
+Es el registro de **quién tuvo una evidencia, cuándo y qué hizo con ella**. Garantiza que no fue alterada y puede ser necesaria si el caso llega a instancias legales.', 'En una distribuidora, el antivirus alertó de un archivo malicioso. El empleado no apagó la computadora: desconectó el cable de red, sacó una foto de la alerta, anotó la hora y llamó a soporte. El análisis permitió identificar el correo de origen y bloquearlo para toda la empresa.', 'Un analista ve que sus archivos tienen la extensión ".locked" y hay una nota de rescate. Un compañero le sugiere reiniciar la computadora y restaurar una copia de seguridad que tiene en un disco externo personal. Evalúe la sugerencia y describa la secuencia correcta de acciones.', 'Redacte, en una tarjeta, las cinco acciones que debe hacer y las cinco que debe evitar ante un incidente en su equipo, y colóquela cerca de su puesto.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('41073daf-fb0a-4c34-aed8-e6b05ff66e31', '006564bb-2e94-45ba-ad1d-f820beb180f1', '007c75d9-4ef7-4dfa-a4ff-dae935e3721e', 'module', 'Evaluación: Acciones iniciales y preservación de evidencias');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e250fb72-65f9-4712-ab26-83e1b2bf772d', '41073daf-fb0a-4c34-aed8-e6b05ff66e31', 1, 'Ante un posible ransomware, ¿qué conviene evitar?', '["Reportar","Anotar la hora","Desconectar de la red según el procedimiento","Apagar el equipo sin instrucciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e250fb72-65f9-4712-ab26-83e1b2bf772d', 3, 'Apagar puede destruir información útil para la investigación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('658b015b-6660-4cbb-a5d7-7428104ac810', '41073daf-fb0a-4c34-aed8-e6b05ff66e31', 2, '¿Qué es la cadena de custodia?', '["Una cadena física para el equipo","Un tipo de contraseña","El registro de quién tuvo una evidencia, cuándo y qué hizo con ella","Una red de seguridad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('658b015b-6660-4cbb-a5d7-7428104ac810', 2, 'Garantiza la integridad de la evidencia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3b12ea80-3dd9-4d9c-aa6a-f095bdda4483', '41073daf-fb0a-4c34-aed8-e6b05ff66e31', 3, '¿Por qué no borrar el correo malicioso tras reportarlo, salvo indicación?', '["Porque es obligatorio guardarlo siempre","Por costumbre","Porque ocupa espacio","Porque es evidencia útil para la investigación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3b12ea80-3dd9-4d9c-aa6a-f095bdda4483', 3, 'Sus encabezados permiten rastrear el origen y bloquear otros envíos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1ff2664f-b848-4f39-a65b-c5de3e8056d2', '41073daf-fb0a-4c34-aed8-e6b05ff66e31', 4, '¿Debe pagarse un rescate?', '["Sí, siempre","Sí, si es poco dinero","No; la decisión y la respuesta corresponden a los responsables, y pagar no garantiza nada","Sí, si el atacante lo pide amablemente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1ff2664f-b848-4f39-a65b-c5de3e8056d2', 2, 'Los funcionarios nunca negocian ni pagan; la empresa decide con asesoramiento.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('7ba8127a-ba41-49c1-ae85-a91f6b303b44', '006564bb-2e94-45ba-ad1d-f820beb180f1', 4, 'Responsabilidades y ciclo de respuesta', 'La respuesta a incidentes sigue un ciclo: preparación, detección y análisis, contención, erradicación y recuperación, y lecciones aprendidas. Cada rol —funcionario, supervisor, equipo de respuesta, dirección— tiene responsabilidades claras que se ejercitan antes de que ocurra un incidente real.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('aac01dfa-3602-40ff-aee2-2f95cc4f086b', '7ba8127a-ba41-49c1-ae85-a91f6b303b44', 1, 'Quién hace qué', '## El ciclo de respuesta
+
+Los marcos de referencia internacionales describen fases similares:
+
+1. **Preparación:** políticas, equipo de respuesta, contactos, herramientas, capacitación y simulacros.
+2. **Detección y análisis:** recibir reportes y alertas, confirmar el incidente, evaluar su alcance y prioridad.
+3. **Contención:** limitar el daño (aislar equipos, bloquear cuentas o remitentes).
+4. **Erradicación y recuperación:** eliminar la causa, restaurar sistemas y datos, verificar el funcionamiento normal.
+5. **Lecciones aprendidas:** analizar qué pasó y mejorar controles y procedimientos.
+
+## Responsabilidades por rol
+
+| Rol | Responsabilidades |
+|---|---|
+| Funcionario | Detectar, reportar de inmediato, tomar acciones iniciales, preservar evidencias, colaborar y mantener reserva |
+| Supervisor o jefatura | Facilitar el reporte, apoyar la continuidad del área, no castigar reportes de buena fe, comunicar instrucciones |
+| Equipo de respuesta (interno o externo) | Analizar, contener, erradicar, recuperar, documentar |
+| Dirección | Decidir sobre impactos de negocio, recursos, comunicación externa y obligaciones legales |
+| Legal y protección de datos | Evaluar obligaciones de notificación y aspectos contractuales |
+| Comunicación | Mensajes internos y externos coordinados |
+
+## Clasificación de la severidad
+
+Es habitual clasificar los incidentes (por ejemplo, **bajo, medio, alto, crítico**) según:
+- Cantidad de personas o sistemas afectados.
+- Tipo de información comprometida.
+- Impacto en la operación y en los clientes.
+- Implicancias legales o reputacionales.
+
+## Simulacros
+
+Un plan que nunca se probó suele fallar el día que se necesita. Los **ejercicios de mesa** (discutir un escenario) y los simulacros ayudan a que cada persona sepa qué hacer.
+
+## Cultura de reporte
+
+Los funcionarios reportan más y antes cuando saben que **no serán castigados por un error cometido de buena fe**. Las sanciones se reservan para ocultamientos, negligencia grave o mala fe.', 'Una empresa de logística realiza cada seis meses un ejercicio de mesa: se plantea un escenario (por ejemplo, ransomware en el sistema de despacho) y cada área explica qué haría. En el último ejercicio descubrieron que nadie tenía el teléfono del proveedor de respaldo, y lo corrigieron.', 'Después de un incidente de fuga de datos, la gerencia decide sancionar a la funcionaria que lo reportó porque había enviado el archivo por error. En los meses siguientes, los reportes de incidentes caen a cero. Analice la situación y proponga cómo debería manejarse.', 'Identifique quiénes cumplen en su empresa los roles de la tabla de responsabilidades. Si algún rol no está definido, anótelo como una mejora a proponer.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('37382059-783f-4a14-a92b-ad48b57f68ca', '006564bb-2e94-45ba-ad1d-f820beb180f1', '7ba8127a-ba41-49c1-ae85-a91f6b303b44', 'module', 'Evaluación: Responsabilidades y ciclo de respuesta');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f853f7bd-13dc-4fec-a5ad-0547ea22954e', '37382059-783f-4a14-a92b-ad48b57f68ca', 1, '¿Qué fase busca limitar el daño, por ejemplo aislando equipos?', '["Detección","Preparación","Lecciones aprendidas","Contención"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f853f7bd-13dc-4fec-a5ad-0547ea22954e', 3, 'La contención evita que el incidente se propague.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2e8d19d5-efa4-44c5-a8f0-d52271f83606', '37382059-783f-4a14-a92b-ad48b57f68ca', 2, '¿Para qué sirve la fase de lecciones aprendidas?', '["Para cerrar el caso sin registro","Para comprar equipos","Para buscar culpables","Para mejorar controles y procedimientos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2e8d19d5-efa4-44c5-a8f0-d52271f83606', 3, 'Evita que el incidente se repita.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('421ab337-4719-4d53-ad4d-f272e5f61754', '37382059-783f-4a14-a92b-ad48b57f68ca', 3, '¿Qué favorece una cultura de reporte?', '["Ocultar incidentes","Sancionar todo error","Reportar solo lo grave","No castigar reportes de buena fe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('421ab337-4719-4d53-ad4d-f272e5f61754', 3, 'Las personas reportan antes si no temen represalias.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5d877d04-360a-4754-aa71-edaee4656e8b', '37382059-783f-4a14-a92b-ad48b57f68ca', 4, '¿Qué es un ejercicio de mesa?', '["Una reunión social","Un inventario de muebles","La discusión de un escenario de incidente para practicar la respuesta","Una auditoría contable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5d877d04-360a-4754-aa71-edaee4656e8b', 2, 'Permite detectar fallas del plan antes de un incidente real.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('5000e2a5-e594-48c8-a848-f71a565eaddb', '006564bb-2e94-45ba-ad1d-f820beb180f1', 'final', 'Evaluación final: Gestión y reporte de incidentes de seguridad', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2d3a9f94-a309-4154-aa22-ec25a93735ab', '5000e2a5-e594-48c8-a848-f71a565eaddb', 1, '¿Cuál es un ejemplo de incidente de seguridad?', '["Pérdida de una computadora con información de clientes","Cambiar el fondo de pantalla","Recibir un boletín interno","Instalar una actualización aprobada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2d3a9f94-a309-4154-aa22-ec25a93735ab', 0, 'Compromete la confidencialidad de la información.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e8d6e622-5c8f-4c27-a6b4-b428f151e95f', '5000e2a5-e594-48c8-a848-f71a565eaddb', 2, 'Recibe una notificación de cambio de contraseña que no realizó. ¿Qué hace?', '["Espera unos días","Reporta de inmediato por un canal seguro","La ignora","Responde el correo de notificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e8d6e622-5c8f-4c27-a6b4-b428f151e95f', 1, 'Puede indicar que su cuenta fue tomada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1ae538c5-6d57-456f-adbd-17fef2b1115f', '5000e2a5-e594-48c8-a848-f71a565eaddb', 3, '¿Qué acción inicial es adecuada ante un equipo infectado, si el procedimiento lo indica?', '["Formatear el disco","Prestarlo a soporte de un amigo","Reinstalar el sistema","Desconectarlo de la red sin apagarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1ae538c5-6d57-456f-adbd-17fef2b1115f', 3, 'Contiene la propagación preservando evidencias.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f284978a-62f4-46f1-a3c1-e669156fef02', '5000e2a5-e594-48c8-a848-f71a565eaddb', 4, '¿Qué información es útil anotar al detectar un incidente?', '["El clima","Nada","Hora, lo observado y las acciones realizadas","Solo su nombre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f284978a-62f4-46f1-a3c1-e669156fef02', 2, 'Ayuda a reconstruir lo ocurrido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aca18b6d-0580-4bc9-af00-f3a257825766', '5000e2a5-e594-48c8-a848-f71a565eaddb', 5, '¿Por qué no investigar un incidente por su cuenta?', '["Porque es aburrido","Porque puede alterar evidencias o agravar el daño","Porque está prohibido usar la computadora","No hay problema en hacerlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aca18b6d-0580-4bc9-af00-f3a257825766', 1, 'La investigación corresponde al equipo responsable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0a3b5f66-76c6-4870-a0f1-38464bc7cd88', '5000e2a5-e594-48c8-a848-f71a565eaddb', 6, '¿Qué fase incluye simulacros y capacitación?', '["Recuperación","Preparación","Contención","Erradicación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0a3b5f66-76c6-4870-a0f1-38464bc7cd88', 1, 'Prepara a la organización antes de un incidente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0fe284b6-dfac-4c4f-a898-1f6f0e03f353', '5000e2a5-e594-48c8-a848-f71a565eaddb', 7, 'Un desconocido sin identificación quiere conectar un dispositivo a un equipo. ¿Qué hace?', '["Lo deja solo con el equipo","Le presta su usuario","Se lo permite","No lo permite y avisa a su supervisor o a seguridad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0fe284b6-dfac-4c4f-a898-1f6f0e03f353', 3, 'Puede ser un intento de acceso físico malicioso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5075a738-c873-4d43-a5b6-37d3ff8a3487', '5000e2a5-e594-48c8-a848-f71a565eaddb', 8, '¿Quién decide la comunicación externa de un incidente?', '["El atacante","El funcionario que lo detectó","La dirección con los responsables designados","Los clientes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5075a738-c873-4d43-a5b6-37d3ff8a3487', 2, 'Debe ser coordinada y considerar obligaciones legales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8ce62406-5451-4322-a320-6f05ae7e6be5', '5000e2a5-e594-48c8-a848-f71a565eaddb', 9, '¿Qué criterio se usa para clasificar la severidad?', '["El nombre del sistema","La hora del día","Impacto en operación, información comprometida y personas afectadas","El color del equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8ce62406-5451-4322-a320-6f05ae7e6be5', 2, 'Permite priorizar la respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a8ef9e30-adca-41a8-a42f-baa81705eb88', '5000e2a5-e594-48c8-a848-f71a565eaddb', 10, '¿Qué no se debe hacer con un mensaje de rescate?', '["Reportarlo","Anotar la hora","Negociar o pagar por iniciativa propia","Fotografiarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a8ef9e30-adca-41a8-a42f-baa81705eb88', 2, 'Las decisiones corresponden a la empresa con asesoramiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f03c7454-4056-4342-a43d-1f8054d8314b', '5000e2a5-e594-48c8-a848-f71a565eaddb', 11, '¿Qué rol tiene el supervisor ante un incidente?', '["Castigar al que reporta","Investigar técnicamente","Ocultar el incidente","Facilitar el reporte, apoyar la continuidad y comunicar instrucciones"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f03c7454-4056-4342-a43d-1f8054d8314b', 3, 'Es un facilitador clave de la respuesta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b9f2b5db-e8f3-423c-a6fa-f37658407e84', '5000e2a5-e594-48c8-a848-f71a565eaddb', 12, 'Una vulnerabilidad es:', '["Una debilidad que podría ser aprovechada","Un antivirus","Un tipo de reporte","Un incidente ya ocurrido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b9f2b5db-e8f3-423c-a6fa-f37658407e84', 0, 'Corregirla previene incidentes.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
@@ -1575,6 +1773,199 @@ insert into public.questions (id, assessment_id, position, prompt, options) valu
 insert into public.question_keys (question_id, correct_option, explanation) values ('d0994fef-2598-477c-a6c1-4af73ba5f0c6', 3, 'Acelera tareas, pero requiere revisión.');
 insert into public.questions (id, assessment_id, position, prompt, options) values ('2075a374-3bcd-4099-a441-c60b6ca97814', '2c5f6fe3-4728-4401-a7fa-1dd9aa8a0ad1', 12, 'Una política de uso de IA debería incluir:', '["La lista de proveedores de café","Herramientas aprobadas, información permitida y validación requerida","Nada, cada uno decide","Solo el logo de la empresa"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('2075a374-3bcd-4099-a441-c60b6ca97814', 1, 'Son los elementos básicos para un uso controlado.');
+
+-- IA-002 · ChatGPT y herramientas de IA para el trabajo (v1.0.0)
+delete from public.courses where id = '8e51840b-ab89-4185-a2fb-c1e75ff1787a';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('8e51840b-ab89-4185-a2fb-c1e75ff1787a', null, 'IA-002', 'ChatGPT y herramientas de IA para el trabajo', (select id from public.course_categories where code = 'IA'), 'Curso práctico para usar asistentes conversacionales de inteligencia artificial —como ChatGPT y otras herramientas equivalentes— en tareas laborales cotidianas: redactar, resumir, analizar información, generar ideas y verificar resultados. Las técnicas aplican a cualquier asistente aprobado por su empresa.', 'Funcionarios administrativos, comerciales, de atención al cliente, RRHH, jefaturas y cualquier persona que redacte o analice información.', 'basico', 150, array['Elaborar instrucciones claras para obtener resultados útiles de un asistente de IA.','Redactar y mejorar documentos laborales con apoyo de IA manteniendo el control del contenido.','Usar la IA para resumir, comparar y extraer información de textos.','Generar y evaluar ideas y alternativas con apoyo de IA.','Verificar los resultados antes de usarlos y respetar las políticas de la empresa.']::text[], array['IA-001 Introducción a la inteligencia artificial en las empresas.','Recomendado: IA-004 Inteligencia artificial responsable y confidencialidad.']::text[], array['Uso productivo de herramientas de IA','Comunicación escrita','Pensamiento crítico y verificación']::text[], 70, null, false, 'ChatGPT es una marca de su respectivo titular. Este curso no está afiliado ni respaldado por ningún proveedor; las técnicas son aplicables a cualquier asistente de IA aprobado por su organización. Las funciones y nombres de los productos cambian con frecuencia.', '{"references":[{"title":"Prompt engineering overview (documentación pública)","publisher":"Anthropic","url":"https://docs.anthropic.com/"},{"title":"Prompt engineering guide (documentación pública)","publisher":"OpenAI","url":"https://platform.openai.com/docs/"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Plantilla de instrucción en seis elementos","description":"Formato para completar rol, contexto, tarea, formato, tono y restricciones."},{"title":"Biblioteca inicial de 20 instrucciones por área","description":"Ejemplos para atención al cliente, ventas, RRHH, administración y calidad."},{"title":"Lista de verificación de 7 puntos","description":"Para revisar cualquier resultado antes de usarlo."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('2f945bdb-e49b-4d30-a72e-d6d5d6ec0ff3', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 1, 'Elaboración de instrucciones', 'La calidad de la respuesta depende de la calidad de la instrucción. Una buena instrucción indica el rol, el contexto, la tarea, el formato, el tono y las restricciones. La conversación se refina en varias vueltas en lugar de esperar un resultado perfecto al primer intento.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('23d81966-0291-4efa-aed3-b4eebc8311d5', '2f945bdb-e49b-4d30-a72e-d6d5d6ec0ff3', 1, 'Anatomía de una buena instrucción', '## Los asistentes no leen la mente
+
+Un asistente de IA no conoce su empresa, su cliente ni su intención. Cuanto más claro sea, mejor será el resultado.
+
+## Seis elementos de una buena instrucción
+
+| Elemento | Pregunta que responde | Ejemplo |
+|---|---|---|
+| **Rol** | ¿Desde qué perspectiva debe responder? | "Actúa como asistente de atención al cliente de una distribuidora" |
+| **Contexto** | ¿Qué situación debe conocer? | "Un cliente reclama un retraso de 3 días en una entrega" |
+| **Tarea** | ¿Qué debe hacer exactamente? | "Redacta una respuesta" |
+| **Formato** | ¿Cómo debe presentarse? | "Correo de máximo 120 palabras, con asunto" |
+| **Tono** | ¿Con qué estilo? | "Formal, empático, sin prometer fechas que no podemos garantizar" |
+| **Restricciones** | ¿Qué debe evitar o cumplir? | "No ofrecer descuentos; incluir el canal de seguimiento" |
+
+**Instrucción débil:** "Escribe un correo para un cliente enojado".
+
+**Instrucción sólida:** "Actúa como asistente de atención al cliente de una distribuidora de materiales eléctricos. Un cliente reclama que su pedido llegó con 3 días de retraso y que eso detuvo una obra. Redacta un correo de respuesta formal y empático, de máximo 120 palabras, con asunto. Reconoce el problema, explica que estamos revisando la causa con logística y ofrece el contacto directo de su ejecutivo. No ofrezcas descuentos ni prometas fechas".
+
+## Iterar
+
+La primera respuesta es un **borrador**. Mejórela con pedidos concretos:
+- "Hazlo más breve."
+- "Usa un tono menos técnico."
+- "Agrega una lista de los próximos pasos."
+- "Dame tres versiones distintas del asunto."
+
+## Proporcionar ejemplos
+
+Si tiene un modelo del estilo deseado, compártalo (sin datos confidenciales): "Usa un estilo similar a este ejemplo: …".', 'Una analista de compras pedía "un correo para un proveedor" y obtenía textos genéricos. Al incluir contexto (pedido atrasado, relación de cinco años, necesidad de una fecha firme) y formato (máximo 100 palabras, tres puntos concretos), los borradores pasaron a necesitar solo ajustes menores.', null, 'Tome una tarea de redacción que haya hecho esta semana y escriba la instrucción completa con los seis elementos. Pruébela en la herramienta aprobada por su empresa, sin incluir datos confidenciales.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c0270910-cbbd-4b52-ae69-072b83106a5a', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', '2f945bdb-e49b-4d30-a72e-d6d5d6ec0ff3', 'module', 'Evaluación: Elaboración de instrucciones');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('43a2127a-dc1f-46b4-a09e-29a7d2d0312b', 'c0270910-cbbd-4b52-ae69-072b83106a5a', 1, '¿Cuál de estos elementos ayuda a definir cómo debe presentarse la respuesta?', '["Tono","Rol","Contexto","Formato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('43a2127a-dc1f-46b4-a09e-29a7d2d0312b', 3, 'El formato indica extensión, estructura y presentación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('75b59db2-1712-4c75-a19f-654aea903b5c', 'c0270910-cbbd-4b52-ae69-072b83106a5a', 2, 'La primera respuesta de un asistente debe considerarse:', '["Definitiva","Inútil","Un borrador para refinar","Oficial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('75b59db2-1712-4c75-a19f-654aea903b5c', 2, 'Se mejora iterando con pedidos concretos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('927474ba-1bad-41d7-af5d-fe4b5ecdc2ce', 'c0270910-cbbd-4b52-ae69-072b83106a5a', 3, '¿Qué instrucción es más efectiva?', '["\"Escribe algo útil\"","\"Hazlo bien\"","\"Redacta un resumen ejecutivo de una página sobre las ventas del trimestre para la gerencia, con tres conclusiones y tono formal\"","\"Escribe un informe\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('927474ba-1bad-41d7-af5d-fe4b5ecdc2ce', 2, 'Incluye tarea, destinatario, formato y tono.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('cf0809ca-4115-45ef-a4e6-b21eb7dbf167', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 2, 'Redacción de documentos', 'La IA acelera la redacción de correos, informes, procedimientos y comunicaciones: crea borradores, mejora la claridad, adapta el tono y corrige. Usted aporta los datos correctos, revisa el contenido y asume la responsabilidad del texto final.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1e3c0506-a266-4ac8-af72-a43da8d22862', 'cf0809ca-4115-45ef-a4e6-b21eb7dbf167', 1, 'Del borrador al documento final', '## Usos frecuentes
+
+- **Borradores:** correos, comunicados, minutas, propuestas, descripciones de cargo.
+- **Mejora de textos propios:** claridad, concisión, ortografía, tono.
+- **Adaptación:** convertir un texto técnico en uno para clientes, o un informe largo en un resumen ejecutivo.
+- **Estructura:** proponer índices para procedimientos, manuales o presentaciones.
+- **Traducción** de textos no confidenciales, con revisión.
+
+## Técnica: usted aporta la sustancia, la IA la forma
+
+1. Escriba **los puntos clave** (hechos, cifras, decisiones) con sus palabras.
+2. Pida a la IA que los **organice y redacte** con el formato y tono indicados.
+3. **Revise**: ¿están todos los puntos? ¿agregó algo que usted no dijo? ¿el tono es adecuado?
+4. **Ajuste** y finalice usted.
+
+Ejemplo de instrucción: *"Con estos puntos, redacta una minuta de reunión con secciones Asistentes, Temas tratados, Acuerdos y Próximos pasos (con responsable y fecha): [puntos]"*.
+
+## Mejorar un texto propio
+
+*"Revisa este texto: corrige ortografía y gramática, hazlo más claro y breve, mantén el significado y el tono formal. Señala los cambios importantes que hiciste."*
+
+## Riesgos al redactar con IA
+
+- **Contenido agregado** que usted no aportó (datos, compromisos, fechas).
+- **Tono inadecuado** o excesivamente genérico.
+- **Errores en nombres** de personas, productos o cifras.
+- **Textos similares** entre sí si todos usan la misma instrucción: personalice.
+- Información **confidencial** incluida en la instrucción en herramientas no aprobadas.', 'El área de calidad de una planta debía actualizar 20 procedimientos. Un técnico escribía los pasos reales en forma de lista y la IA los convertía al formato estándar de la empresa (objetivo, alcance, responsables, pasos, registros). Cada procedimiento era revisado por el responsable del proceso antes de aprobarse.', 'Un supervisor pidió a una IA un comunicado anunciando un cambio de turno. El texto final, enviado sin revisar, decía que el cambio "incluye un incremento salarial por adaptación", algo que nunca se había decidido. ¿Qué falló en el proceso? ¿Cómo debió trabajar?', 'Escriba los puntos clave de una comunicación real de su área y use la técnica de cuatro pasos para obtener el documento final. Compare el tiempo con su método habitual.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a51bb771-3b79-4646-a491-6e3808c8d30a', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 'cf0809ca-4115-45ef-a4e6-b21eb7dbf167', 'module', 'Evaluación: Redacción de documentos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('76ce59d8-3e33-4076-a861-c7b54dddb388', 'a51bb771-3b79-4646-a491-6e3808c8d30a', 1, 'En la técnica recomendada, ¿quién aporta los hechos y cifras?', '["La IA","Nadie","Un proveedor","Usted"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('76ce59d8-3e33-4076-a861-c7b54dddb388', 3, 'La IA organiza y redacta; usted aporta la sustancia correcta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4d57f834-b437-4238-a060-24ad4175cded', 'a51bb771-3b79-4646-a491-6e3808c8d30a', 2, '¿Qué riesgo es típico al redactar con IA?', '["Que no use palabras","Que agregue contenido o compromisos que usted no aportó","Que solo escriba en inglés","Que el texto sea demasiado preciso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4d57f834-b437-4238-a060-24ad4175cded', 1, 'Por eso se revisa que no haya información agregada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c4a6f209-c6ca-4e3c-a537-02b2b7fa3031', 'a51bb771-3b79-4646-a491-6e3808c8d30a', 3, '¿Qué conviene pedir al mejorar un texto propio?', '["Que señale los cambios importantes realizados","Que cambie el significado","Que agregue datos inventados","Que lo haga más largo siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c4a6f209-c6ca-4e3c-a537-02b2b7fa3031', 0, 'Facilita la revisión y mantiene el control.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('71ed51e2-ca72-40b3-a5f3-5aff54e80e26', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 3, 'Análisis de información y generación de ideas', 'Los asistentes ayudan a resumir documentos, extraer datos, comparar alternativas, clasificar comentarios y generar ideas. Funcionan mejor cuando se les proporciona el material, se pide que se basen solo en él y se solicita una estructura clara para revisar el resultado.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('113137a0-5453-4366-a637-eabb8aad021e', '71ed51e2-ca72-40b3-a5f3-5aff54e80e26', 1, 'Resumir, extraer y comparar', '## Resúmenes útiles
+
+En lugar de "resume esto", indique **para quién y para qué**:
+- *"Resume este informe en 5 puntos para la gerencia, destacando riesgos y decisiones pendientes."*
+- *"Extrae de este contrato (no confidencial o en herramienta aprobada) las fechas, plazos y penalidades en una tabla."*
+
+## Extraer y clasificar
+
+- Clasificar comentarios de una encuesta por tema y sentimiento.
+- Extraer datos de textos a una tabla (fechas, montos, responsables).
+- Identificar preguntas frecuentes en un conjunto de consultas de clientes.
+
+**Consejo:** pida que **cite el fragmento** del que obtuvo cada dato para verificar rápido.
+
+## Comparar alternativas
+
+*"Compara estas tres propuestas de proveedores en una tabla con: precio, plazo de entrega, garantía, condiciones de pago y riesgos. Luego indica qué información falta para decidir."*
+
+## Trabajar con datos
+
+Algunas herramientas pueden analizar planillas. Úselas con cuidado:
+- Verifique cálculos importantes en la planilla original.
+- No suba bases con datos personales o confidenciales a herramientas no aprobadas.
+- Pida que explique **cómo** calculó cada resultado.
+
+## Límites
+
+- Si el documento es muy extenso, la herramienta puede **omitir partes**.
+- Puede **interpretar mal** tablas complejas o documentos escaneados.
+- El resumen refleja lo que el modelo consideró importante: **revise el original** cuando la decisión sea relevante.', 'Un jefe de atención al cliente exportó 400 comentarios anónimos de una encuesta de satisfacción y pidió a la herramienta corporativa clasificarlos por tema. Identificó que el 30% se refería a demoras en la línea telefónica, lo que confirmó revisando una muestra de 40 comentarios.', null, 'Tome un documento público o interno no confidencial de su área y pida un resumen orientado a un destinatario específico. Compare con el original y anote qué omitió o interpretó mal.', 20);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('796febd8-156b-4564-aca9-d7f5ceefc71d', '71ed51e2-ca72-40b3-a5f3-5aff54e80e26', 2, 'Generar ideas', '## La IA como compañera de lluvia de ideas
+
+Es útil para **ampliar opciones** y superar el bloqueo inicial:
+- Nombres para un programa interno.
+- Ideas para mejorar un proceso.
+- Preguntas para una entrevista o encuesta.
+- Objeciones posibles de un cliente y cómo responderlas.
+- Riesgos de un proyecto que quizás no consideró.
+
+## Técnicas
+
+- **Cantidad primero:** *"Dame 15 ideas distintas para…"*; luego filtre.
+- **Restricciones creativas:** *"…con presupuesto menor a USD 500"*, *"…aplicables en una semana"*.
+- **Perspectivas:** *"¿Cómo lo vería un cliente nuevo? ¿Y un operario de planta?"*
+- **Abogado del diablo:** *"¿Qué podría salir mal con esta propuesta?"*
+
+## Evaluar las ideas
+
+Las ideas generadas pueden ser **genéricas, poco realistas o ya conocidas**. Evalúelas con criterios propios: impacto, costo, factibilidad, alineación con la estrategia. **La decisión es del equipo.**', null, 'Un equipo de RRHH pidió a una IA ideas para reducir la rotación en el área de depósito y recibió 20 propuestas. El jefe quiere implementar las cinco primeras de la lista directamente. ¿Qué pasos faltan antes de decidir? ¿Qué información propia de la empresa debería considerarse?', 'Use la técnica de "abogado del diablo" con una propuesta real de su área y anote los riesgos que la IA identificó y que usted no había considerado.', 15);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('4f8b93cb-5a28-4acd-aed4-962e46742244', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', '71ed51e2-ca72-40b3-a5f3-5aff54e80e26', 'module', 'Evaluación: Análisis de información y generación de ideas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('229b1fa4-3b6b-4a1c-aa35-5cf504e0a067', '4f8b93cb-5a28-4acd-aed4-962e46742244', 1, '¿Qué mejora un pedido de resumen?', '["Pedirlo en mayúsculas","Pedirlo sin indicaciones","Indicar para quién y para qué es el resumen","Pedirlo varias veces igual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('229b1fa4-3b6b-4a1c-aa35-5cf504e0a067', 2, 'Orienta qué información destacar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('43e680ac-cb45-4aa4-aeeb-61bd627f4596', '4f8b93cb-5a28-4acd-aed4-962e46742244', 2, '¿Por qué pedir que cite el fragmento de origen de cada dato?', '["No sirve","Porque es obligatorio","Para alargar la respuesta","Para verificar rápidamente los datos extraídos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('43e680ac-cb45-4aa4-aeeb-61bd627f4596', 3, 'Facilita la verificación con el original.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6b056c23-d5a9-4f41-a2c3-3ca4bc966ef0', '4f8b93cb-5a28-4acd-aed4-962e46742244', 3, '¿Qué hacer con las ideas generadas por IA?', '["Implementarlas todas","Publicarlas","Descartarlas siempre","Evaluarlas con criterios propios antes de decidir"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6b056c23-d5a9-4f41-a2c3-3ca4bc966ef0', 3, 'Pueden ser genéricas o poco realistas para su contexto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a47ed88c-240c-45e5-a8e0-38c7c81aa71c', '4f8b93cb-5a28-4acd-aed4-962e46742244', 4, 'En documentos muy extensos, un resumen de IA puede:', '["Omitir partes relevantes","Agregar páginas","Cambiar el archivo original","Ser siempre perfecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a47ed88c-240c-45e5-a8e0-38c7c81aa71c', 0, 'Por eso se revisa el original en decisiones relevantes.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ded52db8-0372-44e1-ac96-0ec73c76fe78', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 4, 'Verificación de resultados y uso responsable', 'Todo resultado de IA se revisa antes de usarse: exactitud de datos, ausencia de información inventada, adecuación al contexto, tono y cumplimiento de políticas. La regla es simple: si usted lo envía o lo firma, usted responde por su contenido.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b34f8a4b-e9b5-458a-a427-058055d9deaf', 'ded52db8-0372-44e1-ac96-0ec73c76fe78', 1, 'Lista de verificación antes de usar un resultado', '## Lista de verificación de 7 puntos
+
+1. **Exactitud:** ¿los datos, cifras, nombres y fechas son correctos? ¿Los verifiqué en la fuente?
+2. **Nada inventado:** ¿hay afirmaciones, citas, normas o compromisos que yo no aporté?
+3. **Completitud:** ¿están todos los puntos importantes?
+4. **Contexto:** ¿es aplicable a mi empresa, mi país y mi cliente?
+5. **Tono y estilo:** ¿corresponde al destinatario y a la imagen de la empresa?
+6. **Confidencialidad:** ¿usé una herramienta aprobada y no expuse información indebida?
+7. **Transparencia:** ¿corresponde informar que usé IA según la política o el contexto?
+
+## Señales de alerta en una respuesta
+
+- Cifras demasiado redondas o precisas sin fuente.
+- Referencias a leyes, estudios o casos que usted no conoce.
+- Generalidades que podrían aplicarse a cualquier empresa.
+- Afirmaciones absolutas ("siempre", "nunca", "garantiza").
+
+## Buenas prácticas de uso continuo
+
+- Guarde **instrucciones que funcionan** para reutilizarlas (sin datos sensibles) y compártalas con su equipo.
+- Mida el **tiempo ahorrado** y los errores detectados.
+- Comparta aprendizajes y casos de uso con su jefatura.
+- Mantenga actualizados sus conocimientos: las herramientas cambian rápido.', 'Un equipo comercial creó una biblioteca de instrucciones probadas para propuestas, seguimiento de clientes y respuestas a objeciones. Cada instrucción incluye una nota de qué verificar antes de enviar. Los nuevos vendedores las usan desde el primer día.', 'Un analista entrega a la gerencia un informe de mercado preparado con IA que menciona que "el sector creció 18,7% el último año según el ente regulador". Nadie verificó el dato y la gerencia lo usa en una presentación a inversores. Aplique la lista de verificación e indique qué debió hacerse.', 'Cree una biblioteca personal con tres instrucciones que le resulten útiles en su trabajo, cada una con una nota de qué verificar antes de usar el resultado.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('3113aa30-2410-434c-a752-ac7a1678963a', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 'ded52db8-0372-44e1-ac96-0ec73c76fe78', 'module', 'Evaluación: Verificación de resultados y uso responsable');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d06d37c6-6850-4357-ab4c-b71e1b67b8ae', '3113aa30-2410-434c-a752-ac7a1678963a', 1, '¿Qué señal indica que una respuesta requiere verificación especial?', '["Que cite normas o estudios que usted no conoce","Que tenga viñetas","Que esté en español","Que sea breve"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d06d37c6-6850-4357-ab4c-b71e1b67b8ae', 0, 'Las referencias pueden ser inventadas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('096ea3fe-2887-4bcd-a06b-5b846db6fdb9', '3113aa30-2410-434c-a752-ac7a1678963a', 2, 'Si envía un correo redactado con IA, ¿quién responde por su contenido?', '["Usted","El proveedor de la herramienta","La herramienta","El destinatario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('096ea3fe-2887-4bcd-a06b-5b846db6fdb9', 0, 'Quien envía o firma es responsable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aa512832-0bb0-46a3-a325-9ede7f95b6d5', '3113aa30-2410-434c-a752-ac7a1678963a', 3, '¿Qué práctica ayuda a aprovechar mejor la IA en un equipo?', '["Usar cuentas personales","Crear una biblioteca de instrucciones probadas sin datos sensibles","No medir resultados","No compartir aprendizajes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aa512832-0bb0-46a3-a325-9ede7f95b6d5', 1, 'Permite reutilizar lo que funciona.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('ada91b28-36cd-4a18-a8b1-57f9ba7b894e', '8e51840b-ab89-4185-a2fb-c1e75ff1787a', 'final', 'Evaluación final: ChatGPT y herramientas de IA para el trabajo', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a6c4ae6d-886e-47f2-af91-47b3186c1079', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 1, '¿Qué elementos componen una buena instrucción?', '["Solo el tono","Solo la tarea","Rol, contexto, tarea, formato, tono y restricciones","Solo palabras clave"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a6c4ae6d-886e-47f2-af91-47b3186c1079', 2, 'Juntos orientan al asistente hacia el resultado esperado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('29da4187-a466-404c-a2a3-6e4412508f8d', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 2, 'La respuesta no es lo que esperaba. ¿Qué hace?', '["Refina la instrucción con pedidos concretos","Repite la misma instrucción sin cambios","Abandona la herramienta","La usa igual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('29da4187-a466-404c-a2a3-6e4412508f8d', 0, 'La iteración mejora los resultados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('133c9dd2-19b3-484f-a9e1-333987170733', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 3, '¿Qué técnica reduce el riesgo de que la IA invente contenido en un documento?', '["No revisar","Pedir textos más largos","Aportar usted los hechos y pedir que solo los organice y redacte","Pedirle que invente libremente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('133c9dd2-19b3-484f-a9e1-333987170733', 2, 'Usted controla la sustancia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e42d2842-98a7-419b-ac51-b607c9f980a1', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 4, 'Para analizar comentarios de clientes con IA, conviene:', '["Subir la base con nombres y teléfonos a cualquier herramienta","Usar datos anonimizados en una herramienta aprobada y verificar con una muestra","Publicar los resultados sin revisión","No verificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e42d2842-98a7-419b-ac51-b607c9f980a1', 1, 'Protege los datos y valida el resultado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('64254b19-00e9-4f0d-aa00-f35d134ebc35', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 5, '¿Qué es la técnica del abogado del diablo?', '["Contratar un abogado","Pedir que identifique qué podría salir mal en una propuesta","Pedir textos ofensivos","Eliminar riesgos automáticamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('64254b19-00e9-4f0d-aa00-f35d134ebc35', 1, 'Ayuda a detectar riesgos no considerados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f5b047aa-f32c-4af9-a6e9-23b19027f6ec', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 6, '¿Qué hacer con cálculos importantes hechos por una herramienta de IA?', '["Verificarlos en la planilla o fuente original","Redondearlos","Aceptarlos","Ignorarlos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f5b047aa-f32c-4af9-a6e9-23b19027f6ec', 0, 'Pueden contener errores.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d81f9c31-a755-4262-ae9a-f23330a0385b', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 7, 'Un resumen de IA destinado a la gerencia debe:', '["Tener más de diez páginas","Revisarse contra el original si la decisión es relevante","Incluir datos inventados para completar","Enviarse sin leer el original"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d81f9c31-a755-4262-ae9a-f23330a0385b', 1, 'El resumen puede omitir o interpretar mal información.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7e7b1c01-39bb-4991-a87e-408e223244c1', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 8, '¿Qué afirmación sobre las marcas de herramientas de IA es correcta en este curso?', '["Las técnicas aplican a cualquier asistente aprobado por la organización","El curso está respaldado por un proveedor","Las marcas pertenecen a la empresa del alumno","Solo funciona con una herramienta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7e7b1c01-39bb-4991-a87e-408e223244c1', 0, 'El enfoque es independiente del proveedor.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04a52893-7579-42a8-aaac-ed74aba3a054', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 9, '¿Cuál de estas afirmaciones en una respuesta de IA debe generar alerta?', '["\"Faltan datos para concluir\"","\"Esta medida garantiza el 100% de éxito\"","\"Le sugiero revisar con el área legal\"","\"Estos son tres borradores posibles\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04a52893-7579-42a8-aaac-ed74aba3a054', 1, 'Las afirmaciones absolutas suelen ser exageradas o falsas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d5161ca0-1b62-481c-ab73-9df54625f166', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 10, '¿Para qué sirve proporcionar un ejemplo de estilo en la instrucción?', '["Para que el resultado se ajuste al estilo deseado","Para que copie datos confidenciales","Para alargar la instrucción","No sirve"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d5161ca0-1b62-481c-ab73-9df54625f166', 0, 'Los ejemplos orientan el formato y el tono.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a24059ac-fcff-45c7-a591-73fd345d7875', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 11, '¿Qué punto de la lista de verificación se refiere a no exponer información indebida?', '["Confidencialidad","Completitud","Formato","Tono"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a24059ac-fcff-45c7-a591-73fd345d7875', 0, 'Verifica que se usó una herramienta aprobada y datos permitidos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c64b0ce0-9444-4713-a165-7092f0cb0d6e', 'ada91b28-36cd-4a18-a8b1-57f9ba7b894e', 12, '¿Cuál es un buen uso de IA para RRHH?', '["Proponer un borrador de descripción de cargo que luego se revisa","Evaluar personas sin criterios","Publicar datos de postulantes","Decidir despidos automáticamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c64b0ce0-9444-4713-a165-7092f0cb0d6e', 0, 'Es una tarea de redacción con revisión humana.');
 
 -- IA-004 · Inteligencia artificial responsable y confidencialidad (v1.0.0)
 delete from public.courses where id = 'a6c80af0-2508-4027-a646-d89e9e4a2060';

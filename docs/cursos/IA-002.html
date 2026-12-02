@@ -1,0 +1,170 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA-002 · ChatGPT y herramientas de IA para el trabajo</title><style>:root{--b:#0b3d91;--bg:#f8fafc;--fg:#0f172a;--mut:#64748b;--card:#fff;--line:#e2e8f0}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1220;--fg:#e2e8f0;--mut:#94a3b8;--card:#111827;--line:#1f2937;--b:#7aa2ff}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 ui-sans-serif,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0}
+h2{color:var(--b);margin-top:2.2rem;border-bottom:2px solid var(--line);padding-bottom:.3rem}h3{margin-top:1.6rem}
+.meta{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:14px 0}
+.box{border-left:4px solid;border-radius:6px;padding:10px 14px;margin:12px 0;background:var(--card)}.ex{border-color:var(--b)}.cs{border-color:#f59e0b}.ac{border-color:#059669}
+table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:.92rem}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+blockquote{border-left:4px solid var(--b);margin:12px 0;padding:6px 12px}.quiz>li{margin-bottom:14px}.quiz ul{list-style:none;padding-left:8px}
+.ok{color:#059669;font-weight:600}.exp{color:var(--mut);font-size:.9rem;margin:.2rem 0 0}nav a{color:var(--b)}code{background:#94a3b833;padding:0 4px;border-radius:4px}
+.warn{background:#fef3c7;color:#78350f;border-radius:8px;padding:8px 12px;font-size:.9rem}</style></head><body><main>
+<p class="meta">Inteligencia Artificial y Productividad · IA-002 · v1.0.0 · actualizado 2026-12-02</p>
+<h1>ChatGPT y herramientas de IA para el trabajo</h1>
+<p class="warn">Documento interno de revisión editorial: incluye la clave de respuestas.</p>
+<div class="card"><p>Curso práctico para usar asistentes conversacionales de inteligencia artificial —como ChatGPT y otras herramientas equivalentes— en tareas laborales cotidianas: redactar, resumir, analizar información, generar ideas y verificar resultados. Las técnicas aplican a cualquier asistente aprobado por su empresa.</p>
+<p class="meta"><b>Público:</b> Funcionarios administrativos, comerciales, de atención al cliente, RRHH, jefaturas y cualquier persona que redacte o analice información.<br><b>Nivel:</b> basico · <b>Duración:</b> 2.5 h · <b>Aprobación:</b> 70/100</p>
+<p class="warn">ChatGPT es una marca de su respectivo titular. Este curso no está afiliado ni respaldado por ningún proveedor; las técnicas son aplicables a cualquier asistente de IA aprobado por su organización. Las funciones y nombres de los productos cambian con frecuencia.</p>
+<p><b>Objetivos de aprendizaje</b></p><ul><li>Elaborar instrucciones claras para obtener resultados útiles de un asistente de IA.</li><li>Redactar y mejorar documentos laborales con apoyo de IA manteniendo el control del contenido.</li><li>Usar la IA para resumir, comparar y extraer información de textos.</li><li>Generar y evaluar ideas y alternativas con apoyo de IA.</li><li>Verificar los resultados antes de usarlos y respetar las políticas de la empresa.</li></ul>
+<p><b>Requisitos previos:</b> IA-001 Introducción a la inteligencia artificial en las empresas. Recomendado: IA-004 Inteligencia artificial responsable y confidencialidad.</p>
+<p><b>Competencias:</b> Uso productivo de herramientas de IA · Comunicación escrita · Pensamiento crítico y verificación</p></div>
+<nav class="card"><b>Contenido</b><ol><li><a href="#m1">Elaboración de instrucciones</a></li><li><a href="#m2">Redacción de documentos</a></li><li><a href="#m3">Análisis de información y generación de ideas</a></li><li><a href="#m4">Verificación de resultados y uso responsable</a></li><li><a href="#final">Evaluación final</a></li></ol></nav>
+
+<h2 id="m1">Módulo 1. Elaboración de instrucciones</h2>
+<h3>1.1 Anatomía de una buena instrucción <span class="meta">(25 min)</span></h3>
+<h3>Los asistentes no leen la mente</h3>
+<p>Un asistente de IA no conoce su empresa, su cliente ni su intención. Cuanto más claro sea, mejor será el resultado.</p>
+<h3>Seis elementos de una buena instrucción</h3>
+<table><thead><tr><th>Elemento</th><th>Pregunta que responde</th><th>Ejemplo</th></tr></thead><tbody><tr><td><strong>Rol</strong></td><td>¿Desde qué perspectiva debe responder?</td><td>&quot;Actúa como asistente de atención al cliente de una distribuidora&quot;</td></tr><tr><td><strong>Contexto</strong></td><td>¿Qué situación debe conocer?</td><td>&quot;Un cliente reclama un retraso de 3 días en una entrega&quot;</td></tr><tr><td><strong>Tarea</strong></td><td>¿Qué debe hacer exactamente?</td><td>&quot;Redacta una respuesta&quot;</td></tr><tr><td><strong>Formato</strong></td><td>¿Cómo debe presentarse?</td><td>&quot;Correo de máximo 120 palabras, con asunto&quot;</td></tr><tr><td><strong>Tono</strong></td><td>¿Con qué estilo?</td><td>&quot;Formal, empático, sin prometer fechas que no podemos garantizar&quot;</td></tr><tr><td><strong>Restricciones</strong></td><td>¿Qué debe evitar o cumplir?</td><td>&quot;No ofrecer descuentos; incluir el canal de seguimiento&quot;</td></tr></tbody></table>
+<p><strong>Instrucción débil:</strong> &quot;Escribe un correo para un cliente enojado&quot;.</p>
+<p><strong>Instrucción sólida:</strong> &quot;Actúa como asistente de atención al cliente de una distribuidora de materiales eléctricos. Un cliente reclama que su pedido llegó con 3 días de retraso y que eso detuvo una obra. Redacta un correo de respuesta formal y empático, de máximo 120 palabras, con asunto. Reconoce el problema, explica que estamos revisando la causa con logística y ofrece el contacto directo de su ejecutivo. No ofrezcas descuentos ni prometas fechas&quot;.</p>
+<h3>Iterar</h3>
+<p>La primera respuesta es un <strong>borrador</strong>. Mejórela con pedidos concretos:</p>
+<ul>
+<li>&quot;Hazlo más breve.&quot;</li>
+<li>&quot;Usa un tono menos técnico.&quot;</li>
+<li>&quot;Agrega una lista de los próximos pasos.&quot;</li>
+<li>&quot;Dame tres versiones distintas del asunto.&quot;</li>
+</ul>
+<h3>Proporcionar ejemplos</h3>
+<p>Si tiene un modelo del estilo deseado, compártalo (sin datos confidenciales): &quot;Usa un estilo similar a este ejemplo: …&quot;.</p>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Una analista de compras pedía &#34;un correo para un proveedor&#34; y obtenía textos genéricos. Al incluir contexto (pedido atrasado, relación de cinco años, necesidad de una fecha firme) y formato (máximo 100 palabras, tres puntos concretos), los borradores pasaron a necesitar solo ajustes menores.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Tome una tarea de redacción que haya hecho esta semana y escriba la instrucción completa con los seis elementos. Pruébela en la herramienta aprobada por su empresa, sin incluir datos confidenciales.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La calidad de la respuesta depende de la calidad de la instrucción. Una buena instrucción indica el rol, el contexto, la tarea, el formato, el tono y las restricciones. La conversación se refina en varias vueltas en lugar de esperar un resultado perfecto al primer intento.</p></div>
+<h3>Evaluación del módulo 1</h3><ol class="quiz"><li><p><b>¿Cuál de estos elementos ayuda a definir cómo debe presentarse la respuesta?</b></p><ul><li class="">A) Tono</li><li class="">B) Rol</li><li class="">C) Contexto</li><li class="ok">D) Formato ✔</li></ul><p class="exp">El formato indica extensión, estructura y presentación.</p></li><li><p><b>La primera respuesta de un asistente debe considerarse:</b></p><ul><li class="">A) Definitiva</li><li class="">B) Inútil</li><li class="ok">C) Un borrador para refinar ✔</li><li class="">D) Oficial</li></ul><p class="exp">Se mejora iterando con pedidos concretos.</p></li><li><p><b>¿Qué instrucción es más efectiva?</b></p><ul><li class="">A) &#34;Escribe algo útil&#34;</li><li class="">B) &#34;Hazlo bien&#34;</li><li class="ok">C) &#34;Redacta un resumen ejecutivo de una página sobre las ventas del trimestre para la gerencia, con tres conclusiones y tono formal&#34; ✔</li><li class="">D) &#34;Escribe un informe&#34;</li></ul><p class="exp">Incluye tarea, destinatario, formato y tono.</p></li></ol>
+<h2 id="m2">Módulo 2. Redacción de documentos</h2>
+<h3>2.1 Del borrador al documento final <span class="meta">(25 min)</span></h3>
+<h3>Usos frecuentes</h3>
+<ul>
+<li><strong>Borradores:</strong> correos, comunicados, minutas, propuestas, descripciones de cargo.</li>
+<li><strong>Mejora de textos propios:</strong> claridad, concisión, ortografía, tono.</li>
+<li><strong>Adaptación:</strong> convertir un texto técnico en uno para clientes, o un informe largo en un resumen ejecutivo.</li>
+<li><strong>Estructura:</strong> proponer índices para procedimientos, manuales o presentaciones.</li>
+<li><strong>Traducción</strong> de textos no confidenciales, con revisión.</li>
+</ul>
+<h3>Técnica: usted aporta la sustancia, la IA la forma</h3>
+<ol>
+<li>Escriba <strong>los puntos clave</strong> (hechos, cifras, decisiones) con sus palabras.</li>
+<li>Pida a la IA que los <strong>organice y redacte</strong> con el formato y tono indicados.</li>
+<li><strong>Revise</strong>: ¿están todos los puntos? ¿agregó algo que usted no dijo? ¿el tono es adecuado?</li>
+<li><strong>Ajuste</strong> y finalice usted.</li>
+</ol>
+<p>Ejemplo de instrucción: <em>&quot;Con estos puntos, redacta una minuta de reunión con secciones Asistentes, Temas tratados, Acuerdos y Próximos pasos (con responsable y fecha): [puntos]&quot;</em>.</p>
+<h3>Mejorar un texto propio</h3>
+<p><em>&quot;Revisa este texto: corrige ortografía y gramática, hazlo más claro y breve, mantén el significado y el tono formal. Señala los cambios importantes que hiciste.&quot;</em></p>
+<h3>Riesgos al redactar con IA</h3>
+<ul>
+<li><strong>Contenido agregado</strong> que usted no aportó (datos, compromisos, fechas).</li>
+<li><strong>Tono inadecuado</strong> o excesivamente genérico.</li>
+<li><strong>Errores en nombres</strong> de personas, productos o cifras.</li>
+<li><strong>Textos similares</strong> entre sí si todos usan la misma instrucción: personalice.</li>
+<li>Información <strong>confidencial</strong> incluida en la instrucción en herramientas no aprobadas.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>El área de calidad de una planta debía actualizar 20 procedimientos. Un técnico escribía los pasos reales en forma de lista y la IA los convertía al formato estándar de la empresa (objetivo, alcance, responsables, pasos, registros). Cada procedimiento era revisado por el responsable del proceso antes de aprobarse.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un supervisor pidió a una IA un comunicado anunciando un cambio de turno. El texto final, enviado sin revisar, decía que el cambio &#34;incluye un incremento salarial por adaptación&#34;, algo que nunca se había decidido. ¿Qué falló en el proceso? ¿Cómo debió trabajar?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Escriba los puntos clave de una comunicación real de su área y use la técnica de cuatro pasos para obtener el documento final. Compare el tiempo con su método habitual.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>La IA acelera la redacción de correos, informes, procedimientos y comunicaciones: crea borradores, mejora la claridad, adapta el tono y corrige. Usted aporta los datos correctos, revisa el contenido y asume la responsabilidad del texto final.</p></div>
+<h3>Evaluación del módulo 2</h3><ol class="quiz"><li><p><b>En la técnica recomendada, ¿quién aporta los hechos y cifras?</b></p><ul><li class="">A) La IA</li><li class="">B) Nadie</li><li class="">C) Un proveedor</li><li class="ok">D) Usted ✔</li></ul><p class="exp">La IA organiza y redacta; usted aporta la sustancia correcta.</p></li><li><p><b>¿Qué riesgo es típico al redactar con IA?</b></p><ul><li class="">A) Que no use palabras</li><li class="ok">B) Que agregue contenido o compromisos que usted no aportó ✔</li><li class="">C) Que solo escriba en inglés</li><li class="">D) Que el texto sea demasiado preciso</li></ul><p class="exp">Por eso se revisa que no haya información agregada.</p></li><li><p><b>¿Qué conviene pedir al mejorar un texto propio?</b></p><ul><li class="ok">A) Que señale los cambios importantes realizados ✔</li><li class="">B) Que cambie el significado</li><li class="">C) Que agregue datos inventados</li><li class="">D) Que lo haga más largo siempre</li></ul><p class="exp">Facilita la revisión y mantiene el control.</p></li></ol>
+<h2 id="m3">Módulo 3. Análisis de información y generación de ideas</h2>
+<h3>3.1 Resumir, extraer y comparar <span class="meta">(20 min)</span></h3>
+<h3>Resúmenes útiles</h3>
+<p>En lugar de &quot;resume esto&quot;, indique <strong>para quién y para qué</strong>:</p>
+<ul>
+<li><em>&quot;Resume este informe en 5 puntos para la gerencia, destacando riesgos y decisiones pendientes.&quot;</em></li>
+<li><em>&quot;Extrae de este contrato (no confidencial o en herramienta aprobada) las fechas, plazos y penalidades en una tabla.&quot;</em></li>
+</ul>
+<h3>Extraer y clasificar</h3>
+<ul>
+<li>Clasificar comentarios de una encuesta por tema y sentimiento.</li>
+<li>Extraer datos de textos a una tabla (fechas, montos, responsables).</li>
+<li>Identificar preguntas frecuentes en un conjunto de consultas de clientes.</li>
+</ul>
+<p><strong>Consejo:</strong> pida que <strong>cite el fragmento</strong> del que obtuvo cada dato para verificar rápido.</p>
+<h3>Comparar alternativas</h3>
+<p><em>&quot;Compara estas tres propuestas de proveedores en una tabla con: precio, plazo de entrega, garantía, condiciones de pago y riesgos. Luego indica qué información falta para decidir.&quot;</em></p>
+<h3>Trabajar con datos</h3>
+<p>Algunas herramientas pueden analizar planillas. Úselas con cuidado:</p>
+<ul>
+<li>Verifique cálculos importantes en la planilla original.</li>
+<li>No suba bases con datos personales o confidenciales a herramientas no aprobadas.</li>
+<li>Pida que explique <strong>cómo</strong> calculó cada resultado.</li>
+</ul>
+<h3>Límites</h3>
+<ul>
+<li>Si el documento es muy extenso, la herramienta puede <strong>omitir partes</strong>.</li>
+<li>Puede <strong>interpretar mal</strong> tablas complejas o documentos escaneados.</li>
+<li>El resumen refleja lo que el modelo consideró importante: <strong>revise el original</strong> cuando la decisión sea relevante.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un jefe de atención al cliente exportó 400 comentarios anónimos de una encuesta de satisfacción y pidió a la herramienta corporativa clasificarlos por tema. Identificó que el 30% se refería a demoras en la línea telefónica, lo que confirmó revisando una muestra de 40 comentarios.</p></div>
+
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Tome un documento público o interno no confidencial de su área y pida un resumen orientado a un destinatario específico. Compare con el original y anote qué omitió o interpretó mal.</p></div><h3>3.2 Generar ideas <span class="meta">(15 min)</span></h3>
+<h3>La IA como compañera de lluvia de ideas</h3>
+<p>Es útil para <strong>ampliar opciones</strong> y superar el bloqueo inicial:</p>
+<ul>
+<li>Nombres para un programa interno.</li>
+<li>Ideas para mejorar un proceso.</li>
+<li>Preguntas para una entrevista o encuesta.</li>
+<li>Objeciones posibles de un cliente y cómo responderlas.</li>
+<li>Riesgos de un proyecto que quizás no consideró.</li>
+</ul>
+<h3>Técnicas</h3>
+<ul>
+<li><strong>Cantidad primero:</strong> <em>&quot;Dame 15 ideas distintas para…&quot;</em>; luego filtre.</li>
+<li><strong>Restricciones creativas:</strong> <em>&quot;…con presupuesto menor a USD 500&quot;</em>, <em>&quot;…aplicables en una semana&quot;</em>.</li>
+<li><strong>Perspectivas:</strong> <em>&quot;¿Cómo lo vería un cliente nuevo? ¿Y un operario de planta?&quot;</em></li>
+<li><strong>Abogado del diablo:</strong> <em>&quot;¿Qué podría salir mal con esta propuesta?&quot;</em></li>
+</ul>
+<h3>Evaluar las ideas</h3>
+<p>Las ideas generadas pueden ser <strong>genéricas, poco realistas o ya conocidas</strong>. Evalúelas con criterios propios: impacto, costo, factibilidad, alineación con la estrategia. <strong>La decisión es del equipo.</strong></p>
+
+<div class="box cs"><b>Caso práctico</b><p>Un equipo de RRHH pidió a una IA ideas para reducir la rotación en el área de depósito y recibió 20 propuestas. El jefe quiere implementar las cinco primeras de la lista directamente. ¿Qué pasos faltan antes de decidir? ¿Qué información propia de la empresa debería considerarse?</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Use la técnica de &#34;abogado del diablo&#34; con una propuesta real de su área y anote los riesgos que la IA identificó y que usted no había considerado.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Los asistentes ayudan a resumir documentos, extraer datos, comparar alternativas, clasificar comentarios y generar ideas. Funcionan mejor cuando se les proporciona el material, se pide que se basen solo en él y se solicita una estructura clara para revisar el resultado.</p></div>
+<h3>Evaluación del módulo 3</h3><ol class="quiz"><li><p><b>¿Qué mejora un pedido de resumen?</b></p><ul><li class="">A) Pedirlo en mayúsculas</li><li class="">B) Pedirlo sin indicaciones</li><li class="ok">C) Indicar para quién y para qué es el resumen ✔</li><li class="">D) Pedirlo varias veces igual</li></ul><p class="exp">Orienta qué información destacar.</p></li><li><p><b>¿Por qué pedir que cite el fragmento de origen de cada dato?</b></p><ul><li class="">A) No sirve</li><li class="">B) Porque es obligatorio</li><li class="">C) Para alargar la respuesta</li><li class="ok">D) Para verificar rápidamente los datos extraídos ✔</li></ul><p class="exp">Facilita la verificación con el original.</p></li><li><p><b>¿Qué hacer con las ideas generadas por IA?</b></p><ul><li class="">A) Implementarlas todas</li><li class="">B) Publicarlas</li><li class="">C) Descartarlas siempre</li><li class="ok">D) Evaluarlas con criterios propios antes de decidir ✔</li></ul><p class="exp">Pueden ser genéricas o poco realistas para su contexto.</p></li><li><p><b>En documentos muy extensos, un resumen de IA puede:</b></p><ul><li class="ok">A) Omitir partes relevantes ✔</li><li class="">B) Agregar páginas</li><li class="">C) Cambiar el archivo original</li><li class="">D) Ser siempre perfecto</li></ul><p class="exp">Por eso se revisa el original en decisiones relevantes.</p></li></ol>
+<h2 id="m4">Módulo 4. Verificación de resultados y uso responsable</h2>
+<h3>4.1 Lista de verificación antes de usar un resultado <span class="meta">(20 min)</span></h3>
+<h3>Lista de verificación de 7 puntos</h3>
+<ol>
+<li><strong>Exactitud:</strong> ¿los datos, cifras, nombres y fechas son correctos? ¿Los verifiqué en la fuente?</li>
+<li><strong>Nada inventado:</strong> ¿hay afirmaciones, citas, normas o compromisos que yo no aporté?</li>
+<li><strong>Completitud:</strong> ¿están todos los puntos importantes?</li>
+<li><strong>Contexto:</strong> ¿es aplicable a mi empresa, mi país y mi cliente?</li>
+<li><strong>Tono y estilo:</strong> ¿corresponde al destinatario y a la imagen de la empresa?</li>
+<li><strong>Confidencialidad:</strong> ¿usé una herramienta aprobada y no expuse información indebida?</li>
+<li><strong>Transparencia:</strong> ¿corresponde informar que usé IA según la política o el contexto?</li>
+</ol>
+<h3>Señales de alerta en una respuesta</h3>
+<ul>
+<li>Cifras demasiado redondas o precisas sin fuente.</li>
+<li>Referencias a leyes, estudios o casos que usted no conoce.</li>
+<li>Generalidades que podrían aplicarse a cualquier empresa.</li>
+<li>Afirmaciones absolutas (&quot;siempre&quot;, &quot;nunca&quot;, &quot;garantiza&quot;).</li>
+</ul>
+<h3>Buenas prácticas de uso continuo</h3>
+<ul>
+<li>Guarde <strong>instrucciones que funcionan</strong> para reutilizarlas (sin datos sensibles) y compártalas con su equipo.</li>
+<li>Mida el <strong>tiempo ahorrado</strong> y los errores detectados.</li>
+<li>Comparta aprendizajes y casos de uso con su jefatura.</li>
+<li>Mantenga actualizados sus conocimientos: las herramientas cambian rápido.</li>
+</ul>
+<div class="box ex"><b>Ejemplo empresarial</b><p>Un equipo comercial creó una biblioteca de instrucciones probadas para propuestas, seguimiento de clientes y respuestas a objeciones. Cada instrucción incluye una nota de qué verificar antes de enviar. Los nuevos vendedores las usan desde el primer día.</p></div>
+<div class="box cs"><b>Caso práctico</b><p>Un analista entrega a la gerencia un informe de mercado preparado con IA que menciona que &#34;el sector creció 18,7% el último año según el ente regulador&#34;. Nadie verificó el dato y la gerencia lo usa en una presentación a inversores. Aplique la lista de verificación e indique qué debió hacerse.</p></div>
+<div class="box ac"><b>Actividad de aprendizaje</b><p>Cree una biblioteca personal con tres instrucciones que le resulten útiles en su trabajo, cada una con una nota de qué verificar antes de usar el resultado.</p></div>
+<div class="card"><b>Resumen del módulo</b><p>Todo resultado de IA se revisa antes de usarse: exactitud de datos, ausencia de información inventada, adecuación al contexto, tono y cumplimiento de políticas. La regla es simple: si usted lo envía o lo firma, usted responde por su contenido.</p></div>
+<h3>Evaluación del módulo 4</h3><ol class="quiz"><li><p><b>¿Qué señal indica que una respuesta requiere verificación especial?</b></p><ul><li class="ok">A) Que cite normas o estudios que usted no conoce ✔</li><li class="">B) Que tenga viñetas</li><li class="">C) Que esté en español</li><li class="">D) Que sea breve</li></ul><p class="exp">Las referencias pueden ser inventadas.</p></li><li><p><b>Si envía un correo redactado con IA, ¿quién responde por su contenido?</b></p><ul><li class="ok">A) Usted ✔</li><li class="">B) El proveedor de la herramienta</li><li class="">C) La herramienta</li><li class="">D) El destinatario</li></ul><p class="exp">Quien envía o firma es responsable.</p></li><li><p><b>¿Qué práctica ayuda a aprovechar mejor la IA en un equipo?</b></p><ul><li class="">A) Usar cuentas personales</li><li class="ok">B) Crear una biblioteca de instrucciones probadas sin datos sensibles ✔</li><li class="">C) No medir resultados</li><li class="">D) No compartir aprendizajes</li></ul><p class="exp">Permite reutilizar lo que funciona.</p></li></ol>
+<h2 id="final">Evaluación final</h2>
+<p class="meta">Banco de 12 preguntas; 10 al azar por intento.</p>
+<ol class="quiz"><li><p><b>¿Qué elementos componen una buena instrucción?</b></p><ul><li class="">A) Solo el tono</li><li class="">B) Solo la tarea</li><li class="ok">C) Rol, contexto, tarea, formato, tono y restricciones ✔</li><li class="">D) Solo palabras clave</li></ul><p class="exp">Juntos orientan al asistente hacia el resultado esperado.</p></li><li><p><b>La respuesta no es lo que esperaba. ¿Qué hace?</b></p><ul><li class="ok">A) Refina la instrucción con pedidos concretos ✔</li><li class="">B) Repite la misma instrucción sin cambios</li><li class="">C) Abandona la herramienta</li><li class="">D) La usa igual</li></ul><p class="exp">La iteración mejora los resultados.</p></li><li><p><b>¿Qué técnica reduce el riesgo de que la IA invente contenido en un documento?</b></p><ul><li class="">A) No revisar</li><li class="">B) Pedir textos más largos</li><li class="ok">C) Aportar usted los hechos y pedir que solo los organice y redacte ✔</li><li class="">D) Pedirle que invente libremente</li></ul><p class="exp">Usted controla la sustancia.</p></li><li><p><b>Para analizar comentarios de clientes con IA, conviene:</b></p><ul><li class="">A) Subir la base con nombres y teléfonos a cualquier herramienta</li><li class="ok">B) Usar datos anonimizados en una herramienta aprobada y verificar con una muestra ✔</li><li class="">C) Publicar los resultados sin revisión</li><li class="">D) No verificar</li></ul><p class="exp">Protege los datos y valida el resultado.</p></li><li><p><b>¿Qué es la técnica del abogado del diablo?</b></p><ul><li class="">A) Contratar un abogado</li><li class="ok">B) Pedir que identifique qué podría salir mal en una propuesta ✔</li><li class="">C) Pedir textos ofensivos</li><li class="">D) Eliminar riesgos automáticamente</li></ul><p class="exp">Ayuda a detectar riesgos no considerados.</p></li><li><p><b>¿Qué hacer con cálculos importantes hechos por una herramienta de IA?</b></p><ul><li class="ok">A) Verificarlos en la planilla o fuente original ✔</li><li class="">B) Redondearlos</li><li class="">C) Aceptarlos</li><li class="">D) Ignorarlos</li></ul><p class="exp">Pueden contener errores.</p></li><li><p><b>Un resumen de IA destinado a la gerencia debe:</b></p><ul><li class="">A) Tener más de diez páginas</li><li class="ok">B) Revisarse contra el original si la decisión es relevante ✔</li><li class="">C) Incluir datos inventados para completar</li><li class="">D) Enviarse sin leer el original</li></ul><p class="exp">El resumen puede omitir o interpretar mal información.</p></li><li><p><b>¿Qué afirmación sobre las marcas de herramientas de IA es correcta en este curso?</b></p><ul><li class="ok">A) Las técnicas aplican a cualquier asistente aprobado por la organización ✔</li><li class="">B) El curso está respaldado por un proveedor</li><li class="">C) Las marcas pertenecen a la empresa del alumno</li><li class="">D) Solo funciona con una herramienta</li></ul><p class="exp">El enfoque es independiente del proveedor.</p></li><li><p><b>¿Cuál de estas afirmaciones en una respuesta de IA debe generar alerta?</b></p><ul><li class="">A) &#34;Faltan datos para concluir&#34;</li><li class="ok">B) &#34;Esta medida garantiza el 100% de éxito&#34; ✔</li><li class="">C) &#34;Le sugiero revisar con el área legal&#34;</li><li class="">D) &#34;Estos son tres borradores posibles&#34;</li></ul><p class="exp">Las afirmaciones absolutas suelen ser exageradas o falsas.</p></li><li><p><b>¿Para qué sirve proporcionar un ejemplo de estilo en la instrucción?</b></p><ul><li class="ok">A) Para que el resultado se ajuste al estilo deseado ✔</li><li class="">B) Para que copie datos confidenciales</li><li class="">C) Para alargar la instrucción</li><li class="">D) No sirve</li></ul><p class="exp">Los ejemplos orientan el formato y el tono.</p></li><li><p><b>¿Qué punto de la lista de verificación se refiere a no exponer información indebida?</b></p><ul><li class="ok">A) Confidencialidad ✔</li><li class="">B) Completitud</li><li class="">C) Formato</li><li class="">D) Tono</li></ul><p class="exp">Verifica que se usó una herramienta aprobada y datos permitidos.</p></li><li><p><b>¿Cuál es un buen uso de IA para RRHH?</b></p><ul><li class="ok">A) Proponer un borrador de descripción de cargo que luego se revisa ✔</li><li class="">B) Evaluar personas sin criterios</li><li class="">C) Publicar datos de postulantes</li><li class="">D) Decidir despidos automáticamente</li></ul><p class="exp">Es una tarea de redacción con revisión humana.</p></li></ol>
+<h2>Material complementario</h2><ul><li><b>Plantilla de instrucción en seis elementos:</b> Formato para completar rol, contexto, tarea, formato, tono y restricciones.</li><li><b>Biblioteca inicial de 20 instrucciones por área:</b> Ejemplos para atención al cliente, ventas, RRHH, administración y calidad.</li><li><b>Lista de verificación de 7 puntos:</b> Para revisar cualquier resultado antes de usarlo.</li></ul>
+<h2>Referencias</h2><ul><li>Prompt engineering overview (documentación pública). Anthropic. <a href="https://docs.anthropic.com/">https://docs.anthropic.com/</a></li><li>Prompt engineering guide (documentación pública). OpenAI. <a href="https://platform.openai.com/docs/">https://platform.openai.com/docs/</a></li><li>Artificial Intelligence Risk Management Framework (AI RMF 1.0). National Institute of Standards and Technology (NIST, EE. UU.), 2023. <a href="https://www.nist.gov/itl/ai-risk-management-framework">https://www.nist.gov/itl/ai-risk-management-framework</a></li></ul></main></body></html>
