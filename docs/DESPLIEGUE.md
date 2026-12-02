@@ -23,7 +23,10 @@ Cree una cuenta en Resend, verifique su dominio (SPF/DKIM) y configure `RESEND_A
 ## 4. Inteligencia artificial
 `AI_PROVIDER=anthropic` + `ANTHROPIC_API_KEY`, o `openai` + `OPENAI_API_KEY` (opcional `OPENAI_BASE_URL`). Con `mock` la plataforma funciona sin costo.
 
-## 5. Publicar la biblioteca
+## 5. Planes, precios y cobros
+Ajuste los planes y precios (guaraníes por defecto) en `/admin/planes`. Registre los pagos desde la ficha de cada cliente en `/admin`; la tarea diaria pasa a "pago pendiente" las suscripciones vencidas y las suspende tras los días de gracia del plan.
+
+## 6. Publicar la biblioteca
 Los cursos se cargan “en revisión”. Tras la revisión editorial y técnica, publíquelos desde `/admin`.
 
 ## Migración de proveedor

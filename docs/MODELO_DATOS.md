@@ -34,3 +34,9 @@ Esquema `public` (datos) y `app` (tipos y funciones de autorización). Todas las
 
 ## Funciones principales
 `complete_lesson`, `get_assessment_questions`, `submit_assessment`, `verify_certificate` (anónima), `tenant_public_info` (anónima), `grant_support_access`, `tenant_compliance`, `ai_quota`, `platform_stats`, `tenant_storage_used_mb`; internas `app.apply_assignment_rules`, `app.audit`.
+
+## Suscripción, pagos y solicitudes (migración 0006)
+- **payments**: pagos de suscripción (monto, moneda, período cubierto, método, referencia). Solo el superadministrador registra; la empresa ve su historial.
+- **plans.currency / price_monthly / price_yearly / grace_days**: precios en la moneda del plan (PYG por defecto) y días de gracia tras el vencimiento.
+- **course_requests / course_request_votes**: cursos sugeridos por los funcionarios y apoyos de colegas.
+- Funciones: `record_payment` (extiende vigencia y reactiva), `refresh_subscription_states` (tarea diaria), `platform_tenants_overview` (consola), `tenant_dashboard` (panel de indicadores), `public_plans` (portada).

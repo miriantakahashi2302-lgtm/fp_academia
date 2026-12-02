@@ -25,5 +25,11 @@ Elija curso, destino (funcionario, sector, cargo o todos) y plazo. Para sector o
 ## 6. Informes
 Cumplimiento por curso, vencidos y exportación CSV del detalle por funcionario.
 
-## 7. Roles
+## 7. Panel de indicadores
+En **Panel** verá: cumplimiento general (aprobados sobre asignados), alumnos activos en los últimos 30 días, puntaje promedio, vencidos, ranking de cursos y cumplimiento por sector y por colaborador. Los niveles de cumplimiento son: **Alto** ≥ 90%, **Medio** 70–89%, **Bajo** < 70%. Puede filtrar por sector. Los supervisores ven solo a su equipo.
+
+## 8. Solicitudes de cursos
+Los funcionarios sugieren cursos en **Solicitudes de cursos** y apoyan las de sus colegas. Usted responde y cambia el estado (aprobada, planificada, rechazada, realizada).
+
+## 9. Roles
 Asigne roles (RRHH, instructor, supervisor, auditor) desde la gestión de usuarios (ver roadmap: pantalla de usuarios y roles).

@@ -3718,6 +3718,284 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('fd34172f-e59f-4ffc-a94f-2250d7b58003', 'e750f574-6c5c-4846-a29b-732c19ffe672', 12, 'Las emociones en el trabajo:', '["No afectan el desempeño","Son naturales; lo importante es gestionarlas","Deben eliminarse","Solo las tienen los líderes"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('fd34172f-e59f-4ffc-a94f-2250d7b58003', 1, 'Todas cumplen funciones.');
 
+-- HB-004 · Comunicación interna eficiente (v1.0.0)
+delete from public.courses where id = 'c6abb523-c91a-4be8-acee-4927460a7b6a';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('c6abb523-c91a-4be8-acee-4927460a7b6a', null, 'HB-004', 'Comunicación interna eficiente', (select id from public.course_categories where code = 'HB'), 'Curso práctico para comunicarse mejor dentro de la organización: comprender el proceso de comunicación y sus barreras, escuchar activamente, elegir el canal adecuado, conducir reuniones productivas, escribir mensajes claros y coordinar con otras áreas sin malentendidos.', 'Todos los funcionarios, jefaturas y equipos que coordinan trabajo con otras áreas.', 'basico', 170, array['Explicar el proceso de comunicación e identificar las barreras más frecuentes.','Aplicar la escucha activa en conversaciones de trabajo.','Elegir el canal interno adecuado según la urgencia, la complejidad y la confidencialidad.','Preparar y conducir reuniones breves, con objetivo, agenda y acuerdos registrados.','Redactar correos y mensajes claros, con la idea principal al inicio y acciones concretas.','Mejorar la coordinación entre áreas mediante acuerdos de servicio y entregas claras.']::text[], array['Ninguno.']::text[], array['Comunicación efectiva','Escucha activa','Comunicación escrita','Coordinación entre áreas']::text[], 70, null, false, null, '{"references":[{"title":"The Mathematical Theory of Communication","publisher":"Claude E. Shannon y Warren Weaver. University of Illinois Press","year":1949},{"title":"Active Listening","publisher":"Carl R. Rogers y Richard E. Farson. Industrial Relations Center, University of Chicago","year":1957},{"title":"The Pyramid Principle: Logic in Writing and Thinking","publisher":"Barbara Minto. Minto International","year":1987},{"title":"Death by Meeting","publisher":"Patrick Lencioni. Jossey-Bass","year":2004}],"resources":[{"title":"Tabla de uso de canales internos","description":"Qué mensaje va por cada canal, horario y tiempo de respuesta."},{"title":"Plantilla de agenda y minuta de reunión","description":"Objetivo, participantes, agenda con tiempos y tabla de acuerdos."},{"title":"Plantilla de correo claro","description":"Asunto, idea principal, contexto, detalles, acciones y cierre."},{"title":"Modelo de acuerdo de servicio entre áreas","description":"Seis elementos para acordar entregas internas."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('055d4d41-5947-40ff-abf2-d45341ae1c27', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 1, 'El proceso de comunicación y la escucha activa', 'Comunicar no es solo emitir un mensaje: es lograr que el otro lo comprenda como se quiso decir. El proceso incluye emisor, mensaje, canal, receptor, contexto y retroalimentación, y está expuesto a barreras. La escucha activa y la confirmación reducen los malentendidos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('dfee2e00-2e52-4d5a-a314-856c7fca8a99', '055d4d41-5947-40ff-abf2-d45341ae1c27', 1, 'Comunicar es lograr que el otro entienda', '## Elementos del proceso
+
+| Elemento | Ejemplo |
+|---|---|
+| Emisor | Jefa de logística |
+| Mensaje | "El despacho del cliente X se adelanta al martes" |
+| Canal | Correo, reunión, chat, cartelera |
+| Receptor | Equipo de depósito |
+| Contexto | Semana de inventario, alta carga |
+| Retroalimentación | "Entendido: preparamos el pedido el lunes por la tarde" |
+
+Los modelos clásicos de comunicación (por ejemplo, el de Shannon y Weaver) destacan el **ruido**: todo lo que distorsiona el mensaje entre quien lo envía y quien lo recibe.
+
+## Barreras frecuentes
+
+- **Físicas:** ruido ambiental, mala conexión, distancia.
+- **Semánticas:** siglas internas, tecnicismos, palabras ambiguas ("urgente", "pronto", "lo antes posible").
+- **Emocionales:** enojo, temor, prejuicios hacia el emisor.
+- **De información:** exceso de mensajes, información incompleta.
+- **Organizacionales:** muchos niveles intermedios, áreas aisladas.
+
+## Palabras ambiguas → precisas
+
+| Ambiguo | Preciso |
+|---|---|
+| "Urgente" | "Antes de las 15 horas de hoy" |
+| "Algunos pedidos" | "Los 12 pedidos de la zona norte" |
+| "Revíselo" | "Verifique que las cantidades coincidan con la orden de compra 4521" |
+
+## Escucha activa
+
+Concepto desarrollado por Carl Rogers y Richard Farson, consiste en escuchar para **comprender**, no para responder:
+1. Atención completa (sin pantallas).
+2. No interrumpir.
+3. Preguntas abiertas.
+4. Parafrasear: "Entonces, lo que necesita es…".
+5. Confirmar acuerdos.
+
+## Cerrar el circuito
+
+Toda comunicación importante termina con una **confirmación**: el receptor resume lo que entendió y lo que hará. Es la mejor protección contra los malentendidos.', 'Un jefe de producción pidió "aumentar la producción de envases chicos". El turno noche duplicó la producción y se agotó el material para otro producto. El jefe quería un aumento del 10%. Desde entonces, toda instrucción se cierra con la pregunta: "¿Qué vas a hacer exactamente y cuándo?".', null, 'Revise los últimos cinco mensajes de trabajo que envió e identifique palabras ambiguas. Reescríbalos con datos precisos (cantidades, fechas, responsables).', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('cf13d014-8738-44b4-a719-e0978a12c16b', 'c6abb523-c91a-4be8-acee-4927460a7b6a', '055d4d41-5947-40ff-abf2-d45341ae1c27', 'module', 'Evaluación: El proceso de comunicación y la escucha activa');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('686c7013-9893-4da7-a203-333122f93c8e', 'cf13d014-8738-44b4-a719-e0978a12c16b', 1, '¿Qué es el ruido en la comunicación?', '["Todo lo que distorsiona el mensaje entre emisor y receptor","La retroalimentación","Solo el sonido fuerte","Un tipo de canal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('686c7013-9893-4da7-a203-333122f93c8e', 0, 'Puede ser físico, semántico, emocional u organizacional.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('59ca9a7b-f64c-4d5f-a919-07976a711400', 'cf13d014-8738-44b4-a719-e0978a12c16b', 2, '¿Cuál es una forma precisa de expresar urgencia?', '["\"Antes de las 15 horas de hoy\"","\"Pronto\"","\"Urgente\"","\"Lo antes posible\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('59ca9a7b-f64c-4d5f-a919-07976a711400', 0, 'Una fecha y hora concretas evitan interpretaciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0a8f9cd2-42d4-43e4-ac3a-f907162d0df7', 'cf13d014-8738-44b4-a719-e0978a12c16b', 3, '¿Qué cierra el circuito de comunicación?', '["La confirmación del receptor sobre lo que entendió y hará","El silencio","Una copia a todos","Enviar el mensaje"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0a8f9cd2-42d4-43e4-ac3a-f907162d0df7', 0, 'Asegura que se entendió lo mismo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ffeaa506-8248-490d-ac27-eec585726904', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 2, 'Canales internos', 'Cada canal tiene ventajas y límites. La elección depende de la urgencia, la complejidad, la necesidad de registro y la confidencialidad del tema. Acordar reglas de uso de canales reduce la saturación de mensajes y las interrupciones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4a0dc9f8-4618-4d04-ab66-abce017ce178', 'ffeaa506-8248-490d-ac27-eec585726904', 1, 'El canal correcto para cada mensaje', '## Comparación de canales
+
+| Canal | Ideal para | Evitar para |
+|---|---|---|
+| Conversación presencial o videollamada | Temas complejos, sensibles o con emociones | Información que debe quedar registrada (salvo con minuta) |
+| Teléfono | Urgencias, aclaraciones rápidas | Datos que hay que conservar |
+| Correo electrónico | Información formal, documentos, decisiones que deben constar | Urgencias o discusiones largas |
+| Chat corporativo / grupos | Coordinación rápida, consultas breves | Temas confidenciales, críticas a personas, decisiones importantes |
+| Reunión | Decidir en conjunto, alinear varias áreas | Informar lo que podría ir por escrito |
+| Cartelera / intranet / boletín | Comunicados generales | Mensajes que requieren respuesta |
+| Sistema de tickets | Pedidos a soporte u otras áreas con seguimiento | Conversaciones personales |
+
+## Reglas prácticas
+
+- **Urgente de verdad:** llamada o presencial, no correo.
+- **Sensible** (desempeño, salud, conflictos): siempre en privado, preferentemente en persona.
+- **Decisión importante:** confirmar por escrito después de conversarla.
+- **Un tema, un hilo:** no mezclar asuntos en el mismo mensaje.
+
+## Grupos de chat de trabajo
+
+- Usar los **canales oficiales** de la empresa para temas laborales.
+- Respetar el **horario**: evitar mensajes no urgentes fuera de la jornada, salvo acuerdos del equipo.
+- Nombres de grupos claros y **miembros pertinentes**.
+- No reenviar información interna a grupos personales.
+- No discutir ni criticar a personas en grupos.
+
+## Saturación de información
+
+El exceso de mensajes hace que lo importante se pierda. Ayudan:
+- Acordar **qué canal para qué**.
+- Usar **listas de distribución** adecuadas, no "responder a todos" por defecto.
+- Indicar en el asunto si requiere acción: "[ACCIÓN] Aprobar orden 4521 antes del jueves".', 'Un área comercial tenía más de 15 grupos de chat y los vendedores perdían pedidos importantes entre mensajes. Acordaron: pedidos solo por el sistema, urgencias por teléfono, y un único grupo para avisos. En un mes, los pedidos perdidos bajaron a cero.', 'Un supervisor comunica por el grupo de chat del equipo, a las 22 horas, que un compañero "vuelve a cometer los mismos errores en las facturas" y que "habrá sanciones". Identifique los problemas de canal, horario y contenido, y proponga cómo debería haberse comunicado.', 'Proponga a su equipo una tabla de uso de canales: qué tipo de mensaje va por cada canal, en qué horario y con qué tiempo de respuesta esperado.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('1de23afa-3399-4404-a4af-b152a83f142a', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 'ffeaa506-8248-490d-ac27-eec585726904', 'module', 'Evaluación: Canales internos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('34a295cc-97d0-4cd8-a43c-ce42957ad72c', '1de23afa-3399-4404-a4af-b152a83f142a', 1, 'Para un tema sensible como el desempeño de una persona, el canal adecuado es:', '["Cartelera","Conversación privada, preferentemente en persona","Correo con copia a todos","Grupo de chat del equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('34a295cc-97d0-4cd8-a43c-ce42957ad72c', 1, 'Protege a la persona y permite diálogo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cd01ffea-fec2-42a6-a76f-7c89346ac223', '1de23afa-3399-4404-a4af-b152a83f142a', 2, 'Una urgencia real se comunica mejor por:', '["Cartelera","Boletín mensual","Correo electrónico","Llamada o en persona"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cd01ffea-fec2-42a6-a76f-7c89346ac223', 3, 'Asegura atención inmediata.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1084d2f2-84c0-478d-a718-44bdaf6f9ff1', '1de23afa-3399-4404-a4af-b152a83f142a', 3, 'Después de acordar una decisión importante en una conversación, conviene:', '["Olvidarla","No registrar nada","Confirmarla por escrito","Publicarla en redes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1084d2f2-84c0-478d-a718-44bdaf6f9ff1', 2, 'Deja constancia y evita malentendidos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0dba004c-4c42-41fe-a973-4cea2e7827d6', '1de23afa-3399-4404-a4af-b152a83f142a', 4, '¿Qué ayuda a reducir la saturación de mensajes?', '["Enviar más correos","Responder a todos siempre","Crear más grupos","Acordar qué canal usar para cada tipo de mensaje"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0dba004c-4c42-41fe-a973-4cea2e7827d6', 3, 'Ordena la información.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('47091c1f-45b6-4c9b-a246-7a4f9b2842dc', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 3, 'Reuniones efectivas', 'Una reunión efectiva tiene un objetivo claro, solo los participantes necesarios, agenda con tiempos, un responsable de conducirla y cierra con acuerdos registrados (qué, quién, cuándo). Muchas reuniones pueden reemplazarse por un mensaje bien escrito.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('73022060-3059-4bd2-a8d3-8466fcbf7595', '47091c1f-45b6-4c9b-a246-7a4f9b2842dc', 1, 'Menos reuniones, mejores reuniones', '## ¿Hace falta la reunión?
+
+Antes de convocar, pregunte: **¿se puede resolver con un mensaje o un documento compartido?** Si el objetivo es solo informar, probablemente sí.
+
+Conviene reunirse para: **decidir** en conjunto, **resolver** problemas complejos, **alinear** a varias áreas, **construir** confianza o tratar temas sensibles.
+
+## Antes
+
+- **Objetivo** en una frase: "Decidir el proveedor de transporte para 2027".
+- **Participantes**: solo quienes deciden, aportan información o ejecutan.
+- **Agenda** con tiempos y material previo enviado con anticipación.
+- **Duración** acotada (15, 30 o 45 minutos).
+
+## Durante
+
+- **Empezar a la hora**.
+- Recordar objetivo y agenda.
+- Un **conductor** que cuida el tiempo y da la palabra.
+- **Una persona** registra acuerdos.
+- Mantener el foco: temas fuera de agenda se anotan para otro momento.
+- Celulares en silencio; cámaras encendidas en videollamadas cuando sea posible.
+
+## Al cierre (últimos 5 minutos)
+
+Repasar **acuerdos**:
+
+| Acuerdo | Responsable | Fecha |
+|---|---|---|
+| Solicitar 3 cotizaciones | Compras – Ana | 10/12 |
+| Definir criterios de evaluación | Logística – Juan | 12/12 |
+
+## Después
+
+- Enviar la **minuta** dentro de las 24 horas.
+- Hacer **seguimiento** de los acuerdos en la siguiente reunión.
+
+## Reuniones breves diarias o semanales
+
+Formato de 10 a 15 minutos, de pie o en línea: resultados, problemas, prioridades del día. Útiles para equipos operativos (ver CA-002 Kaizen).
+
+## Costo de una reunión
+
+Una reunión de 1 hora con 8 personas consume **8 horas de trabajo**. Pensar en ese costo ayuda a decidir si vale la pena y quién debe estar.', 'Una empresa redujo su reunión semanal de gerentes de 2 horas a 45 minutos: enviaba los indicadores por escrito el día anterior, y la reunión se dedicaba solo a decidir sobre los desvíos. Los acuerdos quedaban en una tabla compartida y se revisaban al inicio de la siguiente.', 'Un jefe convoca a 12 personas a una reunión de 90 minutos "para ver cómo venimos", sin agenda. La reunión se extiende, se discuten temas variados y nadie recuerda qué se decidió. Rediseñe la reunión: objetivo, participantes, agenda con tiempos y formato de cierre.', 'Para la próxima reunión que convoque o en la que participe, prepare (o proponga) objetivo, agenda con tiempos y una tabla de acuerdos. Evalúe después si se cumplió el objetivo.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('20257f7f-58fa-4466-aa69-0d9f65a4c3c4', 'c6abb523-c91a-4be8-acee-4927460a7b6a', '47091c1f-45b6-4c9b-a246-7a4f9b2842dc', 'module', 'Evaluación: Reuniones efectivas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2632181a-9b50-4dcc-a44f-c0724758f209', '20257f7f-58fa-4466-aa69-0d9f65a4c3c4', 1, '¿Cuándo probablemente NO hace falta una reunión?', '["Cuando el objetivo es solo informar","Para un tema sensible","Para resolver un problema complejo","Para decidir entre varias áreas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2632181a-9b50-4dcc-a44f-c0724758f209', 0, 'Un mensaje claro puede reemplazarla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('808d6fa4-18df-4f78-a340-f4d58bf21f9a', '20257f7f-58fa-4466-aa69-0d9f65a4c3c4', 2, '¿Qué debe registrarse al cierre?', '["Nada","Acuerdos con responsable y fecha","Quién llegó tarde","Los chistes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('808d6fa4-18df-4f78-a340-f4d58bf21f9a', 1, 'Asegura el seguimiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5f1af6b5-f54f-4df3-ac9a-032b216cb8cf', '20257f7f-58fa-4466-aa69-0d9f65a4c3c4', 3, 'Una reunión de 1 hora con 6 personas consume:', '["6 horas de trabajo","30 minutos","1 hora de trabajo","12 horas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5f1af6b5-f54f-4df3-ac9a-032b216cb8cf', 0, 'Cada participante aporta su hora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('832e93f5-9734-4939-a858-3ef8086903ff', '20257f7f-58fa-4466-aa69-0d9f65a4c3c4', 4, 'Los temas fuera de agenda deben:', '["Discutirse en el momento","Reemplazar la agenda","Ignorarse siempre","Anotarse para tratarse en otro momento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('832e93f5-9734-4939-a858-3ef8086903ff', 3, 'Mantiene el foco.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('0bc20964-ed4d-4819-af2c-0c26612a584f', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 4, 'Comunicación escrita', 'Los mensajes escritos deben entenderse en una sola lectura: idea principal al inicio, estructura breve, datos precisos, acciones con responsable y plazo, y un asunto que indique de qué se trata y si requiere acción.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c0493598-cd22-4c83-ae08-a6ff3f5d5ba4', '0bc20964-ed4d-4819-af2c-0c26612a584f', 1, 'Escribir para ser entendido', '## Primero lo importante
+
+Muchas personas leen solo las primeras líneas. Ponga **al inicio** la conclusión, el pedido o la decisión, y después los detalles. Este enfoque se relaciona con el "principio de la pirámide" de Barbara Minto: comenzar por la idea principal y luego los argumentos que la sostienen.
+
+## Estructura de un buen correo
+
+1. **Asunto** informativo: "[DECISIÓN] Cambio de proveedor de embalaje desde enero".
+2. **Primera línea**: qué necesita o qué comunica.
+3. **Contexto** breve: por qué.
+4. **Detalles** en viñetas.
+5. **Acciones**: quién hace qué y cuándo.
+6. **Cierre** y firma.
+
+**Ejemplo:**
+> Asunto: [ACCIÓN] Aprobar compra de repuestos — antes del jueves 12
+>
+> Necesito su aprobación para comprar los repuestos de la envasadora 2 antes del jueves 12.
+>
+> - Costo: ₲ 4.800.000 (presupuesto adjunto).
+> - Sin el cambio, la máquina puede detenerse en la próxima semana de alta demanda.
+> - El proveedor garantiza entrega en 48 horas.
+>
+> Si aprueba, emito la orden de compra el mismo día.
+
+## Claridad
+
+- Oraciones cortas; un tema por párrafo.
+- Palabras simples; explicar siglas.
+- Datos precisos: cantidades, fechas, montos, nombres.
+- Viñetas para listas.
+- Revisar ortografía, destinatarios y adjuntos antes de enviar.
+
+## Tono
+
+- Cordial y profesional.
+- Evitar mayúsculas sostenidas (se leen como gritos).
+- No escribir con enojo (ver HB-003).
+- Cuidado con la ironía: por escrito se malinterpreta.
+
+## Destinatarios
+
+- **Para:** quien debe actuar.
+- **CC:** quien debe estar informado.
+- **CCO:** para envíos masivos externos (protege direcciones).
+- Evitar "Responder a todos" si no todos lo necesitan.', 'Un área de compras recibía correos de pedidos con información incompleta y debía preguntar varias veces. Publicó una plantilla de pedido con asunto estándar, cantidades, fecha requerida y centro de costo. El tiempo de procesamiento bajó a la mitad.', 'Reescriba este correo para que se entienda en una sola lectura: "Hola, les escribo porque estuvimos viendo con el equipo varias cosas del tema de los pedidos que vienen pasando y la verdad es que hay algunos problemas, así que quería ver si podemos hacer algo, porque los clientes están reclamando y además el jueves hay inventario. Saludos". Puede suponer datos razonables.', 'Tome un correo importante que deba enviar esta semana y aplíquele la estructura de seis pasos antes de enviarlo.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('037d26d3-a628-4d92-a76b-e008261a8e39', 'c6abb523-c91a-4be8-acee-4927460a7b6a', '0bc20964-ed4d-4819-af2c-0c26612a584f', 'module', 'Evaluación: Comunicación escrita');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5630028e-60f4-468b-a7f4-f369caa8047e', '037d26d3-a628-4d92-a76b-e008261a8e39', 1, '¿Dónde conviene ubicar el pedido o la conclusión en un correo?', '["Al final","Al inicio","En el adjunto","En la firma"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5630028e-60f4-468b-a7f4-f369caa8047e', 1, 'Muchos leen solo las primeras líneas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0c85c765-e8bd-4b13-ac1f-77c63b666065', '037d26d3-a628-4d92-a76b-e008261a8e39', 2, '¿Cuál es un asunto informativo?', '["\"Hola\"","\"Varios\"","\"Consulta\"","\"[ACCIÓN] Aprobar compra de repuestos antes del jueves 12\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0c85c765-e8bd-4b13-ac1f-77c63b666065', 3, 'Indica tema, acción y plazo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fe4a3121-88a8-4690-af31-793b15be213f', '037d26d3-a628-4d92-a76b-e008261a8e39', 3, 'Escribir en mayúsculas sostenidas:', '["Es obligatorio en asuntos","No tiene efecto","Se percibe como gritar","Mejora la claridad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fe4a3121-88a8-4690-af31-793b15be213f', 2, 'Conviene evitarlo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('03147a4b-9e8b-4f2d-ad0b-cbcd9378c2e1', '037d26d3-a628-4d92-a76b-e008261a8e39', 4, '¿Quién va en el campo "Para"?', '["Solo el jefe","Quien debe actuar","Nadie","Todos los conocidos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('03147a4b-9e8b-4f2d-ad0b-cbcd9378c2e1', 1, 'CC es para quien solo debe estar informado.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('46e17fc9-ef67-4a05-acf0-eff413b4fe7e', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 5, 'Comunicación entre áreas', 'Muchos problemas de las organizaciones aparecen en las entregas entre áreas. Se previenen conociendo a los clientes internos, acordando qué se entrega, cuándo y con qué calidad, usando canales formales para pedidos y resolviendo desacuerdos con datos y foco en el cliente final.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1cd4e8fe-1d54-438d-a889-315c32c7471c', '46e17fc9-ef67-4a05-acf0-eff413b4fe7e', 1, 'Romper los silos', '## Silos
+
+Se habla de **silos** cuando las áreas trabajan aisladas, cuidan sus propios objetivos y se comunican poco o mal con las demás. Consecuencias: demoras, retrabajos, culpas cruzadas y clientes insatisfechos.
+
+## El cliente interno
+
+Cada área es **proveedora** de otras y **cliente** de otras (ver CA-004). Preguntas útiles:
+- ¿Quién recibe mi trabajo?
+- ¿Qué necesita exactamente, en qué formato y cuándo?
+- ¿Cómo sé si lo recibió bien?
+
+## Acuerdos de servicio internos
+
+Documento breve entre dos áreas que define:
+
+| Elemento | Ejemplo (Ventas → Logística) |
+|---|---|
+| Qué se entrega | Pedido completo en el sistema con dirección validada |
+| Cuándo | Antes de las 15:30 para despacho en el día |
+| Calidad mínima | Sin campos vacíos; condiciones especiales indicadas |
+| Canal | Sistema de pedidos (no chat) |
+| Respuesta | Logística confirma fecha de entrega en 2 horas |
+| Excepciones | Urgencias aprobadas por el jefe de ventas, por teléfono |
+
+## Prácticas que ayudan
+
+- **Conocer** el trabajo del otro área (visitas, rotaciones breves).
+- **Reuniones de coordinación** breves y periódicas entre áreas que interactúan mucho.
+- **Indicadores compartidos** que miran el resultado para el cliente final (por ejemplo, entregas a tiempo), no solo los de cada área.
+- **Canales formales** para pedidos, con seguimiento.
+- **Hablar con datos**, no con culpas: "El 18% de los pedidos llegó sin dirección validada" en lugar de "Ventas siempre manda todo mal".
+
+## Cuando hay conflicto entre áreas
+
+1. Describir el problema con hechos y datos.
+2. Recordar el objetivo común: el cliente.
+3. Buscar la causa en el proceso, no en las personas.
+4. Acordar cambios concretos y revisarlos.
+5. Si no hay acuerdo, escalar juntos, no por separado.', 'Ventas y Logística de una distribuidora discutían todas las semanas por pedidos tarde. Firmaron un acuerdo de servicio con horario de corte y formato de pedido, y crearon un indicador compartido de entregas a tiempo. En tres meses pasaron de 82% a 95% de entregas a tiempo y las discusiones se transformaron en una revisión semanal de 15 minutos.', 'Mantenimiento se queja de que Producción reporta fallas "por WhatsApp, a cualquier hora y sin datos"; Producción se queja de que Mantenimiento "nunca viene a tiempo". Proponga un acuerdo de servicio entre ambas áreas con los seis elementos de la tabla.', 'Identifique el área con la que más interactúa su equipo y redacte un borrador de acuerdo de servicio para proponerle.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('dd5efce8-4747-4f7f-ad72-af79cae68393', 'c6abb523-c91a-4be8-acee-4927460a7b6a', '46e17fc9-ef67-4a05-acf0-eff413b4fe7e', 'module', 'Evaluación: Comunicación entre áreas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04fce678-de07-4344-a24e-83c7c0e88feb', 'dd5efce8-4747-4f7f-ad72-af79cae68393', 1, '¿Qué son los silos organizacionales?', '["Un tipo de reunión","Un software","Depósitos de granos","Áreas que trabajan aisladas y se comunican poco con las demás"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04fce678-de07-4344-a24e-83c7c0e88feb', 3, 'Generan demoras y culpas cruzadas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f9b2e108-98e2-4665-ac6d-d7a7b3620ce2', 'dd5efce8-4747-4f7f-ad72-af79cae68393', 2, 'Un acuerdo de servicio interno define:', '["Qué se entrega, cuándo, con qué calidad y por qué canal","Las vacaciones","Los sueldos","El organigrama"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f9b2e108-98e2-4665-ac6d-d7a7b3620ce2', 0, 'Ordena las entregas entre áreas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6a139dfd-6a25-4681-add2-e78a62745113', 'dd5efce8-4747-4f7f-ad72-af79cae68393', 3, '¿Cuál es una forma constructiva de plantear un problema entre áreas?', '["Quejarse con terceros","No decir nada","\"Ustedes siempre lo hacen mal\"","\"El 18% de los pedidos llegó sin dirección validada; ¿cómo lo resolvemos?\""]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6a139dfd-6a25-4681-add2-e78a62745113', 3, 'Usa datos y busca soluciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9ef3dcc1-5118-495c-a19b-704a0bbb4d37', 'dd5efce8-4747-4f7f-ad72-af79cae68393', 4, 'Los indicadores compartidos ayudan porque:', '["Asignan culpas","Miden el resultado para el cliente final que ambas áreas comparten","Eliminan los procesos","Reemplazan la comunicación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9ef3dcc1-5118-495c-a19b-704a0bbb4d37', 1, 'Alinean a las áreas en un objetivo común.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('a9c89a2b-a55d-40f9-a94a-73850367abce', 'c6abb523-c91a-4be8-acee-4927460a7b6a', 'final', 'Evaluación final: Comunicación interna eficiente', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cbdd6af8-9d6c-4f9f-af97-d296b62b99c5', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 1, 'La comunicación es exitosa cuando:', '["El receptor comprende lo que se quiso decir","Se repite muchas veces","Se usa el correo","Se envía el mensaje"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cbdd6af8-9d6c-4f9f-af97-d296b62b99c5', 0, 'El objetivo es la comprensión.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e24ee17d-7d2e-4a0d-ad28-66b27ff04c68', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 2, 'Usar siglas internas con personas nuevas es una barrera:', '["Semántica","Organizacional","Emocional","Física"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e24ee17d-7d2e-4a0d-ad28-66b27ff04c68', 0, 'Afecta la comprensión del significado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d8727383-b874-4637-a8b4-506aff3b10ff', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 3, 'Parafrasear sirve para:', '["Interrumpir","Cambiar de tema","Ganar tiempo","Confirmar que se comprendió correctamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d8727383-b874-4637-a8b4-506aff3b10ff', 3, 'Es parte de la escucha activa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cb80a674-9010-4f59-ad50-d7f0da9b6003', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 4, 'Una crítica al desempeño de alguien nunca debería hacerse en:', '["Una reunión individual","Una entrevista de seguimiento","Una conversación privada","Un grupo de chat del equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cb80a674-9010-4f59-ad50-d7f0da9b6003', 3, 'Expone a la persona públicamente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d47d8beb-9c6a-4f5e-a1d0-91855649f6d2', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 5, 'El campo CCO se usa para:', '["Quien debe actuar","Envíos masivos que deben proteger las direcciones","Adjuntos","El jefe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d47d8beb-9c6a-4f5e-a1d0-91855649f6d2', 1, 'Evita exponer correos de terceros.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6725a32f-7dcd-41f5-a329-f640edbf78d4', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 6, 'Antes de convocar una reunión, conviene preguntarse:', '["Quién trae café","Nada","Cuántas personas invitar como mínimo","Si se puede resolver con un mensaje o documento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6725a32f-7dcd-41f5-a329-f640edbf78d4', 3, 'Ahorra tiempo de todos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('adbb9069-ca09-4cae-aaae-f006eccd0fc3', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 7, 'Una minuta de reunión debe enviarse:', '["Un mes después","Nunca","Dentro de las 24 horas","Solo si alguien la pide"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('adbb9069-ca09-4cae-aaae-f006eccd0fc3', 2, 'Mientras los acuerdos están frescos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('085a25ba-0967-40d2-ab07-509b8f3ccdd0', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 8, 'En un correo, la información principal va:', '["En la firma","En el asunto únicamente","Al final","Al inicio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('085a25ba-0967-40d2-ab07-509b8f3ccdd0', 3, 'Facilita la lectura.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1269f94f-9995-4e22-aca3-80a29fced690', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 9, '"Lo antes posible" es un ejemplo de:', '["Buena práctica","Mensaje preciso","Asunto ideal","Palabra ambigua que conviene reemplazar por una fecha y hora"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1269f94f-9995-4e22-aca3-80a29fced690', 3, 'Cada persona lo interpreta distinto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7c118d92-df3e-4eda-a773-6f6835fcb601', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 10, 'Un acuerdo de servicio entre Ventas y Logística podría establecer:', '["Las vacaciones","El menú del comedor","Horario de corte para pedidos y formato requerido","Los cumpleaños del equipo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7c118d92-df3e-4eda-a773-6f6835fcb601', 2, 'Define las entregas entre áreas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('49c5c13e-8ed5-4689-a6bd-48b1f0df37bf', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 11, 'Ante un conflicto entre áreas, se recomienda:', '["No hablar","Buscar culpables","Usar datos, recordar el objetivo común y buscar causas en el proceso","Escalar por separado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('49c5c13e-8ed5-4689-a6bd-48b1f0df37bf', 2, 'Orienta hacia soluciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e58b717c-5d91-4c45-a193-154ce98d7ba5', 'a9c89a2b-a55d-40f9-a94a-73850367abce', 12, '¿Qué canal es adecuado para un pedido que necesita seguimiento a otra área?', '["Una red social","Un grupo personal de chat","Un sistema de tickets o canal formal","Un comentario en el pasillo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e58b717c-5d91-4c45-a193-154ce98d7ba5', 2, 'Permite registro y seguimiento.');
+
 -- IA-001 · Introducción a la inteligencia artificial en las empresas (v1.0.0)
 delete from public.courses where id = 'd5e87efa-e250-4a9d-a523-c073be7d6a56';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d5e87efa-e250-4a9d-a523-c073be7d6a56', null, 'IA-001', 'Introducción a la inteligencia artificial en las empresas', (select id from public.course_categories where code = 'IA'), 'Curso introductorio que explica, sin tecnicismos innecesarios, qué es la inteligencia artificial, cómo funcionan los modelos de lenguaje, dónde aporta valor en una empresa, cuáles son sus límites y riesgos, y qué principios guían su uso responsable.', 'Todos los funcionarios, mandos medios y directivos que usan o evaluarán herramientas de inteligencia artificial.', 'basico', 150, array['Explicar con lenguaje claro qué es la inteligencia artificial y qué es la IA generativa.','Identificar aplicaciones empresariales concretas por área.','Distinguir beneficios reales de expectativas exageradas.','Reconocer las limitaciones de los modelos, como las alucinaciones y la falta de actualización.','Describir los principales riesgos y los principios de uso responsable.']::text[], array['Ninguno.']::text[], array['Alfabetización en inteligencia artificial','Pensamiento crítico','Uso responsable de la tecnología']::text[], 70, null, false, null, '{"references":[{"title":"OECD AI Principles","publisher":"Organización para la Cooperación y el Desarrollo Económicos (OCDE)","url":"https://oecd.ai/en/ai-principles"},{"title":"Recomendación sobre la ética de la inteligencia artificial","publisher":"UNESCO","year":2021,"url":"https://www.unesco.org/es/artificial-intelligence/recommendation-ethics"},{"title":"Artificial Intelligence Risk Management Framework (AI RMF 1.0)","publisher":"National Institute of Standards and Technology (NIST, EE. UU.)","year":2023,"url":"https://www.nist.gov/itl/ai-risk-management-framework"}],"resources":[{"title":"Glosario de inteligencia artificial para no especialistas","description":"Definiciones breves de los términos más usados."},{"title":"Plantilla de evaluación de casos de uso","description":"Cinco criterios con puntaje para priorizar iniciativas."},{"title":"Modelo de política de uso de IA","description":"Estructura base para adaptar con asesoramiento legal y de seguridad."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

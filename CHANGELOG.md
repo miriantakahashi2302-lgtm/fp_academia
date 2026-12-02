@@ -2,6 +2,17 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
+## [0.2.0] — 2026-12-02
+### Agregado
+- Panel de indicadores por empresa: funcionarios y alumnos activos, cumplimiento general y a tiempo, ranking de cursos con puntaje promedio, cumplimiento por sector y por colaborador (alto/medio/bajo), tendencia mensual, certificados por vencer. El supervisor ve solo a su equipo.
+- Solicitudes de cursos con apoyos de colegas y respuesta de administración/RRHH.
+- Consola de Fusión Profesional: clientes con vigencia y uso de licencias, ficha de cliente (suscripción, límites especiales, pagos e historial), planes y precios administrables.
+- Moneda por plan (guaraníes por defecto); la portada lee los planes desde la base.
+- Vigencia automática de suscripciones con días de gracia por plan.
+- Academia 5 Habilidades y Desarrollo Profesional (HB-001 a HB-008 en catálogo).
+- Cursos: CS-002 a CS-006, IA-001 a IA-005, CA-002 a CA-005, CA-007, HB-001 a HB-004 (21 completos).
+- Bloques de código en el contenido de lecciones; exportación HTML de cursos para revisión editorial.
+
 ## [0.1.0] — 2026-12-02
 ### Agregado
 - Esquema multiempresa en PostgreSQL con RLS forzado en todas las tablas, roles por empresa y superadministrador.

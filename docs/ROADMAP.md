@@ -21,7 +21,7 @@ Cada curso: 4–8 módulos, lecciones desarrolladas, ejemplos, casos, actividade
 - Revocación de certificados desde la interfaz y recertificación automática al vencer.
 - Gestión de competencias por cargo con brechas por funcionario.
 - Centro de notificaciones en la interfaz.
-- Cobro automatizado (Stripe / pasarela local) y autoservicio de alta con prueba gratuita.
+- Cobro automatizado con pasarela de pago local (Paraguay) y facturación electrónica; autoservicio de alta con prueba gratuita.
 - Subdominios y dominios propios (resolución por host en middleware).
 - Importación de Excel (.xlsx) además de CSV; procesamiento en cola para archivos grandes.
 - Panel de superadmin: planes, promociones, incidencias, consumo de IA por empresa.
