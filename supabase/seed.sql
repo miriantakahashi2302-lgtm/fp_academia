@@ -900,6 +900,275 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('877495f5-78db-4936-a67e-683f4a50a81b', '350ddd35-e8d1-408f-aae5-8777fb8a7740', 12, 'Después de cerrar un ciclo PDCA, corresponde:', '["Cambiar de método","Terminar la mejora continua","Seleccionar el siguiente problema e iniciar otra vuelta","Esperar un año"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('877495f5-78db-4936-a67e-683f4a50a81b', 2, 'El ciclo es continuo.');
 
+-- CA-004 · Introducción a la gestión de calidad (v1.0.0)
+delete from public.courses where id = '6f03a33a-8cce-4c7d-a287-e6759c3906f1';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('6f03a33a-8cce-4c7d-a287-e6759c3906f1', null, 'CA-004', 'Introducción a la gestión de calidad', (select id from public.course_categories where code = 'CA'), 'Curso introductorio que explica qué es la calidad en productos y servicios, cómo se relaciona con la satisfacción del cliente, por qué gestionar por procesos, cómo medir con indicadores y cómo cada funcionario contribuye a la mejora continua de su organización.', 'Todos los funcionarios, especialmente quienes se incorporan a empresas con sistemas de gestión de calidad o en proceso de implementarlos.', 'basico', 180, array['Explicar qué es la calidad desde la perspectiva del cliente y de la organización.','Distinguir las dimensiones de la calidad en productos y en servicios.','Describir cómo se mide y gestiona la satisfacción del cliente.','Representar un proceso con sus entradas, actividades, salidas, responsables y clientes.','Construir y leer indicadores de calidad básicos.','Reconocer su papel en la mejora continua y el costo de la mala calidad.']::text[], array['Ninguno.']::text[], array['Orientación al cliente','Pensamiento por procesos','Gestión basada en datos','Mejora continua']::text[], 70, null, false, null, '{"references":[{"title":"Juran''s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.)","publisher":"Joseph A. De Feo (ed.). McGraw-Hill","year":2016},{"title":"Competing on the Eight Dimensions of Quality","publisher":"David A. Garvin. Harvard Business Review","year":1987},{"title":"SERVQUAL: A Multiple-Item Scale for Measuring Consumer Perceptions of Service Quality","publisher":"A. Parasuraman, V. A. Zeithaml y L. L. Berry. Journal of Retailing, 64(1)","year":1988},{"title":"ISO 9000 — Sistemas de gestión de la calidad: fundamentos y vocabulario (referencia general)","publisher":"International Organization for Standardization (ISO)"}],"resources":[{"title":"Plantilla SIPOC","description":"Formato para describir procesos a alto nivel."},{"title":"Ficha de indicador","description":"Nombre, objetivo, fórmula, fuente, frecuencia, meta y responsable."},{"title":"Registro de reclamos","description":"Campos mínimos para registrar, resolver y analizar reclamos."},{"title":"Calculadora de costo de la mala calidad","description":"Planilla por categorías: prevención, evaluación, fallas internas y externas."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('bcc41b99-8a36-44dc-a6ec-8ea857a7ec33', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 1, 'Calidad de productos y servicios', 'La calidad es el grado en que un producto o servicio cumple los requisitos y expectativas del cliente. Tiene varias dimensiones, y en los servicios se suma la experiencia de la persona. La mala calidad tiene costos visibles y ocultos que suelen ser mucho mayores que prevenirla.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('36267a25-efd2-412f-a8d9-a6a2907d10bb', 'bcc41b99-8a36-44dc-a6ec-8ea857a7ec33', 1, '¿Qué es calidad?', '## Definiciones útiles
+
+- **Adecuación al uso** (J. M. Juran): el producto sirve para lo que el cliente lo necesita.
+- **Cumplimiento de requisitos**: el producto cumple las especificaciones acordadas.
+- **Satisfacción del cliente**: el cliente percibe que recibió lo que esperaba o más.
+
+Las tres miradas se complementan: un producto puede cumplir la especificación y aun así no satisfacer al cliente si la especificación estaba mal definida.
+
+## Dimensiones de la calidad de un producto
+
+David Garvin propuso ocho dimensiones que siguen siendo útiles:
+
+| Dimensión | Ejemplo con una heladera |
+|---|---|
+| Desempeño | Enfría bien |
+| Características | Dispensador de agua |
+| Confiabilidad | No falla en los primeros años |
+| Conformidad | Cumple las especificaciones del fabricante |
+| Durabilidad | Vida útil larga |
+| Servicio | Reparación rápida y amable |
+| Estética | Diseño atractivo |
+| Calidad percibida | Reputación de la marca |
+
+## Calidad en los servicios
+
+Los servicios se producen y consumen al mismo tiempo, y la persona participa. Dimensiones frecuentemente estudiadas:
+- **Confiabilidad**: hacer lo prometido, bien y a la primera.
+- **Capacidad de respuesta**: rapidez y disposición.
+- **Seguridad**: conocimiento y cortesía que inspiran confianza.
+- **Empatía**: atención personalizada.
+- **Elementos tangibles**: instalaciones, apariencia, materiales.
+
+## Costo de la calidad
+
+| Categoría | Ejemplos |
+|---|---|
+| Prevención | Capacitación, diseño de procesos, mantenimiento preventivo |
+| Evaluación | Inspecciones, ensayos, auditorías |
+| Fallas internas | Retrabajos, desperdicios, reprocesos |
+| Fallas externas | Reclamos, devoluciones, garantías, pérdida de clientes |
+
+Invertir en **prevención** suele reducir mucho más los costos de fallas. Las fallas externas son las más caras: además del costo directo, dañan la reputación.', 'Una panificadora registraba un 3% de productos devueltos por los supermercados. Al calcular el costo total (producto, flete de retorno, descuentos y horas administrativas), equivalía a tres veces el costo de un programa de control de temperatura de hornos que evitaba la mayor parte del problema.', null, 'Elija un producto o servicio de su empresa y analícelo con las dimensiones de calidad correspondientes. Identifique cuál es la más importante para sus clientes.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d7dff33d-06e1-4210-a3fd-8babb9a210cd', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 'bcc41b99-8a36-44dc-a6ec-8ea857a7ec33', 'module', 'Evaluación: Calidad de productos y servicios');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b62208b3-21dd-41f2-a6dc-81e82007db2b', 'd7dff33d-06e1-4210-a3fd-8babb9a210cd', 1, '¿Qué significa calidad como "adecuación al uso"?', '["Que tenga muchas funciones","Que el producto sea caro","Que sea nuevo","Que sirva para lo que el cliente lo necesita"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b62208b3-21dd-41f2-a6dc-81e82007db2b', 3, 'Definición asociada a J. M. Juran.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cb1c2ce8-5ae2-4bd9-a12d-a77a03df9b2e', 'd7dff33d-06e1-4210-a3fd-8babb9a210cd', 2, '¿Qué categoría de costo de calidad suele ser la más cara?', '["Capacitación","Fallas externas","Evaluación","Prevención"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cb1c2ce8-5ae2-4bd9-a12d-a77a03df9b2e', 1, 'Incluye reclamos, devoluciones y pérdida de clientes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('efca9941-4be2-458f-a7d0-89c5c88bfe05', 'd7dff33d-06e1-4210-a3fd-8babb9a210cd', 3, '"Hacer lo prometido, bien y a la primera" corresponde a:', '["Confiabilidad","Elementos tangibles","Estética","Empatía"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('efca9941-4be2-458f-a7d0-89c5c88bfe05', 0, 'Es una dimensión clave en servicios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ee67815d-eaee-4e01-a27f-1207400b3db0', 'd7dff33d-06e1-4210-a3fd-8babb9a210cd', 4, 'La capacitación del personal es un costo de:', '["Falla externa","Prevención","Evaluación","Falla interna"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ee67815d-eaee-4e01-a27f-1207400b3db0', 1, 'Previene errores.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('f1de1ace-c869-4a10-a9de-6d4c65dab973', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 2, 'Satisfacción del cliente', 'La satisfacción resulta de comparar lo que el cliente esperaba con lo que percibió. Se gestiona entendiendo sus necesidades, midiendo su percepción, tratando bien los reclamos y considerando también a los clientes internos dentro de la organización.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('e41b3cd6-1b64-4908-acb0-7a0fd6ba93f5', 'f1de1ace-c869-4a10-a9de-6d4c65dab973', 1, 'Entender y medir al cliente', '## Expectativas y percepción
+
+**Satisfacción = percepción − expectativa.** Si lo que el cliente percibe supera lo que esperaba, está satisfecho; si queda por debajo, insatisfecho. Por eso importa tanto **no prometer lo que no se puede cumplir**.
+
+## Clientes externos e internos
+
+- **Cliente externo**: quien compra o usa el producto o servicio.
+- **Cliente interno**: el área o persona que recibe su trabajo dentro de la empresa. Por ejemplo, ventas es cliente de logística; producción es cliente de compras.
+
+Tratar bien al cliente interno es la forma de servir bien al externo.
+
+## Formas de escuchar al cliente
+
+| Método | Qué aporta |
+|---|---|
+| Encuestas de satisfacción | Medición periódica y comparable |
+| Índice de recomendación (por ejemplo, "¿recomendaría…?" en escala de 0 a 10) | Lealtad |
+| Reclamos y sugerencias | Problemas concretos |
+| Entrevistas y visitas | Comprensión profunda |
+| Datos de comportamiento | Recompra, cancelaciones, devoluciones |
+| Personal de contacto | Lo que escuchan todos los días |
+
+## Gestión de reclamos
+
+Un reclamo es una **oportunidad**: muchos clientes insatisfechos no reclaman, simplemente se van.
+
+1. **Escuchar** sin interrumpir y agradecer.
+2. **Registrar** con datos completos.
+3. **Resolver** el caso del cliente lo antes posible.
+4. **Analizar la causa** y tomar acciones para que no se repita.
+5. **Responder** e informar al cliente.
+6. **Analizar tendencias** periódicamente.
+
+## Medir bien
+
+- Preguntas claras y pocas.
+- Muestras representativas.
+- Acciones visibles a partir de los resultados: medir y no actuar desgasta la relación.', 'Una empresa de internet descubrió, al analizar sus reclamos, que el 40% se refería a la misma situación: técnicos que no avisaban si llegaban tarde. Implementó un mensaje automático con el horario estimado y los reclamos por ese motivo bajaron a la mitad en dos meses.', 'Un supermercado mide la satisfacción con una encuesta anual muy extensa. El resultado general es "bueno", pero la cantidad de clientes frecuentes viene bajando. ¿Qué limitaciones tiene su forma de medir? Proponga un sistema mejor para escuchar al cliente.', 'Identifique quiénes son los clientes internos y externos de su trabajo y anote qué espera cada uno de usted.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d06c6df8-67e3-4dbf-a2f4-c40bfbd71e3b', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 'f1de1ace-c869-4a10-a9de-6d4c65dab973', 'module', 'Evaluación: Satisfacción del cliente');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('27f5fce7-0dba-4663-afef-37af4389a3b1', 'd06c6df8-67e3-4dbf-a2f4-c40bfbd71e3b', 1, '¿Cuándo un cliente queda insatisfecho?', '["Cuando la percepción queda por debajo de la expectativa","Siempre que paga","Cuando la percepción supera la expectativa","Nunca"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('27f5fce7-0dba-4663-afef-37af4389a3b1', 0, 'La satisfacción depende de la comparación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2d8021b2-0ff4-4184-af30-31f351cbcd2d', 'd06c6df8-67e3-4dbf-a2f4-c40bfbd71e3b', 2, '¿Qué es un cliente interno?', '["Un proveedor","Un accionista","Un cliente que entra al local","El área o persona de la empresa que recibe su trabajo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2d8021b2-0ff4-4184-af30-31f351cbcd2d', 3, 'Ejemplo: producción es cliente de compras.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f856fdc7-0361-4c68-a961-d37e583e92c8', 'd06c6df8-67e3-4dbf-a2f4-c40bfbd71e3b', 3, '¿Por qué un reclamo es una oportunidad?', '["Porque obliga a despedir","Porque muchos insatisfechos no reclaman y se van","No lo es","Porque genera ingresos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f856fdc7-0361-4c68-a961-d37e583e92c8', 1, 'Permite corregir y retener al cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d06c702c-34a6-46ba-ac74-ee3779bedddc', 'd06c6df8-67e3-4dbf-a2f4-c40bfbd71e3b', 4, '¿Qué desgasta la relación con los clientes encuestados?', '["Medir y no actuar","Agradecer","Responder reclamos","Encuestas breves"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d06c702c-34a6-46ba-ac74-ee3779bedddc', 0, 'Esperan ver cambios.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('965e98cc-4e05-484b-a97f-04282819b386', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 3, 'Enfoque basado en procesos', 'Un proceso es un conjunto de actividades que transforma entradas en salidas para un cliente. Gestionar por procesos implica conocerlos, representarlos, asignar dueños, medirlos y entender cómo se conectan, en lugar de mirar solo los departamentos aislados.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('45f63d03-5fb5-4a22-aa59-0c26a3ab088d', '965e98cc-4e05-484b-a97f-04282819b386', 1, 'Ver la organización como procesos', '## ¿Qué es un proceso?
+
+Conjunto de actividades relacionadas que **transforman entradas en salidas** que tienen valor para un cliente.
+
+## Elementos de un proceso (SIPOC)
+
+| Elemento | Pregunta | Ejemplo: facturación |
+|---|---|---|
+| **S**uppliers (proveedores) | ¿Quién entrega las entradas? | Ventas, sistema de pedidos |
+| **I**nputs (entradas) | ¿Qué se recibe? | Pedido aprobado, datos del cliente |
+| **P**rocess (proceso) | ¿Qué actividades se realizan? | Verificar, emitir, enviar factura |
+| **O**utputs (salidas) | ¿Qué se entrega? | Factura correcta enviada |
+| **C**ustomers (clientes) | ¿Quién la recibe? | Cliente, cobranzas |
+
+## Tipos de procesos
+
+- **Estratégicos**: orientan la organización (planificación, revisión por la dirección).
+- **Operativos o clave**: crean el producto o servicio para el cliente (ventas, producción, entrega).
+- **De apoyo**: dan soporte (compras, RRHH, mantenimiento, tecnología).
+
+El conjunto se representa en un **mapa de procesos**.
+
+## Diagrama de flujo
+
+Representa las actividades en secuencia con símbolos simples: inicio/fin, actividad, decisión, documento. Ayuda a:
+- Entender el proceso real.
+- Detectar pasos innecesarios, esperas y retrabajos.
+- Capacitar a nuevos funcionarios.
+
+## Dueño del proceso
+
+Persona responsable de que el proceso funcione de punta a punta, se mida y mejore, aunque atraviese varios departamentos.
+
+## Por qué gestionar por procesos
+
+Los problemas más costosos suelen estar **entre departamentos**: en las entregas de un área a otra, donde nadie es responsable del resultado completo. Mirar procesos completos permite resolverlos.', 'En una empresa de seguros, cada área medía su propia eficiencia y todas cumplían sus metas, pero el cliente esperaba 25 días por una indemnización. Al mapear el proceso completo, se vio que 20 de esos días eran esperas entre áreas. Se nombró un dueño del proceso y el plazo bajó a 9 días.', 'En una empresa de mantenimiento, los técnicos se quejan de que los repuestos llegan tarde y compras dice que los pedidos llegan incompletos. Cada área culpa a la otra. Construya el SIPOC del proceso "provisión de repuestos para órdenes de trabajo" e identifique dónde podrían originarse los problemas.', 'Elabore el SIPOC y un diagrama de flujo simple de un proceso en el que usted participa.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('3c5af3d5-e78f-4197-a9a2-5fb3717ad2ea', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', '965e98cc-4e05-484b-a97f-04282819b386', 'module', 'Evaluación: Enfoque basado en procesos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('201024d5-0d92-4aca-a00b-e43044a2fbe3', '3c5af3d5-e78f-4197-a9a2-5fb3717ad2ea', 1, '¿Qué representa la "C" en SIPOC?', '["Clientes","Calidad","Controles","Costos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('201024d5-0d92-4aca-a00b-e43044a2fbe3', 0, 'Customers: quienes reciben las salidas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5e5c0a81-d159-4fca-a472-51db7cff5626', '3c5af3d5-e78f-4197-a9a2-5fb3717ad2ea', 2, 'Compras y RRHH son típicamente procesos:', '["Operativos","Estratégicos","De apoyo","Externos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5e5c0a81-d159-4fca-a472-51db7cff5626', 2, 'Dan soporte a los procesos clave.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a2ca7c90-ce12-4923-a471-dc36b9f50879', '3c5af3d5-e78f-4197-a9a2-5fb3717ad2ea', 3, '¿Qué hace el dueño del proceso?', '["Es responsable del proceso de punta a punta","Controla solo su departamento","Audita a otras empresas","Factura"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a2ca7c90-ce12-4923-a471-dc36b9f50879', 0, 'Asegura el resultado completo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('28c1d9c4-d50d-4919-ae33-79fc6d999476', '3c5af3d5-e78f-4197-a9a2-5fb3717ad2ea', 4, '¿Dónde suelen estar los problemas más costosos?', '["En la publicidad","Dentro de una sola tarea","En las entregas entre departamentos","En la cafetería"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('28c1d9c4-d50d-4919-ae33-79fc6d999476', 2, 'Nadie es responsable del resultado completo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('bdb06b25-1850-4faf-afd8-9f017793f1be', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 4, 'Indicadores', 'Los indicadores permiten saber si los procesos cumplen sus objetivos. Un buen indicador tiene definición, fórmula, fuente, frecuencia, meta y responsable, y se analiza en su tendencia para tomar decisiones.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('2c421380-635f-41ca-af7d-5c87ac095484', 'bdb06b25-1850-4faf-afd8-9f017793f1be', 1, 'Medir para gestionar', '## ¿Qué es un indicador?
+
+Una medida que muestra el **desempeño** de un proceso o resultado respecto de un objetivo.
+
+## Tipos
+
+| Tipo | Ejemplos |
+|---|---|
+| Calidad | % de productos conformes, errores por cada 100 pedidos, reclamos |
+| Tiempo | Tiempo de entrega, tiempo de respuesta, cumplimiento de plazos |
+| Costo | Costo de retrabajo, merma |
+| Satisfacción | Índice de satisfacción, recomendación |
+| Proceso (anticipados) | % de mantenimientos preventivos realizados, capacitación completada |
+
+Los indicadores **de resultado** muestran lo que ya ocurrió; los **anticipados** (de proceso) permiten actuar antes.
+
+## Ficha del indicador
+
+| Campo | Ejemplo |
+|---|---|
+| Nombre | Entregas a tiempo |
+| Objetivo | Cumplir los plazos comprometidos con clientes |
+| Fórmula | Pedidos entregados en plazo ÷ pedidos entregados × 100 |
+| Fuente | Sistema de despacho |
+| Frecuencia | Semanal |
+| Meta | ≥ 95% |
+| Responsable | Jefe de logística |
+
+## Cálculo de ejemplo
+
+En una semana se entregaron 480 pedidos, de los cuales 446 llegaron en plazo.
+**Entregas a tiempo = 446 ÷ 480 × 100 = 92,9%**, por debajo de la meta del 95%.
+
+## Buenas prácticas
+
+- **Pocos y relevantes**: mejor 5 indicadores que se usan que 40 que nadie mira.
+- **Visibles**: tableros en el área.
+- **Tendencia** antes que dato aislado.
+- **Analizar y actuar**: cada desvío relevante dispara un análisis de causas.
+- **Evitar efectos perversos**: un indicador mal diseñado puede incentivar conductas no deseadas (por ejemplo, cerrar reclamos sin resolverlos para cumplir el tiempo de respuesta).', 'Un centro de servicios técnicos medía solo el "tiempo de cierre de órdenes". Los técnicos cerraban rápido, pero las visitas repetidas aumentaban. Agregaron el indicador "reparaciones resueltas en la primera visita" y equilibraron velocidad con calidad.', 'Un área de atención tiene 32 indicadores en una planilla que se actualiza mensualmente y nadie analiza. Seleccione cinco indicadores esenciales para un área de atención al cliente, elabore la ficha de uno de ellos y proponga cómo y cuándo se revisarían.', 'Diseñe la ficha completa de un indicador para el proceso que mapeó en el módulo anterior.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c27aa4b1-2fd0-40c4-a0ea-d3ce7768e186', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 'bdb06b25-1850-4faf-afd8-9f017793f1be', 'module', 'Evaluación: Indicadores');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5129a716-a057-4591-ad07-9e4203a5a3b8', 'c27aa4b1-2fd0-40c4-a0ea-d3ce7768e186', 1, 'Si 285 de 300 pedidos se entregaron a tiempo, el indicador es:', '["95%","90%","85%","98%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5129a716-a057-4591-ad07-9e4203a5a3b8', 0, '285 ÷ 300 × 100 = 95%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0097d5fa-68cc-4b21-a075-3aa3bc0e3dd3', 'c27aa4b1-2fd0-40c4-a0ea-d3ce7768e186', 2, '¿Qué ventaja tienen los indicadores anticipados?', '["Permiten actuar antes de que ocurra el resultado","No requieren datos","Reemplazan a todos los demás","Son más bonitos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0097d5fa-68cc-4b21-a075-3aa3bc0e3dd3', 0, 'Miden factores que influyen en el resultado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c8fb234a-11b0-41cc-aaa5-c2a3208516bd', 'c27aa4b1-2fd0-40c4-a0ea-d3ce7768e186', 3, '¿Cuál es un efecto perverso de un indicador?', '["Incentivar conductas no deseadas para cumplir la meta","Reducir costos","Aumentar la satisfacción","Mejorar la calidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c8fb234a-11b0-41cc-aaa5-c2a3208516bd', 0, 'Por eso se diseñan con cuidado y se combinan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('74d5a82e-fd1e-4dbe-aa4a-51a1190af5a5', 'c27aa4b1-2fd0-40c4-a0ea-d3ce7768e186', 4, '¿Qué campo NO forma parte de la ficha de indicador?', '["Responsable","Meta","Color favorito del jefe","Fórmula"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('74d5a82e-fd1e-4dbe-aa4a-51a1190af5a5', 2, 'La ficha define fórmula, fuente, frecuencia, meta y responsable.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d7d3b0aa-66ab-4093-ac11-cee6f87c1928', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 5, 'Mejora continua y el papel de cada funcionario', 'La calidad se construye todos los días con el trabajo de cada persona: cumplir los estándares, detectar y reportar problemas, proponer mejoras y participar en su implementación. Los sistemas de gestión de calidad ordenan este esfuerzo, pero dependen de las personas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('937dedf7-da52-4cfd-ad45-a63a441fe418', 'd7d3b0aa-66ab-4093-ac11-cee6f87c1928', 1, 'Calidad es tarea de todos', '## Principios de gestión de calidad ampliamente aceptados
+
+1. **Enfoque al cliente.**
+2. **Liderazgo**: la dirección establece propósito y crea condiciones.
+3. **Compromiso de las personas.**
+4. **Enfoque a procesos.**
+5. **Mejora continua.**
+6. **Decisiones basadas en evidencia.**
+7. **Gestión de las relaciones** con proveedores y otras partes interesadas.
+
+Estos principios son la base de los sistemas de gestión de calidad normalizados (ver CA-006 Introducción a ISO 9001).
+
+## El aporte de cada funcionario
+
+- **Conocer** a sus clientes (internos y externos) y sus requisitos.
+- **Cumplir** los procedimientos y estándares vigentes.
+- **Hacer bien a la primera**: es más barato que corregir.
+- **Detectar y reportar** problemas, no ocultarlos.
+- **No pasar defectos** al siguiente paso del proceso.
+- **Proponer mejoras** y participar en su implementación.
+- **Registrar** correctamente: los registros son evidencia.
+
+## Herramientas que conectan con otros cursos
+
+| Herramienta | Curso |
+|---|---|
+| Orden y estándares visuales | CA-001 Metodología 5S |
+| Mejora participativa | CA-002 Kaizen |
+| Método de mejora | CA-003 Ciclo PDCA |
+| Análisis de causas | CA-005 Causa raíz |
+| Auditorías y no conformidades | CA-007 |
+| Eliminación de desperdicios | CA-008 Lean |
+
+## Cultura de calidad
+
+Una cultura de calidad se reconoce cuando las personas **detienen el trabajo** ante un defecto, **hablan** de los errores para aprender, **usan datos** para decidir y **mejoran** sin que se lo pidan.', 'En una imprenta, los operarios tienen autorización para detener la máquina si detectan un defecto de color, sin pedir permiso. Al principio hubo más paradas, pero en seis meses las reimpresiones por reclamos de clientes bajaron de forma importante.', 'Un operario detecta que una pieza viene con una pequeña falla del proceso anterior. Su supervisor le dice: "Déjala pasar, estamos atrasados; control final lo va a detectar". Analice la situación desde los principios de calidad y explique qué debería ocurrir.', 'Escriba tres compromisos concretos de calidad para su puesto de trabajo, vinculados a sus clientes internos o externos.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e8a245e6-fc6a-4fc5-ad2f-762a7fc7001a', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 'd7d3b0aa-66ab-4093-ac11-cee6f87c1928', 'module', 'Evaluación: Mejora continua y el papel de cada funcionario');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9e7bbc9c-a07d-4443-ad7a-de2c3c967571', 'e8a245e6-fc6a-4fc5-ad2f-762a7fc7001a', 1, '¿Qué significa "no pasar defectos al siguiente paso"?', '["Detectar y tratar el defecto donde se origina","Pasarlos para que otro los resuelva","Ignorar el control","Ocultar los defectos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9e7bbc9c-a07d-4443-ad7a-de2c3c967571', 0, 'Evita que el problema crezca y llegue al cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2297c48-ff55-4d5c-a071-147a30c4a956', 'e8a245e6-fc6a-4fc5-ad2f-762a7fc7001a', 2, '¿Cuál es un principio de gestión de calidad?', '["Decisiones por intuición exclusivamente","Trabajar sin procesos","Decisiones basadas en evidencia","Ocultar errores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2297c48-ff55-4d5c-a071-147a30c4a956', 2, 'Es uno de los siete principios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2bf0c51-6756-454f-a3bd-0d9f19495564', 'e8a245e6-fc6a-4fc5-ad2f-762a7fc7001a', 3, '¿Por qué es importante hacer bien a la primera?', '["No importa","Por estética","Porque no hay controles","Porque corregir es más caro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2bf0c51-6756-454f-a3bd-0d9f19495564', 3, 'Evita costos de fallas.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('1a89c471-d29e-4fcc-ab53-b22f4afe09ef', '6f03a33a-8cce-4c7d-a287-e6759c3906f1', 'final', 'Evaluación final: Introducción a la gestión de calidad', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('62d92202-bebb-45e5-a6bb-bee8a8aa4926', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 1, 'La calidad desde la perspectiva del cliente se relaciona con:', '["El tamaño de la empresa","La cantidad de empleados","El precio más alto","El cumplimiento de sus requisitos y expectativas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('62d92202-bebb-45e5-a6bb-bee8a8aa4926', 3, 'Es la base de la gestión de calidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('906dc4fb-1966-4d49-af6c-46e4360cc787', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 2, 'Un retrabajo en planta es un costo de:', '["Prevención","Evaluación","Falla interna","Falla externa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('906dc4fb-1966-4d49-af6c-46e4360cc787', 2, 'Se detecta antes de llegar al cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6641b8dd-a2c0-4f15-a03e-d7dc96172a5e', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 3, 'Una devolución de un cliente es un costo de:', '["Prevención","Falla interna","Evaluación","Falla externa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6641b8dd-a2c0-4f15-a03e-d7dc96172a5e', 3, 'Ocurre después de la entrega.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('61e69085-202f-4563-ae9e-e6c6bb11964f', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 4, 'Prometer plazos que no se pueden cumplir:', '["Es una buena práctica comercial","No afecta","Aumenta la satisfacción","Eleva la expectativa y genera insatisfacción"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('61e69085-202f-4563-ae9e-e6c6bb11964f', 3, 'La satisfacción compara expectativa y percepción.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9fbcba5c-4334-49a7-a223-aecfc16c5f32', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 5, 'Producción es cliente interno de:', '["Sus propios clientes externos","Nadie","La competencia","Compras, que le provee materiales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9fbcba5c-4334-49a7-a223-aecfc16c5f32', 3, 'Recibe el trabajo de compras.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cb0bd443-edd6-41eb-ac9f-781fcaa300f5', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 6, '¿Qué herramienta resume proveedores, entradas, proceso, salidas y clientes?', '["Pareto","Histograma","5S","SIPOC"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cb0bd443-edd6-41eb-ac9f-781fcaa300f5', 3, 'Da una visión de alto nivel del proceso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('417626f4-c52a-4525-aeed-057bb164ab9c', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 7, 'Los procesos que crean el producto o servicio para el cliente son:', '["Estratégicos","Operativos o clave","De apoyo","Administrativos siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('417626f4-c52a-4525-aeed-057bb164ab9c', 1, 'Generan valor directo para el cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f79b745e-790b-469e-a71d-08746ae40081', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 8, 'Si 47 de 50 encuestados están satisfechos, el porcentaje de satisfacción es:', '["97%","94%","90%","47%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f79b745e-790b-469e-a71d-08746ae40081', 1, '47 ÷ 50 × 100 = 94%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d06310b7-6280-4595-aee3-4124d4f1a27f', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 9, '¿Qué es preferible en un tablero de indicadores?', '["Ningún indicador","Muchos indicadores que nadie analiza","Pocos indicadores relevantes, visibles y analizados","Solo indicadores financieros"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d06310b7-6280-4595-aee3-4124d4f1a27f', 2, 'Facilita decidir y actuar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('455de8f7-c19d-4651-a83c-1c763e3b825b', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 10, 'Un indicador que solo mide rapidez de cierre puede provocar:', '["Nada","Cierres sin resolver el problema","Más calidad siempre","Menos reclamos siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('455de8f7-c19d-4651-a83c-1c763e3b825b', 1, 'Es un efecto perverso; se equilibra con indicadores de calidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('49184f85-fdb7-44eb-a8e6-36a73359a1e6', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 11, '¿Qué rol tiene el liderazgo en la calidad?', '["Ninguno","Establecer propósito y crear condiciones para que las personas participen","Solo firmar documentos","Delegar todo a calidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('49184f85-fdb7-44eb-a8e6-36a73359a1e6', 1, 'Es uno de los principios de gestión de calidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1bc3ab00-ab3d-4e55-a915-35792344a2da', '1a89c471-d29e-4fcc-ab53-b22f4afe09ef', 12, 'Ante un defecto heredado del paso anterior, lo correcto es:', '["Repararlo en secreto","Detenerlo y reportarlo según el procedimiento","Ocultarlo","Dejarlo pasar por apuro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1bc3ab00-ab3d-4e55-a915-35792344a2da', 1, 'No se pasan defectos al siguiente paso.');
+
 -- CS-001 · Ciberseguridad para todos los funcionarios (v1.0.0)
 delete from public.courses where id = 'cd6a28d1-f6f5-4db4-aa12-758fa9506599';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cd6a28d1-f6f5-4db4-aa12-758fa9506599', null, 'CS-001', 'Ciberseguridad para todos los funcionarios', (select id from public.course_categories where code = 'CS'), 'Curso de concienciación que brinda a todo el personal los conocimientos y hábitos esenciales para proteger la información y los sistemas de la empresa: amenazas más frecuentes, contraseñas seguras, autenticación multifactor, protección de dispositivos y responsabilidades individuales.', 'Todos los funcionarios que utilizan computadoras, teléfonos, correo electrónico o sistemas de la empresa.', 'basico', 180, array['Explicar los conceptos de confidencialidad, integridad y disponibilidad de la información.','Reconocer las amenazas informáticas más frecuentes en el entorno laboral.','Crear y administrar contraseñas robustas y utilizar un gestor de contraseñas.','Activar y utilizar la autenticación multifactor de forma segura.','Aplicar medidas básicas de protección en computadoras y teléfonos.','Identificar sus responsabilidades y cómo reportar situaciones sospechosas.']::text[], array['Uso básico de computadora, correo electrónico y teléfono inteligente.']::text[], array['Uso seguro de la tecnología','Protección de la información','Reporte oportuno de incidentes']::text[], 70, 12, false, null, '{"references":[{"title":"NIST Special Publication 800-63B: Digital Identity Guidelines — Authentication and Authenticator Management","publisher":"National Institute of Standards and Technology (EE. UU.)"},{"title":"Secure Our World — recursos de concienciación","publisher":"Cybersecurity and Infrastructure Security Agency (CISA, EE. UU.)","url":"https://www.cisa.gov/secure-our-world"},{"title":"Protege tu empresa — guías y recursos de ciberseguridad","publisher":"Instituto Nacional de Ciberseguridad (INCIBE, España)","url":"https://www.incibe.es/empresas"}],"resources":[{"title":"Guía rápida: cómo crear una frase de contraseña","description":"Infografía de una página para exhibir en áreas comunes."},{"title":"Lista de verificación de seguridad del puesto de trabajo","description":"Diez controles que cada funcionario puede revisar en cinco minutos."},{"title":"Ficha del canal de reporte de incidentes","description":"Plantilla para que la empresa complete sus contactos oficiales."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
