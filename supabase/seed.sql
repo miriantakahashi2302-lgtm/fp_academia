@@ -1167,6 +1167,260 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('636ac4e4-92df-469d-aa9e-6b4ea60d0e19', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 14, 'Tener demasiados PCC en un plan:', '["Siempre es mejor","Dispersa la atención; muchas medidas se gestionan con BPM","Es obligatorio","Elimina riesgos"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('636ac4e4-92df-469d-aa9e-6b4ea60d0e19', 1, 'Los PCC deben ser los esenciales.');
 
+-- BM-005 · Trazabilidad de productos (v1.0.0)
+delete from public.courses where id = 'd1c84938-b986-4050-ace8-9db21f79a319';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d1c84938-b986-4050-ace8-9db21f79a319', null, 'BM-005', 'Trazabilidad de productos', (select id from public.course_categories where code = 'BM'), 'Curso práctico sobre trazabilidad en la cadena de alimentos: qué es un lote, cómo se identifican y registran materias primas, procesos y despachos, cómo se reconstruye el recorrido de un producto un paso atrás y un paso adelante, y cómo se ejecuta un retiro de productos del mercado de forma rápida y ordenada.', 'Personal de recepción, depósito, producción, despacho, calidad, compras y atención de reclamos de empresas que elaboran, fraccionan o distribuyen alimentos.', 'basico', 160, array['Explicar qué es la trazabilidad y por qué es esencial para la inocuidad y la confianza del mercado.','Asignar e interpretar códigos de lote y fechas en materias primas, productos en proceso y terminados.','Registrar los datos necesarios para rastrear un producto un paso atrás y un paso adelante.','Realizar un ejercicio de rastreo y calcular su tiempo y porcentaje de recuperación.','Describir las etapas de un retiro de productos y el rol de cada área.']::text[], array['Recomendado: BM-001 Buenas Prácticas de Manufactura.']::text[], array['Registro y trazabilidad','Control de inventarios','Gestión de crisis']::text[], 80, 24, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. Los datos mínimos de trazabilidad, los plazos de conservación de registros y la obligación de notificar retiros a la autoridad sanitaria dependen de la normativa de cada país y del tipo de producto.', '{"references":[{"title":"Principios para la rastreabilidad/rastreo de productos como herramienta en el contexto de la inspección y certificación de alimentos (CXG 60-2006)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","year":2006},{"title":"ISO 22005 — Trazabilidad en la cadena de alimentos y piensos: principios generales y requisitos básicos (referencia general)","publisher":"International Organization for Standardization (ISO)"},{"title":"GS1 Global Traceability Standard","publisher":"GS1","url":"https://www.gs1.org/standards/traceability"},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"}],"resources":[{"title":"Procedimiento modelo de trazabilidad","description":"Codificación de lotes, registros y responsabilidades."},{"title":"Plantilla de simulacro de rastreo","description":"Lote, hacia atrás, hacia adelante, balance, tiempo y conclusiones."},{"title":"Procedimiento modelo de retiro de productos","description":"Activación, roles, notificaciones, recuperación y cierre."},{"title":"Lista de contactos de emergencia","description":"Clientes, proveedores y autoridad sanitaria, con teléfonos fuera de horario."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('e27d9aa6-b2b7-4421-a1fa-8f8b999d6899', 'd1c84938-b986-4050-ace8-9db21f79a319', 1, 'Qué es la trazabilidad', 'La trazabilidad es la capacidad de seguir el recorrido de un alimento a través de las etapas de producción, procesamiento y distribución. Permite saber de dónde vino cada ingrediente y a dónde fue cada producto, para actuar con rapidez y precisión ante un problema.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('c01fa422-545f-497a-ac7a-901fefa1e91e', 'e27d9aa6-b2b7-4421-a1fa-8f8b999d6899', 1, 'Seguir el recorrido del alimento', '## Definición
+
+El Codex Alimentarius define la trazabilidad (o rastreabilidad) de los productos como la **capacidad de seguir el desplazamiento de un alimento a través de una o varias etapas especificadas de su producción, transformación y distribución**.
+
+## Un paso atrás, un paso adelante
+
+Cada empresa de la cadena debe poder identificar, como mínimo:
+- **Un paso atrás**: de qué **proveedor** recibió cada materia prima, ingrediente o envase, con su lote y fecha.
+- **Un paso adelante**: a qué **cliente** entregó cada producto, con su lote y fecha.
+
+Además, internamente, debe poder relacionar **qué lotes de materias primas** se usaron en **qué lotes de producto terminado** (trazabilidad interna o de proceso).
+
+## Para qué sirve
+
+| Situación | Cómo ayuda la trazabilidad |
+|---|---|
+| Un proveedor informa un ingrediente contaminado | Identificar en qué productos se usó y dónde están |
+| Reclamo de un consumidor | Investigar el lote: cómo se elaboró, controles, otros reclamos |
+| Retiro de productos | Retirar **solo** los lotes afectados, rápido y con precisión |
+| Auditorías y exigencias de clientes | Demostrar control del proceso |
+| Mejora | Relacionar problemas con proveedores, turnos o equipos |
+
+## Sin trazabilidad
+
+Ante un problema, la empresa tendría que retirar **todo** lo producido durante un período largo, con enormes costos y daño a su reputación, o peor aún, no podría encontrar el producto peligroso a tiempo.
+
+## Responsabilidad compartida
+
+La trazabilidad se construye con el trabajo de **muchas áreas**: compras, recepción, depósito, producción, calidad, despacho y ventas. Un solo dato faltante rompe la cadena.', 'Un proveedor de especias informó que un lote de pimentón podía contener un contaminante. Gracias a sus registros, una fábrica de embutidos identificó en 40 minutos los tres lotes de producto que lo usaron y los cinco clientes que los recibieron. Retiró solo esos lotes, en lugar de toda la producción del mes.', null, 'Elija un producto de su empresa y anote qué información le permitiría saber de qué proveedores vinieron sus ingredientes y a qué clientes se despachó.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c3132dc8-abf0-42a8-a881-6217ca880add', 'd1c84938-b986-4050-ace8-9db21f79a319', 'e27d9aa6-b2b7-4421-a1fa-8f8b999d6899', 'module', 'Evaluación: Qué es la trazabilidad');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6e663d5f-dd27-4523-af1f-02ca773688aa', 'c3132dc8-abf0-42a8-a881-6217ca880add', 1, '¿Qué es la trazabilidad?', '["Un análisis de laboratorio","Un descuento comercial","La capacidad de seguir el recorrido de un alimento por la cadena","Un tipo de envase"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6e663d5f-dd27-4523-af1f-02ca773688aa', 2, 'Definición basada en el Codex Alimentarius.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bdc882cd-f596-422b-a902-593fee175631', 'c3132dc8-abf0-42a8-a881-6217ca880add', 2, '"Un paso atrás" significa identificar:', '["El cliente que recibió el producto","El precio de compra","El empleado del mes","El proveedor de cada materia prima, con lote y fecha"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bdc882cd-f596-422b-a902-593fee175631', 3, 'Hacia el origen.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7f565175-f458-4662-a87d-8db96c442457', 'c3132dc8-abf0-42a8-a881-6217ca880add', 3, 'Una ventaja de una buena trazabilidad en un retiro es:', '["No registrar nada","Evitar avisar a la autoridad","Retirar toda la producción del año","Retirar solo los lotes afectados con rapidez"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7f565175-f458-4662-a87d-8db96c442457', 3, 'Reduce costos y riesgos.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('56b45c25-ede1-4c95-a37a-7d49c2ff9d61', 'd1c84938-b986-4050-ace8-9db21f79a319', 2, 'Lotes e identificación', 'Un lote es un conjunto de unidades producidas en condiciones prácticamente iguales, identificado con un código único. Cada materia prima, producto en proceso y producto terminado debe estar identificado con su lote y fechas, de forma legible y permanente, durante todo su recorrido.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('e683253c-0f9c-4e01-a68c-3b61ed6f06c9', '56b45c25-ede1-4c95-a37a-7d49c2ff9d61', 1, 'El código de lote', '## ¿Qué es un lote?
+
+Un **lote** es una cantidad de producto elaborada, envasada o recibida en **condiciones prácticamente idénticas** (mismas materias primas, misma línea, mismo período), que se identifica con un **código único**.
+
+## ¿Cómo definir el tamaño del lote?
+
+Es una decisión de la empresa, considerando:
+- Turnos, días o tandas de producción.
+- Cambios de lote de materias primas.
+- Limpiezas y cambios de producto.
+
+**Cuanto más pequeño el lote**, más preciso será un eventual retiro; pero requiere más registros. Un lote demasiado grande puede obligar a retirar mucho producto ante un problema.
+
+## Estructura de un código de lote
+
+No hay un formato único; debe ser **claro, único y documentado**. Por ejemplo:
+
+`L 26 337 2 03`
+- `26`: año.
+- `337`: día del año (fecha juliana).
+- `2`: línea de producción.
+- `03`: turno o tanda.
+
+## Qué se identifica
+
+| Etapa | Identificación |
+|---|---|
+| Materias primas recibidas | Lote del proveedor + lote o código interno de recepción y fecha |
+| Productos en proceso | Etiqueta con producto, lote, fecha y hora, cuando se almacenan |
+| Producto terminado | Lote y fecha de vencimiento en el envase, según la normativa de rotulado |
+| Pallets y cajas | Etiqueta con producto, lote, cantidad; códigos de barras si se usan |
+
+## Reglas prácticas
+
+- **Nunca mezclar lotes** distintos en un mismo recipiente sin registrarlo.
+- Al **fraccionar** o **reenvasar**, conservar la relación con el lote de origen.
+- Mantener **legibles** las etiquetas; reemplazar las dañadas.
+- Si un producto **pierde su identificación**, se separa como no conforme hasta aclararla.
+- **Reprocesos**: registrar qué lote se reprocesa y en qué lote nuevo se incorpora.', 'Una distribuidora de lácteos encontró pallets sin etiqueta en su depósito. Como no podía asegurar su lote ni su vencimiento, debió descartarlos. Desde entonces, el etiquetado del pallet es obligatorio al salir de producción y el depósito no recibe pallets sin etiqueta.', 'En una fábrica de mermeladas, al final del día se juntan en un mismo tacho los restos de tres lotes distintos de pulpa de frutilla para usarlos al día siguiente, sin registrar nada. ¿Qué problema genera para la trazabilidad? Proponga cómo debería manejarse.', 'Interprete el código de lote de un producto de su empresa (o de un producto comprado) e identifique qué información contiene.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('cf984ced-8fef-4eb7-aeac-7806141987e9', 'd1c84938-b986-4050-ace8-9db21f79a319', '56b45c25-ede1-4c95-a37a-7d49c2ff9d61', 'module', 'Evaluación: Lotes e identificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6d7d7ce5-5ff9-44a0-a699-8c606ddc213b', 'cf984ced-8fef-4eb7-aeac-7806141987e9', 1, 'Un lote es:', '["Un tipo de pallet","Cualquier cantidad mezclada","Un conjunto de unidades producidas en condiciones prácticamente iguales con un código único","El nombre del producto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6d7d7ce5-5ff9-44a0-a699-8c606ddc213b', 2, 'Permite identificar y rastrear.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('51cbbeb3-695f-4c82-a3a2-ae71eed09ea1', 'cf984ced-8fef-4eb7-aeac-7806141987e9', 2, 'Un lote más pequeño:', '["Hace más preciso un eventual retiro","Aumenta los productos retirados","Elimina los registros","No tiene ventajas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('51cbbeb3-695f-4c82-a3a2-ae71eed09ea1', 0, 'Se retira menos producto ante un problema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('25990459-12f4-4dc8-a0b0-02f07861ed6e', 'cf984ced-8fef-4eb7-aeac-7806141987e9', 3, 'Un producto que perdió su identificación de lote debe:', '["Usarse igual","Mezclarse con otro lote","Despacharse primero","Separarse como no conforme hasta aclararla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('25990459-12f4-4dc8-a0b0-02f07861ed6e', 3, 'Sin lote no hay trazabilidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c00792ee-9dac-4f41-aacd-f1fa2ea90157', 'cf984ced-8fef-4eb7-aeac-7806141987e9', 4, 'En el código L 26 337 2 03 del ejemplo, "337" representa:', '["El día del año","El operario","El precio","La cantidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c00792ee-9dac-4f41-aacd-f1fa2ea90157', 0, 'Es la fecha juliana.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d487fa91-4199-413f-accb-862667754c47', 'd1c84938-b986-4050-ace8-9db21f79a319', 3, 'Registros de trazabilidad', 'La trazabilidad se apoya en registros conectados: recepción (proveedor y lote), consumo de materias primas por lote de producción, producción y envasado, almacenamiento, despacho (cliente, lote y cantidad), reprocesos y devoluciones. Pueden ser en papel o en sistemas informáticos, pero deben ser completos y consultables rápidamente.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('1d6af1fc-c275-43c7-a9f1-704585cc0606', 'd487fa91-4199-413f-accb-862667754c47', 1, 'Los eslabones de la cadena de datos', '## Registros clave
+
+| Registro | Datos mínimos sugeridos |
+|---|---|
+| **Recepción** | Fecha, proveedor, producto, lote del proveedor, cantidad, vencimiento, código interno asignado, controles realizados |
+| **Consumo en producción** | Lote de producción, materias primas y envases usados con sus lotes y cantidades |
+| **Producción y envasado** | Producto, lote, fecha, línea, turno, cantidad producida, controles del proceso (PCC) |
+| **Almacenamiento** | Ubicación, movimientos internos |
+| **Despacho** | Fecha, cliente, producto, lote, cantidad, vehículo o guía |
+| **Reprocesos** | Lote reprocesado, cantidad, lote de destino |
+| **Devoluciones y descartes** | Cliente, lote, cantidad, motivo, destino final |
+
+## Balance de masas
+
+Para cada lote, la cantidad de materia prima usada debe ser **coherente** con lo producido, el desperdicio y el stock remanente. Las diferencias importantes indican **registros incompletos** o errores.
+
+## Papel o sistema informático
+
+- **Papel**: posible en empresas pequeñas, pero lento de consultar; requiere orden y archivo.
+- **Sistemas** (ERP, códigos de barras, lectores): agilizan el rastreo y reducen errores de transcripción.
+
+En ambos casos: **registrar en el momento**, con datos completos y verificables (ver BM-001).
+
+## Conservación de registros
+
+Los registros se conservan, como mínimo, durante el tiempo que exige la normativa aplicable y, en general, **más allá de la vida útil** del producto. Deben estar **organizados** para encontrarlos rápido.
+
+## Errores frecuentes
+
+- Registrar el producto pero **no el lote**.
+- Despachar sin registrar **qué lote** se envió a cada cliente.
+- Usar materias primas "sueltas" sin identificar.
+- Registros de reproceso inexistentes.
+- Datos en planillas de distintas áreas que **no se pueden cruzar**.', 'Una industria de alimentos para mascotas implementó lectores de código de barras en recepción, producción y despacho. Un rastreo que antes demandaba un día revisando planillas en papel pasó a hacerse en menos de 30 minutos desde el sistema.', 'En un ejercicio de rastreo, una empresa encuentra que produjo 2.000 kg de un producto con un lote de harina del que solo había recibido 1.200 kg según los registros de recepción. ¿Qué indica esta diferencia? ¿Qué registros revisaría y qué mejoras propondría?', 'Identifique en su área qué datos de trazabilidad registra y verifique si incluyen siempre el lote.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('8923308d-2860-40e3-a4c9-c21509a782e0', 'd1c84938-b986-4050-ace8-9db21f79a319', 'd487fa91-4199-413f-accb-862667754c47', 'module', 'Evaluación: Registros de trazabilidad');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3b244813-a0dc-4960-aea4-6c20c97bdc79', '8923308d-2860-40e3-a4c9-c21509a782e0', 1, '¿Qué dato es indispensable en el registro de despacho?', '["El precio unitario únicamente","Cliente, producto, lote y cantidad","Solo la fecha","El color del camión"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3b244813-a0dc-4960-aea4-6c20c97bdc79', 1, 'Permite el rastreo un paso adelante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0e4fdc63-9814-4c26-aff4-5ed0d1cfa05b', '8923308d-2860-40e3-a4c9-c21509a782e0', 2, 'El balance de masas sirve para:', '["Detectar registros incompletos o errores comparando lo usado con lo producido","Medir la temperatura","Fijar precios","Calcular sueldos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0e4fdc63-9814-4c26-aff4-5ed0d1cfa05b', 0, 'Las diferencias indican fallas en los registros.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('92a44666-6942-4971-a764-0b5c9959f440', '8923308d-2860-40e3-a4c9-c21509a782e0', 3, 'Un error frecuente en trazabilidad es:', '["Usar códigos de barras","Registrar el producto pero no el lote","Registrar el lote","Conservar los registros"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('92a44666-6942-4971-a764-0b5c9959f440', 1, 'Sin lote no hay rastreo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3e5b7f82-b120-4338-a104-7ff8634a39e2', '8923308d-2860-40e3-a4c9-c21509a782e0', 4, 'Los registros de trazabilidad se conservan:', '["Al menos lo que exige la normativa y, en general, más allá de la vida útil del producto","Una semana","No se conservan","Hasta que se llena el archivo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3e5b7f82-b120-4338-a104-7ff8634a39e2', 0, 'Deben estar disponibles ante un problema.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('7f6cd2ef-0ea9-4797-a0d1-47e20d0797b4', 'd1c84938-b986-4050-ace8-9db21f79a319', 4, 'Seguimiento y ejercicios de rastreo', 'Un ejercicio o simulacro de rastreo pone a prueba el sistema: a partir de un lote, se identifican hacia atrás sus materias primas y hacia adelante sus clientes, midiendo el tiempo y el porcentaje de producto ubicado. Los resultados muestran las debilidades a corregir.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('8181604d-eee4-4bb5-a938-2ec1b239fc9a', '7f6cd2ef-0ea9-4797-a0d1-47e20d0797b4', 1, 'Poner a prueba el sistema', '## ¿Por qué hacer simulacros?
+
+La trazabilidad solo se demuestra **funcionando**. Un simulacro periódico (por ejemplo, una o dos veces al año, o según exija el cliente o la certificación) permite detectar fallas **antes** de una crisis real.
+
+## Cómo hacer un ejercicio de rastreo
+
+1. **Elegir** un lote de producto terminado (o una materia prima) sin avisar previamente al equipo.
+2. **Hacia atrás**: identificar todas las materias primas y envases usados, con sus lotes y proveedores.
+3. **Hacia adelante**: identificar a qué clientes se despachó, cuánto y cuándo; cuánto queda en stock; cuánto se descartó o reprocesó.
+4. **Balance**: comparar lo producido con lo ubicado.
+5. **Medir el tiempo** total del ejercicio.
+6. **Documentar** los resultados y las dificultades.
+
+## Indicadores
+
+- **Tiempo de rastreo**: cuánto se tardó en obtener la información completa. Muchas empresas y clientes se fijan metas de pocas horas.
+- **Porcentaje de recuperación (ubicación)** = cantidad ubicada (despachada + stock + descartes registrados) ÷ cantidad producida × 100.
+
+**Ejemplo:** se produjeron 5.000 unidades; se ubicaron 3.800 despachadas, 1.000 en stock y 150 descartadas = 4.950. Recuperación = 4.950 ÷ 5.000 × 100 = **99%**. Las 50 unidades no ubicadas deben investigarse.
+
+## Después del ejercicio
+
+- Analizar **qué demoró** o qué dato faltó.
+- Definir **acciones correctivas** (ver CA-005): mejorar registros, capacitar, automatizar.
+- Actualizar el **procedimiento** de trazabilidad.
+
+## Seguimiento cotidiano
+
+La trazabilidad también se usa día a día para **investigar reclamos**: con el lote del producto reclamado, revisar los registros de elaboración, controles, materias primas y otros reclamos del mismo lote.', 'En su primer simulacro, una planta de panificados tardó dos días y logró ubicar solo el 85% de un lote, porque las ventas al contado de su local no registraban lotes. Incorporó el registro y, en el simulacro siguiente, ubicó el 99,5% en tres horas.', 'Un simulacro sobre un lote de 8.000 unidades arroja: 6.200 despachadas a 14 clientes, 1.300 en stock, 200 descartadas registradas. El ejercicio llevó 9 horas porque los registros de despacho estaban en planillas separadas por vendedor. Calcule el porcentaje de recuperación, identifique las debilidades y proponga tres mejoras.', 'Con apoyo de su supervisor o de calidad, realice un ejercicio de rastreo de un lote pequeño y registre el tiempo y el porcentaje de recuperación.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('61921279-0c0e-4f88-a3f7-91bc7de88abc', 'd1c84938-b986-4050-ace8-9db21f79a319', '7f6cd2ef-0ea9-4797-a0d1-47e20d0797b4', 'module', 'Evaluación: Seguimiento y ejercicios de rastreo');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('45907208-7e07-49c2-aa48-97fb8485b455', '61921279-0c0e-4f88-a3f7-91bc7de88abc', 1, '¿Para qué sirve un simulacro de rastreo?', '["Para detectar fallas en el sistema antes de una crisis real","Para capacitar en ventas","Para vender más","Para cumplir un trámite sin consecuencias"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('45907208-7e07-49c2-aa48-97fb8485b455', 0, 'La trazabilidad se demuestra funcionando.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('da4c3eda-b9e8-474f-a333-df1e4fcc7d15', '61921279-0c0e-4f88-a3f7-91bc7de88abc', 2, 'Se produjeron 2.000 unidades y se ubicaron 1.960. La recuperación es:', '["90%","100%","96%","98%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('da4c3eda-b9e8-474f-a333-df1e4fcc7d15', 3, '1.960 ÷ 2.000 × 100 = 98%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a8b8ba63-a641-4b76-a09e-286f2c2f56ed', '61921279-0c0e-4f88-a3f7-91bc7de88abc', 3, 'Después de un simulacro con dificultades, corresponde:', '["Archivar los resultados","Repetirlo sin cambios","Analizar qué falló y definir acciones correctivas","Eliminar los registros"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a8b8ba63-a641-4b76-a09e-286f2c2f56ed', 2, 'El objetivo es mejorar el sistema.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('87ffaabd-36b5-4460-af4b-fffe2686aea8', '61921279-0c0e-4f88-a3f7-91bc7de88abc', 4, 'En la vida diaria, la trazabilidad ayuda a:', '["Fijar precios","Investigar reclamos a partir del lote del producto","Nada","Elegir proveedores por sorteo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('87ffaabd-36b5-4460-af4b-fffe2686aea8', 1, 'Permite revisar cómo se elaboró ese lote.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('3be5839a-92d4-4e20-a872-301b5571d7c9', 'd1c84938-b986-4050-ace8-9db21f79a319', 5, 'Retiro de productos del mercado', 'Un retiro es la acción de quitar de la cadena de distribución, y si es necesario de los consumidores, productos que pueden afectar la salud o no cumplen requisitos. Requiere un procedimiento escrito, un equipo con roles definidos, comunicación con clientes y autoridades, control del producto retirado y análisis posterior.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('5b1a540d-807c-44ae-a04a-e6239ae6ebe4', '3be5839a-92d4-4e20-a872-301b5571d7c9', 1, 'Actuar rápido y con orden', '## Tipos de retiro
+
+- **Retiro del mercado (comercial)**: el producto se recupera de distribuidores, comercios y depósitos.
+- **Retiro de consumidores (recall)**: además, se informa al público para que no consuma el producto y lo devuelva o descarte.
+
+## Causas frecuentes
+
+- Contaminación microbiológica.
+- Cuerpos extraños.
+- **Alérgenos no declarados** en la etiqueta (una de las causas más frecuentes en muchos países; ver BM-006).
+- Errores de rotulado o de fecha.
+- Contaminantes químicos o materias primas afectadas informadas por un proveedor.
+
+## Procedimiento de retiro
+
+1. **Activación**: ante una alerta, el equipo de crisis evalúa el riesgo y decide si corresponde retirar.
+2. **Identificación** de los lotes afectados con la trazabilidad.
+3. **Bloqueo** inmediato del stock propio de esos lotes.
+4. **Notificación** a clientes con datos precisos (producto, lote, vencimiento, qué hacer), y a la **autoridad sanitaria** cuando la normativa lo exige.
+5. **Comunicación** al público si se trata de un retiro de consumidores, con mensajes claros.
+6. **Recuperación** del producto, con registro de cantidades por cliente.
+7. **Destino** del producto recuperado: segregado, identificado y destruido o reprocesado según lo que se decida y autorice.
+8. **Cierre**: balance de lo recuperado, informe y **análisis de causa** con acciones correctivas.
+
+## Equipo de retiro
+
+| Rol | Responsabilidad |
+|---|---|
+| Coordinador (dirección o calidad) | Decide, coordina y comunica a la autoridad |
+| Calidad | Identifica lotes, evalúa el riesgo, analiza causas |
+| Logística y depósito | Bloquea stock, recupera y segrega el producto |
+| Comercial / ventas | Contacta a los clientes |
+| Comunicación / legal | Mensajes al público y aspectos legales |
+
+Mantener **actualizada** la lista de contactos de clientes, proveedores y autoridades, incluidos teléfonos fuera de horario.
+
+## El rol de cada funcionario
+
+- **Reportar** de inmediato cualquier información que sugiera un problema de inocuidad.
+- **No despachar** lotes bloqueados.
+- **Seguir** las instrucciones del equipo y **registrar** todo lo recuperado.
+- **No comentar** el caso fuera de los canales definidos.', 'Un fabricante de galletas detectó que un lote se había envasado con el envoltorio de otro sabor, que no declaraba avellanas. Activó su procedimiento, notificó a la autoridad sanitaria y a sus clientes en pocas horas y publicó un aviso para consumidores. Gracias a la trazabilidad, el retiro se limitó a un solo lote.', 'Un viernes a la tarde, un proveedor informa que un lote de leche en polvo que vendió a su empresa podría estar contaminado. La mayoría del personal ya se retiró y la lista de contactos de clientes está desactualizada. Describa las acciones inmediatas, los roles involucrados y qué mejoras preventivas debería implementar la empresa.', 'Averigüe si su empresa tiene un procedimiento de retiro de productos y quién integra el equipo. Verifique si los contactos de emergencia están actualizados.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('9faf51bc-7b93-43c9-a7c6-0e2d3097e00d', 'd1c84938-b986-4050-ace8-9db21f79a319', '3be5839a-92d4-4e20-a872-301b5571d7c9', 'module', 'Evaluación: Retiro de productos del mercado');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c493539d-a779-4e61-a355-ea63b8d3c2bd', '9faf51bc-7b93-43c9-a7c6-0e2d3097e00d', 1, 'Un retiro de consumidores (recall) implica:', '["Solo recuperar stock propio","Además, informar al público para que no consuma el producto","Vender con descuento","Cambiar la etiqueta sin avisar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c493539d-a779-4e61-a355-ea63b8d3c2bd', 1, 'Llega hasta el consumidor final.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aed17f4d-d944-4e17-ac0a-2e9427fab536', '9faf51bc-7b93-43c9-a7c6-0e2d3097e00d', 2, 'Una causa frecuente de retiros es:', '["Etiquetas demasiado claras","Exceso de registros","Alérgenos no declarados en la etiqueta","Buena trazabilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aed17f4d-d944-4e17-ac0a-2e9427fab536', 2, 'Es una de las causas más frecuentes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f4b8a2f0-874f-46dc-adc7-b590596348af', '9faf51bc-7b93-43c9-a7c6-0e2d3097e00d', 3, 'Al activarse un retiro, el stock propio de los lotes afectados debe:', '["Reetiquetarse","Mezclarse con otros lotes","Bloquearse de inmediato","Despacharse rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f4b8a2f0-874f-46dc-adc7-b590596348af', 2, 'Evita que siga saliendo producto afectado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4a74f7b3-5c0d-4096-a96b-f8b98cd7cf14', '9faf51bc-7b93-43c9-a7c6-0e2d3097e00d', 4, 'Al cerrar un retiro corresponde:', '["Hacer el balance de lo recuperado, el informe y el análisis de causa","Culpar al proveedor sin investigar","Destruir los registros","Olvidar el tema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4a74f7b3-5c0d-4096-a96b-f8b98cd7cf14', 0, 'Permite aprender y prevenir.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('bf48fb29-38ee-44ff-acea-0c5361991b98', 'd1c84938-b986-4050-ace8-9db21f79a319', 'final', 'Evaluación final: Trazabilidad de productos', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fe62bc51-3489-4e12-abb2-c03742331ab8', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 1, 'La trazabilidad permite:', '["Reducir impuestos","Mejorar el sabor","Seguir el recorrido de un alimento por la cadena","Eliminar controles"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fe62bc51-3489-4e12-abb2-c03742331ab8', 2, 'Hacia atrás y hacia adelante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0e8346fc-d33f-4a89-a028-50d6e74ef2d9', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 2, '"Un paso adelante" significa identificar:', '["El cliente que recibió cada lote","El precio","El turno","El proveedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0e8346fc-d33f-4a89-a028-50d6e74ef2d9', 0, 'Hacia el destino.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d9e1fe33-588a-406c-a598-d139acf624a9', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 3, 'La trazabilidad interna relaciona:', '["Empleados con sueldos","Proveedores con publicidad","Lotes de materias primas con lotes de producto terminado","Clientes con precios"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d9e1fe33-588a-406c-a598-d139acf624a9', 2, 'Es la trazabilidad de proceso.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d755d228-97e6-43e0-a8c4-45b3128d9748', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 4, 'Mezclar restos de varios lotes sin registrar:', '["Mejora la trazabilidad","Es obligatorio","Rompe la trazabilidad","No importa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d755d228-97e6-43e0-a8c4-45b3128d9748', 2, 'No se sabe qué lotes contiene.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4f77c33a-81f8-48d9-a223-aaf84a528734', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 5, 'Al reprocesar un producto, se debe registrar:', '["Solo el operario","Nada","Solo la fecha","El lote reprocesado, la cantidad y el lote de destino"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4f77c33a-81f8-48d9-a223-aaf84a528734', 3, 'Mantiene la cadena de datos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5a8f917c-2a30-4204-a1a8-690b6bb05819', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 6, 'Los datos mínimos de recepción incluyen:', '["Proveedor, producto, lote del proveedor, cantidad y vencimiento","El clima","Solo el precio","Solo el nombre del chofer"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5a8f917c-2a30-4204-a1a8-690b6bb05819', 0, 'Permiten el rastreo hacia atrás.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('982affe6-2dcf-4382-a3b0-a06b01db4525', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 7, 'Si se produjeron 10.000 unidades y se ubicaron 9.700, la recuperación es:', '["93%","100%","97%","70%"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('982affe6-2dcf-4382-a3b0-a06b01db4525', 2, '9.700 ÷ 10.000 × 100 = 97%.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b9d05c7d-1895-47a1-a137-61a511cf0ed2', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 8, 'Un simulacro de rastreo conviene hacerlo:', '["Nunca","Solo después de un retiro","Avisando con anticipación para preparar los datos","Sin aviso previo, para probar el sistema real"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b9d05c7d-1895-47a1-a137-61a511cf0ed2', 3, 'Refleja la capacidad real.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a147851f-c118-461d-a5ff-d5cdc843586a', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 9, '¿Qué área bloquea y recupera el producto en un retiro?', '["Marketing","Recursos humanos","Logística y depósito","Contabilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a147851f-c118-461d-a5ff-d5cdc843586a', 2, 'Según los roles del equipo de retiro.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f0383b11-ce04-41ab-af02-de129130361a', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 10, 'Durante un retiro, un funcionario debe:', '["Ignorarlo","Comentar el caso en redes","Despachar rápido","Seguir las instrucciones, no despachar lotes bloqueados y registrar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f0383b11-ce04-41ab-af02-de129130361a', 3, 'La coordinación es clave.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fa3d183b-f424-48ae-ab98-45d1e1128ef5', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 11, 'Mantener actualizada la lista de contactos de clientes sirve para:', '["Notificar rápidamente en caso de retiro","Enviar promociones","Nada","Calcular sueldos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fa3d183b-f424-48ae-ab98-45d1e1128ef5', 0, 'El tiempo es crítico en un retiro.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6423d362-3b86-48b3-a7b6-89d23ce4aeff', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 12, 'Un lote más grande, ante un problema:', '["Reduce el retiro","Obliga a retirar más producto","No influye","Elimina el problema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6423d362-3b86-48b3-a7b6-89d23ce4aeff', 1, 'Por eso el tamaño de lote es una decisión importante.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0600baca-f095-4dbd-af47-c3473a5d1dbb', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 13, 'Una diferencia importante en el balance de masas indica:', '["Excelente control","Registros incompletos o errores","Mayor productividad","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0600baca-f095-4dbd-af47-c3473a5d1dbb', 1, 'Debe investigarse.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('81347b71-1bc4-4e00-aa97-0b12985921ba', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 14, 'En muchos países, notificar ciertos retiros a la autoridad sanitaria:', '["Es opcional siempre","Es obligatorio según la normativa","Está prohibido","Lo decide el cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('81347b71-1bc4-4e00-aa97-0b12985921ba', 1, 'Depende de la normativa de cada país.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

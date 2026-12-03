@@ -41,7 +41,7 @@ export const CATALOG: CatalogEntry[] = [
   { code: "BM-002", title: "Manipulación higiénica de alimentos", status: "complete", regulatory: true, topics: ["Lavado de manos", "Contaminación cruzada", "Higiene", "Temperaturas seguras", "Conservación", "Buenas prácticas"] },
   { code: "BM-003", title: "Limpieza y desinfección", status: "complete", regulatory: true, topics: ["Diferencias entre limpieza y desinfección", "Procedimientos", "Frecuencias", "Responsabilidades", "Registros", "Verificación"] },
   { code: "BM-004", title: "Introducción a HACCP", status: "complete", regulatory: true, topics: ["Peligros biológicos, físicos y químicos", "Principios HACCP", "Puntos críticos de control", "Monitoreo", "Acciones correctivas"] },
-  { code: "BM-005", title: "Trazabilidad de productos", status: "planned", regulatory: true, topics: ["Lotes", "Registros", "Identificación", "Seguimiento", "Retiro de productos"] },
+  { code: "BM-005", title: "Trazabilidad de productos", status: "complete", regulatory: true, topics: ["Lotes", "Registros", "Identificación", "Seguimiento", "Retiro de productos"] },
   { code: "BM-006", title: "Gestión de alérgenos alimentarios", status: "planned", regulatory: true, topics: ["Identificación", "Contaminación cruzada"], note: "Temario recibido incompleto (la especificación se interrumpe en este punto). Completar con el cliente." },
   // ACADEMIA 5 — Habilidades y Desarrollo Profesional
   { code: "HB-001", title: "Atención al cliente (ATC) de excelencia", status: "complete", topics: ["Cliente y experiencia", "Comunicación con el cliente", "Atención presencial, telefónica y digital", "Clientes difíciles y reclamos", "Calidad de servicio y fidelización"] },
