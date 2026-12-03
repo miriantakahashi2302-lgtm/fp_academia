@@ -17,6 +17,325 @@ insert into public.course_categories (id, code, name, sort_order) values ('e32fe
 insert into public.course_categories (id, code, name, sort_order) values ('28329946-8960-40ca-aeb7-ade7927ef578', 'BM', 'Buenas Prácticas de Manufactura e Inocuidad', 4) on conflict (code) do update set name = excluded.name;
 insert into public.course_categories (id, code, name, sort_order) values ('b0b26621-6652-41d2-a576-0d5ff3bebb64', 'HB', 'Habilidades y Desarrollo Profesional', 5) on conflict (code) do update set name = excluded.name;
 
+-- BM-001 · Buenas Prácticas de Manufactura — BPM (v1.0.0)
+delete from public.courses where id = 'd4d314b1-408f-46c6-a62d-6787562ff875';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d4d314b1-408f-46c6-a62d-6787562ff875', null, 'BM-001', 'Buenas Prácticas de Manufactura — BPM', (select id from public.course_categories where code = 'BM'), 'Curso de formación en Buenas Prácticas de Manufactura (BPM) para la elaboración de alimentos: principios generales de higiene, higiene del personal, instalaciones y equipos, manipulación y control de la contaminación, almacenamiento, control de plagas y registros que demuestran el cumplimiento.', 'Operarios, supervisores, personal de depósito, mantenimiento, limpieza y calidad de empresas que elaboran, fraccionan, almacenan o distribuyen alimentos.', 'basico', 240, array['Explicar qué son las BPM, por qué son la base de la inocuidad alimentaria y qué responsabilidad tiene cada funcionario.','Aplicar las prácticas de higiene personal y conducta en las áreas de elaboración.','Reconocer los requisitos higiénicos de instalaciones, equipos y utensilios.','Prevenir la contaminación física, química, biológica y cruzada durante la manipulación.','Almacenar materias primas y productos de forma segura y colaborar con el control de plagas.','Completar correctamente los registros que demuestran el cumplimiento de las BPM.']::text[], array['Ninguno.']::text[], array['Higiene e inocuidad alimentaria','Disciplina operativa','Registro y trazabilidad']::text[], 80, 12, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. Los requisitos específicos (habilitaciones, frecuencias, límites y registros obligatorios) dependen de la autoridad sanitaria de cada país; en Paraguay, consulte la normativa del Instituto Nacional de Alimentación y Nutrición (INAN) y los reglamentos del Mercosur aplicables.', '{"references":[{"title":"Principios Generales de Higiene de los Alimentos (CXC 1-1969, revisión vigente)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","url":"https://www.fao.org/fao-who-codexalimentarius/es/"},{"title":"Cinco claves para la inocuidad de los alimentos","publisher":"Organización Mundial de la Salud (OMS)","year":2006},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"},{"title":"Reglamento Técnico Mercosur sobre las condiciones higiénico-sanitarias y de Buenas Prácticas de Elaboración para establecimientos elaboradores/industrializadores de alimentos (Res. GMC N.º 80/96)","publisher":"Mercosur — Grupo Mercado Común","year":1996}],"resources":[{"title":"Lista de verificación diaria de BPM","description":"Higiene personal, instalaciones, equipos, almacenamiento y registros."},{"title":"Afiche de lavado de manos","description":"Secuencia y momentos críticos, para colocar junto a los lavamanos."},{"title":"Declaración de salud del personal y visitantes","description":"Modelo para adaptar por la empresa."},{"title":"Planilla de recepción de materias primas","description":"Proveedor, lote, vencimiento, temperatura y decisión."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('fb4f5302-3024-4a63-a983-1605e6aed448', 'd4d314b1-408f-46c6-a62d-6787562ff875', 1, 'Principios de las BPM', 'Las Buenas Prácticas de Manufactura son el conjunto de condiciones y prácticas de higiene necesarias para elaborar alimentos inocuos. Son la base de cualquier sistema de inocuidad, incluido HACCP, y se apoyan en principios internacionales como los del Codex Alimentarius. Cada funcionario es responsable de aplicarlas en su tarea.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('aad691e3-eaaf-4008-a281-bff46478ae37', 'fb4f5302-3024-4a63-a983-1605e6aed448', 1, 'Qué son las BPM y por qué importan', '## Inocuidad alimentaria
+
+Un alimento es **inocuo** cuando no causa daño a quien lo consume, si se prepara y consume según su uso previsto. La inocuidad no se ve: un alimento puede tener buen aspecto y estar contaminado.
+
+## ¿Qué son las BPM?
+
+Las **Buenas Prácticas de Manufactura** (también llamadas Buenas Prácticas de Elaboración o de Fabricación) son las **condiciones y prácticas higiénicas** que deben cumplirse en todas las etapas: recepción, elaboración, envasado, almacenamiento y distribución.
+
+A nivel internacional, la referencia son los **Principios Generales de Higiene de los Alimentos** del **Codex Alimentarius** (FAO/OMS). Cada país establece sus propios reglamentos, que suelen basarse en esos principios.
+
+## Las BPM como base
+
+Las BPM son **programas prerrequisito**: la base sobre la cual se construyen sistemas más avanzados, como **HACCP** (ver BM-004). Sin BPM, ningún sistema de inocuidad funciona.
+
+## Áreas que abarcan
+
+| Área | Ejemplos |
+|---|---|
+| Personal | Higiene, salud, vestimenta, conducta, capacitación |
+| Instalaciones | Diseño, pisos, paredes, ventilación, iluminación, agua |
+| Equipos y utensilios | Materiales aptos, mantenimiento, limpieza |
+| Procesos | Manipulación, control de temperaturas, separación de áreas |
+| Almacenamiento y transporte | Condiciones, rotación, protección |
+| Limpieza y desinfección | Procedimientos y registros (ver BM-003) |
+| Control de plagas | Prevención y monitoreo |
+| Documentación | Procedimientos, registros, trazabilidad (ver BM-005) |
+
+## Consecuencias de no cumplir
+
+- Enfermedades transmitidas por alimentos en los consumidores.
+- Retiro de productos del mercado.
+- Sanciones y clausuras por la autoridad sanitaria.
+- Pérdida de clientes y de reputación.
+
+## Responsabilidad de cada funcionario
+
+La inocuidad **no depende solo de calidad**: depende de que **cada persona** cumpla las prácticas en cada turno, también cuando nadie la observa.', 'Una panificadora con buena calidad sensorial recibió reclamos por productos con moho antes de la fecha de vencimiento. La investigación mostró que el área de enfriamiento estaba junto a una puerta sin protección y que no se registraba la limpieza de las bandejas. Al aplicar BPM básicas (separación de áreas, limpieza registrada, control de humedad), los reclamos desaparecieron.', null, 'Recorra su área de trabajo con la tabla de áreas de las BPM e identifique un ejemplo de buena práctica y una oportunidad de mejora en cada una.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('8ab81ba3-6093-4ceb-a096-3c47e400b76c', 'd4d314b1-408f-46c6-a62d-6787562ff875', 'fb4f5302-3024-4a63-a983-1605e6aed448', 'module', 'Evaluación: Principios de las BPM');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('76ab9c0d-1a6e-4b34-aba6-5984dc09f9a1', '8ab81ba3-6093-4ceb-a096-3c47e400b76c', 1, 'Un alimento es inocuo cuando:', '["Tiene buen aspecto","Tiene mucho sabor","Es barato","No causa daño a quien lo consume según su uso previsto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('76ab9c0d-1a6e-4b34-aba6-5984dc09f9a1', 3, 'La inocuidad no se percibe a simple vista.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f634cb7c-f65b-46a4-a05f-de71a1dd00dc', '8ab81ba3-6093-4ceb-a096-3c47e400b76c', 2, '¿Cuál es la referencia internacional de los principios de higiene de los alimentos?', '["El reglamento interno de cada empresa","La norma ISO 9001 únicamente","Un manual de ventas","El Codex Alimentarius (FAO/OMS)"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f634cb7c-f65b-46a4-a05f-de71a1dd00dc', 3, 'Los países suelen basar sus reglamentos en el Codex.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('81dbe376-0004-48c2-a04b-feaaf7de2d5e', '8ab81ba3-6093-4ceb-a096-3c47e400b76c', 3, '¿Por qué se dice que las BPM son programas prerrequisito?', '["Porque solo las aplica calidad","Porque se aplican después de vender","Porque son opcionales","Porque son la base sobre la que se construyen sistemas como HACCP"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('81dbe376-0004-48c2-a04b-feaaf7de2d5e', 3, 'Sin BPM, ningún sistema de inocuidad funciona.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('351f438b-2fb2-4d72-a294-c9c794965f18', 'd4d314b1-408f-46c6-a62d-6787562ff875', 2, 'Higiene personal y conducta', 'Las personas pueden transmitir microorganismos a los alimentos. La higiene personal, el correcto lavado de manos, la vestimenta adecuada, el estado de salud informado y una conducta responsable en las áreas de elaboración son la primera barrera de protección.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('fc5639b1-ffbc-4c6c-a636-f7937df94355', '351f438b-2fb2-4d72-a294-c9c794965f18', 1, 'La persona como barrera, no como fuente', '## Por qué importa la higiene personal
+
+Las manos, el cabello, la piel, la nariz y la boca pueden transportar **microorganismos**. Muchas enfermedades transmitidas por alimentos se asocian a una **higiene personal deficiente** de quienes los manipulan.
+
+## Lavado de manos
+
+**Cuándo:**
+- Al ingresar al área de trabajo y al reingresar después de cualquier salida.
+- Después de usar el baño.
+- Después de tocar materias primas crudas, residuos, dinero, el teléfono, la cara o el cabello.
+- Después de limpiar, toser, estornudar o sonarse la nariz.
+- Antes de manipular alimentos listos para el consumo.
+
+**Cómo (secuencia general):** mojar, aplicar jabón, frotar palmas, dorsos, entre los dedos, uñas y muñecas durante al menos 20 segundos, enjuagar, secar con toalla descartable o secador, y cerrar la canilla sin recontaminar las manos (si no es de accionamiento no manual, usar la toalla). El procedimiento de su empresa puede agregar desinfección.
+
+## Vestimenta y presentación
+
+- Ropa de trabajo **limpia**, de uso exclusivo en el área, de color claro preferentemente.
+- **Cabello totalmente cubierto** (cofia o gorro); barba cubierta cuando corresponda.
+- Calzado cerrado, limpio y exclusivo.
+- **Uñas cortas, limpias y sin esmalte**; sin uñas postizas.
+- **Sin adornos**: anillos, relojes, pulseras, aros, piercings visibles.
+- Guantes, si se usan, **no reemplazan** el lavado de manos y se cambian con la misma frecuencia.
+
+## Estado de salud
+
+Informar al supervisor **antes de ingresar** si tiene:
+- Diarrea, vómitos, fiebre o dolor de garganta con fiebre.
+- Heridas o lesiones en la piel expuestas (deben cubrirse con protección impermeable y de color visible).
+- Secreciones de oídos, ojos o nariz.
+
+El supervisor decide si puede trabajar o debe ser reasignado. **Informar no es motivo de sanción**: es una obligación que protege a los consumidores.
+
+## Conducta en las áreas de elaboración
+
+No está permitido: comer, beber, mascar chicle, fumar o vapear, escupir, estornudar o toser sobre los alimentos, usar el teléfono personal, ingresar objetos personales. Estas actividades se realizan en las áreas designadas.
+
+## Visitantes
+
+Cumplen las mismas reglas: vestimenta, lavado de manos, declaración de salud y acompañamiento.', 'En una planta de lácteos, un operario con diarrea no lo informó por temor a perder el presentismo. Varios consumidores se enfermaron. La empresa revisó su política: hoy los funcionarios con síntomas informan sin perder beneficios y son reasignados a tareas sin contacto con alimentos.', 'Un supervisor observa a una operaria que, después de atender una llamada en su teléfono, vuelve a la línea de rellenos sin lavarse las manos y con un anillo. Identifique las faltas, explique los riesgos y describa cómo debería intervenir el supervisor.', 'Practique la técnica de lavado de manos completa cronometrando 20 segundos de frotado. Luego revise si su vestimenta y presentación cumplen todos los puntos de la lista.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('2560a0a1-9d98-41d6-a401-b53bc752a812', 'd4d314b1-408f-46c6-a62d-6787562ff875', '351f438b-2fb2-4d72-a294-c9c794965f18', 'module', 'Evaluación: Higiene personal y conducta');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e0f8d12b-1dca-4305-ab76-03cafd83a68e', '2560a0a1-9d98-41d6-a401-b53bc752a812', 1, '¿Cuándo es obligatorio lavarse las manos?', '["Una vez por semana","Al ingresar, después del baño, de tocar crudos, residuos o el teléfono, entre otros momentos","Solo al inicio del turno","Solo si están visiblemente sucias"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e0f8d12b-1dca-4305-ab76-03cafd83a68e', 1, 'Hay varios momentos críticos durante la jornada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('16541621-9e6a-4cd6-a855-68ae88e80633', '2560a0a1-9d98-41d6-a401-b53bc752a812', 2, 'El uso de guantes:', '["No reemplaza el lavado de manos y los guantes se cambian con la misma frecuencia","Elimina el riesgo","Permite tocar el teléfono","Reemplaza el lavado de manos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('16541621-9e6a-4cd6-a855-68ae88e80633', 0, 'Los guantes también se contaminan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('09641c65-c321-4950-aef0-fdd51eb9d5c9', '2560a0a1-9d98-41d6-a401-b53bc752a812', 3, 'Un operario con diarrea debe:', '["Tomar un medicamento y seguir","Trabajar con más cuidado","No decir nada","Informar al supervisor antes de ingresar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('09641c65-c321-4950-aef0-fdd51eb9d5c9', 3, 'Puede transmitir microorganismos a los alimentos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('93e5578d-1b7c-4b3e-acb1-494134021c5f', '2560a0a1-9d98-41d6-a401-b53bc752a812', 4, '¿Qué adornos se permiten en el área de elaboración?', '["Solo pulseras de tela","Ninguno","Solo aros","Anillos y relojes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('93e5578d-1b7c-4b3e-acb1-494134021c5f', 1, 'Acumulan suciedad y pueden caer al producto.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('06342d63-86e1-4aa4-a3d8-1a8af983c7a4', 'd4d314b1-408f-46c6-a62d-6787562ff875', 3, 'Instalaciones y equipos', 'Las instalaciones y equipos deben diseñarse, mantenerse y limpiarse para evitar la contaminación: superficies lisas y lavables, flujo ordenado de materias primas a productos terminados, agua apta, ventilación e iluminación adecuadas, y equipos de materiales aptos para contacto con alimentos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('65e766f3-2e6a-4597-aa36-b5905d548b1c', '06342d63-86e1-4aa4-a3d8-1a8af983c7a4', 1, 'Un ambiente que protege el alimento', '## Diseño y flujo
+
+- **Flujo hacia adelante:** las materias primas avanzan hacia el producto terminado **sin retrocesos ni cruces** con áreas sucias o con residuos.
+- **Separación** entre áreas de crudos y cocidos, zonas sucias y limpias, y áreas de residuos.
+- Acceso controlado y **barreras sanitarias** (lavamanos, pediluvios o equivalentes según el procedimiento).
+
+## Superficies
+
+| Elemento | Características esperadas |
+|---|---|
+| Pisos | Impermeables, lavables, antideslizantes, con pendiente hacia desagües |
+| Paredes | Lisas, lavables, de color claro, sin grietas |
+| Techos | Que eviten acumulación de suciedad y condensación |
+| Uniones piso-pared | Preferentemente redondeadas para facilitar la limpieza |
+| Ventanas y aberturas | Con protección contra insectos (mallas) |
+| Desagües | Con rejillas y sifones que impidan el ingreso de plagas y olores |
+
+## Servicios
+
+- **Agua potable** para todo lo que entra en contacto con alimentos y superficies, con controles periódicos según el procedimiento de la empresa.
+- **Iluminación** suficiente, con luminarias protegidas para evitar roturas sobre el producto.
+- **Ventilación** que evite condensación, calor excesivo y aire contaminado.
+- **Instalaciones para el personal**: vestuarios y baños separados de las áreas de elaboración, lavamanos con jabón y secado higiénico.
+- **Manejo de residuos**: recipientes identificados, con tapa, retirados con frecuencia.
+
+## Equipos y utensilios
+
+- Materiales **aptos para contacto con alimentos**, no tóxicos, resistentes a la corrosión, lisos y fáciles de limpiar.
+- **Evitar madera** en superficies de contacto cuando la normativa o el procedimiento lo indiquen, por su dificultad de limpieza.
+- Diseño que permita **desarmar y limpiar**.
+- **Mantenimiento preventivo**: piezas flojas, desgastes y fugas pueden contaminar el producto.
+- **Instrumentos de medición** (termómetros, balanzas) **calibrados o verificados**.
+
+## Mantenimiento e higiene
+
+Después de un trabajo de mantenimiento en el área: retirar herramientas y restos, limpiar y desinfectar, y **liberar el equipo** antes de volver a producir.', 'En un frigorífico, la condensación del techo goteaba sobre las medias reses. Mantenimiento mejoró la ventilación y aislación térmica, y calidad agregó la verificación de condensación a la lista de control diaria. Se eliminó un riesgo de contaminación que había generado observaciones en dos inspecciones.', 'Después de reparar una mezcladora, el técnico deja la máquina armada con restos de grasa y una llave en el piso, y producción reinicia de inmediato por estar atrasada. ¿Qué riesgos existen? ¿Qué procedimiento debería seguirse antes de reiniciar?', 'Recorra su área y verifique el estado de pisos, paredes, mallas, luminarias, lavamanos y recipientes de residuos. Anote al menos tres desvíos para reportar.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('fde1d159-464b-4c47-a746-b39e6a5e5e78', 'd4d314b1-408f-46c6-a62d-6787562ff875', '06342d63-86e1-4aa4-a3d8-1a8af983c7a4', 'module', 'Evaluación: Instalaciones y equipos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a2f9f01c-660a-4562-af68-b43985095b27', 'fde1d159-464b-4c47-a746-b39e6a5e5e78', 1, '¿Qué significa flujo hacia adelante?', '["Que los residuos salgan por la entrada","Que las materias primas avancen al producto terminado sin cruces con áreas sucias","Producir más rápido","Mover equipos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a2f9f01c-660a-4562-af68-b43985095b27', 1, 'Evita la contaminación cruzada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f32bb209-dbb9-443a-ae35-21a8fe6e303e', 'fde1d159-464b-4c47-a746-b39e6a5e5e78', 2, 'Las luminarias sobre áreas de producción deben:', '["No importa","Estar protegidas para evitar roturas sobre el producto","Estar apagadas","Ser de vidrio expuesto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f32bb209-dbb9-443a-ae35-21a8fe6e303e', 1, 'Previene contaminación física.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b13d52cc-d75b-49b5-ab74-383d1533ef63', 'fde1d159-464b-4c47-a746-b39e6a5e5e78', 3, 'Después de un mantenimiento en el área, antes de producir se debe:', '["Retirar herramientas y restos, limpiar, desinfectar y liberar el equipo","Reiniciar de inmediato","Nada","Avisar al cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b13d52cc-d75b-49b5-ab74-383d1533ef63', 0, 'Evita contaminación física y química.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d6de5353-f188-4136-ac48-207c4057cda2', 'fde1d159-464b-4c47-a746-b39e6a5e5e78', 4, 'El agua que entra en contacto con alimentos debe ser:', '["Reutilizada","Potable","De cualquier origen","De lluvia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d6de5353-f188-4136-ac48-207c4057cda2', 1, 'Es un requisito básico de higiene.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('75089619-55b6-4676-a2e8-74c9142de84b', 'd4d314b1-408f-46c6-a62d-6787562ff875', 4, 'Manipulación y control de la contaminación', 'Los alimentos pueden contaminarse con peligros biológicos, químicos o físicos, y por contaminación cruzada. Separar crudos de cocidos, usar utensilios diferenciados, controlar temperaturas, proteger los productos y manejar correctamente los químicos son prácticas esenciales.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('2d412a4f-0ec0-4f0f-a4ac-e78a845f32d8', '75089619-55b6-4676-a2e8-74c9142de84b', 1, 'Tipos de contaminación y cómo evitarlos', '## Tipos de peligros
+
+| Peligro | Ejemplos | Prevención |
+|---|---|---|
+| **Biológico** | Bacterias, virus, parásitos, hongos | Higiene, control de temperaturas, cocción, separación |
+| **Químico** | Restos de productos de limpieza, lubricantes no aptos, plaguicidas, alérgenos no declarados | Uso y almacenamiento correcto de químicos, enjuague, control de alérgenos (ver BM-006) |
+| **Físico** | Vidrio, metal, plástico duro, madera, piedras, cabellos, joyas | Protección de luminarias, control de cuerpos extraños, vestimenta, mantenimiento |
+
+## Contaminación cruzada
+
+Es el paso de un peligro de un alimento, superficie, utensilio o persona a otro alimento. Formas frecuentes:
+- Crudo que gotea sobre cocido.
+- Usar la misma tabla o cuchillo para crudos y listos para consumir sin limpiar y desinfectar.
+- Manos que pasan de una tarea sucia a una limpia.
+- Alérgenos que pasan a productos que no los contienen.
+
+**Prevención:**
+- **Separar** crudos de cocidos en el almacenamiento y la elaboración.
+- **Utensilios diferenciados**, por ejemplo con códigos de color según el procedimiento.
+- **Limpieza y desinfección** entre usos.
+- Secuencias de producción planificadas (por ejemplo, productos sin alérgenos primero).
+
+## Control de temperaturas
+
+Los microorganismos se multiplican rápidamente en un rango de temperaturas intermedias. La OMS, en sus *Cinco claves para la inocuidad de los alimentos*, recomienda en términos generales mantener los alimentos fríos por debajo de 5 °C y los calientes por encima de 60 °C, y no dejar alimentos cocinados a temperatura ambiente más de 2 horas. **Las temperaturas exactas de su proceso las define el procedimiento de su empresa y la normativa aplicable.**
+
+## Protección del producto
+
+- Mantener productos y materias primas **tapados** o protegidos.
+- No apoyar envases en el piso.
+- Usar envases y materiales de empaque aptos y almacenados en condiciones higiénicas.
+- Controlar cuerpos extraños (tamices, imanes, detectores, según el proceso).
+
+## Productos químicos
+
+- Guardarlos **separados** de alimentos y envases, en lugar identificado.
+- **Nunca** trasvasarlos a envases de alimentos o bebidas.
+- Usar solo productos **aprobados** y en las diluciones indicadas.
+- Contar con las fichas de datos de seguridad.', 'En una fábrica de embutidos, se detectaron fragmentos de plástico en el producto. El análisis encontró que una paleta plástica agrietada se usaba para mezclar. Se reemplazaron los utensilios dañados, se implementó una revisión diaria de utensilios y una lista de control de elementos frágiles.', 'En una cocina industrial, un cocinero corta pollo crudo y luego, con la misma tabla enjuagada con agua, corta tomates para una ensalada. Un ayudante guarda un desengrasante en una botella de agua mineral sin etiqueta. Identifique los peligros y la forma de contaminación, y proponga las prácticas correctas.', 'Identifique en su proceso un ejemplo de cada tipo de peligro (biológico, químico y físico) y la medida de control que se aplica.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a41e6156-9610-44f3-a3fd-c072fa0c292f', 'd4d314b1-408f-46c6-a62d-6787562ff875', '75089619-55b6-4676-a2e8-74c9142de84b', 'module', 'Evaluación: Manipulación y control de la contaminación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7f0ce28b-84a7-44ad-a558-3a6c11870c6a', 'a41e6156-9610-44f3-a3fd-c072fa0c292f', 1, 'Un fragmento de vidrio en un producto es un peligro:', '["Químico","Físico","Alergénico","Biológico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7f0ce28b-84a7-44ad-a558-3a6c11870c6a', 1, 'Los objetos extraños son peligros físicos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c6c91895-f014-46a9-a3d8-05a730677a01', 'a41e6156-9610-44f3-a3fd-c072fa0c292f', 2, 'Cortar crudos y luego verduras con la misma tabla sin limpiar ni desinfectar provoca:', '["Ningún riesgo","Mejor sabor","Contaminación cruzada","Peligro físico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c6c91895-f014-46a9-a3d8-05a730677a01', 2, 'Transfiere microorganismos del crudo a la verdura.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bad49904-fe10-4399-ae41-aaba9aa64adb', 'a41e6156-9610-44f3-a3fd-c072fa0c292f', 3, 'Los productos químicos de limpieza deben:', '["Trasvasarse a botellas de bebida","Usarse sin diluir siempre","Guardarse separados e identificados, nunca en envases de alimentos","Guardarse junto a los alimentos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bad49904-fe10-4399-ae41-aaba9aa64adb', 2, 'Evita la contaminación química y confusiones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50e682f0-3abd-4264-a7dc-63f67f61f391', 'a41e6156-9610-44f3-a3fd-c072fa0c292f', 4, 'Según las recomendaciones generales de la OMS, los alimentos cocinados no deberían permanecer a temperatura ambiente más de:', '["12 horas","2 horas","1 día","Sin límite"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50e682f0-3abd-4264-a7dc-63f67f61f391', 1, 'Las temperaturas y tiempos exactos los fija el procedimiento de la empresa.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('fcee7002-a2cc-4803-a632-787a610717bf', 'd4d314b1-408f-46c6-a62d-6787562ff875', 5, 'Almacenamiento y control de plagas', 'Un almacenamiento correcto protege la inocuidad: recepción controlada, condiciones de temperatura y humedad, separación del piso y las paredes, rotación por vencimiento y segregación de productos no conformes. El control de plagas se basa en la prevención y el monitoreo, con la participación de todos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('93e68734-c501-4125-abd2-7f4b066d596b', 'fcee7002-a2cc-4803-a632-787a610717bf', 1, 'Recibir, guardar y proteger', '## Recepción de materias primas
+
+- Verificar **proveedor aprobado**, documentación, **fecha de vencimiento** y **lote**.
+- Controlar la **integridad de envases** y la **temperatura** de productos refrigerados o congelados.
+- Inspeccionar el **vehículo** de transporte (limpieza, temperatura, sin mezcla con productos incompatibles).
+- **Rechazar** o segregar lo que no cumple, y registrar.
+
+## Condiciones de almacenamiento
+
+- Respetar la **temperatura** indicada para cada producto (ambiente, refrigerado, congelado) y registrarla.
+- Productos **separados del piso** (tarimas o estanterías) y de las paredes, para permitir limpieza e inspección.
+- **No sobrecargar** cámaras ni estanterías.
+- **Separar**: crudos de cocidos, alimentos de químicos, productos con alérgenos según el procedimiento.
+- Mantener los productos **identificados** (nombre, lote, vencimiento, fecha de ingreso o elaboración).
+
+## Rotación
+
+- **PEPS / FIFO**: primero en entrar, primero en salir.
+- **FEFO**: primero en vencer, primero en salir, cuando los vencimientos no siguen el orden de ingreso.
+- Revisar periódicamente vencimientos y retirar lo vencido.
+
+## Productos no conformes
+
+Productos vencidos, dañados, retenidos o devueltos se colocan en un **área señalizada de no conformes**, separados del resto, hasta que se decida su destino. **Nunca** se mezclan con producto apto.
+
+## Control de plagas
+
+**Prevención (lo más importante):**
+- Mantener puertas cerradas, mallas en buen estado, sellar grietas.
+- No dejar alimentos ni residuos expuestos.
+- Orden y limpieza (ver CA-001 Metodología 5S).
+- Retirar residuos con frecuencia.
+
+**Monitoreo y control:**
+- Lo realiza habitualmente una **empresa especializada habilitada**, con un plan de cebaderos y trampas identificados en un plano.
+- Los funcionarios **reportan** signos de plagas: excrementos, roeduras, insectos, nidos.
+- **No mover ni manipular** cebaderos ni trampas.
+- Los plaguicidas **no se aplican** sobre alimentos ni superficies de contacto.', 'Un depósito de harinas tenía problemas recurrentes de gorgojos. Al aplicar rotación FEFO estricta, separar las bolsas de las paredes y sellar grietas, y con monitoreo mensual de la empresa de control de plagas, las infestaciones se redujeron a casos aislados detectados tempranamente.', 'Al recibir un camión con productos refrigerados, el termómetro marca una temperatura muy superior a la indicada en la especificación, pero el chofer apura la descarga porque tiene otras entregas. Describa qué debería hacer el responsable de recepción y qué registros deben quedar.', 'Revise un sector de almacenamiento: separación del piso y paredes, identificación de productos, rotación, área de no conformes y signos de plagas. Anote los hallazgos.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('252fd4e0-a2fb-4326-a528-c3e85c1ec319', 'd4d314b1-408f-46c6-a62d-6787562ff875', 'fcee7002-a2cc-4803-a632-787a610717bf', 'module', 'Evaluación: Almacenamiento y control de plagas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7180f8ae-ca6c-42b9-a12a-a52b451b0f76', '252fd4e0-a2fb-4326-a528-c3e85c1ec319', 1, '¿Qué significa FEFO?', '["Último en entrar, primero en salir","Primero en entrar, primero en salir","Un tipo de plaga","Primero en vencer, primero en salir"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7180f8ae-ca6c-42b9-a12a-a52b451b0f76', 3, 'Prioriza los productos con vencimiento más próximo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4145cb16-a394-4faf-a950-83f462376c34', '252fd4e0-a2fb-4326-a528-c3e85c1ec319', 2, 'Los productos vencidos o dañados deben:', '["Mezclarse con el resto para usarlos","Guardarse en la cámara principal","Colocarse en un área señalizada de no conformes","Venderse con descuento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4145cb16-a394-4faf-a950-83f462376c34', 2, 'Se segregan hasta decidir su destino.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('07affbe8-70dc-428f-aaca-042fbf704c85', '252fd4e0-a2fb-4326-a528-c3e85c1ec319', 3, 'Si un funcionario ve excrementos de roedores, debe:', '["Reportarlo según el procedimiento","Mover las trampas","Aplicar veneno sobre los alimentos","Limpiarlos y no decir nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('07affbe8-70dc-428f-aaca-042fbf704c85', 0, 'El reporte permite actuar a tiempo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('09ff19d0-9d6a-4944-ab9e-17f479999bb9', '252fd4e0-a2fb-4326-a528-c3e85c1ec319', 4, '¿Por qué separar los productos de las paredes y del piso?', '["No es necesario","Para permitir limpieza, inspección y evitar plagas y humedad","Por estética","Para que entren más productos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('09ff19d0-9d6a-4944-ab9e-17f479999bb9', 1, 'Facilita el control higiénico.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('af88bd8f-5934-40fd-adc0-bf87762c6fdb', 'd4d314b1-408f-46c6-a62d-6787562ff875', 6, 'Registros y verificación', 'Los registros demuestran que las BPM se cumplen: temperaturas, limpieza, recepción, capacitación, control de plagas, mantenimiento. Deben completarse en el momento, con datos reales, de forma legible y firmados. La verificación y las auditorías internas confirman que las prácticas funcionan.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('0c91ec4c-273a-4873-aa02-67a281d21e6c', 'af88bd8f-5934-40fd-adc0-bf87762c6fdb', 1, 'Lo que no está registrado, no se puede demostrar', '## Por qué registrar
+
+Los registros son la **evidencia** de que las prácticas se cumplieron. Los solicitan los clientes, los auditores y la autoridad sanitaria, y permiten investigar reclamos y **rastrear lotes** (ver BM-005).
+
+## Registros habituales de BPM
+
+| Registro | Contenido típico |
+|---|---|
+| Recepción de materias primas | Proveedor, producto, lote, vencimiento, temperatura, aceptación o rechazo |
+| Control de temperaturas | Cámaras, equipos, procesos; hora y responsable |
+| Limpieza y desinfección | Área o equipo, fecha, responsable, verificación |
+| Control de plagas | Visitas, hallazgos, acciones |
+| Salud y capacitación del personal | Declaraciones, capacitaciones realizadas |
+| Mantenimiento y calibración | Intervenciones, liberación del equipo |
+| Producción | Lotes, cantidades, controles del proceso |
+| No conformidades y acciones | Desvíos detectados y qué se hizo |
+
+## Buenas prácticas de registro
+
+- Completar **en el momento**, no al final del turno ni "de memoria".
+- Datos **reales**: nunca completar controles que no se hicieron (ver HB-008).
+- Escritura **legible**, con tinta indeleble si es en papel.
+- **Firmar** o identificarse.
+- Si hay un error: tachar con una línea que permita leer el dato original, escribir el correcto, firmar y fechar. **No usar corrector** ni borrar.
+- Registrar los **desvíos** y la acción tomada: un registro "perfecto" todos los días puede despertar sospechas.
+
+## Procedimientos operativos
+
+Las tareas críticas se describen en **procedimientos** escritos (por ejemplo, los procedimientos operativos estandarizados de saneamiento). El funcionario debe conocer los de su puesto y cumplirlos.
+
+## Verificación
+
+- **Supervisión diaria** de que las prácticas y registros se cumplen.
+- **Auditorías internas** periódicas (ver CA-007).
+- **Análisis** de laboratorio según el plan de la empresa (superficies, agua, producto).
+- **Acciones correctivas** cuando se detectan desvíos (ver CA-005).', 'Ante un reclamo de un supermercado por un producto en mal estado, una empresa pudo demostrar con sus registros que el lote salió a la temperatura correcta y que el problema ocurrió en el transporte del cliente. Sin esos registros, habría tenido que asumir el costo del retiro.', 'Un auditor encuentra que la planilla de temperaturas de una cámara tiene todos los valores idénticos durante un mes, escritos con la misma tinta y la misma letra, aunque los controles debían hacerse en tres turnos distintos. ¿Qué sospecha el auditor? ¿Qué consecuencias puede tener y qué prácticas corrigen el problema?', 'Revise un registro que usted completa: ¿se llena en el momento, con datos reales, legible y firmado? ¿Se registran los desvíos? Proponga una mejora.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('58436ff7-b029-4d80-a93d-24632233ac33', 'd4d314b1-408f-46c6-a62d-6787562ff875', 'af88bd8f-5934-40fd-adc0-bf87762c6fdb', 'module', 'Evaluación: Registros y verificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('baac160e-7b5d-4883-a64b-c754ccfb4fb4', '58436ff7-b029-4d80-a93d-24632233ac33', 1, '¿Cuándo debe completarse un registro?', '["Cuando haya tiempo","Al final de la semana","Solo antes de una auditoría","En el momento en que se realiza el control"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('baac160e-7b5d-4883-a64b-c754ccfb4fb4', 3, 'Así refleja datos reales.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f2e4d3ae-0de6-481d-a20a-5830193002d4', '58436ff7-b029-4d80-a93d-24632233ac33', 2, 'Si se comete un error en un registro en papel:', '["Dejarlo así","Arrancar la hoja","Usar corrector","Tachar con una línea legible, escribir el dato correcto, firmar y fechar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f2e4d3ae-0de6-481d-a20a-5830193002d4', 3, 'Mantiene la trazabilidad del cambio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('334b1676-1334-49db-a1b4-0157b4f9051f', '58436ff7-b029-4d80-a93d-24632233ac33', 3, 'Completar controles que no se realizaron es:', '["Obligatorio","Una falsificación de registros y una falta grave","Aceptable si todo estaba bien","Una mejora de eficiencia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('334b1676-1334-49db-a1b4-0157b4f9051f', 1, 'Los registros deben ser veraces.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('888a24af-786f-493a-a071-7f8ec4b606a9', '58436ff7-b029-4d80-a93d-24632233ac33', 4, '¿Para qué sirven los registros ante un reclamo?', '["No sirven","Para investigar y demostrar lo que ocurrió con el lote","Para ocultar información","Para vender más"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('888a24af-786f-493a-a071-7f8ec4b606a9', 1, 'Son evidencia.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 'd4d314b1-408f-46c6-a62d-6787562ff875', 'final', 'Evaluación final: Buenas Prácticas de Manufactura — BPM', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c28ebef7-20df-4804-a039-0962de903bdb', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 1, 'Las BPM son:', '["Un tipo de envase","Un sistema opcional de ventas","Una certificación de calidad comercial","Condiciones y prácticas higiénicas para elaborar alimentos inocuos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c28ebef7-20df-4804-a039-0962de903bdb', 3, 'Son la base de la inocuidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e49bb3bc-76df-4740-a174-83b5fbd10189', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 2, '¿Qué sistema se construye sobre las BPM?', '["Marketing","Contabilidad","Nómina","HACCP"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e49bb3bc-76df-4740-a174-83b5fbd10189', 3, 'Las BPM son prerrequisitos de HACCP.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('72a6c4bc-903c-49e3-ae7f-f77f1d2fdc47', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 3, 'Después de tocar residuos, el manipulador debe:', '["Seguir trabajando","Lavarse las manos","Limpiarse en el delantal","Ponerse guantes sin lavarse"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('72a6c4bc-903c-49e3-ae7f-f77f1d2fdc47', 1, 'Es un momento crítico de lavado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('305a171c-6ff0-45d7-a73a-a3829b476a1a', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 4, '¿Qué debe hacer un funcionario con una herida en la mano?', '["Trabajar sin protección","Informar y cubrirla con protección impermeable visible, según el procedimiento","Usar solo una curita de tela","Ocultarla"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('305a171c-6ff0-45d7-a73a-a3829b476a1a', 1, 'Previene contaminación del producto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e57d5ad1-b876-407f-a78a-67291ebdf72f', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 5, 'El cabello en el área de elaboración debe estar:', '["Corto, sin cubrir","Suelto","Atado sin cubrir","Totalmente cubierto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e57d5ad1-b876-407f-a78a-67291ebdf72f', 3, 'Evita contaminación física y biológica.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4f65f396-bc71-4de7-ac2c-bd1c4d7a867f', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 6, 'Las paredes de las áreas de elaboración deben ser:', '["Lisas, lavables y de color claro","Rugosas y oscuras","De madera sin tratar","Con grietas para ventilar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4f65f396-bc71-4de7-ac2c-bd1c4d7a867f', 0, 'Facilitan la limpieza.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('23f302f4-83bf-4693-a140-46c596324d31', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 7, 'Un lubricante no apto que cae sobre el producto es un peligro:', '["Biológico","Físico","Ninguno","Químico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('23f302f4-83bf-4693-a140-46c596324d31', 3, 'Es una sustancia química.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b469e80f-2f4c-4bcb-abf9-3cc1ff013508', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 8, 'Para evitar contaminación cruzada entre crudos y listos para consumir:', '["Usar guantes y no lavarlos","Separar y usar utensilios diferenciados o limpiarlos y desinfectarlos entre usos","Usar los mismos utensilios","Trabajar más rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b469e80f-2f4c-4bcb-abf9-3cc1ff013508', 1, 'La separación es clave.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c179e1e1-f104-44e0-a937-a0f8277435bd', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 9, 'Al recibir productos refrigerados fuera de la temperatura especificada:', '["Cambiar la planilla","Segregarlos o rechazarlos según el procedimiento y registrar","Aceptarlos por apuro","Guardarlos con el resto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c179e1e1-f104-44e0-a937-a0f8277435bd', 1, 'Protege la inocuidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1cb6aeb8-e793-4deb-af4b-dbd16ac96393', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 10, 'La rotación PEPS/FIFO consiste en:', '["No rotar","Usar primero lo que ingresó primero","Elegir al azar","Usar primero lo último que llegó"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1cb6aeb8-e793-4deb-af4b-dbd16ac96393', 1, 'Reduce vencimientos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6e2d7771-179c-4bdd-a097-d3b62dc04eeb', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 11, '¿Qué no debe hacer un funcionario con los cebaderos de control de plagas?', '["Observar signos de plagas","Mantener el orden alrededor","Reportar si están dañados","Moverlos o manipularlos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6e2d7771-179c-4bdd-a097-d3b62dc04eeb', 3, 'Los gestiona el servicio especializado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b97cd3b2-57ac-4413-af88-daca32bc7d7b', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 12, 'Un registro de temperaturas idéntico durante un mes en tres turnos sugiere:', '["Posible falta de veracidad en los registros","Excelente control","Nada relevante","Un equipo perfecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b97cd3b2-57ac-4413-af88-daca32bc7d7b', 0, 'Los registros reales muestran variaciones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('65bb696c-a739-4a70-a067-625477dca017', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 13, '¿Dónde deben guardarse los productos químicos de limpieza?', '["Junto a los ingredientes","Separados de alimentos y envases, en lugar identificado","En botellas de bebida","En el vestuario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('65bb696c-a739-4a70-a067-625477dca017', 1, 'Evita contaminación y confusiones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f0d621af-0284-4b93-ab08-3f6e438015b8', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 14, 'Comer o usar el teléfono personal en el área de elaboración:', '["No está permitido; se hace en las áreas designadas","Está permitido en pausas","Solo en el turno noche","Depende del supervisor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f0d621af-0284-4b93-ab08-3f6e438015b8', 0, 'Es una regla de conducta de BPM.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('506412a7-afb7-4a36-ab58-bc8ca0288087', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 15, '¿Quién es responsable de aplicar las BPM?', '["Solo el gerente","Solo la autoridad sanitaria","Solo el área de calidad","Cada funcionario en su tarea"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('506412a7-afb7-4a36-ab58-bc8ca0288087', 3, 'La inocuidad depende de todos.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

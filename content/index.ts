@@ -27,6 +27,7 @@ import hb007 from "./courses/HB-007-conflictos-negociacion";
 import hb008 from "./courses/HB-008-etica-conducta-profesional";
 import ca008 from "./courses/CA-008-lean-management";
 import ca006 from "./courses/CA-006-introduccion-iso-9001";
+import bm001 from "./courses/BM-001-buenas-practicas-manufactura";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [ca001, ca002, ca003, ca004, ca005, ca006, ca007, ca008, cs001, cs002, cs003, cs004, cs005, cs006, hb001, hb002, hb003, hb004, hb005, hb006, hb007, hb008, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
+export const COURSES: Course[] = [bm001, ca001, ca002, ca003, ca004, ca005, ca006, ca007, ca008, cs001, cs002, cs003, cs004, cs005, cs006, hb001, hb002, hb003, hb004, hb005, hb006, hb007, hb008, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
