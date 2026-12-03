@@ -1430,6 +1430,307 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', '652b44f9-0e95-48e2-a255-6e99c1489ada', 12, '¿Qué paso del informe de 8 disciplinas protege al cliente mientras se investiga?', '["Formación del equipo","Prevención de recurrencia","Reconocimiento","Contención inmediata"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('cf92c3ea-128e-49ba-a371-f0a3fcc36ef0', 3, 'Evita que el problema siga afectando.');
 
+-- CA-006 · Introducción a ISO 9001 (v1.0.0)
+delete from public.courses where id = '3b1ed535-82b6-4af8-a0af-753d4132c135';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('3b1ed535-82b6-4af8-a0af-753d4132c135', null, 'CA-006', 'Introducción a ISO 9001', (select id from public.course_categories where code = 'CA'), 'Curso para comprender qué exige la norma ISO 9001 a un sistema de gestión de la calidad, cómo se organizan sus requisitos, qué cambió en la edición 2026 y qué papel cumple cada funcionario para que el sistema funcione en la práctica y no solo en los papeles.', 'Funcionarios de empresas certificadas o en proceso de certificación, jefaturas, responsables de calidad y personas que se integran a equipos de implementación.', 'basico', 335, array['Explicar qué es ISO 9001, para qué sirve y qué significa estar certificado.','Reconocer los siete principios de la gestión de la calidad.','Ubicar los requisitos dentro de la estructura de cláusulas 4 a 10 y relacionarlos con el ciclo PDCA.','Identificar los principales cambios de la edición 2026 respecto de la de 2015.','Describir cómo cada funcionario contribuye al sistema: procesos, registros, no conformidades y mejora.','Comprender las etapas de una certificación y de la transición a la nueva edición.']::text[], array['CA-004 Introducción a la gestión de calidad.','Recomendado: CA-003 Ciclo PDCA.']::text[], array['Comprensión de requisitos normativos','Enfoque a procesos','Pensamiento basado en riesgos','Cultura de calidad']::text[], 75, null, true, 'Este curso ofrece una introducción general a ISO 9001:2026. No reproduce el texto de la norma, no constituye una certificación ni reemplaza la lectura de la norma oficial, que debe adquirirse a través de ISO o del organismo nacional de normalización. Contenido regulatorio: requiere revisión de un especialista antes de publicarse.', '{"references":[{"title":"ISO 9001:2026 — Sistemas de gestión de la calidad. Requisitos (6.ª edición)","publisher":"International Organization for Standardization (ISO)","year":2026},{"title":"ISO 9000:2015 — Sistemas de gestión de la calidad. Fundamentos y vocabulario","publisher":"ISO"},{"title":"ISO 19011:2018 — Directrices para la auditoría de los sistemas de gestión","publisher":"ISO"},{"title":"ISO launches update to world''s most widely used quality management standard (comunicado, 16/09/2026)","publisher":"iso.org"},{"title":"Juran''s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.)","publisher":"Joseph A. De Feo (ed.). McGraw-Hill","year":2016}],"resources":[{"title":"Mapa de procesos modelo","description":"Procesos estratégicos, operativos y de apoyo con sus interacciones."},{"title":"Ficha de proceso","description":"Entradas, salidas, responsables, indicadores, riesgos y registros."},{"title":"Matriz de contexto y partes interesadas","description":"Cuestiones internas y externas, partes interesadas y sus requisitos."},{"title":"Matriz de riesgos y oportunidades","description":"Probabilidad, impacto, acciones, responsables y seguimiento."},{"title":"Lista de verificación para el análisis de brechas 2015–2026","description":"Temas a revisar para la transición a la nueva edición."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('60c60b97-21d9-487c-aa07-c882e0415079', '3b1ed535-82b6-4af8-a0af-753d4132c135', 1, 'ISO 9001: qué es y por qué importa', 'ISO 9001 es la norma internacional que establece los requisitos de un sistema de gestión de la calidad. Es voluntaria, aplicable a cualquier organización y certificable por organismos independientes. Se apoya en siete principios de gestión de la calidad y su sexta edición se publicó en septiembre de 2026.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b6ed8a5f-6832-44f4-af86-99cb4bfc4cad', '60c60b97-21d9-487c-aa07-c882e0415079', 1, 'La norma y la familia ISO 9000', '## ¿Qué es ISO 9001?
+
+ISO 9001 es una **norma internacional** publicada por la Organización Internacional de Normalización (ISO). Establece los **requisitos** que debe cumplir un **sistema de gestión de la calidad (SGC)** para que una organización pueda demostrar que entrega, de forma **coherente**, productos y servicios que satisfacen al cliente y cumplen los requisitos legales aplicables, y que busca **mejorar** de manera continua.
+
+Es **genérica**: se aplica a una fábrica, una distribuidora, un hospital, una municipalidad o una empresa de software, sin importar su tamaño.
+
+## La familia de normas
+
+| Norma | Para qué sirve |
+|---|---|
+| ISO 9000 | Fundamentos y vocabulario: define los términos que usa la familia |
+| ISO 9001 | Requisitos del sistema de gestión de la calidad. Es la única **certificable** |
+| ISO 9004 | Orientación para lograr el éxito sostenido, más allá de los requisitos mínimos |
+| ISO 19011 | Directrices para auditar sistemas de gestión |
+
+## Requisito no es lo mismo que recomendación
+
+En el lenguaje de las normas ISO, **"debe"** expresa un requisito obligatorio para quien quiere cumplir la norma; **"debería"** expresa una recomendación y **"puede"** un permiso o una posibilidad.
+
+La norma dice **qué** hay que lograr, no **cómo** hacerlo: cada organización diseña sus propios procesos para cumplir los requisitos.', 'Una distribuidora de productos de consumo masivo con 120 funcionarios y una fábrica de envases con 40 aplican la misma norma. La distribuidora centra su sistema en la preparación de pedidos y la entrega; la fábrica, en el control de la producción. Los requisitos son los mismos, los procesos para cumplirlos son distintos.', null, 'Busque en su empresa un documento que use la palabra ''debe'' y otro que use ''debería''. Explique con sus palabras la diferencia entre ambos en la práctica.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('86afe081-2191-4514-a186-5e9417d840ba', '60c60b97-21d9-487c-aa07-c882e0415079', 2, 'Los siete principios de la gestión de la calidad', 'ISO 9001 se construye sobre siete principios descritos en ISO 9000. No son requisitos auditables por sí mismos, pero explican el **espíritu** de la norma.
+
+| Principio | Idea central | En el día a día |
+|---|---|---|
+| Enfoque al cliente | Cumplir requisitos y superar expectativas | Escuchar reclamos y medir satisfacción |
+| Liderazgo | Los líderes establecen el propósito y la dirección | La gerencia participa, no solo firma |
+| Compromiso de las personas | Personas competentes y facultadas | Capacitar y reconocer aportes |
+| Enfoque a procesos | Gestionar actividades como procesos interrelacionados | Saber quién recibe lo que hago |
+| Mejora | Mejorar de forma permanente | Proyectos Kaizen, acciones correctivas |
+| Toma de decisiones basada en evidencia | Decidir con datos y análisis | Indicadores en lugar de opiniones |
+| Gestión de las relaciones | Gestionar a proveedores y otras partes interesadas | Evaluar y desarrollar proveedores |', null, 'En una reunión, un jefe propone cambiar de proveedor de cajas ''porque el nuevo vendedor le cayó bien'', sin revisar entregas tardías ni rechazos del proveedor actual. ¿Qué principios se están dejando de lado? ¿Qué datos pediría antes de decidir?', 'Elija dos principios y escriba un ejemplo concreto de su área en que se apliquen bien y otro en que no se apliquen.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ef57f511-5d08-447b-ab19-dac279627f51', '60c60b97-21d9-487c-aa07-c882e0415079', 3, 'Certificación y la edición 2026', '## ¿Qué significa estar certificado?
+
+La **certificación** es la confirmación, por parte de un **organismo de certificación independiente**, de que el sistema de una organización cumple los requisitos de ISO 9001. ISO **no certifica**: elabora la norma. Conviene que el organismo esté **acreditado**, es decir, evaluado a su vez por un organismo de acreditación.
+
+La certificación es **voluntaria**, aunque muchos clientes, licitaciones o exportaciones la exigen.
+
+## Una nueva edición
+
+ISO publicó la **sexta edición, ISO 9001:2026**, el 16 de septiembre de 2026. Reemplaza a la edición de 2015 y a su enmienda de 2024. Es una **evolución**, no una ruptura: mantiene la estructura y los principios conocidos.
+
+Las organizaciones certificadas con la edición 2015 cuentan con un **período de transición**, informado por los organismos de certificación, de alrededor de **tres años**. El plazo exacto debe confirmarse con el organismo de certificación de cada empresa.
+
+**Beneficios habituales:** procesos más ordenados, menos errores y reprocesos, decisiones con datos, mayor confianza de clientes y acceso a nuevos mercados. **Riesgo habitual:** un sistema "de papel" que existe solo para la auditoría.', 'Una empresa paraguaya de logística se certificó para participar en licitaciones de una multinacional. El primer año redujo los pedidos con errores porque estandarizó la verificación antes de la carga, algo que ningún cliente le había exigido de forma explícita.', null, 'Averigüe si su empresa está certificada, con qué edición de la norma, qué organismo la certifica y cuál es el alcance que figura en el certificado.', 20);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('f872cde6-3a71-44a8-afd0-b07714e4b00c', '3b1ed535-82b6-4af8-a0af-753d4132c135', '60c60b97-21d9-487c-aa07-c882e0415079', 'module', 'Evaluación: ISO 9001: qué es y por qué importa');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d21e0866-f100-46df-a141-5b029eb204b9', 'f872cde6-3a71-44a8-afd0-b07714e4b00c', 1, '¿Qué establece ISO 9001?', '["Los precios máximos de los productos","El reglamento interno de cada empresa","Los requisitos de un sistema de gestión de la calidad","Las leyes laborales"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d21e0866-f100-46df-a141-5b029eb204b9', 2, 'Es la norma de requisitos del SGC, aplicable a cualquier organización.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('975bfaec-98ae-434f-a597-07f7629ee435', 'f872cde6-3a71-44a8-afd0-b07714e4b00c', 2, '¿Quién emite el certificado ISO 9001 de una empresa?', '["El ministerio de trabajo","El propio gerente general","La organización ISO en Ginebra","Un organismo de certificación independiente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('975bfaec-98ae-434f-a597-07f7629ee435', 3, 'ISO elabora la norma; los organismos de certificación auditan y certifican.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7e23a57e-4b8f-4916-a84b-df8bb68d3af5', 'f872cde6-3a71-44a8-afd0-b07714e4b00c', 3, 'En una norma ISO, la palabra ''debe'' indica:', '["Una recomendación","Un permiso","Un requisito","Un ejemplo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7e23a57e-4b8f-4916-a84b-df8bb68d3af5', 2, '''Debería'' es recomendación y ''puede'' es permiso o posibilidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('506e0815-74e9-4002-a68f-908aa1758629', 'f872cde6-3a71-44a8-afd0-b07714e4b00c', 4, '¿Cuál de estos es uno de los siete principios de la gestión de la calidad?', '["Auditoría externa anual","Reducción de personal","Toma de decisiones basada en evidencia","Control absoluto del jefe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('506e0815-74e9-4002-a68f-908aa1758629', 2, 'Decidir con datos y análisis es uno de los siete principios.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('26130ca2-4e6d-45f4-abf6-bc381a8753ea', 'f872cde6-3a71-44a8-afd0-b07714e4b00c', 5, '¿Cuándo se publicó ISO 9001:2026?', '["En enero de 2015","En marzo de 2024","En diciembre de 2025","En septiembre de 2026"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('26130ca2-4e6d-45f4-abf6-bc381a8753ea', 3, 'La sexta edición se publicó el 16 de septiembre de 2026.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('c4da3145-1db1-4602-a897-f16929411277', '3b1ed535-82b6-4af8-a0af-753d4132c135', 2, 'Estructura de la norma y contexto de la organización', 'La norma sigue la estructura armonizada de ISO: cláusulas 4 a 10 con los requisitos, que se relacionan con el ciclo PDCA. La cláusula 4 pide entender el contexto y las partes interesadas, definir el alcance y gestionar los procesos del sistema.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('a3fee864-a65a-4692-afb7-2ed830b7aaf0', 'c4da3145-1db1-4602-a897-f16929411277', 1, 'Las diez cláusulas y el ciclo PDCA', 'ISO 9001:2026 adopta la **estructura armonizada** que comparten las normas ISO de sistemas de gestión (como ISO 14001 de ambiente o ISO 45001 de seguridad y salud en el trabajo). Esto facilita integrar varios sistemas en uno.
+
+| Cláusula | Tema | Etapa PDCA |
+|---|---|---|
+| 1 a 3 | Objeto y campo de aplicación, referencias normativas, términos | No contienen requisitos |
+| 4 | Contexto de la organización | Planificar |
+| 5 | Liderazgo | Centro del ciclo |
+| 6 | Planificación | Planificar |
+| 7 | Apoyo | Hacer |
+| 8 | Operación | Hacer |
+| 9 | Evaluación del desempeño | Verificar |
+| 10 | Mejora | Actuar |
+
+Los requisitos auditables están en las cláusulas **4 a 10**. La edición 2026 incorpora además orientación sobre la **intención** de los requisitos, para aplicarlos de manera más uniforme.', 'Una empresa de logística ubicó sus actividades en el ciclo: el plan anual de objetivos de calidad y el análisis de riesgos en Planificar; la preparación y entrega de pedidos en Hacer; la reunión mensual de indicadores y la auditoría interna en Verificar; y las acciones correctivas por reclamos en Actuar. Al presentarlo así al auditor, pudo mostrar cómo su sistema se mejora de forma continua.', null, 'Dibuje el ciclo PDCA y ubique en él cuatro actividades reales de su área (por ejemplo, la reunión mensual de indicadores en ''Verificar'').', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4f02c76d-349c-4106-a47d-dfe2272c3224', 'c4da3145-1db1-4602-a897-f16929411277', 2, 'Contexto, partes interesadas y alcance', '## Comprender el contexto
+
+La organización debe identificar las **cuestiones externas e internas** que afectan su capacidad de lograr los resultados previstos del sistema: mercado, competencia, tecnología, normativa, situación económica, cultura interna, capacidades del personal. Desde la enmienda de 2024, incorporada en la edición 2026, también debe considerar si el **cambio climático** es una cuestión pertinente.
+
+## Partes interesadas
+
+Son las personas u organizaciones que pueden afectar o verse afectadas por las decisiones de la empresa: clientes, consumidores, funcionarios, proveedores, autoridades sanitarias o tributarias, accionistas, la comunidad. Se identifican las **pertinentes** y sus **requisitos**.
+
+| Parte interesada | Requisito pertinente (ejemplo) |
+|---|---|
+| Cliente supermercado | Entregas en la ventana horaria acordada |
+| Autoridad sanitaria | Registros sanitarios vigentes y rotulado correcto |
+| Funcionarios | Instrucciones claras y capacitación |
+| Proveedor clave | Pronóstico de compras con anticipación |
+
+## Alcance
+
+El **alcance** define qué productos, servicios, procesos y sedes cubre el sistema. Debe estar documentado. Si un requisito no se aplica (por ejemplo, diseño y desarrollo en una empresa que solo distribuye), debe justificarse.', null, 'Una fábrica de galletitas define su alcance como ''elaboración de galletitas en la planta de Luque'', pero también envasa productos de terceros en otra sede y recibe reclamos de esos productos. ¿Es adecuado el alcance? ¿Qué preguntas haría antes de definirlo?', 'Haga una lista de cinco partes interesadas de su área y escriba un requisito pertinente de cada una.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b0703c47-e07a-47a6-a23f-25e547435520', 'c4da3145-1db1-4602-a897-f16929411277', 3, 'Enfoque a procesos', 'Un **proceso** es un conjunto de actividades que transforma **entradas** en **salidas**. La norma pide determinar los procesos necesarios para el sistema y gestionarlos.
+
+Para cada proceso conviene definir:
+
+- **Entradas y salidas**, y quién las provee y quién las recibe.
+- **Secuencia e interacción** con otros procesos (un **mapa de procesos** ayuda).
+- **Criterios y métodos** de control, con **indicadores**.
+- **Recursos** y **responsables**.
+- **Riesgos y oportunidades** del proceso.
+
+| Tipo | Ejemplos |
+|---|---|
+| Estratégicos | Planificación, revisión por la dirección |
+| Operativos o clave | Ventas, compras, producción, despacho |
+| De apoyo | Recursos humanos, mantenimiento, tecnología |
+
+El enfoque a procesos evita los "silos": cada área entiende que su salida es la entrada de otra.', 'En una distribuidora, el proceso de ventas entrega pedidos al depósito. Al medir ''pedidos con datos incompletos'' descubrieron que el 8 % de los errores de despacho comenzaba en ventas. Un campo obligatorio en el sistema resolvió buena parte del problema.', null, 'Describa un proceso en el que participa: entradas, actividades, salidas, cliente interno y un indicador que podría medirlo.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('410a74ce-b335-4019-af1e-66230547268d', '3b1ed535-82b6-4af8-a0af-753d4132c135', 'c4da3145-1db1-4602-a897-f16929411277', 'module', 'Evaluación: Estructura de la norma y contexto de la organización');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('145168f8-9590-42b9-a097-8885eec16227', '410a74ce-b335-4019-af1e-66230547268d', 1, '¿En qué cláusulas están los requisitos auditables de ISO 9001?', '["En los anexos","Solo la 8","4 a 10","1 a 3"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('145168f8-9590-42b9-a097-8885eec16227', 2, 'Las cláusulas 1 a 3 no contienen requisitos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('31f015c6-d785-4d40-a8fa-056bc982f2cf', '410a74ce-b335-4019-af1e-66230547268d', 2, 'La cláusula 9, evaluación del desempeño, corresponde a la etapa del PDCA:', '["Actuar","Planificar","Hacer","Verificar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('31f015c6-d785-4d40-a8fa-056bc982f2cf', 3, 'Seguimiento, medición, auditoría interna y revisión por la dirección.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('90d97575-81bf-4790-aab1-03b1991bc6d7', '410a74ce-b335-4019-af1e-66230547268d', 3, '¿Qué tema, incorporado por la enmienda de 2024, debe considerarse al analizar el contexto?', '["El color corporativo","La cantidad de sucursales","El organigrama","El cambio climático, si es pertinente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('90d97575-81bf-4790-aab1-03b1991bc6d7', 3, 'La edición 2026 incorpora esa consideración.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c13534c7-9252-4a08-a881-becc787960c2', '410a74ce-b335-4019-af1e-66230547268d', 4, '¿Qué es el alcance del sistema?', '["La lista de clientes","La política de calidad","Los productos, servicios, procesos y sedes que cubre","El presupuesto anual"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c13534c7-9252-4a08-a881-becc787960c2', 2, 'Debe estar documentado y justificar los requisitos no aplicables.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9ec70499-aa24-4566-aa27-3289741b0bf2', '410a74ce-b335-4019-af1e-66230547268d', 5, 'Un proceso transforma:', '["Documentos en archivos","Opiniones en órdenes","Jefes en equipos","Entradas en salidas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9ec70499-aa24-4566-aa27-3289741b0bf2', 3, 'Es la definición básica de proceso.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('e68a946c-6fbe-4052-a9a6-5c12458c7a91', '3b1ed535-82b6-4af8-a0af-753d4132c135', 3, 'Liderazgo y planificación', 'La alta dirección debe liderar el sistema, establecer la política de calidad y promover una cultura de calidad y un comportamiento ético, aspectos que la edición 2026 refuerza. La planificación aborda riesgos y oportunidades, fija objetivos medibles y gestiona los cambios de forma ordenada.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4b37e043-4a69-43a8-a705-780e57fa08d9', 'e68a946c-6fbe-4052-a9a6-5c12458c7a91', 1, 'Liderazgo, política y cultura de calidad', '## Liderazgo y compromiso
+
+La **alta dirección** debe demostrar liderazgo: asumir la responsabilidad por la eficacia del sistema, asegurar recursos, integrar los requisitos en los procesos del negocio, comunicar la importancia de la calidad y apoyar a otros líderes.
+
+La edición 2026 pone **mayor énfasis** en el liderazgo, la **cultura de calidad** y el **comportamiento ético**: la calidad no es tarea solo del departamento de calidad.
+
+## Política de la calidad
+
+Es una declaración breve de las intenciones de la dirección. Debe ser apropiada al propósito de la organización, servir de marco para los objetivos, incluir el compromiso de cumplir requisitos y de mejorar, estar **documentada**, **comunicada** y **entendida**.
+
+## Roles y responsabilidades
+
+La dirección asigna y comunica responsabilidades y autoridades: quién asegura que los procesos funcionen, quién informa el desempeño del sistema y quién promueve el enfoque al cliente.
+
+## ¿Cómo se ve una cultura de calidad?
+
+- Las personas informan errores sin miedo a represalias.
+- Los jefes no presionan para "liberar igual" un producto dudoso.
+- Los datos se presentan como son, aunque no sean buenos.', null, 'A fin de mes, un supervisor pide despachar un lote con una etiqueta mal impresa ''para cumplir la meta'', y anota que el control fue conforme. ¿Qué dice esta situación sobre la cultura de calidad y la ética? ¿Qué debería ocurrir?', 'Lea la política de calidad de su empresa. Explique con sus palabras qué compromiso le toca cumplir a usted en su puesto.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('89e69b4e-f16d-4e44-adaa-f817c7b7ceea', 'e68a946c-6fbe-4052-a9a6-5c12458c7a91', 2, 'Riesgos, oportunidades, objetivos y cambios', '## Pensamiento basado en riesgos
+
+Al planificar, la organización determina los **riesgos** (lo que podría salir mal) y las **oportunidades** (lo que podría aprovechar) a abordar para lograr los resultados previstos y prevenir efectos no deseados. La edición 2026 da **más claridad** a esta consideración y la orienta a apoyar la **toma de decisiones**, diferenciando mejor el tratamiento de riesgos y de oportunidades.
+
+No exige un método formal de gestión de riesgos: puede bastar una matriz simple de probabilidad e impacto.
+
+| Riesgo u oportunidad | Acción |
+|---|---|
+| Riesgo: proveedor único de materia prima | Homologar un segundo proveedor |
+| Riesgo: corte de energía en cámara de frío | Generador y alarma de temperatura |
+| Oportunidad: clientes piden compras en línea | Evaluar un canal de pedidos digital |
+
+## Objetivos de la calidad
+
+Deben ser **coherentes** con la política, **medibles**, con seguimiento, comunicados y actualizados. Para cada uno se planifica qué se hará, con qué recursos, quién es responsable, cuándo termina y cómo se evaluarán los resultados.
+
+Ejemplo: "Reducir los reclamos por entregas incompletas de 2,5 % a 1 % de los pedidos al cierre de junio".
+
+## Planificación de los cambios
+
+Los cambios en el sistema (nuevos procesos, cambios de estructura, sistemas informáticos) se realizan de manera **planificada**, considerando su propósito, consecuencias, recursos y responsabilidades.', 'Una empresa de alimentos identificó como riesgo la rotación del personal de envasado. Como acción, creó un programa de inducción de dos días con un compañero tutor. Los rechazos por envases mal sellados en el primer mes de cada nuevo ingreso bajaron a la mitad.', null, 'Redacte un objetivo de calidad para su área con número, fecha y responsable. Identifique un riesgo que podría impedir lograrlo.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c3f987c8-75e5-4e8b-a9ba-4d071a0962c1', '3b1ed535-82b6-4af8-a0af-753d4132c135', 'e68a946c-6fbe-4052-a9a6-5c12458c7a91', 'module', 'Evaluación: Liderazgo y planificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8dc6537c-1d67-4221-a8fe-6074796d8aeb', 'c3f987c8-75e5-4e8b-a9ba-4d071a0962c1', 1, '¿Qué aspectos refuerza la edición 2026 en el liderazgo?', '["La cultura de calidad y el comportamiento ético","La auditoría de proveedores","El uso de uniformes","La reducción de documentos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8dc6537c-1d67-4221-a8fe-6074796d8aeb', 0, 'Pone mayor énfasis en liderazgo, cultura de calidad y ética.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('734e0c1e-55a1-4a4d-adc5-c97f564025a6', 'c3f987c8-75e5-4e8b-a9ba-4d071a0962c1', 2, 'La política de la calidad debe:', '["Cambiar cada mes","Ser secreta","Escribirla el auditor","Estar documentada, comunicada y entendida"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('734e0c1e-55a1-4a4d-adc5-c97f564025a6', 3, 'Además, ser marco para los objetivos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2b6392d7-1d31-411c-a698-8065e5a6c71d', 'c3f987c8-75e5-4e8b-a9ba-4d071a0962c1', 3, '¿Cuál es un objetivo de calidad bien formulado?', '["Reducir los reclamos por entregas incompletas de 2,5 % a 1 % a junio","Ser los mejores","Mejorar mucho","Trabajar con calidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2b6392d7-1d31-411c-a698-8065e5a6c71d', 0, 'Es medible y tiene plazo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('eb71a3ce-7e84-48c9-aceb-8b3d9dc4df20', 'c3f987c8-75e5-4e8b-a9ba-4d071a0962c1', 4, 'El pensamiento basado en riesgos exige:', '["Contratar un consultor","Un método formal de gestión de riesgos certificado","Determinar y abordar riesgos y oportunidades","Un software especial"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('eb71a3ce-7e84-48c9-aceb-8b3d9dc4df20', 2, 'La norma no impone un método específico.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('b052f4c2-5a66-491d-ae67-1568ab497ef5', '3b1ed535-82b6-4af8-a0af-753d4132c135', 4, 'Apoyo y operación', 'El apoyo asegura personas competentes y conscientes, infraestructura, comunicación e información documentada controlada. La operación cubre desde los requisitos del cliente hasta la entrega: diseño, proveedores externos, producción, liberación y control de las salidas no conformes.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('d68162a3-3504-4458-a2d2-556c9cf1866e', 'b052f4c2-5a66-491d-ae67-1568ab497ef5', 1, 'Recursos, competencia, toma de conciencia e información documentada', '## Recursos
+
+Personas, **infraestructura** (edificios, equipos, tecnología), **ambiente** adecuado para los procesos, recursos de **seguimiento y medición** (equipos calibrados cuando corresponde) y el **conocimiento** de la organización.
+
+## Competencia y toma de conciencia
+
+La organización determina la competencia necesaria para cada puesto, se asegura de que las personas la tengan (educación, formación, experiencia) y conserva **evidencia**. Además, cada persona debe ser **consciente** de:
+
+- La política y los objetivos de la calidad.
+- Su contribución a la eficacia del sistema.
+- Las consecuencias de no cumplir los requisitos.
+
+## Información documentada
+
+| Tipo | Se usa para | Ejemplo |
+|---|---|---|
+| Mantener | Describir cómo se hace | Procedimiento, instructivo, política |
+| Conservar | Evidenciar lo que se hizo | Registro de control, certificado de capacitación |
+
+Debe estar **identificada**, **revisada y aprobada**, **disponible** donde se necesita, **protegida** y con **control de versiones**. Puede ser papel o digital.
+
+**Regla práctica:** un registro se completa en el momento, con datos reales, de forma legible y sin borrar. Un registro completado "después" no es evidencia confiable.', null, 'En el depósito hay tres versiones impresas del instructivo de recepción pegadas en distintas paredes; cada turno trabaja con una distinta. ¿Qué requisito de control de la información documentada falla? ¿Cómo lo resolvería?', 'Identifique un documento y un registro que use en su trabajo. Indique dónde está la versión vigente y quién lo aprueba.', 30);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('97ece957-ab4a-4c1b-a810-b0dc95a2d810', 'b052f4c2-5a66-491d-ae67-1568ab497ef5', 2, 'Del pedido a la entrega', 'La cláusula 8 abarca el corazón del negocio. Sus principales requisitos:
+
+| Tema | Qué se busca |
+|---|---|
+| Requisitos del cliente | Comunicarse con el cliente y **revisar** que se puede cumplir antes de comprometerse |
+| Diseño y desarrollo | Planificar, verificar y validar nuevos productos o servicios, si aplica |
+| Proveedores externos | Evaluar, seleccionar y hacer seguimiento a quienes proveen productos o servicios |
+| Producción y prestación | Condiciones controladas, identificación y trazabilidad, cuidado de la propiedad del cliente, preservación |
+| Liberación | Verificar que se cumplen los requisitos **antes** de entregar |
+| Salidas no conformes | Identificar y controlar lo que no cumple para evitar su uso o entrega no intencionada |
+
+## ¿Qué hacer con una salida no conforme?
+
+- **Identificarla y separarla** (etiqueta, zona de retención).
+- Decidir: corregir, reprocesar, reclasificar, devolver, descartar o, con autorización, aceptar bajo concesión.
+- **Registrar** la no conformidad, la decisión y quién autorizó.', 'Un centro de distribución detectó cajas con la fecha de vencimiento ilegible. En lugar de despacharlas, las separó con una etiqueta roja de ''retenido'', informó al responsable de calidad y registró la decisión de reetiquetar con la autorización del proveedor.', 'Un vendedor promete a un cliente entregar 500 unidades en 24 horas sin consultar el stock ni la capacidad de transporte. Al día siguiente solo se entregan 300. ¿Qué requisito de la operación no se cumplió?', 'Piense en el último producto o servicio que entregó su área. ¿Quién verificó que cumplía antes de liberarlo? ¿Dónde queda registrado?', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('85d2ad6f-d99b-4967-a5fc-621e51aae1f4', '3b1ed535-82b6-4af8-a0af-753d4132c135', 'b052f4c2-5a66-491d-ae67-1568ab497ef5', 'module', 'Evaluación: Apoyo y operación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('30ba4924-6ec2-40f1-a025-6db408c8cc61', '85d2ad6f-d99b-4967-a5fc-621e51aae1f4', 1, '¿Cuál es un ejemplo de información documentada que se conserva como evidencia?', '["Un manual de bienvenida","Un procedimiento","La política de calidad","Un registro de control completado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('30ba4924-6ec2-40f1-a025-6db408c8cc61', 3, 'Los registros evidencian lo realizado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c7018bdc-9811-4a0d-aae8-852818f5ae81', '85d2ad6f-d99b-4967-a5fc-621e51aae1f4', 2, 'La toma de conciencia exige que cada persona conozca:', '["Los precios de la competencia","Su contribución al sistema y las consecuencias de no cumplir","El número de la norma de memoria","El salario de su jefe"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c7018bdc-9811-4a0d-aae8-852818f5ae81', 1, 'Además, la política y los objetivos de la calidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a382d12d-b316-46ec-a700-ae100e043a43', '85d2ad6f-d99b-4967-a5fc-621e51aae1f4', 3, 'Antes de comprometerse con un pedido, la organización debe:', '["Despachar de inmediato","Pedir permiso al auditor","Cobrar por adelantado","Revisar que puede cumplir los requisitos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a382d12d-b316-46ec-a700-ae100e043a43', 3, 'Es la revisión de los requisitos del cliente.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f1734914-b2d3-44fb-a819-3fc7fbb2a1c5', '85d2ad6f-d99b-4967-a5fc-621e51aae1f4', 4, '¿Qué se hace primero con un producto no conforme?', '["Esperar al reclamo","Identificarlo y separarlo","Despacharlo con descuento","Ocultarlo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f1734914-b2d3-44fb-a819-3fc7fbb2a1c5', 1, 'Para evitar su uso o entrega no intencionada.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('e638ea08-f03e-4d50-a436-ccb314c50aae', '3b1ed535-82b6-4af8-a0af-753d4132c135', 5, 'Evaluación, mejora y certificación', 'La organización mide, analiza y evalúa su desempeño, realiza auditorías internas y revisiones por la dirección. Las no conformidades se tratan eliminando sus causas y el sistema se mejora de forma continua. La certificación verifica todo esto mediante auditorías de un organismo independiente.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('b23f75fe-e730-4dcd-a3a7-f5e85dfed3d3', 'e638ea08-f03e-4d50-a436-ccb314c50aae', 1, 'Seguimiento, auditoría interna y revisión por la dirección', '## Seguimiento y medición
+
+La organización decide **qué** medir, **cómo**, **cuándo** y **cuándo analizar** los resultados. Incluye la **satisfacción del cliente**: encuestas, reclamos, felicitaciones, devoluciones, recompra.
+
+## Auditoría interna
+
+Se realizan a intervalos planificados para verificar que el sistema cumple los requisitos propios y los de la norma, y que se implementa y mantiene eficazmente. Los auditores deben ser objetivos e imparciales (ver CA-007).
+
+## Revisión por la dirección
+
+La alta dirección revisa el sistema periódicamente con datos: resultados de auditorías, satisfacción de clientes, cumplimiento de objetivos, desempeño de procesos y proveedores, no conformidades, riesgos y oportunidades, recursos. Sus **salidas** son decisiones sobre mejoras, cambios y recursos.', 'En su revisión semestral, la dirección de una empresa de servicios vio que el 40 % de los reclamos venía de una sola sucursal. Decidió reforzar la capacitación en esa sucursal y asignó un supervisor; tres meses después se verificó el resultado.', null, 'Nombre dos indicadores de su área. ¿Quién los mide, cada cuánto y a quién se presentan?', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4e85b321-7431-4c9a-a1da-0bfc1cb5fab7', 'e638ea08-f03e-4d50-a436-ccb314c50aae', 2, 'No conformidad, acción correctiva y mejora continua', '## Ante una no conformidad
+
+1. **Reaccionar**: controlar y corregir (corrección inmediata).
+2. **Analizar la causa** (5 porqués, Ishikawa; ver CA-005).
+3. Verificar si existen o podrían ocurrir no conformidades similares.
+4. **Implementar acciones correctivas** que eliminen la causa.
+5. **Revisar la eficacia** de las acciones.
+6. Actualizar riesgos y oportunidades y el sistema, si corresponde.
+
+| Corrección | Acción correctiva |
+|---|---|
+| Reemplazar la caja dañada que llegó al cliente | Cambiar el método de estiba que causaba los golpes |
+| Actúa sobre el efecto | Actúa sobre la causa |
+
+## Mejora continua
+
+La organización debe mejorar continuamente la conveniencia, adecuación y eficacia del sistema, usando los resultados del análisis, la revisión por la dirección y las ideas de las personas.', null, 'Por tercera vez en el año un cliente reclama facturas con precios desactualizados. Cada vez se emitió una nota de crédito y se cerró el reclamo. ¿Qué falta? Proponga cómo seguir.', 'Recuerde un problema repetitivo de su área. Distinga la corrección que se aplicó y la acción correctiva que eliminaría la causa.', 25);
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('3f435ad5-a153-4f08-a46c-18ecac2ae1d3', 'e638ea08-f03e-4d50-a436-ccb314c50aae', 3, 'El camino a la certificación y la transición', '## Etapas habituales
+
+| Etapa | Qué ocurre |
+|---|---|
+| Diagnóstico | Comparar la situación actual con los requisitos |
+| Implementación | Definir procesos, documentar, capacitar, generar registros (varios meses) |
+| Auditoría interna y revisión por la dirección | Al menos un ciclo completo antes de certificar |
+| Auditoría de certificación etapa 1 | Revisión de documentación y preparación |
+| Auditoría de certificación etapa 2 | Evaluación en sitio de la implementación y eficacia |
+| Certificado | Vigencia habitual de tres años, con auditorías de seguimiento periódicas y una recertificación |
+
+## Transición de 2015 a 2026
+
+- Conseguir la norma nueva y comparar los cambios con el sistema actual (análisis de brechas).
+- Ajustar liderazgo y cultura de calidad, riesgos y oportunidades, gestión de cambios y contexto (incluido el cambio climático).
+- Capacitar a la dirección, a los auditores internos y al personal clave.
+- Acordar con el organismo de certificación la auditoría de transición, dentro del plazo informado.
+
+**Su papel en una auditoría externa:** responder con la verdad, mostrar cómo trabaja y los registros reales, y decir "no lo sé, le consulto a quien corresponde" cuando no sepa.', 'Una empresa certificada con la edición 2015 hizo un análisis de brechas en octubre de 2026. Encontró que tenía bien cubiertos los procesos, pero que su matriz de riesgos no consideraba oportunidades y que la cultura de calidad no tenía ninguna acción concreta. Preparó un plan de seis meses.', null, 'Prepare tres respuestas para un auditor externo: qué hace en su puesto, cómo sabe que lo hace bien y qué registro lo demuestra.', 25);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('b8b24988-f009-4a84-a56e-5be79c485cd7', '3b1ed535-82b6-4af8-a0af-753d4132c135', 'e638ea08-f03e-4d50-a436-ccb314c50aae', 'module', 'Evaluación: Evaluación, mejora y certificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('de9e6d55-28f5-434f-a3da-5c651a73c9cc', 'b8b24988-f009-4a84-a56e-5be79c485cd7', 1, '¿Cuál es la diferencia entre corrección y acción correctiva?', '["La corrección elimina la causa","La acción correctiva es opcional siempre","Son lo mismo","La acción correctiva actúa sobre la causa; la corrección, sobre el efecto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('de9e6d55-28f5-434f-a3da-5c651a73c9cc', 3, 'Una corrige el resultado; la otra evita que se repita.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d72c351c-29e1-42b8-a41e-9619667d10cf', 'b8b24988-f009-4a84-a56e-5be79c485cd7', 2, '¿Qué revisa la alta dirección en la revisión por la dirección?', '["El desempeño del sistema con datos: auditorías, clientes, objetivos, procesos","El color de los uniformes","Los currículum de los candidatos","Solo las ventas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d72c351c-29e1-42b8-a41e-9619667d10cf', 0, 'Y decide mejoras, cambios y recursos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('04ce7e44-f825-44e5-a07d-1507edbb6895', 'b8b24988-f009-4a84-a56e-5be79c485cd7', 3, '¿Qué ocurre en la auditoría de certificación etapa 2?', '["Se evalúa en sitio la implementación y eficacia del sistema","Se escribe la política","Se compra la norma","Se paga la matrícula de ISO"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('04ce7e44-f825-44e5-a07d-1507edbb6895', 0, 'La etapa 1 revisa la documentación y preparación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('1001d896-8d31-4deb-a0f5-d4284c765c67', 'b8b24988-f009-4a84-a56e-5be79c485cd7', 4, '¿Cuál es la actitud correcta ante una pregunta de un auditor que no sabe responder?', '["Decir que no existe ese proceso","Decir que no lo sabe y consultar a quien corresponde","Retirarse de la entrevista","Inventar una respuesta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('1001d896-8d31-4deb-a0f5-d4284c765c67', 1, 'La honestidad es parte de la cultura de calidad.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('e161d56b-ef5f-44f0-ab84-2970f232a11b', '3b1ed535-82b6-4af8-a0af-753d4132c135', 'final', 'Evaluación final: Introducción a ISO 9001', 10, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a958dc54-9f57-43d9-a64a-163e169ff7d2', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 1, 'ISO 9001 se aplica a:', '["Solo empresas públicas","Solo empresas exportadoras","Cualquier organización, sin importar su tamaño o rubro","Solo fábricas grandes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a958dc54-9f57-43d9-a64a-163e169ff7d2', 2, 'Es una norma genérica.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8d06f8ab-7451-4a63-aa50-8aae521ffc06', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 2, '¿Cuál de las normas de la familia es certificable?', '["ISO 9004","ISO 9001","ISO 19011","ISO 9000"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8d06f8ab-7451-4a63-aa50-8aae521ffc06', 1, 'Las demás son de vocabulario u orientación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d6d69c3e-efaa-457b-acf9-52af225c77b7', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 3, '¿Cuál NO es uno de los siete principios de la gestión de la calidad?', '["Mejora","Enfoque al cliente","Gestión de las relaciones","Maximización del precio de venta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d6d69c3e-efaa-457b-acf9-52af225c77b7', 3, 'Los siete principios están descritos en ISO 9000.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('54dbfe18-a756-4223-abb9-8ee288ca3013', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 4, 'La edición ISO 9001:2026:', '["Solo aplica a empresas de tecnología","Prohíbe los documentos en papel","Es una evolución que mantiene la estructura y los principios conocidos","Elimina la estructura de cláusulas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('54dbfe18-a756-4223-abb9-8ee288ca3013', 2, 'Introduce cambios específicos de claridad y relevancia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d932703e-1d2f-4a59-a694-ab6e0c70123e', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 5, 'La cláusula 8 de la norma trata sobre:', '["La operación","La mejora","El contexto","El liderazgo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d932703e-1d2f-4a59-a694-ab6e0c70123e', 0, 'Desde los requisitos del cliente hasta la entrega.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e2b0d6a3-6576-4696-acb0-d96a307533d0', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 6, 'Las partes interesadas pertinentes son:', '["Solo los clientes","Personas u organizaciones que afectan o se ven afectadas por la organización","Solo los accionistas","Solo los auditores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e2b0d6a3-6576-4696-acb0-d96a307533d0', 1, 'Incluye clientes, funcionarios, proveedores, autoridades y otros.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7f62d773-2c19-4d56-a949-2a508c0601fb', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 7, '¿Qué debe hacerse si un requisito de la norma no aplica al alcance?', '["Pedir permiso a ISO","Justificarlo","Ignorarlo sin más","Cambiar de norma"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7f62d773-2c19-4d56-a949-2a508c0601fb', 1, 'Por ejemplo, diseño y desarrollo en una distribuidora.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b35bc918-c2e2-417e-a154-9051169dabc8', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 8, 'Un objetivo de calidad debe ser:', '["Ambiguo para no fallar","Secreto","Medible y coherente con la política","Igual para todas las empresas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b35bc918-c2e2-417e-a154-9051169dabc8', 2, 'Con responsable, plazo y forma de evaluar.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fc3037da-109f-418b-a8d2-b624300b482e', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 9, 'Un registro confiable se completa:', '["Solo cuando viene el auditor","Al final del mes, de memoria","En el momento, con datos reales","Por el jefe, en nombre de todos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fc3037da-109f-418b-a8d2-b624300b482e', 2, 'Es evidencia de lo que realmente se hizo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d32fd8c4-74a8-4de4-a412-a185737e3cb6', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 10, 'Ante un producto no conforme, la organización debe:', '["Eliminar el registro","Identificarlo, separarlo y decidir su tratamiento","Mezclarlo con el producto conforme","Despacharlo si nadie lo nota"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d32fd8c4-74a8-4de4-a412-a185737e3cb6', 1, 'Y registrar la decisión y quién autorizó.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50e74a8e-b347-4660-ab74-cbedf43df2c5', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 11, '¿Qué enfatiza la edición 2026 en el liderazgo?', '["La firma de documentos","La reducción de auditorías","La cultura de calidad y el comportamiento ético","El control de horarios"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50e74a8e-b347-4660-ab74-cbedf43df2c5', 2, 'La calidad no es tarea de un solo departamento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a13ee7df-fd75-4c54-a288-949bdd2f7320', 'e161d56b-ef5f-44f0-ab84-2970f232a11b', 12, '¿Cuánto dura habitualmente el período de transición informado para pasar de la edición 2015 a la 2026?', '["Seis meses","Diez años","Un mes","Alrededor de tres años, a confirmar con el organismo de certificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a13ee7df-fd75-4c54-a288-949bdd2f7320', 3, 'El plazo exacto lo informa el organismo de certificación.');
+
 -- CA-007 · Auditorías internas y gestión de no conformidades (v1.0.0)
 delete from public.courses where id = 'd66a984f-82f3-4bcb-a8c1-49962a9bb154';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('d66a984f-82f3-4bcb-a8c1-49962a9bb154', null, 'CA-007', 'Auditorías internas y gestión de no conformidades', (select id from public.course_categories where code = 'CA'), 'Curso para participar en auditorías internas de sistemas de gestión —como auditor o como área auditada— y para gestionar no conformidades: planificación, recolección de evidencias, redacción de hallazgos, acciones correctivas y seguimiento hasta verificar su eficacia.', 'Auditores internos en formación, responsables de calidad, jefaturas y funcionarios de áreas que serán auditadas.', 'intermedio', 200, array['Explicar el propósito de una auditoría interna y los principios que la guían.','Planificar un programa y un plan de auditoría, y preparar listas de verificación.','Recolectar evidencias objetivas mediante entrevistas, observación y revisión de registros.','Clasificar y redactar hallazgos claros, verificables y basados en evidencia.','Gestionar no conformidades con análisis de causa y acciones correctivas.','Dar seguimiento y verificar la eficacia de las acciones.']::text[], array['CA-004 Introducción a la gestión de calidad.','Recomendado: CA-005 Resolución de problemas y análisis de causa raíz.']::text[], array['Auditoría interna','Análisis de evidencias','Comunicación objetiva','Gestión de acciones correctivas']::text[], 75, null, false, 'Este curso brinda una formación introductoria en auditoría interna basada en prácticas generalmente aceptadas. No constituye una certificación de auditor ni reemplaza las normas aplicables, cuyos textos deben consultarse en sus fuentes oficiales.', '{"references":[{"title":"ISO 19011 — Directrices para la auditoría de los sistemas de gestión (referencia general)","publisher":"International Organization for Standardization (ISO)"},{"title":"The ASQ Auditing Handbook (4.ª ed.)","publisher":"J. P. Russell (ed.). ASQ Quality Press","year":2013},{"title":"Juran''s Quality Handbook: The Complete Guide to Performance Excellence (7.ª ed.)","publisher":"Joseph A. De Feo (ed.). McGraw-Hill","year":2016}],"resources":[{"title":"Plantilla de programa anual de auditorías","description":"Procesos, riesgo, frecuencia, fechas y equipo auditor."},{"title":"Plantilla de plan de auditoría","description":"Objetivo, alcance, criterios, equipo y agenda."},{"title":"Lista de verificación modelo","description":"Preguntas abiertas y evidencias a buscar por proceso."},{"title":"Formulario de no conformidad y acción correctiva","description":"Requisito, evidencia, incumplimiento, causa, acciones y verificación de eficacia."},{"title":"Registro de no conformidades","description":"Planilla con indicadores de seguimiento."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
