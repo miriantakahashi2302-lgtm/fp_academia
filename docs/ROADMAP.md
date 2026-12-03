@@ -1,7 +1,7 @@
 # Roadmap
 
 ## Estado actual (v0.1.0)
-Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **26 cursos completos** — Ciberseguridad, IA y Habilidades completas; Calidad 7 de 8 — (pendientes de revisión editorial y técnica). Vista de lectura en `docs/cursos/` (`npm run content:export`).
+Núcleo multiempresa, seguridad, ciclo completo de aprendizaje y certificación, autoría con IA, consola de superadmin. Biblioteca: **33 cursos completos en 5 academias** (pendientes de revisión editorial y técnica; 8 regulatorios requieren además revisión de especialistas). Vista de lectura en `docs/cursos/` (`npm run content:export`).
 
 ## Biblioteca — plan editorial
 Cada curso: 4–8 módulos, lecciones desarrolladas, ejemplos, casos, actividades, evaluación por módulo, final ≥ 10 preguntas, referencias verificables. Validación automática en `content/validate.ts`.
@@ -10,8 +10,8 @@ Cada curso: 4–8 módulos, lecciones desarrolladas, ejemplos, casos, actividade
 |---|---|
 | 1 | ✅ CS-002 · ✅ CS-005 · ✅ IA-001 · ✅ IA-004 |
 | 2 | ✅ CS-003 · ✅ CS-004 · ✅ CS-006 · ✅ IA-002 · ✅ IA-003 · ✅ IA-005 |
-| 3 | CA-002 Kaizen · CA-003 PDCA · CA-004 · CA-005 Causa raíz · CA-007 · CA-008 Lean |
-| 4 (regulatorios, revisión por especialistas) | CA-006 ISO 9001 (no certificación oficial) · BM-001 a BM-006 |
+| 3 | ✅ CA-002 · ✅ CA-003 · ✅ CA-004 · ✅ CA-005 · ✅ CA-007 · ✅ CA-008 |
+| 4 (regulatorios, revisión por especialistas) | ✅ CA-006 · ✅ BM-001 a BM-006 — redactados; pendiente revisión de especialistas |
 
 > BM-006 (Gestión de alérgenos): la especificación recibida estaba incompleta; completar el temario. La especificación original también se interrumpe ahí, por lo que puede haber academias o requisitos adicionales no recibidos.
 

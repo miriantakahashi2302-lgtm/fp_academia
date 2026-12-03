@@ -2,6 +2,14 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
+## [0.3.0] — 2026-12-03
+### Agregado
+- Biblioteca completa: 33 cursos en 5 academias (183 lecciones, 1.017 preguntas).
+- Habilidades y Desarrollo Profesional: HB-005 a HB-008.
+- Calidad: CA-006 ISO 9001 (recuperado de otra sesión) y CA-008 Lean.
+- Buenas Prácticas de Manufactura e Inocuidad: BM-001 a BM-006 (regulatorios, con advertencia de alcance).
+- Código respaldado en GitHub (repositorio privado fp_academia).
+
 ## [0.2.0] — 2026-12-02
 ### Agregado
 - Panel de indicadores por empresa: funcionarios y alumnos activos, cumplimiento general y a tiempo, ranking de cursos con puntaje promedio, cumplimiento por sector y por colaborador (alto/medio/bajo), tendencia mensual, certificados por vencer. El supervisor ve solo a su equipo.

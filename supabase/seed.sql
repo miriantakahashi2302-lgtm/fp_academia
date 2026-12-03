@@ -1421,6 +1421,280 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('81347b71-1bc4-4e00-aa97-0b12985921ba', 'bf48fb29-38ee-44ff-acea-0c5361991b98', 14, 'En muchos países, notificar ciertos retiros a la autoridad sanitaria:', '["Es opcional siempre","Es obligatorio según la normativa","Está prohibido","Lo decide el cliente"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('81347b71-1bc4-4e00-aa97-0b12985921ba', 1, 'Depende de la normativa de cada país.');
 
+-- BM-006 · Gestión de alérgenos alimentarios (v1.0.0)
+delete from public.courses where id = 'fb3ce19b-587d-469a-add9-8755e1e7748b';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('fb3ce19b-587d-469a-add9-8755e1e7748b', null, 'BM-006', 'Gestión de alérgenos alimentarios', (select id from public.course_categories where code = 'BM'), 'Curso sobre la gestión de alérgenos en la elaboración y el servicio de alimentos: qué son las alergias alimentarias, cuáles son los alérgenos principales, cómo identificarlos en materias primas y recetas, cómo prevenir la contaminación cruzada, cómo declararlos en el rotulado y la atención al público, y cómo actuar ante un incidente.', 'Personal de producción, compras, depósito, calidad, rotulado, cocina, atención al público y ventas de empresas que elaboran, fraccionan, sirven o comercializan alimentos.', 'intermedio', 170, array['Explicar qué es una alergia alimentaria, en qué se diferencia de una intolerancia y por qué puede ser grave.','Reconocer los alérgenos alimentarios principales y dónde pueden estar "ocultos".','Identificar los alérgenos de materias primas y productos mediante fichas técnicas y una matriz de alérgenos.','Aplicar medidas para prevenir la contaminación cruzada con alérgenos en almacenamiento, producción y servicio.','Verificar que el rotulado y la información al consumidor declaren correctamente los alérgenos.','Actuar correctamente ante un error de rotulado, un reclamo o una reacción alérgica.']::text[], array['BM-001 Buenas Prácticas de Manufactura.','Recomendado: BM-003 Limpieza y desinfección y BM-005 Trazabilidad.']::text[], array['Inocuidad alimentaria','Control de alérgenos','Rotulado','Atención responsable al consumidor']::text[], 80, 24, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. La lista oficial de alérgenos de declaración obligatoria, la forma de declararlos y el uso de advertencias precautorias (por ejemplo, "puede contener") dependen de la normativa de rotulado de cada país o región. El temario original de este curso estaba incompleto; los módulos fueron propuestos por el equipo editorial y deben validarse con un especialista.', '{"references":[{"title":"Norma General para el Etiquetado de los Alimentos Preenvasados (CXS 1-1985, revisión vigente)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","url":"https://www.fao.org/fao-who-codexalimentarius/es/"},{"title":"Código de prácticas sobre la gestión de los alérgenos alimentarios por parte de los operadores de empresas de alimentos (CXC 80-2020)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","year":2020},{"title":"Principios Generales de Higiene de los Alimentos (CXC 1-1969, revisión vigente)","publisher":"Comisión del Codex Alimentarius — FAO/OMS"},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria y de rotulado de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"}],"resources":[{"title":"Plantilla de matriz de alérgenos","description":"Materias primas, recetas y líneas frente a los alérgenos de declaración obligatoria."},{"title":"Procedimiento de cambio de producto con alérgenos","description":"Secuencia, limpieza validada, verificación y liberación de la línea."},{"title":"Lista de verificación de etiquetas","description":"Control al inicio y en cada cambio de producto."},{"title":"Guía de atención de consultas sobre alérgenos","description":"Frases y pasos para el personal de atención al público."},{"title":"Procedimiento ante una reacción alérgica en el local","description":"Llamado a emergencias, asistencia y registro."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('c06ecc58-92aa-4025-af27-d665b28086f0', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 1, 'Alergias alimentarias y alérgenos principales', 'Una alergia alimentaria es una reacción del sistema inmunitario frente a una proteína de un alimento, que puede ser grave incluso con cantidades muy pequeñas. A diferencia de las intolerancias, puede provocar anafilaxia. Un grupo de alimentos concentra la mayoría de las reacciones y suele ser de declaración obligatoria.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9b8c04a2-b3f6-4d67-a190-d9f8526174dc', 'c06ecc58-92aa-4025-af27-d665b28086f0', 1, 'Por qué una traza puede ser peligrosa', '## Alergia, intolerancia y enfermedad celíaca
+
+| Condición | Qué ocurre | Ejemplo |
+|---|---|---|
+| **Alergia alimentaria** | El sistema inmunitario reacciona contra una proteína del alimento. Puede ser grave y rápida, incluso con **cantidades muy pequeñas** | Alergia al maní, a la leche, al huevo |
+| **Intolerancia** | Dificultad para digerir un componente; generalmente no involucra al sistema inmunitario y no pone en riesgo la vida | Intolerancia a la lactosa |
+| **Enfermedad celíaca** | Enfermedad autoinmune desencadenada por el gluten; requiere dieta estricta de por vida | Consumo de trigo, avena, cebada o centeno con gluten |
+
+## Síntomas de una reacción alérgica
+
+- Picazón, ronchas, hinchazón de labios, lengua o cara.
+- Vómitos, dolor abdominal, diarrea.
+- Dificultad para respirar, tos, ronquera.
+- Mareo, caída de la presión, pérdida de conocimiento.
+
+La **anafilaxia** es una reacción grave y rápida que afecta varios órganos y **puede causar la muerte** si no se trata de inmediato.
+
+## Alérgenos principales
+
+Organismos internacionales como el **Codex Alimentarius** y las normativas de muchos países establecen listas de alimentos que causan la mayoría de las reacciones y deben declararse. Entre los más reconocidos:
+
+- **Cereales que contienen gluten** (trigo, centeno, cebada, avena y sus híbridos).
+- **Crustáceos** y sus productos.
+- **Huevos** y sus productos.
+- **Pescado** y sus productos.
+- **Maní** (cacahuate).
+- **Soja**.
+- **Leche** y sus productos (incluida la lactosa en algunas normativas).
+- **Frutos secos de cáscara** (almendras, avellanas, nueces, castañas de cajú, pistachos, entre otros).
+- **Sésamo**.
+- **Sulfitos** por encima de cierta concentración.
+
+Algunas normativas incluyen además otros (por ejemplo, moluscos, mostaza, apio, altramuz). **La lista exigible es la de la normativa de su país o del país de destino del producto.**
+
+## No hay cura: solo evitar
+
+Para una persona alérgica, la única protección es **no consumir** el alérgeno. Por eso depende de que la empresa **informe correctamente** y **evite la contaminación cruzada**.', 'Una niña con alergia a la leche tuvo una reacción grave después de comer un pan que, según la etiqueta, no contenía lácteos. La investigación mostró que el pan se elaboraba en la misma amasadora que un producto con leche, sin limpieza adecuada entre ambos. El caso derivó en un retiro del producto y en cambios en la secuencia de producción.', null, 'Revise las etiquetas de cinco productos (de su empresa o comprados) e identifique qué alérgenos declaran y cómo están presentados.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c597fe5e-2860-4281-ab71-e3c984766c55', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 'c06ecc58-92aa-4025-af27-d665b28086f0', 'module', 'Evaluación: Alergias alimentarias y alérgenos principales');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f7fd9cd2-b482-437f-a7d9-f7784fa6e3d1', 'c597fe5e-2860-4281-ab71-e3c984766c55', 1, '¿Qué diferencia a una alergia de una intolerancia?', '["La alergia solo causa molestias leves","Son lo mismo","La intolerancia siempre es mortal","La alergia involucra al sistema inmunitario y puede ser grave aun con cantidades mínimas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f7fd9cd2-b482-437f-a7d9-f7784fa6e3d1', 3, 'Por eso las trazas importan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c41e723c-a903-433a-a78d-af04f7607ce7', 'c597fe5e-2860-4281-ab71-e3c984766c55', 2, '¿Qué es la anafilaxia?', '["Un aditivo","Una dieta","Una reacción alérgica grave y rápida que puede causar la muerte","Un tipo de intolerancia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c41e723c-a903-433a-a78d-af04f7607ce7', 2, 'Requiere atención inmediata.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('204260d9-8d22-40d7-a456-4182a10aa773', 'c597fe5e-2860-4281-ab71-e3c984766c55', 3, '¿Cuál de estos es un alérgeno principal ampliamente reconocido?', '["Azúcar","Sal","Arroz","Maní"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('204260d9-8d22-40d7-a456-4182a10aa773', 3, 'Integra las listas del Codex y de muchos países.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('72322782-4a35-43cd-a1a2-6a845652aa09', 'c597fe5e-2860-4281-ab71-e3c984766c55', 4, '¿Qué lista de alérgenos debe cumplir una empresa?', '["Ninguna","Cualquier lista de Internet","La de la normativa de su país o del país de destino","La que elija ventas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('72322782-4a35-43cd-a1a2-6a845652aa09', 2, 'Las listas varían entre países.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d3d621d5-a4a9-4756-a30b-eff5077b5749', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 2, 'Identificación de alérgenos', 'Para controlar los alérgenos hay que saber dónde están: en materias primas, ingredientes compuestos, aditivos, coadyuvantes y productos en proceso. Las fichas técnicas de proveedores y una matriz de alérgenos por materia prima, receta y línea son las herramientas básicas, y deben actualizarse ante cualquier cambio.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('76d323f7-1adb-4a24-a748-8826ab44c70f', 'd3d621d5-a4a9-4756-a30b-eff5077b5749', 1, 'Saber qué hay en cada producto', '## Dónde están los alérgenos
+
+- En **ingredientes evidentes**: harina de trigo, leche, huevo, maní.
+- En **ingredientes compuestos**: salsas, rellenos, chocolates, premezclas, condimentos.
+- En **derivados** con otros nombres: caseína y suero (leche), albúmina (huevo), lecitina de soja, almidones de trigo, gluten.
+- En **aditivos y coadyuvantes** de elaboración, aromas, antiaglutinantes.
+- En **materiales de proceso**: aceites de fritura compartidos, desmoldantes, harina para espolvorear.
+
+## Información de los proveedores
+
+- Solicitar a cada proveedor la **ficha técnica** con la declaración de alérgenos, incluida la posible **presencia por contaminación cruzada** en su planta.
+- Pedir que **avisen cualquier cambio** de formulación, origen o planta.
+- Verificar en la **recepción** que el producto y la etiqueta coincidan con lo aprobado.
+- No aceptar **sustituciones** de materias primas sin evaluar sus alérgenos.
+
+## Matriz de alérgenos
+
+Tabla que relaciona cada **materia prima** y cada **producto** con los alérgenos que contiene o puede contener.
+
+| Materia prima / producto | Gluten | Leche | Huevo | Soja | Maní | Frutos secos | Sésamo | … |
+|---|---|---|---|---|---|---|---|---|
+| Harina de trigo | ✔ | | | | | | | |
+| Chocolate cobertura | | ✔ | | ✔ | | Puede contener | | |
+| Galleta de vainilla (receta) | ✔ | ✔ | ✔ | ✔ | | Puede contener | | |
+
+La matriz se usa para:
+- Planificar la **producción** y las secuencias.
+- Elaborar el **rotulado**.
+- Responder **consultas** de clientes y consumidores.
+
+## Mantener la información actualizada
+
+Revisar la matriz ante **nuevos productos, cambios de receta, nuevos proveedores** o cambios informados por ellos. Un dato desactualizado puede terminar en un rotulado incorrecto.
+
+## Identificación en el depósito
+
+Identificar visualmente las materias primas con alérgenos (por ejemplo, etiquetas o colores según el procedimiento) y almacenarlas de forma **separada** y **cerrada**.', 'Una fábrica de alfajores cambió de proveedor de dulce de leche. El nuevo producto contenía almidón de trigo, que el anterior no tenía. Como la matriz se actualizó en la aprobación del proveedor, la etiqueta se modificó antes del primer lote y se evitó un producto con gluten no declarado.', 'En una cocina de comedor, el proveedor reemplazó sin aviso el caldo en polvo habitual por otra marca. Nadie revisó la etiqueta y el nuevo caldo contiene apio y trigo. El menú del día está rotulado para personas celíacas. Identifique las fallas en la gestión de alérgenos y proponga los controles que habrían evitado el problema.', 'Elabore una matriz de alérgenos para tres productos o recetas que conozca, con sus materias primas.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ec3f7b14-00d8-42f5-ae87-03dbe08fca71', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 'd3d621d5-a4a9-4756-a30b-eff5077b5749', 'module', 'Evaluación: Identificación de alérgenos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5c117ac2-1b54-41e8-a30b-4b6d251ff981', 'ec3f7b14-00d8-42f5-ae87-03dbe08fca71', 1, 'La caseína y el suero son derivados de:', '["Trigo","Leche","Soja","Huevo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5c117ac2-1b54-41e8-a30b-4b6d251ff981', 1, 'Son proteínas de la leche.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c2348828-b385-4992-a6be-59f79c9189cb', 'ec3f7b14-00d8-42f5-ae87-03dbe08fca71', 2, '¿Qué debe solicitarse a cada proveedor?', '["Fotos del producto","Nada","La ficha técnica con la declaración de alérgenos y aviso de cambios","Solo el precio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c2348828-b385-4992-a6be-59f79c9189cb', 2, 'Es la base de la identificación.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('23df9d61-b294-4387-a00c-f18702aa2b7c', 'ec3f7b14-00d8-42f5-ae87-03dbe08fca71', 3, 'La matriz de alérgenos sirve para:', '["Planificar la producción, elaborar el rotulado y responder consultas","Calcular sueldos","Decorar la planta","Elegir colores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('23df9d61-b294-4387-a00c-f18702aa2b7c', 0, 'Concentra la información de alérgenos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('93c6ca82-3852-47d6-a031-967e38916db7', 'ec3f7b14-00d8-42f5-ae87-03dbe08fca71', 4, 'Un cambio de proveedor de un ingrediente compuesto exige:', '["Usarlo sin revisar","Nada","Solo cambiar el precio","Revisar sus alérgenos y actualizar la matriz y el rotulado si corresponde"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('93c6ca82-3852-47d6-a031-967e38916db7', 3, 'Puede introducir alérgenos nuevos.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('42884fad-458e-47c2-a2a6-7a3b41504491', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 3, 'Prevención de la contaminación cruzada', 'La contaminación cruzada con alérgenos ocurre cuando un alérgeno pasa a un producto que no debería contenerlo. Se previene con separación en el almacenamiento, planificación de secuencias, equipos y utensilios dedicados o limpieza validada entre productos, control de reprocesos y prácticas del personal.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('14a4d03e-41f5-40d8-ab69-a702bb19cf33', '42884fad-458e-47c2-a2a6-7a3b41504491', 1, 'Que el alérgeno no llegue donde no debe', '## Vías de contaminación cruzada con alérgenos
+
+- **Equipos compartidos** sin limpieza adecuada entre productos.
+- **Polvo y aerosoles**: harinas, leche en polvo, frutos secos molidos que se dispersan en el aire.
+- **Utensilios, paños y recipientes** compartidos.
+- **Manos y ropa** del personal.
+- **Reprocesos** que se incorporan a productos sin ese alérgeno.
+- **Almacenamiento**: envases abiertos o derrames sobre otros productos.
+- **Aceites de fritura** compartidos.
+
+## Medidas de control
+
+**Almacenamiento**
+- Separar las materias primas con alérgenos, en recipientes **cerrados** e **identificados**.
+- Ubicarlas **debajo** de las que no los contienen, para evitar derrames sobre ellas.
+
+**Planificación de la producción**
+- **Secuenciar**: elaborar primero los productos **sin** alérgenos y después los que los contienen.
+- Agrupar productos con los mismos alérgenos.
+- Si es posible, **líneas, equipos o turnos dedicados** para alérgenos de alto riesgo.
+
+**Limpieza entre productos**
+- Limpieza **completa** del equipo al pasar de un producto con alérgeno a uno sin él, siguiendo un procedimiento **validado** (que demuestra que elimina el alérgeno).
+- Desarmar las piezas donde se acumula producto.
+- **Verificar** antes de reiniciar: inspección visual y, según el plan, **pruebas de alérgenos en superficie**.
+- Registrar la limpieza y la liberación de la línea.
+
+**Utensilios y personal**
+- Utensilios **identificados** (por ejemplo, de color) para productos con alérgenos.
+- Cambio de delantal o guantes y lavado de manos al pasar de un producto con alérgenos a uno sin ellos.
+
+**Reprocesos**
+- Usar reprocesos solo en productos **con los mismos alérgenos**.
+- Registrar su origen y destino (ver BM-005).
+
+## En cocinas y servicios de comida
+
+- Preparar los platos para personas alérgicas **primero**, con utensilios y superficies limpios.
+- No freír en aceite usado para productos con alérgenos.
+- Separar y **tapar** el plato preparado, identificarlo y entregarlo **directamente** a quien lo pidió.', 'Una planta de cereales para desayuno producía una variedad con maní y otras sin maní en la misma línea. Implementó una secuencia semanal (las variedades sin maní al inicio de la semana), una limpieza validada con pruebas de superficie para maní antes de liberar la línea, y dejó de usar reprocesos mixtos. Las pruebas de producto terminado sin maní se mantuvieron negativas.', 'En una fábrica de helados se elabora primero el sabor avellana y luego el de vainilla (sin frutos secos), con un enjuague rápido de la máquina entre ambos por falta de tiempo. Los restos de helado de avellana se reprocesan en el de vainilla. Identifique los riesgos y proponga un plan de control para esta secuencia.', 'Revise la planificación de producción (o el orden de preparación en cocina) de un día típico y proponga una secuencia que reduzca el riesgo de contaminación cruzada con alérgenos.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('56b5fc8b-4be4-48ba-a2ea-46ce15a09fdd', 'fb3ce19b-587d-469a-add9-8755e1e7748b', '42884fad-458e-47c2-a2a6-7a3b41504491', 'module', 'Evaluación: Prevención de la contaminación cruzada');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('946795c0-7270-462c-a1c3-3c0bca204236', '56b5fc8b-4be4-48ba-a2ea-46ce15a09fdd', 1, 'La secuencia de producción recomendada es:', '["Primero los productos con alérgenos","No importa","Al azar","Primero los productos sin alérgenos y luego los que los contienen"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('946795c0-7270-462c-a1c3-3c0bca204236', 3, 'Reduce el riesgo de arrastre.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8352ec4b-4dbb-4cf0-a7a3-269545ac97b9', '56b5fc8b-4be4-48ba-a2ea-46ce15a09fdd', 2, 'Una limpieza validada entre productos es aquella que:', '["Se hace rápido","Usa más agua","Demostró que elimina el alérgeno","Se registra después de la semana"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8352ec4b-4dbb-4cf0-a7a3-269545ac97b9', 2, 'Hay evidencia de su eficacia.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ab516111-8738-4e8b-ad0e-5d0beb3bd1c1', '56b5fc8b-4be4-48ba-a2ea-46ce15a09fdd', 3, 'Los reprocesos con un alérgeno pueden usarse en:', '["Productos para alérgicos","Cualquier producto","Ningún caso","Productos que contienen el mismo alérgeno"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ab516111-8738-4e8b-ad0e-5d0beb3bd1c1', 3, 'Evita introducir alérgenos no declarados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b37ba310-cf66-445b-a4c2-eeb99a359600', '56b5fc8b-4be4-48ba-a2ea-46ce15a09fdd', 4, 'En una cocina, el plato para una persona alérgica conviene prepararlo:', '["Al final con los mismos utensilios","Primero, con utensilios y superficies limpios, identificado y entregado directamente","Junto a los demás","En el mismo aceite de fritura"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b37ba310-cf66-445b-a4c2-eeb99a359600', 1, 'Minimiza el contacto con alérgenos.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ced05596-cb6e-42fb-aa53-40bb39215b11', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 4, 'Rotulado y comunicación al consumidor', 'La información sobre alérgenos debe ser correcta y estar disponible: en la etiqueta de los productos envasados según la normativa, y en la atención al público para productos sin envasar o servidos. Los errores de etiqueta son una causa frecuente de retiros. Las advertencias precautorias deben usarse solo tras evaluar el riesgo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('4e4fa2f4-dffc-4208-a3b2-32ce5aa95d8d', 'ced05596-cb6e-42fb-aa53-40bb39215b11', 1, 'Informar bien para proteger', '## Rotulado de productos envasados
+
+La normativa de rotulado de cada país establece **cómo** declarar los alérgenos: en la lista de ingredientes, con una mención específica, en un formato destacado, etc. Principios generales:
+- Declarar **todos** los alérgenos presentes como ingrediente, incluidos los de ingredientes compuestos y aditivos.
+- Usar los **nombres** que exige la normativa y que el consumidor reconozca.
+- Que la información sea **legible** y esté en el idioma requerido.
+
+## Advertencias precautorias ("puede contener")
+
+Se usan para informar un **riesgo de contaminación cruzada** que no puede eliminarse por completo. Buenas prácticas:
+- Usarlas **solo después de evaluar el riesgo** y aplicar las medidas de control posibles.
+- **No usarlas como sustituto** de las buenas prácticas.
+- Seguir la forma que establezca la normativa aplicable.
+
+El uso indiscriminado reduce las opciones de las personas alérgicas y hace que dejen de confiar en las advertencias.
+
+## Control de etiquetas en la producción
+
+Muchos retiros se deben a **errores de etiqueta**: envase de un sabor usado para otro, etiquetas viejas tras un cambio de receta.
+- Verificar al inicio de cada producción y en cada cambio que **el envase o etiqueta corresponda** al producto.
+- Retirar de la línea las etiquetas y envases del producto anterior.
+- Controlar las **nuevas versiones** de etiquetas al cambiar recetas y destruir las anteriores.
+- Registrar la verificación.
+
+## Productos sin envasar y servicio de comidas
+
+En panaderías, rotiserías, comedores, restaurantes y catering:
+- Contar con **información escrita y actualizada** de los alérgenos de cada preparación (por ejemplo, la matriz).
+- **Capacitar** al personal para responder con exactitud.
+- Ante la duda, **no adivinar**: consultar al responsable o informar que no se puede garantizar.
+- Registrar y comunicar a cocina los **pedidos especiales** de forma clara.
+
+## Frases útiles en la atención
+
+- "Le confirmo con la ficha de alérgenos de este plato."
+- "Este producto contiene huevo y leche, y se elabora en un ambiente donde también se usan frutos secos."
+- "No puedo garantizarle que no tenga trazas; prefiero ser honesto con usted."', 'Un restaurante recibió a un cliente con alergia a los frutos secos. El mozo consultó la matriz de alérgenos, informó qué platos los contenían o podían contenerlos, y cocina preparó el plato elegido aparte, identificado. El cliente volvió con su familia y dejó una reseña destacando la seriedad del local.', 'En una fábrica de galletitas, al cambiar de sabor, quedaron rollos de envoltorio del sabor anterior (sin maní) junto a la máquina, y una parte del lote con maní se envasó en ellos. Describa los controles de etiquetado que debieron aplicarse y qué debería hacer ahora la empresa con ese lote.', 'Verifique que la etiqueta de un producto de su empresa declare todos los alérgenos que figuran en su matriz. Si atiende al público, practique la respuesta a una consulta sobre alérgenos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('b79a98a7-5e56-4c87-aa07-63216ef7c5d6', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 'ced05596-cb6e-42fb-aa53-40bb39215b11', 'module', 'Evaluación: Rotulado y comunicación al consumidor');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8329ce8d-6982-4663-a1eb-7fe763d0c68f', 'b79a98a7-5e56-4c87-aa07-63216ef7c5d6', 1, 'Las advertencias precautorias ("puede contener") deben usarse:', '["Nunca","En todos los productos por las dudas","Para reemplazar la limpieza","Solo después de evaluar el riesgo y aplicar las medidas de control posibles"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8329ce8d-6982-4663-a1eb-7fe763d0c68f', 3, 'No sustituyen las buenas prácticas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('edb5ac19-6c81-4870-a8dd-7436b9b0025a', 'b79a98a7-5e56-4c87-aa07-63216ef7c5d6', 2, 'Una causa frecuente de retiros relacionados con alérgenos es:', '["La trazabilidad","El uso del envase o etiqueta equivocados","Las etiquetas claras","El exceso de limpieza"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('edb5ac19-6c81-4870-a8dd-7436b9b0025a', 1, 'Por eso se verifican envases en cada cambio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('de6e9878-35a0-41ce-a827-1e67c85a75e5', 'b79a98a7-5e56-4c87-aa07-63216ef7c5d6', 3, 'Si un cliente consulta por alérgenos y el empleado no está seguro:', '["Consulta la información escrita o al responsable, sin adivinar","Cambia de tema","Responde lo que cree","Dice que no tiene nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('de6e9878-35a0-41ce-a827-1e67c85a75e5', 0, 'Una respuesta equivocada puede ser grave.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('160371d4-c87e-47b4-a57f-6890418c9b96', 'b79a98a7-5e56-4c87-aa07-63216ef7c5d6', 4, 'Al cambiar una receta, las etiquetas anteriores deben:', '["Usarse hasta agotarse","Mezclarse con las nuevas","Retirarse y destruirse según el procedimiento","Guardarse en la línea"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('160371d4-c87e-47b4-a57f-6890418c9b96', 2, 'Evita declaraciones incorrectas.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('5b4465c5-9415-4dec-af58-7058b6fe9471', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 5, 'Gestión de incidentes', 'Ante un error de rotulado, una contaminación cruzada detectada o un reclamo por reacción alérgica, la empresa actúa con rapidez: protege a las personas, retiene el producto, evalúa el riesgo, activa el retiro si corresponde, informa a la autoridad según la normativa y analiza la causa. Ante una reacción en el local, se llama a emergencias.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('ed3674a1-1cbb-40aa-a506-70b3c116abc4', '5b4465c5-9415-4dec-af58-7058b6fe9471', 1, 'Cuando algo sale mal', '## Situaciones de incidente
+
+- Se detecta un **alérgeno no declarado** en un producto (por error de receta, de proveedor o de etiqueta).
+- Una **prueba de alérgenos** da positivo en un producto que no debería contenerlos.
+- Un **reclamo** de un consumidor que sufrió una reacción.
+- Un **proveedor** informa un cambio o contaminación en una materia prima.
+
+## Acciones en la empresa
+
+1. **Detener y retener**: bloquear el producto y los lotes potencialmente afectados (ver BM-005).
+2. **Informar** de inmediato al responsable de calidad y a la dirección.
+3. **Evaluar el riesgo**: qué alérgeno, qué lotes, dónde está el producto.
+4. **Decidir** el retiro del mercado o de consumidores si el producto salió, y **notificar** a la autoridad sanitaria según la normativa.
+5. **Corregir**: etiqueta, receta, limpieza, proveedor o secuencia.
+6. **Analizar la causa** (ver CA-005) y actualizar la matriz, los procedimientos y la capacitación.
+7. **Registrar** todo el incidente.
+
+## Atención de un reclamo por reacción alérgica
+
+- Escuchar con empatía y tomar **todos los datos**: producto, lote, vencimiento, lugar de compra, síntomas.
+- Solicitar, si es posible, el **envase** y el producto restante.
+- Derivar de inmediato a calidad.
+- No minimizar ni discutir el caso.
+
+## Reacción alérgica en un local o comedor
+
+Si una persona presenta síntomas de reacción alérgica, especialmente **dificultad para respirar, hinchazón de cara o garganta, mareo o desmayo**:
+1. **Llamar de inmediato al servicio de emergencias** médicas.
+2. Si la persona tiene **su autoinyector de adrenalina** indicado por su médico, ayudarla a usarlo según sus instrucciones.
+3. No dejarla sola; mantenerla en la posición que le resulte más cómoda para respirar, salvo indicación de emergencias.
+4. Informar al responsable y **conservar** el alimento consumido.
+
+Las empresas con servicio de comidas deben capacitar a su personal en **primeros auxilios** según la normativa y las recomendaciones locales.
+
+## Prevención: cultura de alérgenos
+
+- Capacitar a **todo** el personal, incluidos temporales y nuevos ingresos.
+- Revisar la **matriz** y las **etiquetas** periódicamente.
+- Incluir los alérgenos en las **auditorías internas** y en el plan HACCP (ver BM-004).
+- Fomentar que cualquier persona **reporte** una duda o un posible error sin temor.', 'Un operario notó que el lote de chocolate recibido tenía una etiqueta que mencionaba "puede contener maní", distinta de la aprobada. Lo reportó antes de usarlo. Calidad retuvo el lote, consultó al proveedor y confirmó que había cambiado de planta. La empresa evaluó el riesgo y actualizó su matriz y sus etiquetas antes de producir.', 'En el comedor de una empresa, un funcionario con alergia al pescado empieza a tener dificultad para respirar y hinchazón en los labios después de comer un guiso que, según el menú, no contenía pescado. Describa las acciones inmediatas del personal del comedor y, luego, las acciones de la empresa para investigar y prevenir que se repita.', 'Averigüe cuál es el procedimiento de su empresa ante un reclamo o un incidente con alérgenos y el número de emergencias médicas de su localidad.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ce5a3378-faaf-4dc5-ae05-06c2e614fd1a', 'fb3ce19b-587d-469a-add9-8755e1e7748b', '5b4465c5-9415-4dec-af58-7058b6fe9471', 'module', 'Evaluación: Gestión de incidentes');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4950cd63-3174-4bca-a524-ecd4da947885', 'ce5a3378-faaf-4dc5-ae05-06c2e614fd1a', 1, 'Ante una persona con dificultad para respirar tras comer, lo primero es:', '["Esperar a ver si mejora","Darle agua y seguir trabajando","Discutir si comió algo con alérgenos","Llamar de inmediato al servicio de emergencias médicas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4950cd63-3174-4bca-a524-ecd4da947885', 3, 'La anafilaxia puede ser mortal.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a7209846-8c12-4222-a8a2-33d3df0c0b98', 'ce5a3378-faaf-4dc5-ae05-06c2e614fd1a', 2, 'Si se detecta un alérgeno no declarado en un producto, primero se debe:', '["Cambiar la etiqueta sin avisar","Retener los lotes afectados e informar a calidad y a la dirección","Seguir despachando","Esperar reclamos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a7209846-8c12-4222-a8a2-33d3df0c0b98', 1, 'Protege a los consumidores.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3c3ad21e-1e9c-4660-ac17-9205085e35d0', 'ce5a3378-faaf-4dc5-ae05-06c2e614fd1a', 3, 'Ante un reclamo por reacción alérgica, conviene:', '["Pedir que no lo comente","Ignorarlo","Minimizarlo","Escuchar con empatía, tomar datos completos y derivar a calidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3c3ad21e-1e9c-4660-ac17-9205085e35d0', 3, 'Es información crítica.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f77e4506-45de-4e51-a3bd-137c3b5cd2d7', 'ce5a3378-faaf-4dc5-ae05-06c2e614fd1a', 4, 'Un operario que detecta una etiqueta de proveedor distinta de la aprobada debe:', '["Usar el producto igual","Reportarlo antes de usarlo","Tirar la etiqueta","Cambiar de proveedor por su cuenta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f77e4506-45de-4e51-a3bd-137c3b5cd2d7', 1, 'Puede haber un cambio en los alérgenos.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 'fb3ce19b-587d-469a-add9-8755e1e7748b', 'final', 'Evaluación final: Gestión de alérgenos alimentarios', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('48b2cbd0-bc52-4768-a20b-d22cc4cea070', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 1, 'Una alergia alimentaria:', '["Es una reacción del sistema inmunitario que puede ser grave aun con cantidades mínimas","Es igual a una intolerancia","Se cura comiendo de a poco el alimento","Solo produce molestias leves"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('48b2cbd0-bc52-4768-a20b-d22cc4cea070', 0, 'Por eso las trazas importan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4f15d5e1-20f8-4cac-aeca-f26fa45681d1', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 2, 'La intolerancia a la lactosa es:', '["Una intolerancia que generalmente no pone en riesgo la vida","Un tipo de anafilaxia","Una alergia grave","Una enfermedad autoinmune"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4f15d5e1-20f8-4cac-aeca-f26fa45681d1', 0, 'Es distinta de la alergia a la proteína de la leche.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4329e9cc-8028-46ba-aa6e-df3c577c4702', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 3, 'La lecitina de soja contiene el alérgeno:', '["Huevo","Soja","Leche","Pescado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4329e9cc-8028-46ba-aa6e-df3c577c4702', 1, 'Es un derivado de la soja.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('db48f26c-8325-47ed-ab97-eb79248c8a00', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 4, '¿Cuál de estos alimentos suele estar en las listas de alérgenos principales?', '["Sal","Sésamo","Tomate","Papa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('db48f26c-8325-47ed-ab97-eb79248c8a00', 1, 'Integra las listas del Codex y de muchos países.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6d5f6afa-c770-4ffa-a919-42414a3a0c00', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 5, 'La matriz de alérgenos debe actualizarse ante:', '["Cambios de personal administrativo","Nada","El cambio de estación","Nuevos productos, cambios de receta o de proveedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6d5f6afa-c770-4ffa-a919-42414a3a0c00', 3, 'Un dato desactualizado puede causar errores de rotulado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ba9b8465-7e01-4c35-a9ce-9f46870b51dc', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 6, 'Las materias primas con alérgenos se almacenan:', '["Abiertas y arriba de las demás","En la línea de producción","Mezcladas","Cerradas, identificadas y debajo de las que no los contienen"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ba9b8465-7e01-4c35-a9ce-9f46870b51dc', 3, 'Evita derrames y confusiones.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('bcd582f1-8955-4f62-a659-9b5bad62a426', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 7, 'Antes de liberar una línea tras un producto con alérgenos se debe:', '["Aplicar la limpieza validada, verificar y registrar","Producir directamente","Cambiar solo los guantes","Enjuagar rápido"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('bcd582f1-8955-4f62-a659-9b5bad62a426', 0, 'Asegura que no queden restos del alérgeno.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6dc1b1b9-07d6-415c-a119-22d4a169dc3c', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 8, 'Usar "puede contener" en todos los productos sin evaluar el riesgo:', '["Es obligatorio","Elimina el riesgo","Es una buena práctica","Reduce las opciones de las personas alérgicas y no reemplaza las buenas prácticas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6dc1b1b9-07d6-415c-a119-22d4a169dc3c', 3, 'Debe usarse tras evaluar el riesgo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e635a36b-6a1d-4338-aeb9-4d2284724312', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 9, 'Un error frecuente que causa retiros por alérgenos es:', '["Usar el envase de otro sabor","Actualizar la matriz","Verificar las etiquetas","Capacitar al personal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e635a36b-6a1d-4338-aeb9-4d2284724312', 0, 'Se previene con el control de etiquetas en cada cambio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c2e32f79-80da-41f7-abfe-940193de4472', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 10, 'En una cocina, para servir a una persona alérgica conviene:', '["Usar la misma tabla de los demás platos","Adivinar los ingredientes","Freír en el aceite común","Preparar primero, con utensilios limpios, identificar y entregar directamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c2e32f79-80da-41f7-abfe-940193de4472', 3, 'Minimiza el contacto con alérgenos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('0a664a6e-4fb2-45e0-ac17-15f3add5eba7', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 11, 'Si no sabe si un plato contiene un alérgeno, el empleado debe:', '["Consultar la información escrita o al responsable","Cambiar de tema","Inventar una respuesta","Decir que no lo contiene"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('0a664a6e-4fb2-45e0-ac17-15f3add5eba7', 0, 'Una respuesta equivocada puede ser grave.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dbdd9db5-1732-43f7-a17e-a034ca44d6e0', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 12, 'Ante un lote con alérgeno no declarado que ya salió al mercado:', '["Esperar reclamos","Cambiar solo las etiquetas futuras","No hacer nada","Evaluar y activar el retiro y notificar a la autoridad según la normativa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dbdd9db5-1732-43f7-a17e-a034ca44d6e0', 3, 'Protege a los consumidores.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d48e7f15-c801-4716-afc0-ccb3e6676e8e', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 13, 'Los alérgenos deben incluirse en:', '["La matriz, el plan HACCP, las auditorías y la capacitación","Ningún sistema","Solo en compras","Solo el marketing"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d48e7f15-c801-4716-afc0-ccb3e6676e8e', 0, 'Es una gestión integral.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b791d209-2baa-4d13-a728-b233d29e4eac', '8b29a5f8-19dc-4bbf-acc7-0746033d48d9', 14, '¿Qué lista de alérgenos de declaración obligatoria se aplica?', '["La que elija la empresa","Ninguna","La del país donde se comercializa el producto según su normativa","Cualquiera"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b791d209-2baa-4d13-a728-b233d29e4eac', 2, 'Las listas varían entre países.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);

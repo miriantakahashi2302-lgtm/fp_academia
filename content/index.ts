@@ -32,6 +32,7 @@ import bm002 from "./courses/BM-002-manipulacion-higienica-alimentos";
 import bm003 from "./courses/BM-003-limpieza-desinfeccion";
 import bm004 from "./courses/BM-004-introduccion-haccp";
 import bm005 from "./courses/BM-005-trazabilidad";
+import bm006 from "./courses/BM-006-gestion-alergenos";
 
 /** Cursos con contenido completo listos para revisión editorial y carga. */
-export const COURSES: Course[] = [bm001, bm002, bm003, bm004, bm005, ca001, ca002, ca003, ca004, ca005, ca006, ca007, ca008, cs001, cs002, cs003, cs004, cs005, cs006, hb001, hb002, hb003, hb004, hb005, hb006, hb007, hb008, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
+export const COURSES: Course[] = [bm001, bm002, bm003, bm004, bm005, bm006, ca001, ca002, ca003, ca004, ca005, ca006, ca007, ca008, cs001, cs002, cs003, cs004, cs005, cs006, hb001, hb002, hb003, hb004, hb005, hb006, hb007, hb008, ia001, ia002, ia003, ia004, ia005].map(withShuffledOptions);
