@@ -1,6 +1,6 @@
 # Despliegue
 
-> Para desarrollo y pruebas sin un proyecto en la nube, use el Supabase local con Docker: ver [PRUEBAS.md](PRUEBAS.md).
+> **Guía rápida sin instalar nada: [PUBLICAR.md](PUBLICAR.md).** Para desarrollo y pruebas sin un proyecto en la nube, use el Supabase local con Docker: ver [PRUEBAS.md](PRUEBAS.md).
 
 ## 1. Supabase
 1. Cree un proyecto (región cercana a sus clientes, p. ej. São Paulo).

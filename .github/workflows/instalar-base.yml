@@ -1,0 +1,62 @@
+name: Instalar base de datos en Supabase
+# Ejecución manual: Actions → "Instalar base de datos en Supabase" → Run workflow.
+# Secretos del repositorio necesarios (Settings → Secrets and variables → Actions):
+#   SUPABASE_DB_URL            cadena "Session pooler" de Supabase (Connect → Session pooler), con la contraseña
+#   NEXT_PUBLIC_SUPABASE_URL   https://<ref>.supabase.co          (solo para datos de demostración)
+#   SUPABASE_SERVICE_ROLE_KEY  clave service_role                  (solo para datos de demostración)
+#   DEMO_PASSWORD              contraseña de los usuarios demo     (solo para datos de demostración)
+on:
+  workflow_dispatch:
+    inputs:
+      cargar_biblioteca:
+        description: "Cargar planes y biblioteca de cursos (solo la primera vez: vuelve a crear los cursos globales)"
+        type: boolean
+        default: true
+      cargar_demo:
+        description: "Cargar empresas y usuarios de DEMOSTRACIÓN (solo entornos de prueba)"
+        type: boolean
+        default: false
+
+jobs:
+  instalar:
+    runs-on: ubuntu-latest
+    env:
+      DB: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cliente PostgreSQL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client >/dev/null
+      - name: Comprobar conexión
+        run: |
+          test -n "$DB" || { echo "::error::Falta el secreto SUPABASE_DB_URL"; exit 1; }
+          psql "$DB" -v ON_ERROR_STOP=1 -qc "select version();"
+      - name: Aplicar migraciones pendientes
+        run: |
+          psql "$DB" -v ON_ERROR_STOP=1 -q -c "create schema if not exists instalacion; revoke all on schema instalacion from public, anon, authenticated;
+            create table if not exists instalacion.migraciones (archivo text primary key, aplicada_en timestamptz not null default now());"
+          for f in supabase/migrations/*.sql; do
+            n=$(basename "$f")
+            if [ "$(psql "$DB" -tAc "select 1 from instalacion.migraciones where archivo = '$n'")" = "1" ]; then
+              echo "✓ ya aplicada: $n"; continue
+            fi
+            echo "→ aplicando $n"
+            psql "$DB" -v ON_ERROR_STOP=1 -q --single-transaction -f "$f" \
+              -c "insert into instalacion.migraciones(archivo) values ('$n')"
+          done
+      - name: Cargar planes y biblioteca de cursos
+        if: ${{ inputs.cargar_biblioteca }}
+        run: psql "$DB" -v ON_ERROR_STOP=1 -q -f supabase/seed.sql && echo "✓ Biblioteca cargada"
+      - uses: actions/setup-node@v4
+        if: ${{ inputs.cargar_demo }}
+        with: { node-version: 22, cache: npm }
+      - name: Cargar datos de demostración
+        if: ${{ inputs.cargar_demo }}
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+          ALLOW_REMOTE_DEMO: "1"
+        run: |
+          test -n "$DEMO_PASSWORD" || { echo "::error::Defina el secreto DEMO_PASSWORD (no se usa la contraseña por defecto en la nube)"; exit 1; }
+          npm ci --no-audit --no-fund
+          npx tsx scripts/seed-demo.ts
