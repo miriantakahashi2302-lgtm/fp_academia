@@ -38,7 +38,7 @@ export const CATALOG: CatalogEntry[] = [
   { code: "CA-008", title: "Lean Management y eliminación de desperdicios", status: "complete", topics: ["Valor", "Flujo", "Desperdicios", "Sobreproducción", "Esperas", "Movimientos innecesarios", "Retrabajos"] },
   // ACADEMIA 4 — Buenas Prácticas de Manufactura e Inocuidad
   { code: "BM-001", title: "Buenas Prácticas de Manufactura — BPM", status: "complete", regulatory: true, topics: ["Principios generales", "Higiene personal", "Instalaciones", "Equipos", "Manipulación", "Almacenamiento", "Control de contaminación", "Registros"] },
-  { code: "BM-002", title: "Manipulación higiénica de alimentos", status: "planned", regulatory: true, topics: ["Lavado de manos", "Contaminación cruzada", "Higiene", "Temperaturas seguras", "Conservación", "Buenas prácticas"] },
+  { code: "BM-002", title: "Manipulación higiénica de alimentos", status: "complete", regulatory: true, topics: ["Lavado de manos", "Contaminación cruzada", "Higiene", "Temperaturas seguras", "Conservación", "Buenas prácticas"] },
   { code: "BM-003", title: "Limpieza y desinfección", status: "planned", regulatory: true, topics: ["Diferencias entre limpieza y desinfección", "Procedimientos", "Frecuencias", "Responsabilidades", "Registros", "Verificación"] },
   { code: "BM-004", title: "Introducción a HACCP", status: "planned", regulatory: true, topics: ["Peligros biológicos, físicos y químicos", "Principios HACCP", "Puntos críticos de control", "Monitoreo", "Acciones correctivas"] },
   { code: "BM-005", title: "Trazabilidad de productos", status: "planned", regulatory: true, topics: ["Lotes", "Registros", "Identificación", "Seguimiento", "Retiro de productos"] },

@@ -336,6 +336,287 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('506412a7-afb7-4a36-ab58-bc8ca0288087', 'ac7ec6d1-44bf-46dc-ac99-074ca41e3212', 15, '¿Quién es responsable de aplicar las BPM?', '["Solo el gerente","Solo la autoridad sanitaria","Solo el área de calidad","Cada funcionario en su tarea"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('506412a7-afb7-4a36-ab58-bc8ca0288087', 3, 'La inocuidad depende de todos.');
 
+-- BM-002 · Manipulación higiénica de alimentos (v1.0.0)
+delete from public.courses where id = '9e068b05-868a-4e1d-a266-7f3cd524724a';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('9e068b05-868a-4e1d-a266-7f3cd524724a', null, 'BM-002', 'Manipulación higiénica de alimentos', (select id from public.course_categories where code = 'BM'), 'Curso para manipuladores de alimentos de cocinas industriales, comedores, restaurantes, panaderías, supermercados y servicios de catering. Enseña a prevenir enfermedades transmitidas por alimentos con lavado de manos correcto, higiene personal, separación de crudos y cocidos, temperaturas seguras y conservación adecuada.', 'Manipuladores de alimentos, cocineros, ayudantes de cocina, personal de comedores, reposición y atención en áreas de alimentos.', 'basico', 180, array['Explicar qué son las enfermedades transmitidas por alimentos y cómo se previenen.','Aplicar correctamente el lavado de manos y las prácticas de higiene personal.','Prevenir la contaminación cruzada en la recepción, preparación y servicio.','Aplicar temperaturas y tiempos seguros en cocción, enfriamiento, recalentamiento y descongelación.','Conservar y servir alimentos de forma segura.']::text[], array['Ninguno.']::text[], array['Higiene e inocuidad alimentaria','Manipulación segura','Disciplina operativa']::text[], 80, 12, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. En muchos países se exige un carné o habilitación sanitaria para manipuladores de alimentos, otorgado por la autoridad competente; este curso no lo reemplaza. Las temperaturas y tiempos mencionados son recomendaciones generales de la OMS; los valores exigibles son los de la normativa y los procedimientos de su establecimiento.', '{"references":[{"title":"Cinco claves para la inocuidad de los alimentos","publisher":"Organización Mundial de la Salud (OMS)","year":2006},{"title":"Principios Generales de Higiene de los Alimentos (CXC 1-1969, revisión vigente)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","url":"https://www.fao.org/fao-who-codexalimentarius/es/"},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"}],"resources":[{"title":"Afiche de las cinco claves para la inocuidad de los alimentos","description":"Resumen para colocar en cocinas y comedores."},{"title":"Guía de orden de la heladera","description":"De arriba hacia abajo, con ejemplos."},{"title":"Planilla de control de temperaturas","description":"Cocción, mantenimiento, enfriamiento, recalentamiento y equipos."},{"title":"Etiquetas de identificación de preparaciones","description":"Nombre, fecha de elaboración y fecha límite de uso."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('568eaef9-6a4a-4076-a9d0-8cdea62ac73f', '9e068b05-868a-4e1d-a266-7f3cd524724a', 1, 'Enfermedades transmitidas por alimentos y el rol del manipulador', 'Las enfermedades transmitidas por alimentos se producen al consumir alimentos o agua contaminados. Pueden ser leves o graves, especialmente en niños, embarazadas, adultos mayores y personas con defensas bajas. El manipulador es clave para prevenirlas aplicando cinco claves simples de inocuidad.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('5a181b23-d88f-43be-a534-6fa780028f90', '568eaef9-6a4a-4076-a9d0-8cdea62ac73f', 1, 'Cómo se enferma la gente por los alimentos', '## Enfermedades transmitidas por alimentos (ETA)
+
+Se producen al ingerir alimentos o agua que contienen **microorganismos** (bacterias, virus, parásitos), sus **toxinas** o **sustancias químicas** dañinas. Síntomas frecuentes: diarrea, vómitos, dolor abdominal, fiebre. Algunas pueden tener consecuencias graves.
+
+## Grupos de mayor riesgo
+
+- Niños pequeños.
+- Mujeres embarazadas.
+- Adultos mayores.
+- Personas con enfermedades o defensas bajas.
+
+En comedores de escuelas, hospitales o geriátricos, el cuidado debe ser **máximo**.
+
+## Por qué se contaminan los alimentos
+
+Las causas más frecuentes de brotes suelen relacionarse con:
+- Manipuladores con **higiene deficiente** o enfermos.
+- **Contaminación cruzada** entre crudos y cocidos.
+- **Cocción insuficiente**.
+- Alimentos mantenidos a **temperatura inadecuada** durante mucho tiempo.
+- Materias primas o **agua** no seguras.
+
+## Las cinco claves para la inocuidad de los alimentos (OMS)
+
+1. **Mantenga la limpieza.**
+2. **Separe alimentos crudos y cocinados.**
+3. **Cocine completamente.**
+4. **Mantenga los alimentos a temperaturas seguras.**
+5. **Use agua y materias primas seguras.**
+
+Este curso desarrolla cada una de ellas en la práctica diaria.
+
+## El manipulador de alimentos
+
+Es toda persona que, por su trabajo, está en contacto con alimentos, utensilios o superficies que tocan alimentos. Tiene una **responsabilidad directa** sobre la salud de quienes consumen lo que prepara o sirve.', 'En un comedor escolar, decenas de alumnos presentaron diarrea después del almuerzo. La investigación sanitaria vinculó el brote a un arroz cocido preparado la noche anterior y dejado a temperatura ambiente hasta el día siguiente. Al incorporar enfriamiento rápido y refrigeración, el comedor no volvió a tener casos.', null, 'Identifique en su lugar de trabajo qué grupos de riesgo consumen los alimentos que usted manipula y qué etapa del proceso le parece más riesgosa.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('799785f0-e450-45e2-a037-08a43c5928e3', '9e068b05-868a-4e1d-a266-7f3cd524724a', '568eaef9-6a4a-4076-a9d0-8cdea62ac73f', 'module', 'Evaluación: Enfermedades transmitidas por alimentos y el rol del manipulador');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3dbd4260-4abf-49e4-ad68-197c739ee322', '799785f0-e450-45e2-a037-08a43c5928e3', 1, '¿Qué es una ETA?', '["Un tipo de envase","Una norma de etiquetado","Un equipo de cocina","Una enfermedad causada por consumir alimentos o agua contaminados"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3dbd4260-4abf-49e4-ad68-197c739ee322', 3, 'Enfermedad transmitida por alimentos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5252aec3-713d-43ec-a23d-9b020cdf51b3', '799785f0-e450-45e2-a037-08a43c5928e3', 2, '¿Cuál de estos grupos tiene mayor riesgo frente a las ETA?', '["Ninguno","Deportistas","Adultos jóvenes sanos","Niños pequeños, embarazadas y adultos mayores"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5252aec3-713d-43ec-a23d-9b020cdf51b3', 3, 'Sus defensas son más vulnerables.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('db91bed3-7d2d-4872-a407-3f9fc3272438', '799785f0-e450-45e2-a037-08a43c5928e3', 3, '¿Cuál es una de las cinco claves de la OMS?', '["Guarde los alimentos cocidos a temperatura ambiente","Cocine a medias para ahorrar gas","Use cualquier agua","Separe alimentos crudos y cocinados"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('db91bed3-7d2d-4872-a407-3f9fc3272438', 3, 'Evita la contaminación cruzada.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('2abf7cb8-1fa3-4ae3-a8aa-21a55cc3cce1', '9e068b05-868a-4e1d-a266-7f3cd524724a', 2, 'Lavado de manos e higiene personal', 'Las manos son el principal vehículo de contaminación. El lavado correcto en los momentos clave, la vestimenta limpia, el cabello cubierto, las uñas cortas, sin adornos y la comunicación de síntomas de enfermedad protegen a los consumidores.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('21f50e99-6d82-4da4-a12e-96fcf1aed2b5', '2abf7cb8-1fa3-4ae3-a8aa-21a55cc3cce1', 1, 'Manos limpias salvan vidas', '## Momentos clave para lavarse las manos
+
+| Antes de… | Después de… |
+|---|---|
+| Comenzar a trabajar | Usar el baño |
+| Manipular alimentos listos para consumir | Tocar alimentos crudos (carnes, pollo, huevos, verduras sin lavar) |
+| Ponerse guantes | Tocar residuos o la basura |
+| Volver a la tarea después de una pausa | Limpiar o usar productos químicos |
+| | Toser, estornudar o sonarse la nariz |
+| | Tocar el cabello, la cara, el teléfono o dinero |
+
+## Técnica correcta
+
+1. Mojar las manos con agua.
+2. Aplicar jabón.
+3. Frotar palmas, dorsos, entre los dedos, pulgares, yemas, uñas y muñecas, **al menos 20 segundos**.
+4. Enjuagar bien.
+5. Secar con toalla de papel descartable o secador.
+6. Cerrar la canilla con la toalla, si no es de accionamiento automático o de pedal.
+
+**El alcohol en gel no reemplaza** el lavado con agua y jabón cuando las manos están sucias o grasosas; puede usarse como complemento según el procedimiento.
+
+## Higiene personal
+
+- Baño diario y ropa de trabajo **limpia** cada jornada.
+- **Cabello recogido y cubierto** completamente.
+- **Uñas cortas**, limpias y sin esmalte.
+- **Sin anillos, relojes, pulseras ni aros** durante el trabajo.
+- No usar perfumes fuertes.
+- Cubrir heridas con protección **impermeable** y, si es posible, de color visible; usar guante encima en manos.
+
+## Guantes descartables
+
+- **No reemplazan** el lavado de manos.
+- Cambiarlos al cambiar de tarea, al romperse o ensuciarse, y después de tocar crudos.
+- Un guante sucio contamina igual que una mano sucia.
+
+## Salud
+
+Informe al responsable si tiene **diarrea, vómitos, fiebre, ictericia** (color amarillento de piel u ojos), dolor de garganta con fiebre o heridas infectadas. No debe manipular alimentos hasta que el responsable lo autorice según el procedimiento.
+
+## Hábitos prohibidos en el área
+
+Comer, beber, fumar, mascar chicle, toser o estornudar sobre los alimentos, probar comida con los dedos o con el mismo cubierto sin lavarlo, usar el teléfono.', 'Una cadena de comidas rápidas colocó temporizadores de 20 segundos y afiches junto a los lavamanos, y el supervisor verifica el lavado al inicio de cada turno. Los análisis de superficies de las manos de los manipuladores mejoraron de forma notable en los controles siguientes.', 'Una ayudante de cocina usa los mismos guantes durante toda la mañana: limpia pollo crudo, retira la basura y luego arma ensaladas. Dice que "con guantes no hace falta lavarse las manos". Explique por qué esta práctica es peligrosa y cuál sería la secuencia correcta.', 'Durante un turno, anote cuántas veces se lavó las manos y en qué momentos. Compare con la tabla de momentos clave.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('79081442-5029-4c43-a71e-9659ba636ec2', '9e068b05-868a-4e1d-a266-7f3cd524724a', '2abf7cb8-1fa3-4ae3-a8aa-21a55cc3cce1', 'module', 'Evaluación: Lavado de manos e higiene personal');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b6ac9d45-ee3b-457d-a59d-5af1b159b800', '79081442-5029-4c43-a71e-9659ba636ec2', 1, '¿Cuánto tiempo, como mínimo, se recomienda frotar las manos con jabón?', '["No importa","3 segundos","5 minutos","Al menos 20 segundos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b6ac9d45-ee3b-457d-a59d-5af1b159b800', 3, 'Permite remover suciedad y microorganismos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3c916d77-7674-483d-a82e-99eaeab318d6', '79081442-5029-4c43-a71e-9659ba636ec2', 2, 'El alcohol en gel:', '["No sirve nunca","Reemplaza siempre el lavado","No reemplaza el lavado con agua y jabón cuando las manos están sucias","Es obligatorio en lugar del jabón"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3c916d77-7674-483d-a82e-99eaeab318d6', 2, 'Es un complemento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7cbc3e53-8408-4220-a3f5-132510bd085d', '79081442-5029-4c43-a71e-9659ba636ec2', 3, 'Los guantes descartables deben cambiarse:', '["Al cambiar de tarea, al romperse o ensuciarse, y después de tocar crudos","Una vez por día","Solo si el cliente lo pide","Nunca"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7cbc3e53-8408-4220-a3f5-132510bd085d', 0, 'Un guante sucio contamina.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b989dabb-6796-4aed-ad10-7b9cdcaf6046', '79081442-5029-4c43-a71e-9659ba636ec2', 4, 'Un manipulador con ictericia o diarrea debe:', '["Informar y no manipular alimentos hasta ser autorizado","Usar doble guante","Trabajar solo en caja","Seguir trabajando con cuidado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b989dabb-6796-4aed-ad10-7b9cdcaf6046', 0, 'Puede transmitir enfermedades.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('1c1a1ad5-75e6-4b0b-a918-2f02a193f652', '9e068b05-868a-4e1d-a266-7f3cd524724a', 3, 'Contaminación cruzada', 'La contaminación cruzada ocurre cuando microorganismos u otros peligros pasan de un alimento crudo, una superficie, un utensilio o una persona a un alimento listo para consumir. Se previene separando, usando utensilios diferenciados y limpiando y desinfectando entre tareas.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('96b64509-cdbe-45f6-aa5b-64d053dda799', '1c1a1ad5-75e6-4b0b-a918-2f02a193f652', 1, 'Separar para proteger', '## Cómo ocurre
+
+| Vía | Ejemplo |
+|---|---|
+| Directa | Jugo de carne cruda que gotea sobre un postre en la heladera |
+| Por utensilios | Usar la misma tabla y cuchillo para pollo crudo y para pan |
+| Por superficies | Mesada sin desinfectar después de trabajar crudos |
+| Por las manos | Tocar huevos crudos y luego armar sándwiches |
+| Por paños | Usar el mismo trapo para todo durante el día |
+
+## Separar en el almacenamiento
+
+En la heladera o cámara, de **arriba hacia abajo**:
+1. Alimentos **listos para consumir** y cocidos (arriba).
+2. Verduras y frutas lavadas.
+3. Pescados y carnes rojas crudos.
+4. **Pollo y aves crudas** (abajo de todo).
+
+Siempre en recipientes **tapados** e identificados. Nunca crudos encima de cocidos.
+
+## Separar en la preparación
+
+- **Tablas y cuchillos diferenciados**, por ejemplo con códigos de color según el procedimiento (crudos de carne, aves, pescado, verduras, cocidos, panificados).
+- Si no hay áreas separadas, trabajar **primero** los alimentos listos para consumir y **después** los crudos, y limpiar y desinfectar entre una tarea y otra.
+- **Lavar** frutas y verduras con agua potable y desinfectarlas según el procedimiento cuando se consumen crudas.
+- **No lavar** el pollo crudo bajo el chorro de agua: salpica microorganismos a su alrededor.
+
+## Paños y esponjas
+
+Preferir **papel descartable**. Si se usan paños, que sean de uso exclusivo por tarea, cambiarlos con frecuencia y lavarlos y desinfectarlos según el procedimiento.
+
+## En el servicio
+
+- Usar **pinzas, cucharones o guantes** para servir; no tocar con las manos los alimentos listos.
+- No volver a servir alimentos que estuvieron en la mesa del consumidor.
+- Proteger las preparaciones expuestas con tapas o protectores.', 'En un restaurante se implementaron tablas de colores y se reorganizó la heladera según la regla de arriba hacia abajo. En la inspección sanitaria siguiente, el establecimiento no tuvo observaciones en contaminación cruzada, cuando antes había recibido dos.', 'En una heladera de cocina se encuentra: pollo crudo descongelándose en un plato sin tapa en el estante superior, una torta de crema en el medio y verduras sin lavar abajo. Identifique los riesgos y reorganice la heladera explicando el orden correcto.', 'Revise la heladera o cámara de su lugar de trabajo y verifique que el orden y las tapas respeten la regla de arriba hacia abajo.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('a31ca814-71e1-474c-a99c-2bc2fae1a891', '9e068b05-868a-4e1d-a266-7f3cd524724a', '1c1a1ad5-75e6-4b0b-a918-2f02a193f652', 'module', 'Evaluación: Contaminación cruzada');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('aa4f1bb5-902f-426f-a7b3-9cfe32dcb0eb', 'a31ca814-71e1-474c-a99c-2bc2fae1a891', 1, '¿Dónde se guarda el pollo crudo en la heladera?', '["Arriba de todo","Fuera de la heladera","Junto a los postres","Abajo de todo, tapado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('aa4f1bb5-902f-426f-a7b3-9cfe32dcb0eb', 3, 'Evita que gotee sobre otros alimentos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d548743a-b09c-45a3-a1b3-db1e003aeaa2', 'a31ca814-71e1-474c-a99c-2bc2fae1a891', 2, '¿Por qué no se recomienda lavar el pollo crudo bajo el chorro?', '["Porque salpica microorganismos alrededor","Porque cambia el color","Porque se pierde sabor","Porque gasta agua"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d548743a-b09c-45a3-a1b3-db1e003aeaa2', 0, 'Aumenta la contaminación cruzada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b0eb695b-f3a5-4619-ac3e-44403d340180', 'a31ca814-71e1-474c-a99c-2bc2fae1a891', 3, 'Si no hay áreas separadas, conviene preparar primero:', '["Cualquiera","Los crudos","Todo junto","Los alimentos listos para consumir, y luego los crudos con limpieza entre tareas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b0eb695b-f3a5-4619-ac3e-44403d340180', 3, 'Reduce el riesgo de contaminar lo listo para consumir.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('418c3f3d-7884-4b9c-ab43-47d504966a56', 'a31ca814-71e1-474c-a99c-2bc2fae1a891', 4, 'Para servir alimentos listos para consumir se deben usar:', '["Pinzas, cucharones o guantes","Cualquier utensilio sucio","Las manos limpias sin más","Un trapo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('418c3f3d-7884-4b9c-ab43-47d504966a56', 0, 'Evita contacto directo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('d089768e-8b7c-465c-a50a-dea035e7fa8b', '9e068b05-868a-4e1d-a266-7f3cd524724a', 4, 'Temperaturas seguras', 'Los microorganismos se multiplican rápidamente a temperaturas intermedias. Cocinar completamente, mantener lo caliente bien caliente y lo frío bien frío, enfriar rápido, recalentar a fondo y descongelar de forma segura son prácticas esenciales; el termómetro es la herramienta del manipulador.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('13bdd353-0e94-4b70-a946-cbb571b94cfd', 'd089768e-8b7c-465c-a50a-dea035e7fa8b', 1, 'Frío, calor y el termómetro', '## La zona de peligro
+
+Entre aproximadamente **5 °C y 60 °C** muchas bacterias se multiplican rápidamente. La OMS recomienda en términos generales:
+
+- **No dejar** alimentos cocinados a temperatura ambiente **más de 2 horas**.
+- **Refrigerar** rápidamente los alimentos cocinados y perecederos (preferentemente **por debajo de 5 °C**).
+- **Mantener calientes** las comidas (**por encima de 60 °C**) hasta servirlas.
+- **No guardar** alimentos durante mucho tiempo, aunque estén en la heladera.
+- **No descongelar** a temperatura ambiente.
+
+Los valores exactos exigibles los establece la normativa y el procedimiento de su establecimiento.
+
+## Cocción completa
+
+- Cocinar completamente, en especial **carnes, aves, huevos y pescados**.
+- La OMS menciona alcanzar **70 °C** en el centro del alimento como referencia general.
+- Las **carnes picadas** y el **pollo** no deben quedar rosados en el centro; los jugos deben salir claros.
+- Usar **termómetro de pinchar** limpio y desinfectado, midiendo en la parte más gruesa.
+
+## Mantenimiento en caliente y en frío
+
+- Baños María, mesas calientes y vitrinas refrigeradas **mantienen** la temperatura: **no** sirven para calentar o enfriar.
+- Controlar y **registrar** la temperatura según el procedimiento.
+
+## Enfriamiento
+
+Un error frecuente es dejar enfriar las preparaciones a temperatura ambiente durante horas.
+- Dividir en **porciones pequeñas** o recipientes poco profundos.
+- Usar baño de agua con hielo o abatidor de temperatura si hay.
+- Refrigerar lo antes posible.
+
+## Recalentamiento
+
+Recalentar **a fondo** hasta que esté bien caliente en todo el alimento (la OMS menciona 70 °C como referencia) y **una sola vez**. No mezclar comida recalentada con comida nueva.
+
+## Descongelación segura
+
+- En la **heladera**, con tiempo suficiente.
+- En el **microondas**, si se cocina inmediatamente.
+- Bajo **agua fría corriente**, en envase cerrado, si el procedimiento lo permite.
+- **Nunca** a temperatura ambiente sobre la mesada.
+- **No volver a congelar** un alimento descongelado sin cocinarlo antes.
+
+## Calibración del termómetro
+
+Verificarlo periódicamente según el procedimiento (por ejemplo, con agua con hielo). Un termómetro mal calibrado da una falsa seguridad.', 'Un servicio de catering enfriaba ollas de guiso enteras dentro de la cámara, que tardaban toda la noche en enfriarse. Al dividirlas en bandejas poco profundas y usar baño de hielo antes de refrigerar, las preparaciones alcanzaban la temperatura de refrigeración en un tiempo mucho menor.', 'En una cocina, se descongela carne sobre la mesada desde la noche anterior; el arroz sobrante del almuerzo queda en la olla hasta el día siguiente; y la sopa se mantiene en el baño María a una temperatura tibia que nadie controla. Identifique los tres errores y describa la práctica correcta para cada uno.', 'Si su lugar de trabajo tiene termómetro, mida la temperatura de una preparación caliente, una refrigerada y la de la heladera, y compárelas con el procedimiento.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('9bb92741-a31a-4444-a013-7f0821f5ce64', '9e068b05-868a-4e1d-a266-7f3cd524724a', 'd089768e-8b7c-465c-a50a-dea035e7fa8b', 'module', 'Evaluación: Temperaturas seguras');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('135b5524-1f7a-4c19-a394-2391ee935b9a', '9bb92741-a31a-4444-a013-7f0821f5ce64', 1, '¿Cuál es la llamada zona de peligro de temperatura?', '["Bajo cero","Aproximadamente entre 5 °C y 60 °C","Por encima de 100 °C","Solo a 37 °C"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('135b5524-1f7a-4c19-a394-2391ee935b9a', 1, 'Allí muchas bacterias se multiplican rápido.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d5a0bb4d-9326-434a-a3e2-8fe54f1b8230', '9bb92741-a31a-4444-a013-7f0821f5ce64', 2, '¿Cómo se debe descongelar la carne?', '["Al sol","En agua caliente sin envase","Sobre la mesada toda la noche","En la heladera con tiempo suficiente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d5a0bb4d-9326-434a-a3e2-8fe54f1b8230', 3, 'La heladera mantiene la temperatura segura.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ff0def8a-8925-4f65-a3b4-959cf482655b', '9bb92741-a31a-4444-a013-7f0821f5ce64', 3, 'El baño María sirve para:', '["Descongelar","Enfriar","Recalentar alimentos fríos","Mantener caliente lo que ya está caliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ff0def8a-8925-4f65-a3b4-959cf482655b', 3, 'No es un equipo de cocción.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('928289a5-00b5-41f8-a067-b74a828428fa', '9bb92741-a31a-4444-a013-7f0821f5ce64', 4, 'Para enfriar rápidamente una preparación conviene:', '["Dejarla en la olla grande a temperatura ambiente","Esperar al día siguiente","Dividirla en recipientes poco profundos y refrigerarla pronto","Taparla con un paño"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('928289a5-00b5-41f8-a067-b74a828428fa', 2, 'Acelera el enfriamiento.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('46bf94f8-dd36-43f4-a853-4e38c7f21700', '9e068b05-868a-4e1d-a266-7f3cd524724a', 5, 'Conservación y buenas prácticas en el servicio', 'La conservación segura incluye recepción controlada, almacenamiento identificado con fechas, rotación por vencimiento, uso de agua y materias primas seguras, y limpieza permanente. En el servicio, se protegen los alimentos y se evita reutilizar lo que estuvo expuesto al consumidor.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('f2a8e6c8-b780-414f-ab90-d1aedad598d7', '46bf94f8-dd36-43f4-a853-4e38c7f21700', 1, 'Guardar, rotar y servir con seguridad', '## Materias primas y agua seguras
+
+- Comprar a **proveedores habilitados** y confiables.
+- Verificar **fechas de vencimiento**, envases íntegros y temperatura de los productos refrigerados al recibirlos.
+- Rechazar latas abolladas o hinchadas, envases rotos, productos con olor, color o textura anormales.
+- Usar **agua potable** para preparar alimentos, hacer hielo y lavar.
+
+## Identificación y fechas
+
+Toda preparación guardada debe estar **tapada** e **identificada**: nombre, **fecha de elaboración** y, si el procedimiento lo indica, fecha límite de uso. Si no se sabe cuándo se preparó, **no se usa**.
+
+## Rotación
+
+- **PEPS / FIFO**: primero en entrar, primero en salir.
+- **FEFO**: primero en vencer, primero en salir.
+- Ubicar lo más nuevo **detrás** y lo más antiguo **adelante**.
+- Revisar vencimientos diariamente.
+
+## Productos secos
+
+En lugar fresco, seco y ventilado, **separados del piso** y de las paredes, en envases cerrados, lejos de productos químicos.
+
+## Limpieza permanente
+
+- "Limpiar mientras se trabaja": superficies y utensilios limpios entre tareas.
+- Limpieza y desinfección al cierre según el plan (ver BM-003).
+- Residuos en recipientes con tapa, retirados con frecuencia.
+
+## En el servicio
+
+- **Proteger** las preparaciones expuestas (vitrinas, tapas, protectores contra estornudos).
+- Servir con **utensilios**, no con las manos.
+- **No reutilizar** alimentos que estuvieron en la mesa del consumidor, aunque parezcan intactos.
+- Mantener la vajilla y los cubiertos **limpios** y tomarlos por el mango.
+- Informar sobre **alérgenos** cuando el consumidor lo pregunte (ver BM-006).
+
+## Si sospecha un problema
+
+Si un alimento tiene olor, aspecto o temperatura dudosos: **ante la duda, no lo use**, sepárelo e informe al responsable.', 'Un comedor empresarial empezó a etiquetar cada preparación con nombre y fecha, y a revisar la heladera cada mañana con una lista. En el primer mes descartó preparaciones sin identificar que antes se usaban "por si acaso", y desaparecieron los reclamos por malestar estomacal.', 'Al terminar el servicio de un buffet, un cocinero propone guardar en la heladera las preparaciones que sobraron en las bandejas expuestas, mezclándolas con preparaciones nuevas para el día siguiente. Analice los riesgos y describa qué debería hacerse con esos alimentos según las buenas prácticas.', 'Revise cinco preparaciones o productos almacenados en su lugar de trabajo y verifique que estén tapados, identificados con fecha y ubicados según la rotación.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('7b647c80-d4a6-4254-a3eb-24c232ad8de8', '9e068b05-868a-4e1d-a266-7f3cd524724a', '46bf94f8-dd36-43f4-a853-4e38c7f21700', 'module', 'Evaluación: Conservación y buenas prácticas en el servicio');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('577137cb-52d3-4fc3-a66b-58c1872be10f', '7b647c80-d4a6-4254-a3eb-24c232ad8de8', 1, 'Una preparación guardada sin identificación de fecha:', '["No se usa si no se sabe cuándo se preparó","Se usa igual","Se recalienta dos veces","Se congela"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('577137cb-52d3-4fc3-a66b-58c1872be10f', 0, 'Ante la duda, no se usa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('25eb5716-de2b-4396-aa27-7bad29a3cafe', '7b647c80-d4a6-4254-a3eb-24c232ad8de8', 2, 'Una lata hinchada debe:', '["Abrirse para revisar","Rechazarse o descartarse según el procedimiento","Usarse rápido","Guardarse adelante"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('25eb5716-de2b-4396-aa27-7bad29a3cafe', 1, 'Puede indicar contaminación peligrosa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e54efc88-cf9e-4286-ae3e-42908635e49c', '7b647c80-d4a6-4254-a3eb-24c232ad8de8', 3, 'Los alimentos que estuvieron en la mesa del consumidor:', '["Se congelan","No se reutilizan","Se reutilizan si parecen intactos","Se mezclan con los nuevos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e54efc88-cf9e-4286-ae3e-42908635e49c', 1, 'Pueden estar contaminados.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2aa91303-f285-4770-af94-eb9b70d4a3a8', '7b647c80-d4a6-4254-a3eb-24c232ad8de8', 4, 'El hielo para bebidas se prepara con:', '["Cualquier agua","Agua del grifo de la mesada sin control","Agua potable","Agua de lluvia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2aa91303-f285-4770-af94-eb9b70d4a3a8', 2, 'El hielo también es un alimento.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('7d551f33-ef80-492a-a91d-0b5495debf77', '9e068b05-868a-4e1d-a266-7f3cd524724a', 'final', 'Evaluación final: Manipulación higiénica de alimentos', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3963d643-40cc-4d95-a868-b65381c1d3cb', '7d551f33-ef80-492a-a91d-0b5495debf77', 1, '¿Cuál es una causa frecuente de brotes de ETA?', '["Uso de agua potable","Alimentos bien cocidos","Alimentos mantenidos a temperatura inadecuada","Lavado de manos correcto"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3963d643-40cc-4d95-a868-b65381c1d3cb', 2, 'La temperatura inadecuada permite la multiplicación bacteriana.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ed2e83bb-65e0-4286-affc-2f4ef64e9239', '7d551f33-ef80-492a-a91d-0b5495debf77', 2, 'Antes de armar sándwiches después de manipular huevos crudos, debe:', '["Seguir sin más","Lavarse las manos","Ponerse un guante encima de la mano sucia","Limpiarse en el delantal"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ed2e83bb-65e0-4286-affc-2f4ef64e9239', 1, 'Evita la contaminación cruzada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9362887d-4c03-4d67-a936-1769bb9ae0b7', '7d551f33-ef80-492a-a91d-0b5495debf77', 3, 'Las uñas del manipulador deben estar:', '["Cortas, limpias y sin esmalte","No importa","Largas y pintadas","Con uñas postizas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9362887d-4c03-4d67-a936-1769bb9ae0b7', 0, 'Evita acumulación de suciedad y caída al alimento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4c274199-b54b-4569-ac4b-ba35fe460da1', '7d551f33-ef80-492a-a91d-0b5495debf77', 4, 'En la heladera, los alimentos listos para consumir van:', '["En los estantes superiores","Junto al pollo crudo","Abajo de todo","En el piso"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4c274199-b54b-4569-ac4b-ba35fe460da1', 0, 'Arriba, para que nada gotee sobre ellos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('902fcbc8-2089-40df-ab81-c944e4299bf3', '7d551f33-ef80-492a-a91d-0b5495debf77', 5, 'Usar tablas de colores diferenciadas sirve para:', '["Ahorrar detergente","Cortar más rápido","Evitar la contaminación cruzada entre tipos de alimentos","Decorar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('902fcbc8-2089-40df-ab81-c944e4299bf3', 2, 'Cada tipo de alimento tiene su tabla.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f3b7ebf2-ab4e-4c3f-a0cf-da81368ff047', '7d551f33-ef80-492a-a91d-0b5495debf77', 6, 'Según la OMS, como referencia general, los alimentos cocinados deben alcanzar en su centro:', '["20 °C","40 °C","70 °C","0 °C"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f3b7ebf2-ab4e-4c3f-a0cf-da81368ff047', 2, 'Los valores exigibles los define la normativa local.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e5780f97-da99-4c31-a9ab-cc7b987887c6', '7d551f33-ef80-492a-a91d-0b5495debf77', 7, 'Las comidas calientes deben mantenerse, como referencia general:', '["Tibias","Entre 20 y 30 °C","A temperatura ambiente","Por encima de 60 °C"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e5780f97-da99-4c31-a9ab-cc7b987887c6', 3, 'Fuera de la zona de peligro.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5e0077f8-b683-494f-af18-8cf3f816813c', '7d551f33-ef80-492a-a91d-0b5495debf77', 8, 'Un alimento descongelado:', '["Se guarda arriba de los cocidos sin tapar","Puede volver a congelarse sin cocinar","No debe volver a congelarse sin cocinarlo antes","Se deja a temperatura ambiente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5e0077f8-b683-494f-af18-8cf3f816813c', 2, 'El recongelado aumenta los riesgos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f973720a-2f95-40c7-a654-322d3975c1d5', '7d551f33-ef80-492a-a91d-0b5495debf77', 9, 'El recalentamiento de una comida debe hacerse:', '["Mezclando con comida nueva","A medias","Varias veces","A fondo y una sola vez"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f973720a-2f95-40c7-a654-322d3975c1d5', 3, 'Reduce riesgos de multiplicación bacteriana.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8a5d29ac-c007-4e7d-ad80-bbc4e07f72fb', '7d551f33-ef80-492a-a91d-0b5495debf77', 10, '¿Qué significa FEFO?', '["Primero en vencer, primero en salir","Primero en entrar, último en salir","Fecha de elaboración fija","Un tipo de termómetro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8a5d29ac-c007-4e7d-ad80-bbc4e07f72fb', 0, 'Prioriza lo que vence antes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a3fa932e-2473-4e46-ab92-956ab9af2b81', '7d551f33-ef80-492a-a91d-0b5495debf77', 11, 'Ante un alimento con olor o aspecto dudoso:', '["Probarlo","No usarlo, separarlo e informar","Recalentarlo","Servirlo con salsa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a3fa932e-2473-4e46-ab92-956ab9af2b81', 1, 'Ante la duda, no se usa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8834b996-2b42-4790-ad44-0a8706b86de9', '7d551f33-ef80-492a-a91d-0b5495debf77', 12, 'Los guantes descartables:', '["Reemplazan el lavado de manos","No reemplazan el lavado de manos y se cambian al cambiar de tarea","Se lavan y reutilizan","Se usan todo el día"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8834b996-2b42-4790-ad44-0a8706b86de9', 1, 'Un guante sucio contamina.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c8b60155-6911-461f-aea3-f539266f9a69', '7d551f33-ef80-492a-a91d-0b5495debf77', 13, 'Un manipulador con fiebre y vómitos debe:', '["Trabajar en el depósito de alimentos","Usar barbijo y seguir","Seguir trabajando","Informar y no manipular alimentos hasta ser autorizado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c8b60155-6911-461f-aea3-f539266f9a69', 3, 'Puede contaminar los alimentos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('5ca6860a-0bac-47d2-af06-3aade19d82e6', '7d551f33-ef80-492a-a91d-0b5495debf77', 14, 'El termómetro de pinchar debe:', '["Usarse sin limpiar","Guardarse con los crudos","No usarse","Estar limpio, desinfectado y verificado periódicamente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('5ca6860a-0bac-47d2-af06-3aade19d82e6', 3, 'Evita contaminación y mediciones erróneas.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
