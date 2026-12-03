@@ -617,6 +617,279 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('5ca6860a-0bac-47d2-af06-3aade19d82e6', '7d551f33-ef80-492a-a91d-0b5495debf77', 14, 'El termómetro de pinchar debe:', '["Usarse sin limpiar","Guardarse con los crudos","No usarse","Estar limpio, desinfectado y verificado periódicamente"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('5ca6860a-0bac-47d2-af06-3aade19d82e6', 3, 'Evita contaminación y mediciones erróneas.');
 
+-- BM-003 · Limpieza y desinfección (v1.0.0)
+delete from public.courses where id = '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', null, 'BM-003', 'Limpieza y desinfección', (select id from public.course_categories where code = 'BM'), 'Curso práctico sobre limpieza y desinfección en establecimientos de alimentos: diferencia entre limpiar y desinfectar, etapas de un procedimiento eficaz, uso seguro de productos químicos, frecuencias y responsabilidades, registros y verificación de que la higiene realmente funciona.', 'Personal de limpieza, operarios, manipuladores, supervisores y responsables de calidad de plantas, cocinas, depósitos y comercios de alimentos.', 'basico', 170, array['Distinguir limpieza, desinfección y sanitización, y explicar por qué se necesitan ambas etapas.','Aplicar las etapas de un procedimiento de limpieza y desinfección en superficies y equipos.','Usar productos químicos de forma eficaz y segura, respetando diluciones, tiempos y protección personal.','Cumplir el plan de limpieza: qué, cómo, cuándo y quién.','Completar registros y participar en la verificación de la eficacia de la limpieza.']::text[], array['Recomendado: BM-001 Buenas Prácticas de Manufactura.']::text[], array['Higiene e inocuidad alimentaria','Uso seguro de productos químicos','Disciplina operativa']::text[], 80, 12, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. Las concentraciones, tiempos de contacto y productos autorizados dependen de la ficha técnica de cada producto, de la normativa sanitaria aplicable y del procedimiento aprobado por su empresa; este curso no los reemplaza.', '{"references":[{"title":"Principios Generales de Higiene de los Alimentos (CXC 1-1969, revisión vigente)","publisher":"Comisión del Codex Alimentarius — FAO/OMS","url":"https://www.fao.org/fao-who-codexalimentarius/es/"},{"title":"Cinco claves para la inocuidad de los alimentos","publisher":"Organización Mundial de la Salud (OMS)","year":2006},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"},{"title":"Reglamento Técnico Mercosur sobre las condiciones higiénico-sanitarias y de Buenas Prácticas de Elaboración (Res. GMC N.º 80/96)","publisher":"Mercosur — Grupo Mercado Común","year":1996}],"resources":[{"title":"Plantilla de POES","description":"Área o equipo, productos, diluciones, tiempos, pasos, frecuencia, responsable y verificación."},{"title":"Plan de limpieza modelo","description":"Tabla con qué, cómo, cuándo, quién y verificación."},{"title":"Registro de limpieza y verificación previa","description":"Con espacio para desvíos y acciones correctivas."},{"title":"Afiche de seguridad con productos químicos","description":"No mezclar, dilución, protección personal y primeros auxilios."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('81898c2b-d28f-43f1-ad5a-bbeba0dbca1b', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 1, 'Limpiar no es lo mismo que desinfectar', 'Limpiar es eliminar la suciedad visible (restos de alimentos, grasa, polvo); desinfectar es reducir los microorganismos a niveles seguros. La desinfección solo es eficaz sobre superficies previamente limpias. Ambas etapas son necesarias y se aplican según un procedimiento.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('2099bfee-5851-45a9-aef9-2d8205756177', '81898c2b-d28f-43f1-ad5a-bbeba0dbca1b', 1, 'Conceptos básicos', '## Definiciones
+
+| Concepto | Qué logra | Ejemplo |
+|---|---|---|
+| **Limpieza** | Elimina la suciedad visible: restos de alimentos, grasa, polvo, incrustaciones | Lavar una mesada con agua y detergente |
+| **Desinfección** | Reduce los microorganismos a un nivel que no comprometa la inocuidad | Aplicar un desinfectante autorizado durante el tiempo indicado |
+| **Sanitización / higienización** | Término usado para el proceso combinado de limpiar y desinfectar | Limpieza y desinfección completa de una línea |
+
+## Por qué primero limpiar
+
+La suciedad **protege** a los microorganismos y **neutraliza** muchos desinfectantes. Desinfectar una superficie sucia es **gastar producto sin lograr el efecto**.
+
+## Qué se limpia y desinfecta
+
+- **Superficies de contacto con alimentos**: mesadas, tablas, utensilios, equipos, cintas, recipientes. Requieren limpieza **y** desinfección.
+- **Superficies sin contacto**: pisos, paredes, techos, desagües, exteriores de equipos. Requieren limpieza y, según el plan, desinfección.
+- **Ambientes y servicios**: baños, vestuarios, comedores, áreas de residuos.
+
+## Los cuatro factores de la limpieza
+
+La eficacia depende de la combinación de:
+1. **Acción química**: el detergente adecuado al tipo de suciedad.
+2. **Acción mecánica**: frotar, cepillar, presión.
+3. **Temperatura** del agua, según el producto y el tipo de suciedad.
+4. **Tiempo** de contacto.
+
+Si se reduce uno, hay que compensar con otro. Por ejemplo, sin frotar, hará falta más tiempo o más producto.
+
+## Tipos de suciedad
+
+- **Grasas**: requieren detergentes alcalinos (desengrasantes).
+- **Sarro e incrustaciones minerales**: requieren productos ácidos, según el procedimiento.
+- **Proteínas y azúcares**: detergentes adecuados y agua a la temperatura indicada.', 'En una planta de lácteos se aplicaba desinfectante directamente sobre los tanques al terminar el turno, sin limpieza previa. Los análisis de superficies daban resultados elevados. Al incorporar el enjuague, la limpieza con detergente alcalino y luego la desinfección, los resultados quedaron dentro de los límites del plan.', null, 'Identifique en su área tres superficies de contacto con alimentos y tres sin contacto, y anote qué tipo de suciedad predomina en cada una.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ad3d3f6d-2055-4dcb-aaf5-c2962828beeb', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', '81898c2b-d28f-43f1-ad5a-bbeba0dbca1b', 'module', 'Evaluación: Limpiar no es lo mismo que desinfectar');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('11837385-9403-4f33-a6e9-475c6d88438a', 'ad3d3f6d-2055-4dcb-aaf5-c2962828beeb', 1, '¿Qué logra la limpieza?', '["Eliminar todos los microorganismos","Esterilizar","Eliminar la suciedad visible","Perfumar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('11837385-9403-4f33-a6e9-475c6d88438a', 2, 'La desinfección es la etapa que reduce los microorganismos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('989510fb-9655-4917-ad62-671b495c6f9f', 'ad3d3f6d-2055-4dcb-aaf5-c2962828beeb', 2, '¿Por qué hay que limpiar antes de desinfectar?', '["Porque la suciedad protege a los microorganismos y neutraliza desinfectantes","No hace falta","Por costumbre","Para gastar menos agua"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('989510fb-9655-4917-ad62-671b495c6f9f', 0, 'La desinfección sobre superficie sucia no es eficaz.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f00ea240-d9a7-482c-a84b-9d0605a629cf', 'ad3d3f6d-2055-4dcb-aaf5-c2962828beeb', 3, '¿Cuáles son los cuatro factores de la limpieza?', '["Color, olor, sabor y textura","Agua, jabón, trapo y balde","Personal, turno, jefe y registro","Acción química, acción mecánica, temperatura y tiempo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f00ea240-d9a7-482c-a84b-9d0605a629cf', 3, 'Se compensan entre sí.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('12ebef26-ebb1-4675-a6fd-a67b0b8248b1', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 2, 'Procedimiento de limpieza y desinfección', 'Un procedimiento eficaz sigue etapas ordenadas: preparación, retiro de restos, prelavado, limpieza con detergente, enjuague, desinfección, enjuague final si corresponde, secado y verificación. Los procedimientos operativos estandarizados de saneamiento (POES) describen cómo hacerlo en cada área.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('adf5fea3-3bac-4c24-a901-b96e12eba381', '12ebef26-ebb1-4675-a6fd-a67b0b8248b1', 1, 'Paso a paso', '## Etapas generales
+
+1. **Preparación**: proteger o retirar productos y envases; desconectar y desarmar equipos según el procedimiento de seguridad.
+2. **Retiro de restos**: eliminar residuos gruesos en seco (raspar, barrer, recoger).
+3. **Prelavado**: enjuagar con agua para quitar la suciedad suelta.
+4. **Limpieza**: aplicar el detergente indicado, con acción mecánica (cepillo, esponja) y el tiempo de contacto definido.
+5. **Enjuague**: eliminar el detergente y la suciedad desprendida con agua potable.
+6. **Desinfección**: aplicar el desinfectante autorizado en la **concentración** y el **tiempo de contacto** indicados.
+7. **Enjuague final**: solo si la ficha técnica del producto o el procedimiento lo exige.
+8. **Secado**: al aire o con material descartable; evitar paños que recontaminen.
+9. **Armado y verificación**: inspección visual y, según el plan, controles adicionales.
+
+## Orden de trabajo
+
+- **De arriba hacia abajo**: techos y estructuras antes que mesadas, mesadas antes que pisos.
+- **De lo limpio a lo sucio**: no arrastrar suciedad hacia áreas ya limpias.
+- **Desagües al final**, con utensilios exclusivos.
+
+## Procedimientos operativos estandarizados de saneamiento (POES)
+
+Documentos que describen, para cada área o equipo:
+- Qué se limpia y desinfecta.
+- Productos, diluciones y tiempos.
+- Utensilios y elementos de protección.
+- Paso a paso, incluido el desarmado.
+- Frecuencia y responsable.
+- Cómo se verifica y registra.
+
+Muchas normativas sanitarias exigen que estos procedimientos estén **escritos**, **disponibles** en el lugar de trabajo y que su cumplimiento se **registre**.
+
+## Utensilios de limpieza
+
+- **Diferenciados por zona** (por ejemplo, por color): no usar el mismo cepillo para pisos y mesadas, ni para baños y áreas de elaboración.
+- Mantenerlos **limpios**, secos y en buen estado; reemplazar los desgastados (pueden desprender cerdas).
+- Guardarlos en un lugar **destinado**, fuera de las áreas de elaboración.
+
+## Limpiar mientras se trabaja
+
+Además de la limpieza programada, retirar derrames y restos de inmediato evita acumulaciones, accidentes y contaminación.', 'Una fábrica de pastas redactó POES con fotografías para cada máquina, mostrando las piezas a desarmar y el orden de limpieza. El tiempo de limpieza se redujo porque los operarios dejaron de improvisar, y los resultados de los controles de superficies se volvieron más estables.', 'Al finalizar el turno, un operario rocía desinfectante sobre la mesada con restos de masa, la seca de inmediato con el mismo trapo que usó para el piso y guarda el cepillo de los desagües junto a los utensilios de cocina. Identifique todos los errores y describa el procedimiento correcto.', 'Elija un equipo o superficie de su área y escriba su procedimiento de limpieza y desinfección paso a paso con los elementos de un POES.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('c7abffe5-5160-4051-a292-5a63c1e734de', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', '12ebef26-ebb1-4675-a6fd-a67b0b8248b1', 'module', 'Evaluación: Procedimiento de limpieza y desinfección');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d7bf7da9-2688-43bb-a30d-a3e5d261af56', 'c7abffe5-5160-4051-a292-5a63c1e734de', 1, '¿Cuál es el orden correcto de las primeras etapas?', '["Desinfectar, limpiar, enjuagar","Solo desinfectar","Retirar restos, prelavar, limpiar con detergente, enjuagar y desinfectar","Secar, desinfectar, limpiar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d7bf7da9-2688-43bb-a30d-a3e5d261af56', 2, 'La desinfección va después de la limpieza y el enjuague.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('debe0efe-c511-4245-a8e6-6a4e2db1929f', 'c7abffe5-5160-4051-a292-5a63c1e734de', 2, 'La limpieza de un área se realiza:', '["Al azar","De abajo hacia arriba","Solo el piso","De arriba hacia abajo y de lo limpio a lo sucio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('debe0efe-c511-4245-a8e6-6a4e2db1929f', 3, 'Evita volver a ensuciar lo limpio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('baf9fe6f-48b1-43c1-aee9-f8f8649c0ebf', 'c7abffe5-5160-4051-a292-5a63c1e734de', 3, '¿Qué describe un POES?', '["La nómina","Qué, cómo, con qué, cuándo y quién limpia y desinfecta cada área o equipo","El menú del día","Los precios"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('baf9fe6f-48b1-43c1-aee9-f8f8649c0ebf', 1, 'Estandariza el saneamiento.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('27e1bfe4-a1a6-47cc-ab11-7a13bbe527a9', 'c7abffe5-5160-4051-a292-5a63c1e734de', 4, 'Los utensilios de limpieza de los baños:', '["Se lavan junto con la vajilla","Se guardan en el área de elaboración","Deben ser exclusivos y diferenciados","Pueden usarse en la cocina"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('27e1bfe4-a1a6-47cc-ab11-7a13bbe527a9', 2, 'Evita la contaminación cruzada.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('43764e9c-86c8-4d84-a5a0-37ce00514543', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 3, 'Productos químicos: eficacia y seguridad', 'Detergentes y desinfectantes son eficaces solo si se usan los productos autorizados, en la dilución y el tiempo de contacto indicados. Su uso seguro requiere conocer las fichas técnicas y de seguridad, usar protección personal, no mezclarlos y almacenarlos separados de los alimentos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('020112ae-fd28-4c8f-a75a-f4a9e9827893', '43764e9c-86c8-4d84-a5a0-37ce00514543', 1, 'Usar bien los productos', '## Tipos de productos
+
+| Tipo | Uso típico |
+|---|---|
+| Detergentes neutros | Suciedad liviana, superficies delicadas |
+| Detergentes alcalinos / desengrasantes | Grasas, aceites, proteínas |
+| Productos ácidos | Sarro, incrustaciones minerales |
+| Desinfectantes | Reducción de microorganismos (por ejemplo, compuestos clorados, amonios cuaternarios, ácido peracético, alcoholes, según autorización) |
+
+Use **solo productos autorizados** para la industria alimentaria y aprobados por su empresa.
+
+## Fichas del producto
+
+- **Ficha técnica**: para qué sirve, dilución, temperatura, tiempo de contacto, si requiere enjuague.
+- **Ficha de datos de seguridad**: riesgos, protección personal, primeros auxilios, qué hacer ante derrames.
+
+Deben estar **disponibles** en el lugar de trabajo.
+
+## Dilución correcta
+
+- **Más producto no es mejor**: puede dejar residuos químicos en los alimentos, dañar superficies y es un riesgo para la salud.
+- **Menos producto** no logra el efecto.
+- Medir con **dosificadores** o recipientes graduados, nunca "a ojo".
+- Preparar las soluciones **cuando se van a usar**, si el producto pierde eficacia con el tiempo.
+
+## Tiempo de contacto
+
+El desinfectante necesita **actuar** el tiempo indicado. Secar o enjuagar antes de tiempo reduce su eficacia.
+
+## Seguridad
+
+- **Nunca mezclar** productos: algunas combinaciones (por ejemplo, ciertos productos clorados con ácidos o con amoníaco) liberan gases tóxicos.
+- Usar **elementos de protección personal**: guantes, protección ocular, delantal, según la ficha.
+- Ventilar el área.
+- **No trasvasar** a envases de alimentos o bebidas; mantener los envases **etiquetados**.
+- **Almacenar** en un lugar exclusivo, separado de alimentos, envases y materiales de empaque.
+
+## Ante un accidente
+
+Seguir las indicaciones de la ficha de datos de seguridad, lavar con abundante agua si hubo contacto con piel u ojos, avisar al supervisor y buscar atención médica cuando corresponda.', 'En una cocina de hotel, un empleado mezcló dos productos para "limpiar mejor" un desagüe y se generó un gas irritante que obligó a evacuar el área. Desde entonces, la empresa capacita en las fichas de seguridad, usa dosificadores automáticos y almacena los productos con etiquetas de advertencia visibles.', 'Un operario prepara el desinfectante "bien cargado" porque cree que así funciona mejor, lo guarda en una botella de agua mineral sin etiqueta y lo usa durante toda la semana. Identifique los riesgos para la inocuidad y para la salud del personal, y describa la práctica correcta.', 'Ubique las fichas técnicas y de seguridad de dos productos que use en su trabajo e identifique en cada una la dilución, el tiempo de contacto y la protección personal requerida.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('ae11c731-a8b2-49ad-aed0-4da67fa9dafb', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', '43764e9c-86c8-4d84-a5a0-37ce00514543', 'module', 'Evaluación: Productos químicos: eficacia y seguridad');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f5d8dbab-68cd-41c9-a024-cbf74f2d92a3', 'ae11c731-a8b2-49ad-aed0-4da67fa9dafb', 1, 'Usar más desinfectante del indicado:', '["Puede dejar residuos químicos, dañar superficies y ser un riesgo para la salud","No tiene efectos","Siempre mejora el resultado","Es obligatorio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f5d8dbab-68cd-41c9-a024-cbf74f2d92a3', 0, 'La dilución correcta es la indicada en la ficha técnica.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3770df1c-71e5-478a-a565-28fbe2bf3ad2', 'ae11c731-a8b2-49ad-aed0-4da67fa9dafb', 2, '¿Qué ocurre si se seca el desinfectante antes del tiempo de contacto?', '["Se reduce su eficacia","Funciona mejor","Se vuelve tóxico","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3770df1c-71e5-478a-a565-28fbe2bf3ad2', 0, 'Necesita actuar el tiempo indicado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fb57a23e-c8aa-411d-ab99-1ad5e7b7460d', 'ae11c731-a8b2-49ad-aed0-4da67fa9dafb', 3, '¿Por qué no se deben mezclar productos de limpieza?', '["Porque está de moda","Porque algunas combinaciones liberan gases tóxicos","Porque cambian de color","Porque se gasta más"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fb57a23e-c8aa-411d-ab99-1ad5e7b7460d', 1, 'Es un riesgo grave para la salud.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('fcf76483-380a-4374-a9db-7719a750fd53', 'ae11c731-a8b2-49ad-aed0-4da67fa9dafb', 4, '¿Dónde se encuentran los riesgos y la protección personal de un producto?', '["En la ficha de datos de seguridad","En el menú","En la etiqueta del precio","En la factura"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('fcf76483-380a-4374-a9db-7719a750fd53', 0, 'Debe estar disponible en el lugar de trabajo.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('29a21aad-2ad5-44e6-a7d2-2217cad2e2ac', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 4, 'Plan de limpieza: frecuencias y responsabilidades', 'El plan de limpieza organiza qué se limpia y desinfecta, con qué método, con qué frecuencia y quién es responsable. Las frecuencias dependen del riesgo y del uso: algunas tareas son continuas, otras diarias, semanales o mensuales. Cada responsable cumple y registra su parte.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('63d6b41e-d620-4ed1-ace9-2d6dad34c036', '29a21aad-2ad5-44e6-a7d2-2217cad2e2ac', 1, 'Organizar la higiene', '## Contenido del plan de limpieza
+
+| Elemento | Qué limpiar | Método / POES | Producto y dilución | Frecuencia | Responsable | Verificación |
+|---|---|---|---|---|---|---|
+| Mesadas de preparación | Superficie y bordes | POES-03 | Detergente + desinfectante según ficha | Entre tareas y al cierre | Manipulador del sector | Supervisor, diaria |
+| Cámara de frío | Estantes, paredes, piso | POES-07 | Según ficha | Semanal | Equipo de depósito | Calidad, semanal |
+| Campanas y filtros | Filtros de grasa | POES-10 | Desengrasante | Según uso | Mantenimiento | Calidad, mensual |
+
+## Criterios para definir frecuencias
+
+- **Contacto con alimentos**: mayor frecuencia (entre tareas, al cambio de producto, al cierre).
+- **Riesgo del producto**: alimentos listos para consumir o de alto riesgo requieren más control.
+- **Uso y suciedad**: lo que se ensucia más, se limpia más seguido.
+- **Cambios de producto**: especialmente para el control de alérgenos (ver BM-006).
+- **Resultados de verificación**: si los controles fallan, se aumenta la frecuencia o se mejora el método.
+
+## Tipos de frecuencia
+
+- **Continua**: limpiar mientras se trabaja.
+- **Entre tareas o lotes**.
+- **Diaria**: al cierre de cada jornada o turno.
+- **Periódica**: semanal, mensual o según el plan (por ejemplo, limpiezas profundas de techos, cámaras, campanas).
+
+## Responsabilidades
+
+- **Dirección**: asigna recursos y aprueba el plan.
+- **Calidad**: elabora el plan y los POES, capacita y verifica.
+- **Supervisores**: aseguran que se cumpla y se registre.
+- **Funcionarios**: ejecutan las tareas según el procedimiento y registran.
+- **Empresas tercerizadas** (si las hay): cumplen el plan y son supervisadas por la empresa.
+
+## Limpieza tercerizada
+
+Si un tercero realiza tareas de limpieza, la empresa sigue siendo **responsable** de la inocuidad: debe aprobar sus productos, capacitarlo en los POES y verificar su trabajo.', 'Un supermercado definió un plan de limpieza para su sector de fiambrería con frecuencias entre tareas para las cortadoras y diaria para las vitrinas. Al cruzar el plan con los registros, detectó que la limpieza profunda de la cortadora no se hacía los domingos por falta de personal, y ajustó los turnos.', 'En un pequeño restaurante nadie sabe quién debe limpiar la campana de la cocina, y se limpia "cuando alguien tiene tiempo". Hay acumulación de grasa y riesgo de incendio. Elabore la línea del plan de limpieza para la campana y sus filtros con todos los elementos de la tabla.', 'Revise el plan de limpieza de su área (o elabore uno) e identifique si cada tarea tiene método, frecuencia, responsable y verificación definidos.', 30);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('fdaaf3c6-4ddd-4549-a87b-38ca97f3b8ee', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', '29a21aad-2ad5-44e6-a7d2-2217cad2e2ac', 'module', 'Evaluación: Plan de limpieza: frecuencias y responsabilidades');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('82faed53-bba8-4e1e-a411-64b0b1a7d765', 'fdaaf3c6-4ddd-4549-a87b-38ca97f3b8ee', 1, '¿Qué superficies requieren mayor frecuencia de limpieza y desinfección?', '["Ninguna","Las oficinas","Las de contacto con alimentos, especialmente de productos listos para consumir","Las que no tocan alimentos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('82faed53-bba8-4e1e-a411-64b0b1a7d765', 2, 'Tienen mayor riesgo de contaminar el producto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('772924e1-811b-4196-a420-80ec9d0c542d', 'fdaaf3c6-4ddd-4549-a87b-38ca97f3b8ee', 2, 'Si los controles de limpieza fallan reiteradamente, conviene:', '["Eliminar los controles","Aumentar la frecuencia o mejorar el método","Ignorarlos","Cambiar el registro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('772924e1-811b-4196-a420-80ec9d0c542d', 1, 'La verificación retroalimenta el plan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('cad76f96-8648-4bf0-afac-d7c2288825b2', 'fdaaf3c6-4ddd-4549-a87b-38ca97f3b8ee', 3, 'Si la limpieza está tercerizada, la responsabilidad por la inocuidad:', '["Es del cliente","Sigue siendo de la empresa, que debe capacitar y verificar","Pasa totalmente al tercero","Desaparece"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('cad76f96-8648-4bf0-afac-d7c2288825b2', 1, 'La empresa responde por sus productos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('670235cb-9021-4f90-a0f4-16be409704f2', 'fdaaf3c6-4ddd-4549-a87b-38ca97f3b8ee', 4, '¿Qué es la limpieza continua?', '["Un tipo de producto","Limpiar una vez al mes","Una limpieza profunda anual","Limpiar mientras se trabaja, retirando derrames y restos de inmediato"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('670235cb-9021-4f90-a0f4-16be409704f2', 3, 'Evita acumulaciones.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('db5f60eb-a709-444a-aa42-40c5503c5a50', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 5, 'Registros y verificación', 'Los registros demuestran que la limpieza se realizó según el plan. La verificación confirma que fue eficaz, mediante inspección visual antes de iniciar la producción y, según el plan, controles rápidos o análisis de laboratorio. Los desvíos se corrigen y se registran.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('aefdebd2-0c78-4828-a57e-fa705ed3fd03', 'db5f60eb-a709-444a-aa42-40c5503c5a50', 1, '¿Quedó realmente limpio?', '## Registros de limpieza
+
+Cada registro debe incluir, como mínimo:
+- Área o equipo.
+- Fecha y hora.
+- Tarea realizada (según el POES).
+- Producto utilizado y, si el procedimiento lo pide, la concentración verificada.
+- Responsable que lo realizó.
+- Verificación (quién y resultado).
+- Desvíos y acciones correctivas.
+
+Se completan **en el momento**, con datos reales, legibles y firmados (ver BM-001).
+
+## Verificación previa al inicio de la producción
+
+Antes de comenzar, un responsable verifica que:
+- No haya **restos visibles** de suciedad, grasa ni producto.
+- No queden **restos de productos químicos** ni utensilios de limpieza en el área.
+- Los equipos estén **correctamente armados**.
+- No haya **condensación** ni agua estancada sobre superficies de contacto.
+
+Si algo no cumple, **no se inicia** la producción hasta corregirlo.
+
+## Métodos de verificación
+
+| Método | Qué indica |
+|---|---|
+| Inspección visual | Suciedad visible; primera barrera, siempre necesaria |
+| Tiras o kits de concentración | Si la dilución del desinfectante es la correcta |
+| Pruebas rápidas de superficie (por ejemplo, de materia orgánica) | Restos que no se ven, con resultado en minutos |
+| Hisopados con análisis de laboratorio | Presencia de microorganismos indicadores o patógenos |
+| Pruebas de alérgenos en superficie | Restos de alérgenos tras el cambio de producto |
+
+Los métodos y su frecuencia los define el **plan de verificación** de la empresa.
+
+## Acciones ante un desvío
+
+1. **Corregir**: repetir la limpieza y desinfección.
+2. **Verificar** nuevamente antes de usar el equipo.
+3. **Evaluar** el producto elaborado en condiciones dudosas, según el procedimiento.
+4. **Analizar la causa** si se repite (ver CA-005): método, producto, tiempo, capacitación.
+5. **Registrar** todo.
+
+## Mejora continua
+
+Los resultados de la verificación se analizan periódicamente para ajustar el plan, los productos, las frecuencias o la capacitación.', 'Una planta de jugos incorporó pruebas rápidas de superficie en las llenadoras antes de cada arranque. En las primeras semanas, varias pruebas fallaron en las boquillas, una zona difícil de ver. Se cambió el procedimiento para desarmarlas en cada limpieza y los resultados se normalizaron.', 'El supervisor del turno mañana encuentra la rebanadora con restos de fiambre del día anterior, aunque el registro de limpieza del turno noche indica "limpieza completa". La producción debe empezar en diez minutos. Describa las acciones inmediatas y cómo abordaría la diferencia entre el registro y la realidad.', 'Realice una inspección visual previa al inicio en su área con los cuatro puntos de verificación y registre el resultado.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('e45eaad3-2eb4-4faa-ab22-f30315a741fc', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 'db5f60eb-a709-444a-aa42-40c5503c5a50', 'module', 'Evaluación: Registros y verificación');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('668f410a-3911-4058-a1b0-c545bc5d06bd', 'e45eaad3-2eb4-4faa-ab22-f30315a741fc', 1, 'Si en la verificación previa se encuentran restos de suciedad:', '["Se inicia igual","No se inicia la producción hasta limpiar y verificar nuevamente","Se ignora","Se registra como conforme"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('668f410a-3911-4058-a1b0-c545bc5d06bd', 1, 'Protege la inocuidad del producto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('6ca0e083-e81d-499c-a036-01d2e6e17fa8', 'e45eaad3-2eb4-4faa-ab22-f30315a741fc', 2, '¿Qué indica una tira de concentración?', '["El color del alimento","La temperatura","Si la dilución del desinfectante es correcta","La fecha de vencimiento"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('6ca0e083-e81d-499c-a036-01d2e6e17fa8', 2, 'Verifica la preparación de la solución.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3cea5473-1fa8-4a53-a187-98b853e8d9af', 'e45eaad3-2eb4-4faa-ab22-f30315a741fc', 3, 'La inspección visual:', '["Es la primera barrera, siempre necesaria, y puede complementarse con otros métodos","No sirve","Reemplaza los registros","Es suficiente siempre"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3cea5473-1fa8-4a53-a187-98b853e8d9af', 0, 'Hay restos que no se ven.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10f330c6-7f38-4515-abbe-acdd4878a737', 'e45eaad3-2eb4-4faa-ab22-f30315a741fc', 4, 'Si un desvío de limpieza se repite, conviene:', '["Ignorarlo","Repetir la limpieza sin más","Analizar la causa: método, producto, tiempo o capacitación","Cambiar el registro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10f330c6-7f38-4515-abbe-acdd4878a737', 2, 'Se busca la causa raíz.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('271ffa4a-72c9-419c-a78e-99508ca72741', '97fffc66-3cb5-46e0-aac1-1c00e8b2bc0b', 'final', 'Evaluación final: Limpieza y desinfección', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b5a0c2f4-c53b-43ca-a8e8-0e0e6b1bd302', '271ffa4a-72c9-419c-a78e-99508ca72741', 1, 'La desinfección es eficaz sobre superficies:', '["Previamente limpias","Con restos de alimentos","Sucias","Mojadas con grasa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b5a0c2f4-c53b-43ca-a8e8-0e0e6b1bd302', 0, 'La suciedad neutraliza los desinfectantes.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d2316d15-ed3a-4b52-ae73-6da66fb7930c', '271ffa4a-72c9-419c-a78e-99508ca72741', 2, 'Para eliminar grasas se usan habitualmente:', '["Productos para vidrios","Perfumes","Solo agua fría","Productos alcalinos o desengrasantes"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d2316d15-ed3a-4b52-ae73-6da66fb7930c', 3, 'Según el tipo de suciedad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c2f179c5-2351-443b-aebe-04d0cb81e939', '271ffa4a-72c9-419c-a78e-99508ca72741', 3, 'Si se reduce la acción mecánica (no se frota):', '["La limpieza no cambia","Mejora la limpieza","Hay que compensar con más tiempo, temperatura o producto","No importa"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c2f179c5-2351-443b-aebe-04d0cb81e939', 2, 'Los cuatro factores se compensan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('00a868a0-2c64-4381-aaa1-1330490e74d1', '271ffa4a-72c9-419c-a78e-99508ca72741', 4, 'El enjuague después de la desinfección:', '["Se realiza solo si la ficha técnica o el procedimiento lo exige","Siempre es obligatorio","Siempre está prohibido","Se hace con agua sucia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('00a868a0-2c64-4381-aaa1-1330490e74d1', 0, 'Depende del producto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ace09e99-34eb-49ab-afdf-7f65f83cdc6c', '271ffa4a-72c9-419c-a78e-99508ca72741', 5, 'Los desagües se limpian:', '["Al final, con utensilios exclusivos","Nunca","Con los paños de vajilla","Primero, con los utensilios de mesadas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ace09e99-34eb-49ab-afdf-7f65f83cdc6c', 0, 'Evita la contaminación cruzada.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('703e08c8-9963-4552-aefc-415688e712e4', '271ffa4a-72c9-419c-a78e-99508ca72741', 6, '¿Dónde se guardan los productos de limpieza?', '["En un lugar exclusivo, separado de alimentos y envases","En botellas de agua","Junto a los ingredientes","En las mesadas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('703e08c8-9963-4552-aefc-415688e712e4', 0, 'Evita contaminación química.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('542bbb0c-be00-47b2-af12-73bfb4ff2d5d', '271ffa4a-72c9-419c-a78e-99508ca72741', 7, 'Preparar el desinfectante "a ojo":', '["Es más rápido y seguro","Es una buena práctica","Puede dejar residuos o ser ineficaz; se deben usar dosificadores","Es obligatorio"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('542bbb0c-be00-47b2-af12-73bfb4ff2d5d', 2, 'La dilución debe ser exacta.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b2207568-54be-448d-a276-0423ae500930', '271ffa4a-72c9-419c-a78e-99508ca72741', 8, 'Un POES debe estar:', '["Solo en la memoria del jefe","Escrito, disponible en el lugar de trabajo y su cumplimiento registrado","Solo en inglés","Guardado bajo llave"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b2207568-54be-448d-a276-0423ae500930', 1, 'Es la base del saneamiento estandarizado.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4af3d122-925c-4a20-a1df-7888b050b9d7', '271ffa4a-72c9-419c-a78e-99508ca72741', 9, 'La frecuencia de limpieza depende de:', '["El contacto con alimentos, el riesgo, el uso y los resultados de verificación","Solo del día de la semana","El humor del supervisor","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4af3d122-925c-4a20-a1df-7888b050b9d7', 0, 'Se define con criterios de riesgo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('97ffa454-de7c-4e1d-af82-1bce80025217', '271ffa4a-72c9-419c-a78e-99508ca72741', 10, 'Si la limpieza está tercerizada:', '["La empresa debe aprobar productos, capacitar y verificar","No se registra","No se verifica","La empresa no tiene responsabilidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('97ffa454-de7c-4e1d-af82-1bce80025217', 0, 'La responsabilidad es de la empresa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('50a40d8f-67d5-4d25-a9da-216cda9b2212', '271ffa4a-72c9-419c-a78e-99508ca72741', 11, 'Antes de iniciar la producción se verifica:', '["Ausencia de suciedad, de restos químicos y de utensilios de limpieza, y equipos armados","Nada","Solo el color de las paredes","La temperatura del comedor"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('50a40d8f-67d5-4d25-a9da-216cda9b2212', 0, 'Es la verificación previa.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('a4964001-ee45-43d3-a5fc-20a1627f4cee', '271ffa4a-72c9-419c-a78e-99508ca72741', 12, 'Un hisopado analizado en laboratorio sirve para:', '["Diluir productos","Medir la temperatura","Perfumar","Detectar microorganismos en superficies"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('a4964001-ee45-43d3-a5fc-20a1627f4cee', 3, 'Es un método de verificación microbiológica.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('8f6726cb-f743-49da-a17a-d3bb38c41b87', '271ffa4a-72c9-419c-a78e-99508ca72741', 13, 'Un registro de limpieza dice "completa" pero el equipo tiene restos. Primero se debe:', '["Culpar sin investigar","Producir igual","Borrar el registro","Limpiar, desinfectar y verificar antes de usar, y luego analizar la diferencia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('8f6726cb-f743-49da-a17a-d3bb38c41b87', 3, 'Primero se protege el producto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dbb911a5-e2b1-45f8-a0a7-c21f53069e5a', '271ffa4a-72c9-419c-a78e-99508ca72741', 14, 'Mezclar productos de limpieza:', '["Ahorra dinero","Mejora el resultado","Puede liberar gases tóxicos","Es recomendable"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dbb911a5-e2b1-45f8-a0a7-c21f53069e5a', 2, 'Nunca se mezclan.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
