@@ -890,6 +890,283 @@ insert into public.question_keys (question_id, correct_option, explanation) valu
 insert into public.questions (id, assessment_id, position, prompt, options) values ('dbb911a5-e2b1-45f8-a0a7-c21f53069e5a', '271ffa4a-72c9-419c-a78e-99508ca72741', 14, 'Mezclar productos de limpieza:', '["Ahorra dinero","Mejora el resultado","Puede liberar gases tóxicos","Es recomendable"]'::jsonb);
 insert into public.question_keys (question_id, correct_option, explanation) values ('dbb911a5-e2b1-45f8-a0a7-c21f53069e5a', 2, 'Nunca se mezclan.');
 
+-- BM-004 · Introducción a HACCP (v1.0.0)
+delete from public.courses where id = '5318248b-a436-4e97-ad09-bdc1459e4090';
+insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('5318248b-a436-4e97-ad09-bdc1459e4090', null, 'BM-004', 'Introducción a HACCP', (select id from public.course_categories where code = 'BM'), 'Curso introductorio al sistema HACCP (Análisis de Peligros y Puntos Críticos de Control): qué peligros controla, sus pasos preliminares y siete principios según el Codex Alimentarius, cómo se identifican los puntos críticos de control, cómo se monitorean y qué hacer cuando algo se desvía. Enfocado en el papel de los funcionarios dentro de un plan HACCP.', 'Operarios, supervisores, personal de calidad y producción de empresas de alimentos que aplican o implementarán un plan HACCP.', 'intermedio', 200, array['Explicar qué es HACCP, su relación con las BPM y por qué es un sistema preventivo.','Identificar peligros biológicos, químicos (incluidos alérgenos) y físicos en un proceso.','Describir los pasos preliminares y los siete principios del sistema según el Codex Alimentarius.','Reconocer qué es un punto crítico de control, un límite crítico y cómo se monitorea.','Aplicar las acciones correctivas ante un desvío y completar los registros del plan.','Comprender la verificación y la documentación del sistema.']::text[], array['BM-001 Buenas Prácticas de Manufactura.','Recomendado: BM-003 Limpieza y desinfección.']::text[], array['Inocuidad alimentaria','Análisis de peligros','Control de procesos','Registro y trazabilidad']::text[], 80, 24, true, 'Este curso tiene fines formativos y de concienciación. No reemplaza la normativa vigente en su país, las indicaciones de la autoridad competente ni el asesoramiento de un profesional especializado. Su contenido debe ser revisado por especialistas antes de utilizarse como parte de un programa de cumplimiento. Este curso es introductorio: no habilita para diseñar ni validar un plan HACCP, tarea que corresponde a un equipo con formación específica. Los ejemplos de límites críticos son ilustrativos; los válidos para cada proceso se establecen y validan en el plan de cada empresa.', '{"references":[{"title":"Principios Generales de Higiene de los Alimentos (CXC 1-1969), revisión 2020, incluido el sistema HACCP","publisher":"Comisión del Codex Alimentarius — FAO/OMS","year":2020,"url":"https://www.fao.org/fao-who-codexalimentarius/es/"},{"title":"Sistemas de calidad e inocuidad de los alimentos: manual de capacitación sobre higiene de los alimentos y sobre el sistema HACCP","publisher":"Organización de las Naciones Unidas para la Alimentación y la Agricultura (FAO)","year":2002},{"title":"Hazard Analysis and Critical Control Point Principles and Application Guidelines","publisher":"National Advisory Committee on Microbiological Criteria for Foods (NACMCF). Journal of Food Protection, 61(9)","year":1998},{"title":"Instituto Nacional de Alimentación y Nutrición (INAN) — normativa sanitaria de alimentos de Paraguay","publisher":"Ministerio de Salud Pública y Bienestar Social, Paraguay","url":"https://www.inan.gov.py/"}],"resources":[{"title":"Tabla de los 12 pasos de aplicación de HACCP","description":"Pasos preliminares y siete principios, para consulta rápida."},{"title":"Plantilla de análisis de peligros","description":"Etapa, peligro, significancia, justificación y medida de control."},{"title":"Plantilla de plan HACCP por PCC","description":"Peligro, límite crítico, monitoreo, acciones correctivas, verificación y registros."},{"title":"Registro de monitoreo y acciones correctivas","description":"Modelo para un PCC de cocción o detección de metales."}],"updated_at":"2026-12-03"}'::jsonb, '1.0.0', 'in_review', true);
+insert into public.course_modules (id, course_id, position, title, summary) values ('70efe3ee-b0e7-4328-a369-03cb164e6faa', '5318248b-a436-4e97-ad09-bdc1459e4090', 1, 'Qué es HACCP y qué peligros controla', 'HACCP es un sistema preventivo que identifica, evalúa y controla los peligros significativos para la inocuidad de los alimentos. Se apoya en las BPM como prerrequisito y se enfoca en los peligros biológicos, químicos —incluidos los alérgenos— y físicos que podrían causar daño al consumidor.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('9656ef3d-041a-477f-a02b-3fa8559c286e', '70efe3ee-b0e7-4328-a369-03cb164e6faa', 1, 'Un sistema preventivo', '## Qué es HACCP
+
+**HACCP** son las siglas en inglés de *Hazard Analysis and Critical Control Point*: **Análisis de Peligros y Puntos Críticos de Control**. Es un sistema **preventivo**: en lugar de esperar a analizar el producto terminado, controla las etapas del proceso donde se pueden prevenir, eliminar o reducir los peligros.
+
+El sistema se originó en la década de 1960 en el desarrollo de alimentos para programas espaciales en Estados Unidos y hoy es la referencia internacional. El **Codex Alimentarius** (FAO/OMS) describe sus principios y aplicación en los *Principios Generales de Higiene de los Alimentos*.
+
+## HACCP y BPM
+
+| BPM (programas prerrequisito) | HACCP |
+|---|---|
+| Condiciones generales de higiene en todo el establecimiento | Control específico de peligros significativos en etapas concretas |
+| Higiene personal, instalaciones, limpieza, plagas, etc. | Puntos críticos de control con límites, monitoreo y acciones correctivas |
+
+**Sin BPM, HACCP no funciona.** HACCP no reemplaza las BPM: se construye sobre ellas.
+
+## Peligro y riesgo
+
+- **Peligro**: agente biológico, químico o físico presente en el alimento que puede causar un efecto adverso para la salud.
+- **Riesgo**: combinación de la **probabilidad** de que ocurra y la **gravedad** de sus consecuencias.
+
+## Tipos de peligros
+
+| Tipo | Ejemplos |
+|---|---|
+| **Biológicos** | Bacterias como *Salmonella*, *Listeria monocytogenes*, *E. coli* patógena, *Clostridium botulinum*; virus; parásitos |
+| **Químicos** | Residuos de plaguicidas o de productos de limpieza, aditivos en exceso, toxinas naturales, **alérgenos** no declarados |
+| **Físicos** | Vidrio, metal, plástico duro, piedras, huesos, madera |
+
+## Beneficios
+
+- Protege al consumidor.
+- Enfoca los recursos en lo que más importa.
+- Facilita el cumplimiento normativo y las exigencias de clientes.
+- Es la base de muchos esquemas de certificación de inocuidad.', 'Una empresa de conservas analizaba solo el producto terminado y, ante un resultado fuera de especificación, ya había producido y despachado varios lotes. Con HACCP pasó a controlar el tiempo y la temperatura del tratamiento térmico en cada lote, detectando cualquier desvío en el momento y evitando que el producto saliera.', null, 'Elija un producto de su empresa e identifique al menos un peligro biológico, uno químico y uno físico que podría presentar.', 35);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('45dba7c2-099e-407b-ad30-9d93a34bb06e', '5318248b-a436-4e97-ad09-bdc1459e4090', '70efe3ee-b0e7-4328-a369-03cb164e6faa', 'module', 'Evaluación: Qué es HACCP y qué peligros controla');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c80e9e18-fe47-4daf-a159-33935dd2e627', '45dba7c2-099e-407b-ad30-9d93a34bb06e', 1, '¿Qué significa HACCP?', '["Un tipo de bacteria","Higiene, Agua, Calidad, Control y Producción","Habilitación de Alimentos Certificados","Análisis de Peligros y Puntos Críticos de Control"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c80e9e18-fe47-4daf-a159-33935dd2e627', 3, 'Es un sistema preventivo de inocuidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('e4d77d5e-8ad4-46c9-af8b-9451ab3060a7', '45dba7c2-099e-407b-ad30-9d93a34bb06e', 2, 'La relación entre BPM y HACCP es:', '["No tienen relación","Las BPM se aplican después de HACCP","Las BPM son prerrequisito; HACCP se construye sobre ellas","HACCP reemplaza a las BPM"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('e4d77d5e-8ad4-46c9-af8b-9451ab3060a7', 2, 'Sin BPM, HACCP no funciona.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7f2c8fc2-42dc-404e-a37e-89e965932e39', '45dba7c2-099e-407b-ad30-9d93a34bb06e', 3, 'Un alérgeno no declarado en la etiqueta es un peligro:', '["Físico","Químico","No es un peligro","Biológico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7f2c8fc2-42dc-404e-a37e-89e965932e39', 1, 'El Codex lo incluye entre los peligros químicos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('7bfb5500-a482-44c3-a299-a028ea025aed', '45dba7c2-099e-407b-ad30-9d93a34bb06e', 4, 'El riesgo combina:', '["Tiempo y lugar","Probabilidad y gravedad","Color y olor","Precio y cantidad"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('7bfb5500-a482-44c3-a299-a028ea025aed', 1, 'Permite priorizar los peligros.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('ad9f1d09-b018-4286-a41b-be5201f599df', '5318248b-a436-4e97-ad09-bdc1459e4090', 2, 'Pasos preliminares y análisis de peligros', 'Antes de aplicar los siete principios, el Codex describe pasos preliminares: formar el equipo, describir el producto y su uso, elaborar y confirmar el diagrama de flujo. El primer principio es el análisis de peligros: identificar qué peligros pueden aparecer en cada etapa, evaluar cuáles son significativos y definir sus medidas de control.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('5c3604da-9e0d-4038-a698-fb16cd615f6e', 'ad9f1d09-b018-4286-a41b-be5201f599df', 1, 'Conocer el producto y el proceso', '## Los doce pasos de aplicación
+
+El Codex describe la aplicación de HACCP en una secuencia lógica: **cinco pasos preliminares** seguidos de los **siete principios**.
+
+| Paso | Contenido |
+|---|---|
+| 1 | Formar el **equipo HACCP** (con conocimientos de producción, calidad, mantenimiento, etc.) |
+| 2 | **Describir el producto**: composición, características, envase, vida útil, condiciones de almacenamiento y distribución |
+| 3 | Identificar el **uso previsto** y los **consumidores** (por ejemplo, si lo consumen niños o se consume sin cocinar) |
+| 4 | Elaborar el **diagrama de flujo** del proceso |
+| 5 | **Confirmar el diagrama en el lugar**, durante la operación |
+| 6 | Principio 1: **análisis de peligros** y medidas de control |
+| 7 | Principio 2: determinar los **puntos críticos de control (PCC)** |
+| 8 | Principio 3: establecer **límites críticos** validados |
+| 9 | Principio 4: establecer un sistema de **monitoreo** |
+| 10 | Principio 5: establecer **acciones correctivas** |
+| 11 | Principio 6: **validar** el plan y establecer procedimientos de **verificación** |
+| 12 | Principio 7: establecer la **documentación y los registros** |
+
+## El diagrama de flujo
+
+Representa **todas las etapas**: recepción, almacenamiento, preparación, procesamiento, envasado, almacenamiento final, distribución, incluidos reprocesos y desechos. **Confirmarlo en el lugar** es esencial: muchas veces el proceso real difiere del escrito.
+
+## Principio 1: análisis de peligros
+
+Para **cada etapa** del diagrama:
+1. **Enumerar** los peligros que pueden introducirse, aumentar o controlarse.
+2. **Evaluar** su significancia: probabilidad y gravedad.
+3. Definir las **medidas de control** para los peligros significativos.
+
+**Ejemplo (pollo cocido y envasado):**
+
+| Etapa | Peligro | ¿Significativo? | Medida de control |
+|---|---|---|---|
+| Recepción de pollo crudo | Biológico: *Salmonella* | Sí | Proveedor aprobado, temperatura de recepción (BPM); se elimina en la cocción |
+| Cocción | Biológico: supervivencia de patógenos | Sí | Tiempo y temperatura de cocción |
+| Enfriamiento | Biológico: multiplicación de bacterias esporuladas | Sí | Tiempo y temperatura de enfriamiento |
+| Envasado | Físico: fragmentos de metal | Sí | Detector de metales |
+
+## Su aporte como funcionario
+
+Quien trabaja en la línea conoce los **pasos reales**, los atajos y los problemas que no figuran en los papeles. Su información es valiosa para el equipo HACCP.', 'Al confirmar en planta el diagrama de flujo de una salsa, el equipo HACCP descubrió que, en los días de alta demanda, el producto se enfriaba en ollas a temperatura ambiente antes de refrigerarse, una etapa que no figuraba en el diagrama. Se incorporó al análisis y se definió una medida de control.', 'Una panadería quiere implementar HACCP para sus sándwiches de miga con jamón y queso, que se venden refrigerados. Describa el producto (paso 2), su uso previsto y consumidores (paso 3), elabore un diagrama de flujo simple y proponga dos peligros significativos con su medida de control.', 'Dibuje el diagrama de flujo de un proceso que conozca y verifique en el lugar si refleja lo que realmente se hace.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('6502396a-9c77-4f13-aa2d-9c6e8838112f', '5318248b-a436-4e97-ad09-bdc1459e4090', 'ad9f1d09-b018-4286-a41b-be5201f599df', 'module', 'Evaluación: Pasos preliminares y análisis de peligros');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('da740bdc-4fb2-4161-a8f0-4c25349ac2d4', '6502396a-9c77-4f13-aa2d-9c6e8838112f', 1, '¿Cuántos principios tiene HACCP según el Codex?', '["Cinco","Tres","Doce","Siete"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('da740bdc-4fb2-4161-a8f0-4c25349ac2d4', 3, 'Se aplican después de cinco pasos preliminares.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('57ce74eb-f7b5-4007-abae-da8d8eb5e590', '6502396a-9c77-4f13-aa2d-9c6e8838112f', 2, '¿Por qué se confirma el diagrama de flujo en el lugar?', '["Para dibujarlo mejor","Por formalidad","Porque el proceso real puede diferir del escrito","No es necesario"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('57ce74eb-f7b5-4007-abae-da8d8eb5e590', 2, 'Un diagrama incorrecto lleva a un análisis incompleto.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('74a5640a-a966-4da1-a301-b78e898d33ba', '6502396a-9c77-4f13-aa2d-9c6e8838112f', 3, 'El primer principio de HACCP es:', '["Fijar límites críticos","Realizar el análisis de peligros","Verificar","Registrar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('74a5640a-a966-4da1-a301-b78e898d33ba', 1, 'Identifica y evalúa los peligros.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('c9e553f1-dfcc-46d9-a5cf-9a0ced486f45', '6502396a-9c77-4f13-aa2d-9c6e8838112f', 4, 'Describir el uso previsto y los consumidores sirve para:', '["Evaluar la gravedad de los peligros según quién consume el producto y cómo","Diseñar la etiqueta comercial","Fijar el precio","Nada"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('c9e553f1-dfcc-46d9-a5cf-9a0ced486f45', 0, 'No es igual un producto para lactantes que uno que se cocina.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('157cda29-91fb-4ecf-acd8-83fa65ae626f', '5318248b-a436-4e97-ad09-bdc1459e4090', 3, 'Puntos críticos de control y límites críticos', 'Un punto crítico de control (PCC) es una etapa en la que se aplica una medida de control esencial para prevenir, eliminar o reducir un peligro significativo a un nivel aceptable. Cada PCC tiene límites críticos medibles y validados que separan lo aceptable de lo inaceptable.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('39b9e53b-4332-49b4-a6b1-88389a5a6f3d', '157cda29-91fb-4ecf-acd8-83fa65ae626f', 1, 'Dónde se controla y con qué límite', '## Principio 2: puntos críticos de control (PCC)
+
+Un **PCC** es una etapa donde:
+- Se aplica una **medida de control esencial** para un peligro significativo, y
+- **No hay una etapa posterior** que lo elimine o reduzca a un nivel aceptable.
+
+**No todo es PCC.** Muchas medidas se gestionan con las BPM. Tener demasiados PCC dispersa la atención; tener muy pocos deja peligros sin control.
+
+## Herramientas para identificar PCC
+
+Los equipos suelen usar un **árbol de decisiones**, con preguntas como:
+1. ¿Existen medidas de control para el peligro en esta etapa?
+2. ¿Esta etapa está diseñada para eliminar o reducir el peligro a un nivel aceptable?
+3. ¿Puede la contaminación aparecer o aumentar hasta niveles inaceptables?
+4. ¿Una etapa posterior eliminará o reducirá el peligro a un nivel aceptable?
+
+## Ejemplos frecuentes de PCC
+
+| Proceso | PCC típico | Peligro |
+|---|---|---|
+| Productos cocidos | Cocción | Supervivencia de patógenos |
+| Productos cocidos y enfriados | Enfriamiento | Multiplicación de bacterias |
+| Leche y jugos | Pasteurización | Patógenos |
+| Conservas | Tratamiento térmico | *Clostridium botulinum* |
+| Productos envasados | Detección de metales | Fragmentos metálicos |
+| Productos con alérgenos | Control de etiquetado o de cambio de producto (según el análisis) | Alérgenos no declarados |
+
+## Principio 3: límites críticos
+
+Un **límite crítico** es el criterio **medible** que separa lo aceptable de lo inaceptable en un PCC. Ejemplos de tipos de límites:
+- Temperatura y tiempo mínimos de cocción.
+- Temperatura máxima y tiempo de enfriamiento.
+- pH o actividad de agua.
+- Sensibilidad del detector de metales (tamaño mínimo de detección).
+
+Los límites deben estar **validados**: hay evidencia científica o técnica de que, si se cumplen, controlan el peligro. **Los valores concretos los establece el plan HACCP de cada empresa.**
+
+## Límite crítico y límite operativo
+
+Muchas empresas fijan además un **límite operativo**, más exigente, para corregir el proceso **antes** de llegar al límite crítico.', 'En una planta de hamburguesas cocidas, la cocción es un PCC. El plan establece un límite crítico de temperatura interna mínima validado y un límite operativo algo más alto. Cuando el monitoreo muestra valores cercanos al límite operativo, el operario ajusta el horno antes de que el producto quede fuera del límite crítico.', 'En una fábrica de galletitas, el equipo propone declarar como PCC el lavado de manos, la limpieza de pisos, el control de plagas, el horneado y el detector de metales. Analice cuáles corresponden a BPM y cuáles podrían ser PCC, justificando con la definición.', 'Para un PCC de su proceso (o de un ejemplo de la tabla), identifique el peligro que controla y qué tipo de límite crítico se mide.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('6966ee69-f993-4189-a454-cdbae85e5944', '5318248b-a436-4e97-ad09-bdc1459e4090', '157cda29-91fb-4ecf-acd8-83fa65ae626f', 'module', 'Evaluación: Puntos críticos de control y límites críticos');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2aaebae1-a4bc-4e68-a082-daec176db33c', '6966ee69-f993-4189-a454-cdbae85e5944', 1, 'Un PCC es una etapa donde:', '["Se factura","Se hace cualquier control","Se limpia el piso","Se aplica una medida esencial para un peligro significativo sin etapa posterior que lo controle"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2aaebae1-a4bc-4e68-a082-daec176db33c', 3, 'Es esencial para la inocuidad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4e7efd6a-eb97-4064-ab12-be5376eee62b', '6966ee69-f993-4189-a454-cdbae85e5944', 2, 'El lavado de manos del personal se gestiona habitualmente como:', '["Acción correctiva","PCC","Límite crítico","Parte de las BPM"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4e7efd6a-eb97-4064-ab12-be5376eee62b', 3, 'Es un programa prerrequisito.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('3506b2b4-e548-4d43-afed-7c1d6eb6d4da', '6966ee69-f993-4189-a454-cdbae85e5944', 3, 'Un límite crítico debe ser:', '["Opcional","Igual para todas las empresas","Una opinión","Medible y validado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('3506b2b4-e548-4d43-afed-7c1d6eb6d4da', 3, 'Separa lo aceptable de lo inaceptable.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b5a68ce5-fb0f-469d-a95a-d3566b069280', '6966ee69-f993-4189-a454-cdbae85e5944', 4, '¿Para qué sirve un límite operativo?', '["No sirve","Para corregir el proceso antes de llegar al límite crítico","Para reemplazar el límite crítico","Para relajar los controles"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b5a68ce5-fb0f-469d-a95a-d3566b069280', 1, 'Da margen de reacción.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('9f64c036-a322-4984-a692-55e5054e6b35', '5318248b-a436-4e97-ad09-bdc1459e4090', 4, 'Monitoreo y acciones correctivas', 'El monitoreo es la medición u observación planificada de cada PCC para saber si está bajo control. Cuando un límite crítico no se cumple, se aplican acciones correctivas predefinidas: recuperar el control, identificar y evaluar el producto afectado, decidir su destino y registrar todo.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('429c10cc-a659-4f8d-a0d5-d8c7fe9027c5', '9f64c036-a322-4984-a692-55e5054e6b35', 1, 'Medir, reaccionar y registrar', '## Principio 4: monitoreo
+
+Para cada PCC, el plan define:
+
+| Pregunta | Ejemplo (cocción) |
+|---|---|
+| **Qué** se mide | Temperatura interna del producto |
+| **Cómo** | Termómetro de pinchar calibrado, en la pieza más gruesa |
+| **Cuándo / frecuencia** | Cada lote, o cada 30 minutos en producción continua |
+| **Quién** | Operario de cocción capacitado |
+| **Dónde se registra** | Planilla de monitoreo del PCC |
+
+El monitoreo debe ser lo bastante **frecuente** para detectar un desvío a tiempo, y quien lo realiza debe estar **capacitado** y tener **autoridad** para actuar.
+
+## Principio 5: acciones correctivas
+
+Cuando el monitoreo muestra que **no se cumple** un límite crítico:
+
+1. **Recuperar el control** del proceso (ajustar la temperatura, reparar el equipo, detener la línea).
+2. **Identificar** el producto elaborado desde el último control conforme.
+3. **Retener** ese producto y **evaluar** su destino: reprocesar, destinar a otro uso o descartar, según el plan.
+4. **Determinar la causa** para evitar que se repita (ver CA-005).
+5. **Registrar**: desvío, producto afectado, acciones y responsable.
+
+Las acciones correctivas deben estar **escritas de antemano** en el plan: en el momento del desvío no hay tiempo para improvisar.
+
+## Lo que nunca debe hacerse
+
+- Despachar producto de un lote con desvío sin evaluación.
+- Completar el registro con un valor "dentro del límite" que no se midió.
+- Omitir el registro del desvío "porque ya se corrigió".
+
+## El detector de metales como ejemplo
+
+- **Monitoreo**: verificar al inicio, periódicamente y al final del turno que el detector rechaza las **piezas patrón** de prueba.
+- **Desvío**: si una pieza patrón no es rechazada, se detiene la línea, se repara o ajusta el equipo y se **vuelve a pasar** todo el producto elaborado desde la última verificación correcta.', 'En una planta de jugos, el registro de pasteurización mostró una caída de temperatura durante 10 minutos por un problema de vapor. El operario detuvo el envasado, el producto de ese período fue identificado y retenido, y el plan indicó reprocesarlo. Se cambió una válvula y se registró todo. El lote no salió al mercado.', 'Durante la verificación horaria del detector de metales, la pieza patrón de acero inoxidable no fue rechazada. El supervisor sugiere "seguir y revisar al final del turno porque estamos atrasados". Describa paso a paso las acciones correctivas que corresponden y qué debe quedar registrado.', 'Para un PCC de su proceso (o de un ejemplo), complete la tabla de monitoreo (qué, cómo, cuándo, quién, dónde se registra) y escriba las acciones correctivas ante un desvío.', 40);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('d0d2b5b5-78d5-49de-a501-28cb94a0e94c', '5318248b-a436-4e97-ad09-bdc1459e4090', '9f64c036-a322-4984-a692-55e5054e6b35', 'module', 'Evaluación: Monitoreo y acciones correctivas');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('dbe5878c-d1de-4613-a530-d63753a3b603', 'd0d2b5b5-78d5-49de-a501-28cb94a0e94c', 1, '¿Qué es el monitoreo de un PCC?', '["La medición u observación planificada para saber si el PCC está bajo control","La limpieza del área","Una auditoría anual","Un análisis de mercado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('dbe5878c-d1de-4613-a530-d63753a3b603', 0, 'Permite detectar desvíos a tiempo.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('985d1efd-9516-4519-afcb-1a6f537c104b', 'd0d2b5b5-78d5-49de-a501-28cb94a0e94c', 2, 'Ante un desvío del límite crítico, primero se debe:', '["Despachar el producto","Borrar el registro","Esperar al final del turno","Recuperar el control del proceso e identificar el producto afectado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('985d1efd-9516-4519-afcb-1a6f537c104b', 3, 'Se actúa de inmediato.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('945b7b76-bde9-457f-adb2-ae8489a36888', 'd0d2b5b5-78d5-49de-a501-28cb94a0e94c', 3, 'Las acciones correctivas deben estar:', '["Solo en la memoria del supervisor","Escritas de antemano en el plan","Improvisadas en el momento","Prohibidas"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('945b7b76-bde9-457f-adb2-ae8489a36888', 1, 'Permiten reaccionar con rapidez y criterio.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('2aa9a617-d2e3-4462-a405-44c402d6ca11', 'd0d2b5b5-78d5-49de-a501-28cb94a0e94c', 4, 'Si la pieza patrón no es rechazada por el detector de metales:', '["Se sigue produciendo","Se ignora","Se cambia la pieza patrón por una más grande","Se detiene la línea, se corrige el equipo y se vuelve a pasar el producto desde la última verificación correcta"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('2aa9a617-d2e3-4462-a405-44c402d6ca11', 3, 'Todo ese producto puede contener metal no detectado.');
+insert into public.course_modules (id, course_id, position, title, summary) values ('95983a4b-a03e-4dad-a018-05c69c2be4f7', '5318248b-a436-4e97-ad09-bdc1459e4090', 5, 'Verificación, documentación y el papel de cada funcionario', 'La verificación confirma que el plan HACCP funciona: revisión de registros, calibración, análisis, auditorías y revisión del plan ante cambios. La documentación y los registros son la evidencia del sistema. Cada funcionario contribuye cumpliendo las BPM, monitoreando correctamente y reportando desvíos.');
+insert into public.lessons (id, module_id, position, title, content_md, business_example, case_study, activity, estimated_minutes) values ('356faf1e-0ed8-4b5c-ae96-69d1abf1d1a6', '95983a4b-a03e-4dad-a018-05c69c2be4f7', 1, 'Demostrar que el sistema funciona', '## Principio 6: validación y verificación
+
+- **Validación**: obtener evidencia de que las medidas de control y los límites críticos, si se aplican correctamente, **son capaces** de controlar el peligro (por ejemplo, estudios científicos, ensayos, datos de proveedores de equipos).
+- **Verificación**: confirmar que el plan **se está aplicando** y **funciona** en la práctica.
+
+Actividades de verificación habituales:
+- **Revisión de registros** de monitoreo y acciones correctivas por una persona distinta de quien monitorea.
+- **Calibración** de instrumentos (termómetros, balanzas, pH-metros).
+- **Análisis** de producto, superficies o ambiente según el plan.
+- **Auditorías** internas y externas (ver CA-007).
+- **Revisión del plan** ante cambios de producto, proceso, proveedores, equipos o normativa, y ante reclamos o nuevos peligros.
+
+## Principio 7: documentación y registros
+
+**Documentación** del plan:
+- Equipo HACCP, descripción del producto, uso previsto.
+- Diagrama de flujo confirmado.
+- Análisis de peligros.
+- Determinación de PCC, límites críticos y su validación.
+- Procedimientos de monitoreo, acciones correctivas y verificación.
+
+**Registros** de la operación:
+- Monitoreo de cada PCC.
+- Desvíos y acciones correctivas.
+- Verificación y calibración.
+- Modificaciones del plan.
+
+Los registros deben ser **veraces, completos y legibles**, completados en el momento y firmados (ver BM-001).
+
+## El papel de cada funcionario
+
+| Rol | Contribución |
+|---|---|
+| Operario | Cumplir las BPM, monitorear su PCC según el procedimiento, registrar con datos reales, aplicar acciones correctivas y reportar |
+| Supervisor | Asegurar el cumplimiento, revisar registros, apoyar en desvíos, no presionar para "seguir igual" |
+| Mantenimiento | Mantener y calibrar equipos críticos |
+| Calidad / equipo HACCP | Mantener el plan, validar, verificar, capacitar |
+| Dirección | Comprometer recursos y dar prioridad a la inocuidad |
+
+## Cultura de inocuidad
+
+Las versiones recientes de los principios del Codex destacan la importancia de una **cultura de inocuidad alimentaria**: que todas las personas, desde la dirección, prioricen la inocuidad, se sientan responsables y puedan **reportar problemas sin temor**.', 'Durante la revisión semanal de registros, la responsable de calidad de una planta de quesos notó que las temperaturas de pasteurización registradas eran idénticas durante varios días. Al investigar, encontró que el registrador automático estaba desconectado y el operario copiaba el valor del día anterior. Se reparó el equipo, se capacitó al personal y se reforzó la cultura de registrar con veracidad y reportar fallas.', 'Una empresa cambió el proveedor de su materia prima principal y agregó un nuevo producto con maní a su línea, pero no revisó su plan HACCP porque "el proceso es el mismo". Explique por qué debe revisarse el plan, qué aspectos deberían analizarse y quiénes deberían participar.', 'Identifique en su puesto qué registros del sistema de inocuidad completa, quién los verifica y qué haría si detecta que un instrumento no funciona correctamente.', 45);
+insert into public.assessments (id, course_id, module_id, kind, title) values ('f9985484-fdf9-4a46-a4c0-0dff441e6596', '5318248b-a436-4e97-ad09-bdc1459e4090', '95983a4b-a03e-4dad-a018-05c69c2be4f7', 'module', 'Evaluación: Verificación, documentación y el papel de cada funcionario');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('b40d6319-72e0-4035-af8d-3148f2b3e930', 'f9985484-fdf9-4a46-a4c0-0dff441e6596', 1, '¿Qué diferencia hay entre validación y verificación?', '["Son lo mismo","Validar es demostrar que las medidas pueden controlar el peligro; verificar es confirmar que el plan se aplica y funciona","Verificar es diseñar el plan","Validar es registrar"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('b40d6319-72e0-4035-af8d-3148f2b3e930', 1, 'Son actividades complementarias.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('73801c43-2ecf-451b-a7af-06842079dc96', 'f9985484-fdf9-4a46-a4c0-0dff441e6596', 2, '¿Cuándo debe revisarse el plan HACCP?', '["Solo cada diez años","Nunca","Ante cambios de producto, proceso, proveedores, equipos, normativa o reclamos","Solo si lo pide un cliente"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('73801c43-2ecf-451b-a7af-06842079dc96', 2, 'Los cambios pueden introducir nuevos peligros.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('24868574-bee5-4217-ab47-bc81ac4daca0', 'f9985484-fdf9-4a46-a4c0-0dff441e6596', 3, '¿Quién debería revisar los registros de monitoreo?', '["El cliente","Solo el mismo operario","Una persona distinta de quien realizó el monitoreo","Nadie"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('24868574-bee5-4217-ab47-bc81ac4daca0', 2, 'Aporta objetividad.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('531f8922-c61e-4499-ae58-c59dcf221302', 'f9985484-fdf9-4a46-a4c0-0dff441e6596', 4, 'La cultura de inocuidad implica:', '["Ocultar problemas","Delegar todo en calidad","Que todos prioricen la inocuidad y puedan reportar problemas sin temor","Reducir registros"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('531f8922-c61e-4499-ae58-c59dcf221302', 2, 'Es destacada en los principios del Codex.');
+insert into public.assessments (id, course_id, kind, title, questions_per_attempt, max_attempts) values ('f8ea392a-196c-4041-a44f-9b0eb9a2537b', '5318248b-a436-4e97-ad09-bdc1459e4090', 'final', 'Evaluación final: Introducción a HACCP', 12, 3);
+insert into public.questions (id, assessment_id, position, prompt, options) values ('565992b5-93e7-4e1d-a63d-6c784eeabe6f', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 1, 'HACCP es un sistema:', '["De marketing","De facturación","Preventivo que controla peligros en etapas del proceso","Correctivo basado en analizar el producto final"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('565992b5-93e7-4e1d-a63d-6c784eeabe6f', 2, 'Se anticipa a los problemas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('d919ac6a-4131-43a8-abd6-04264738d319', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 2, 'La organización internacional que describe los principios de HACCP es:', '["La FIFA","El Codex Alimentarius (FAO/OMS)","El Banco Mundial","La OPEP"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('d919ac6a-4131-43a8-abd6-04264738d319', 1, 'En los Principios Generales de Higiene de los Alimentos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('237fe376-63d5-4159-acf0-d87a31fd9dbc', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 3, 'Un fragmento de hueso en un producto es un peligro:', '["Biológico","Alergénico","Químico","Físico"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('237fe376-63d5-4159-acf0-d87a31fd9dbc', 3, 'Es un objeto extraño.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('f3de1988-467b-4546-ab2d-bb98cf75c0c0', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 4, '¿Cuál es un paso preliminar del Codex?', '["Elaborar y confirmar el diagrama de flujo","Fijar límites críticos","Acciones correctivas","Verificación"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('f3de1988-467b-4546-ab2d-bb98cf75c0c0', 0, 'Forma parte de los cinco pasos preliminares.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('10116cc6-8b5e-4b8a-ad97-1f037e78e1a0', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 5, 'El análisis de peligros evalúa:', '["El precio de cada etapa","La satisfacción del cliente","Los peligros posibles en cada etapa, su significancia y sus medidas de control","Solo el producto terminado"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('10116cc6-8b5e-4b8a-ad97-1f037e78e1a0', 2, 'Es el principio 1.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('909f9ff4-931f-4e21-afdc-74bbb19ef9a9', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 6, 'La cocción de un producto cárnico listo para consumir es frecuentemente:', '["Un paso preliminar","Una BPM","Un PCC","Un registro"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('909f9ff4-931f-4e21-afdc-74bbb19ef9a9', 2, 'Controla la supervivencia de patógenos.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('4b9e0a47-f899-4dec-a069-68c484ba61b8', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 7, 'Un límite crítico de un PCC:', '["Se define a ojo","Es una recomendación opcional","Es un criterio medible y validado que separa lo aceptable de lo inaceptable","Es el precio máximo"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('4b9e0a47-f899-4dec-a069-68c484ba61b8', 2, 'Es el principio 3.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('ba4e2dde-395a-4576-af60-d75d835fa308', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 8, 'El monitoreo debe definir:', '["Nada","Solo el horario de almuerzo","Solo el color del formulario","Qué, cómo, cuándo, quién y dónde se registra"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('ba4e2dde-395a-4576-af60-d75d835fa308', 3, 'Es el principio 4.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9c7b4598-ed48-452c-a8eb-8e750ca99dce', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 9, 'Ante un desvío, el producto elaborado desde el último control conforme debe:', '["Mezclarse con producto conforme","Identificarse, retenerse y evaluarse","Ignorarse","Despacharse"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9c7b4598-ed48-452c-a8eb-8e750ca99dce', 1, 'Es parte de las acciones correctivas.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('efd834c3-45b5-4ea8-a3ec-0a9e22b929d0', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 10, 'Registrar un valor que no se midió es:', '["Aceptable si el proceso es estable","Una falta grave que invalida el sistema","Obligatorio","Una mejora de eficiencia"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('efd834c3-45b5-4ea8-a3ec-0a9e22b929d0', 1, 'Los registros deben ser veraces.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('da71d068-cf7b-4318-abe0-26178d818012', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 11, 'La calibración de termómetros es una actividad de:', '["Verificación","Producción","Ventas","Marketing"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('da71d068-cf7b-4318-abe0-26178d818012', 0, 'Asegura mediciones confiables.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('9690d5a8-8dbd-48b1-ac63-bb4dd2051d6e', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 12, 'Agregar un nuevo producto con maní a la línea requiere:', '["Nada","Revisar el plan HACCP por el nuevo peligro alergénico","Solo cambiar el precio","Eliminar las BPM"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('9690d5a8-8dbd-48b1-ac63-bb4dd2051d6e', 1, 'Los cambios exigen revisar el plan.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('789ed121-d792-4894-a92a-1b29075d0de5', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 13, 'Las BPM respecto de HACCP son:', '["Un reemplazo de los PCC","Un registro","Innecesarias","Programas prerrequisito sobre los que se construye el sistema"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('789ed121-d792-4894-a92a-1b29075d0de5', 3, 'Sin BPM, HACCP no funciona.');
+insert into public.questions (id, assessment_id, position, prompt, options) values ('636ac4e4-92df-469d-aa9e-6b4ea60d0e19', 'f8ea392a-196c-4041-a44f-9b0eb9a2537b', 14, 'Tener demasiados PCC en un plan:', '["Siempre es mejor","Dispersa la atención; muchas medidas se gestionan con BPM","Es obligatorio","Elimina riesgos"]'::jsonb);
+insert into public.question_keys (question_id, correct_option, explanation) values ('636ac4e4-92df-469d-aa9e-6b4ea60d0e19', 1, 'Los PCC deben ser los esenciales.');
+
 -- CA-001 · Metodología 5S (v1.0.0)
 delete from public.courses where id = 'cf32a381-c92d-4f23-a47f-6243b1459603';
 insert into public.courses (id, tenant_id, code, title, category_id, description, target_audience, level, duration_minutes, objectives, prerequisites, competencies, passing_score, certificate_validity_months, is_regulatory, disclaimer, references_list, version, status, editorial_review_required) values ('cf32a381-c92d-4f23-a47f-6243b1459603', null, 'CA-001', 'Metodología 5S', (select id from public.course_categories where code = 'CA'), 'Curso práctico para implementar y sostener la metodología 5S en oficinas, plantas industriales y depósitos. Recorre cada una de las cinco etapas con herramientas concretas, ejemplos de empresas latinoamericanas, un modelo de auditoría y un tablero de indicadores para medir el avance.', 'Todos los funcionarios, supervisores de área, encargados de depósito, personal administrativo y de planta.', 'basico', 300, array['Explicar el propósito y los beneficios de cada una de las 5S.','Aplicar la técnica de tarjeta roja para clasificar elementos necesarios e innecesarios.','Diseñar la ubicación de materiales según frecuencia de uso y aplicar controles visuales.','Convertir la limpieza en inspección e identificar fuentes de suciedad.','Redactar estándares visuales y rutinas que sostengan las mejoras.','Planificar una implementación 5S, realizar auditorías y calcular indicadores de cumplimiento.']::text[], array['Ninguno.']::text[], array['Orden y organización del puesto de trabajo','Trabajo en equipo','Mejora continua','Disciplina operativa']::text[], 70, null, false, null, '{"references":[{"title":"5 Pillars of the Visual Workplace: The Sourcebook for 5S Implementation","publisher":"Hiroyuki Hirano. Productivity Press","year":1995},{"title":"The 5S''s: Five Keys to a Total Quality Environment","publisher":"Takashi Osada. Asian Productivity Organization","year":1991},{"title":"Gemba Kaizen: A Commonsense, Low-Cost Approach to Management","publisher":"Masaaki Imai. McGraw-Hill","year":1997}],"resources":[{"title":"Plantilla de tarjeta roja","description":"Formato imprimible con los campos mínimos para la etapa de clasificación."},{"title":"Lista de verificación de auditoría 5S (15 ítems, escala 0–4)","description":"Modelo editable para auditorías mensuales con cálculo automático del porcentaje."},{"title":"Plan de limpieza por área","description":"Tabla con qué limpiar, método, frecuencia, responsable y tiempo estimado."},{"title":"Guía de código de colores para demarcación","description":"Plantilla para que la empresa defina y documente su propio código de colores."}],"updated_at":"2026-12-02"}'::jsonb, '1.0.0', 'in_review', true);
