@@ -2,6 +2,16 @@
 
 Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/); versionado semántico.
 
+## [0.3.1] — 2026-12-03
+### Agregado
+- Supabase local con Docker (`npm run supabase:up`), datos de demostración (`npm run demo:seed`) y prueba de punta a punta con navegador (`npm run test:e2e`, 15 pasos).
+### Corregido
+- Permisos de `service_role` sobre el esquema `app` (migración 0007).
+- Migración de Storage tolerante a un servicio de archivos no inicializado.
+- Formulario de suscripción con vigencia desactualizada tras registrar un pago.
+- Portada: un error de la base ya no deja la página en caché sin precios.
+- Auditoría del cliente con descripciones en español.
+
 ## [0.3.0] — 2026-12-03
 ### Agregado
 - Biblioteca completa: 33 cursos en 5 academias (183 lecciones, 1.017 preguntas).

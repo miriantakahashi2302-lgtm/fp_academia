@@ -13,7 +13,11 @@
     "typecheck": "tsc --noEmit",
     "seed:build": "tsx scripts/build-seed.ts",
     "db:local": "bash scripts/db-local.sh",
-    "content:export": "tsx scripts/export-courses.ts"
+    "content:export": "tsx scripts/export-courses.ts",
+    "supabase:up": "bash scripts/supabase-local/up.sh",
+    "supabase:down": "bash scripts/supabase-local/down.sh",
+    "demo:seed": "tsx --env-file=.env.local scripts/seed-demo.ts",
+    "test:e2e": "bash scripts/e2e.sh"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

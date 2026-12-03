@@ -8,12 +8,18 @@ export const revalidate = 300; // los precios se administran en /admin/planes
 type PublicPlan = { code: string; name: string; description: string | null; currency: string; price_monthly: number; price_yearly: number; max_users: number; allows_custom_courses: boolean; allows_custom_subdomain: boolean };
 
 async function getPlans(): Promise<PublicPlan[]> {
+  // Durante la compilación puede no haber base disponible: se muestra el texto alternativo.
+  // En ejecución, un error se lanza para que Next.js conserve la última versión buena de la
+  // página (regeneración incremental) en lugar de guardar en caché una portada sin precios.
+  const building = process.env.NEXT_PHASE === "phase-production-build";
   try {
     const sb = createClient(publicEnv.NEXT_PUBLIC_SUPABASE_URL, publicEnv.NEXT_PUBLIC_SUPABASE_ANON_KEY, { auth: { persistSession: false } });
     const { data, error } = await sb.rpc("public_plans");
-    return error ? [] : ((data ?? []) as PublicPlan[]);
-  } catch {
-    return [];
+    if (error) throw new Error(error.message);
+    return (data ?? []) as PublicPlan[];
+  } catch (e) {
+    if (building) return [];
+    throw e;
   }
 }
 import { CATALOG } from "../../content/catalog";

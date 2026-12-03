@@ -397,3 +397,18 @@ describe("Retroalimentación de evaluaciones", () => {
     await expect(asUser(db, ids.learnerA2, () => db.query("select submit_assessment($1,$2) r", [a.rows[0].id, { [q.rows[0].id]: 0 }]))).rejects.toThrow(/inscripción vigente|intentos/);
   });
 });
+
+describe("Rol de servicio (service_role)", () => {
+  it("puede operar tablas que usan tipos y funciones del esquema app", async () => {
+    await db.query("begin");
+    try {
+      await db.query("set local role service_role");
+      const r = await db.query("update courses set status = 'published' where code = 'TST-001' returning status");
+      expect(r.rows[0].status).toBe("published");
+      await db.query("insert into ai_usage(tenant_id, provider, model, feature) values ($1, 'mock', 'mock-1', 'test')", [ids["empresa-a"]]);
+      await db.query("select refresh_subscription_states()");
+    } finally {
+      await db.query("rollback");
+    }
+  });
+});

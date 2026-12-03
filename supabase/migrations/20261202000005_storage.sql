@@ -12,6 +12,13 @@ begin
     raise notice 'Esquema storage inexistente: se omite la configuración de Storage';
     return;
   end if;
+  -- El servicio de Storage crea sus columnas y funciones al iniciar; si aún no lo hizo, se omite.
+  if not exists (select 1 from information_schema.columns
+                  where table_schema = 'storage' and table_name = 'buckets' and column_name = 'allowed_mime_types')
+     or to_regproc('storage.foldername') is null then
+    raise notice 'Storage no inicializado: vuelva a ejecutar esta migración cuando el servicio de Storage esté activo';
+    return;
+  end if;
 
   insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types) values
     ('tenant-assets', 'tenant-assets', false, 5242880, array['image/png','image/jpeg','image/webp','image/svg+xml']),

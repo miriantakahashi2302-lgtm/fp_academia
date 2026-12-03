@@ -8,6 +8,11 @@ import { fmtDate, fmtMoney } from "@/lib/utils";
 import { PaymentForm, SubscriptionForm } from "../../forms";
 import { SUB_STATUS } from "../../status";
 
+const AUDIT_LABEL: Record<string, string> = {
+  "payment.recorded": "Pago registrado", "subscription.updated": "Suscripción modificada", "subscription.changed": "Estado de suscripción modificado",
+  "subscription.past_due": "Suscripción vencida: pago pendiente", "subscription.suspended_unpaid": "Suspendida por falta de pago",
+  "subscription.trial_expired": "Prueba vencida", "support_access.granted": "Acceso de soporte otorgado", "certificate.issued": "Certificado emitido",
+};
 const METHOD: Record<string, string> = { transferencia: "Transferencia", tarjeta: "Tarjeta", efectivo: "Efectivo", pasarela: "Pasarela", otro: "Otro" };
 
 export default async function TenantAdmin({ params }: { params: Promise<{ id: string }> }) {
@@ -53,7 +58,10 @@ export default async function TenantAdmin({ params }: { params: Promise<{ id: st
         <Card><CardHeader><CardTitle>Registrar pago</CardTitle><CardDescription>Contacto: {t.contact_name ?? "—"} · {t.contact_email ?? "—"} · {t.contact_phone ?? ""}</CardDescription></CardHeader>
           <CardContent><PaymentForm tenantId={t.id} suggested={Number(yearly ? plan.price_yearly : plan.price_monthly)} currency={plan.currency} cycleMonths={yearly ? 12 : 1} /></CardContent></Card>
         <Card><CardHeader><CardTitle>Suscripción y límites</CardTitle></CardHeader>
-          <CardContent><SubscriptionForm plans={plans ?? []} t={{ ...t, plan_code: plan.code }} /></CardContent></Card>
+          <CardContent>
+            {/* La clave fuerza a recrear el formulario cuando cambian los datos (p. ej., tras registrar un pago), para no mostrar ni volver a guardar valores viejos. */}
+            <SubscriptionForm key={`${t.plan_id}-${t.subscription_status}-${t.current_period_end}-${t.trial_ends_at}-${t.billing_cycle}`} plans={plans ?? []} t={{ ...t, plan_code: plan.code }} />
+          </CardContent></Card>
       </div>
 
       <Card><CardHeader><CardTitle>Historial de pagos</CardTitle></CardHeader><CardContent>
@@ -70,7 +78,7 @@ export default async function TenantAdmin({ params }: { params: Promise<{ id: st
 
       <Card><CardHeader><CardTitle>Auditoría del cliente</CardTitle></CardHeader><CardContent>
         <ul className="space-y-1 text-sm">{(audit ?? []).map((a, i) => (
-          <li key={i}><span className="text-slate-500">{fmtDate(a.created_at)}</span> · {a.action}{a.justification ? ` — ${a.justification}` : ""}</li>
+          <li key={i}><span className="text-slate-500">{fmtDate(a.created_at)}</span> · {AUDIT_LABEL[a.action] ?? a.action}{a.justification ? ` — ${a.justification}` : ""}</li>
         ))}</ul>
       </CardContent></Card>
     </>

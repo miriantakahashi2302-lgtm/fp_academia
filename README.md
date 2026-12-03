@@ -43,6 +43,9 @@ Base de datos en Supabase: ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 | `npm run test:db` | Aislamiento multiempresa, roles y flujo de aprendizaje sobre PostgreSQL |
 | `npm run seed:build` | Regenera `supabase/seed.sql` desde `/content` (valida reglas editoriales) |
 | `npm run db:local` | Crea una base local con migraciones + semilla (sin Supabase) |
+| `npm run supabase:up` / `supabase:down` | Supabase local en Docker para desarrollo y pruebas |
+| `npm run demo:seed` | Datos de demostración (empresas, usuarios, asignaciones) |
+| `npm run test:e2e` | Recorrido de punta a punta con navegador (ver [docs/PRUEBAS.md](docs/PRUEBAS.md)) |
 
 ## Estructura
 

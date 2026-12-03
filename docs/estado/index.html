@@ -112,12 +112,12 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
     <h2>Qué está verificado y qué no</h2>
     <div class="ver">
       <div class="card ok"><h3>Verificado</h3><ul>
-        <li>93 pruebas automáticas en verde, 37 de ellas sobre PostgreSQL real (aislamiento, roles, aprendizaje, panel, pagos y vigencia)</li>
+        <li>94 pruebas automáticas en verde, 37 de ellas sobre PostgreSQL real (aislamiento, roles, aprendizaje, panel, pagos y vigencia)</li>
         <li>Compilación de producción, tipos y estilo de código</li>
         <li>Los 33 cursos cumplen las reglas editoriales y cargan en la base</li>
-        <li>Portada, acceso y estado del servidor abiertos en navegador</li></ul></div>
+        <li>Recorrido de punta a punta con Supabase real (local): 15 de 15 pasos con navegador, desde una instalación limpia — todos los roles, certificado y pagos</li></ul></div>
       <div class="card no"><h3>Pendiente de verificar</h3><ul>
-        <li>Recorrido completo con sesión iniciada: requiere un proyecto Supabase</li>
+        <li>Despliegue en un proyecto Supabase en la nube y almacenamiento de archivos</li>
         <li>Envío real de correos e IA con proveedor real</li>
         <li>Revisión editorial y técnica de los cursos y de sus enlaces de referencia</li>
         <li>Prueba de penetración externa antes de comercializar</li></ul></div>
@@ -129,7 +129,7 @@ footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
   <div class="wrap">
     <h2>Próximos pasos</h2>
     <ol class="next">
-            <li><span><b>Conectar Supabase</b> para probar la aplicación completa con usuarios reales de prueba.</span></li>
+            <li><span><b>Crear el proyecto Supabase en la nube y desplegar en Vercel</b>: la aplicación ya está probada de punta a punta contra Supabase local.</span></li>
       
       <li><span><b>Revisión por especialistas</b> de los 8 cursos regulatorios (CS-003, CA-006, BM-001 a BM-006) antes de publicarlos. BM-006 tiene módulos propuestos por el equipo editorial a validar con el cliente.</span></li>
       <li><span><b>Funciones pendientes:</b> pantalla de usuarios y roles, carga de logo y materiales, cobro automático con pasarela de pago local y dominios propios.</span></li>
@@ -145,7 +145,7 @@ const C=[{"c":"CS-001","t":"Ciberseguridad para todos los funcionarios","s":1,"r
 const A=[["CS","Ciberseguridad y Cultura Digital"],["IA","Inteligencia Artificial y Productividad"],["CA","Calidad y Mejora Continua"],["BM","Buenas Prácticas de Manufactura e Inocuidad"],["HB","Habilidades y Desarrollo Profesional"]];
 const done=C.filter(x=>x.s);
 const sum=k=>done.reduce((a,x)=>a+x[k],0);
-const figs=[[done.length+" / "+C.length,"cursos completos"],[sum("les"),"lecciones redactadas"],[sum("q"),"preguntas con explicación"],["93","pruebas automáticas en verde"]];
+const figs=[[done.length+" / "+C.length,"cursos completos"],[sum("les"),"lecciones redactadas"],[sum("q"),"preguntas con explicación"],["94","pruebas automáticas en verde"]];
 document.getElementById("figs").innerHTML=figs.map(f=>`<div class="fig"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
 document.getElementById("cat").innerHTML=A.map(([k,n])=>{
   const xs=C.filter(x=>x.c.startsWith(k)),d=xs.filter(x=>x.s).length;

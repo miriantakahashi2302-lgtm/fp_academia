@@ -1,0 +1,77 @@
+[
+  {
+    "ok": true,
+    "name": "Portada muestra planes en guaraníes desde la base",
+    "detail": "Gs. 390.000, Gs. 3.500.000, Gs. 1.050.000"
+  },
+  {
+    "ok": true,
+    "name": "Administrador inicia sesión y ve el panel de indicadores",
+    "detail": ""
+  },
+  {
+    "ok": true,
+    "name": "Alta de funcionario sin correo genera código de acceso",
+    "detail": "código de 10 caracteres"
+  },
+  {
+    "ok": true,
+    "name": "Asignación por sector con regla automática",
+    "detail": "0 asignaciones creadas (4 ya lo tenían)."
+  },
+  {
+    "ok": true,
+    "name": "Informe de cumplimiento y exportación CSV",
+    "detail": "13 filas"
+  },
+  {
+    "ok": true,
+    "name": "Funcionario sin correo ingresa con documento y el código recién generado",
+    "detail": ""
+  },
+  {
+    "ok": true,
+    "name": "Completa todas las lecciones de CS-002 (asignado por la regla de sector)",
+    "detail": "4 de 4 lecciones marcadas"
+  },
+  {
+    "ok": true,
+    "name": "Un intento fallido no revela respuestas correctas",
+    "detail": "No aprobado — 0/100 (mínimo 70)"
+  },
+  {
+    "ok": true,
+    "name": "Aprueba las evaluaciones de todos los módulos",
+    "detail": "4 módulos"
+  },
+  {
+    "ok": true,
+    "name": "Aprueba la evaluación final y se emite el certificado",
+    "detail": "5E7D2DCB5BE6B0C1"
+  },
+  {
+    "ok": true,
+    "name": "Descarga el certificado en PDF desde Mis cursos",
+    "detail": "7 KB"
+  },
+  {
+    "ok": true,
+    "name": "Verificación pública del certificado por QR",
+    "detail": ""
+  },
+  {
+    "ok": true,
+    "name": "Supervisora ve solo a su equipo",
+    "detail": ""
+  },
+  {
+    "ok": true,
+    "name": "Administrador de otra empresa no accede a Industrias Demo (404)",
+    "detail": ""
+  },
+  {
+    "ok": true,
+    "name": "Superadministrador ve clientes, registra un pago y edita un plan",
+    "detail": ""
+  }
+]

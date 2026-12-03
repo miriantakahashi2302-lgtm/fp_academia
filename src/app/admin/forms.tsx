@@ -35,8 +35,12 @@ const d10 = (v: string | null) => (v ? v.slice(0, 10) : "");
 
 export function SubscriptionForm({ t, plans }: { t: Sub; plans: PlanOpt[] }) {
   const [s, a, p] = useActionState<AdminState, FormData>(updateSubscription, {});
+  // Si los datos cambian (p. ej., tras registrar un pago), se recrea el formulario para no mostrar
+  // ni volver a guardar valores viejos: los campos no controlados conservan su valor anterior.
+  const version = [t.plan_code, t.billing_cycle, t.subscription_status, t.trial_ends_at, t.current_period_end,
+    t.max_users_override, t.max_ai_tokens_override, t.max_storage_mb_override, t.custom_domain].join("|");
   return (
-    <form action={a} className="grid gap-3 sm:grid-cols-3">
+    <form key={version} action={a} className="grid gap-3 sm:grid-cols-3">
       <input type="hidden" name="tenant_id" value={t.id} />
       <F label="Plan"><Select name="plan_code" defaultValue={t.plan_code}>{plans.map((x) => <option key={x.code} value={x.code}>{x.name}</option>)}</Select></F>
       <F label="Ciclo"><Select name="billing_cycle" defaultValue={t.billing_cycle}><option value="monthly">Mensual</option><option value="yearly">Anual</option></Select></F>
